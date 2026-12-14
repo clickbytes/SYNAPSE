@@ -1,15 +1,22 @@
 # SYNAPSE: one-hour coordination plan
 
-**Status:** planning proposal for a 60-minute working block. This is not a ResearchGraph iteration, prediction, preregistration, or finding. No new scientific IDs are allocated until the author chooses the formulation and first question.
+**Status:** coordination record for a 60-minute working block. This is not a ResearchGraph iteration, prediction, preregistration, or finding. No new scientific IDs are allocated until the author chooses the formulation and first question.
 
 ## Current starting point
 
-- Branch `version/0.1` is clean at the workstation-inventory commit.
-- The named SYNAPSE setup and the manifest-gated llama-bench runner are committed.
+- Branch `version/0.1` is active. The current benchmark-runner provenance update is recorded in commit `a9c57db`.
+- The named SYNAPSE setup, workstation inventory, manifest-gated runner and descriptive JSON analyzer are committed.
 - `T-0001` and `Q-0001` remain blocked on the author. The proposed hypothesis has not been adopted.
 - The host inventory is recorded in [`experiments/inventory/host-2026-12-14.json`](../experiments/inventory/host-2026-12-14.json).
 - `llama-bench` and a selected, licensed GGUF model are not available in the checkout. The next measurement therefore depends on the author's model/tool choice and a frozen manifest.
 - There are no SYNAPSE performance claims or physical benchmark results.
+
+## Completed engineering checkpoint
+
+- `python build.py --check` and `python research.py validate` passed. `python build.py --test` passed all suites: 220 tests passed, 3 skipped. The focused benchmark-runner suite passed 12 tests. These validate project tooling and synthetic fixtures; they are not physical performance evidence.
+- The runner records the project commit and worktree state, hashes and embeds the existing host inventory, and retains fresh `synapse.py doctor` output. This is committed as `a9c57db`.
+- The output budget prevents over-budget stdout/stderr from being written as raw artifacts and stops later commands, but output is buffered until each process exits. It therefore does not bound peak process memory. The initial local matrix is designed to emit JSON; its actual output size remains unmeasured. Revisit this limitation before using the runner with potentially verbose or untrusted commands.
+- ResearchGraph remains at 8 records, 5 sources, 0 claims and 0 iterations. `T-0001` and `Q-0001` still need the author's formulation and first-question choice. No physical benchmark, simulator calibration or architecture search was run in this checkpoint.
 
 ## Dependency graph
 
