@@ -13,8 +13,8 @@
 
 ## Completed engineering checkpoint
 
-- `python build.py --check` and `python research.py validate` passed. `python build.py --test` passed all suites: 220 tests passed, 3 skipped. The focused benchmark-runner suite passed 12 tests. These validate project tooling and synthetic fixtures; they are not physical performance evidence.
-- The runner records the project commit and worktree state, hashes and embeds the existing host inventory, and retains fresh `synapse.py doctor` output. This is committed as `a9c57db`.
+- `python build.py --check` and `python research.py validate` passed. `python build.py --test` passed all suites: 222 tests passed, 3 skipped. The focused benchmark-runner suite passed 14 tests. These validate project tooling and synthetic fixtures; they are not physical performance evidence.
+- The runner records the project commit and worktree state, hashes and embeds the existing host inventory, retains fresh `synapse.py doctor` output, and refuses to start unless the exact manifest is committed at `HEAD` and the tree is clean. The gate is covered by targeted tests and the full suite; see the latest commit on this branch.
 - The output budget prevents over-budget stdout/stderr from being written as raw artifacts and stops later commands, but output is buffered until each process exits. It therefore does not bound peak process memory. The initial local matrix is designed to emit JSON; its actual output size remains unmeasured. Revisit this limitation before using the runner with potentially verbose or untrusted commands.
 - ResearchGraph remains at 8 records, 5 sources, 0 claims and 0 iterations. `T-0001` and `Q-0001` still need the author's formulation and first-question choice. No physical benchmark, simulator calibration or architecture search was run in this checkpoint.
 

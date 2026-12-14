@@ -265,6 +265,23 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
 
 
+def verify_manifest_committed(manifest_path, manifest_bytes):
+    manifest_path = Path(manifest_path).resolve()
+    try:
+        relative_path = manifest_path.relative_to(ROOT.resolve()).as_posix()
+    except ValueError as exc:
+        raise ValueError("preregistered manifest must be inside the project repository") from exc
+    try:
+        committed = subprocess.run(
+            ["git", "show", "HEAD:" + relative_path],
+            cwd=ROOT, capture_output=True, timeout=30, check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise ValueError("could not verify the preregistered manifest at Git HEAD") from exc
+    if committed.returncode != 0 or committed.stdout != manifest_bytes:
+        raise ValueError("preregistered manifest must exactly match a file committed at Git HEAD")
+
+
 def as_bytes(value):
     if isinstance(value, bytes):
         return value
@@ -272,8 +289,10 @@ def as_bytes(value):
 
 
 def run(manifest_path, model_path, bench, output_root):
-    manifest_bytes = Path(manifest_path).read_bytes()
+    manifest_path = Path(manifest_path).resolve()
+    manifest_bytes = manifest_path.read_bytes()
     manifest = validate_manifest(json.loads(manifest_bytes.decode("utf-8")))
+    verify_manifest_committed(manifest_path, manifest_bytes)
     model_path = Path(model_path).resolve()
     if not model_path.is_file():
         raise ValueError("model file does not exist")
@@ -289,6 +308,11 @@ def run(manifest_path, model_path, bench, output_root):
     executable_sha = sha256_file(bench_path)
     if executable_sha != manifest["reference"]["llama_bench_sha256"]:
         raise ValueError("llama-bench SHA-256 does not match the preregistered manifest")
+    inventory = host_inventory(bench_path)
+    if not inventory.get("project_git_commit"):
+        raise ValueError("could not verify the project Git commit")
+    if not inventory.get("project_worktree_clean"):
+        raise ValueError("project worktree must be clean before running a preregistered benchmark")
 
     allowed_root = (ROOT / "dist" / "synapse").resolve()
     output_root = Path(output_root)
@@ -304,7 +328,7 @@ def run(manifest_path, model_path, bench, output_root):
     run_dir = output_root / run_id
     run_dir.mkdir(parents=True, exist_ok=False)
     (run_dir / "manifest.json").write_bytes(manifest_bytes)
-    write_json(run_dir / "host-inventory.json", host_inventory(bench_path))
+    write_json(run_dir / "host-inventory.json", inventory)
 
     started = dt.datetime.now(dt.timezone.utc).isoformat()
     deadline = time.monotonic() + float(manifest["budget"]["max_minutes"]) * 60

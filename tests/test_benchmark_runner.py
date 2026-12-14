@@ -165,7 +165,10 @@ class TestBenchmarkRunnerManifest(unittest.TestCase):
             manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
 
             with patch.object(runner, "ROOT", root), \
-                    patch.object(runner, "host_inventory", return_value={"synthetic": True}), \
+                    patch.object(runner, "verify_manifest_committed"), \
+                    patch.object(runner, "host_inventory", return_value={
+                        "project_git_commit": "abc123", "project_worktree_clean": True,
+                    }), \
                     patch.object(runner.shutil, "which", return_value=None), \
                     patch.object(runner.subprocess, "run", return_value=SimpleNamespace(
                         stdout=b"output exceeds limit", stderr=b"", returncode=0
@@ -182,6 +185,65 @@ class TestBenchmarkRunnerManifest(unittest.TestCase):
             self.assertEqual(first["process_status"], "complete")
             self.assertFalse(first["stdout"]["stored"])
             self.assertTrue(all(not path.name.endswith((".stdout.txt", ".stderr.txt")) for path in run_dir.iterdir()))
+
+    def test_run_refuses_dirty_worktree_before_invoking_benchmark(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "repo"
+            root.mkdir()
+            model_path = root / "model.gguf"
+            bench_path = root / "llama-bench.exe"
+            model_path.write_bytes(b"synthetic model")
+            bench_path.write_bytes(b"synthetic executable")
+            manifest = valid_manifest()
+            manifest["workload"]["model_sha256"] = hashlib.sha256(model_path.read_bytes()).hexdigest()
+            manifest["reference"]["llama_bench_sha256"] = hashlib.sha256(bench_path.read_bytes()).hexdigest()
+            manifest_path = root / "manifest.json"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+            with patch.object(runner, "ROOT", root), \
+                    patch.object(runner, "verify_manifest_committed"), \
+                    patch.object(runner, "host_inventory", return_value={
+                        "project_git_commit": "abc123", "project_worktree_clean": False,
+                    }), \
+                    patch.object(runner.shutil, "which", return_value=None), \
+                    patch.object(runner.subprocess, "run") as process:
+                with self.assertRaisesRegex(ValueError, "worktree must be clean"):
+                    runner.run(manifest_path, model_path, bench_path, root / "dist" / "synapse")
+
+            process.assert_not_called()
+            self.assertFalse((root / "dist" / "synapse").exists())
+
+    def test_manifest_must_match_file_committed_at_head(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest_path = root / "experiments" / "preregistration" / "manifest.json"
+            manifest_path.parent.mkdir(parents=True)
+            manifest_bytes = b'{"status":"preregistered"}\n'
+            manifest_path.write_bytes(manifest_bytes)
+            with patch.object(runner, "ROOT", root), patch.object(
+                runner.subprocess, "run", return_value=SimpleNamespace(
+                    returncode=0, stdout=manifest_bytes, stderr=b""
+                ),
+            ) as git_show:
+                runner.verify_manifest_committed(manifest_path, manifest_bytes)
+            self.assertEqual(git_show.call_args.args[0], [
+                "git", "show", "HEAD:experiments/preregistration/manifest.json"
+            ])
+
+            with patch.object(runner, "ROOT", root), patch.object(
+                runner.subprocess, "run", return_value=SimpleNamespace(
+                    returncode=0, stdout=b'{"status":"draft"}\n', stderr=b""
+                ),
+            ):
+                with self.assertRaisesRegex(ValueError, "exactly match"):
+                    runner.verify_manifest_committed(manifest_path, manifest_bytes)
+
+            with tempfile.TemporaryDirectory() as outside:
+                external_path = Path(outside) / "manifest.json"
+                external_path.write_bytes(manifest_bytes)
+                with patch.object(runner, "ROOT", root):
+                    with self.assertRaisesRegex(ValueError, "inside the project"):
+                        runner.verify_manifest_committed(external_path, manifest_bytes)
 
     def test_host_inventory_binds_project_commit_and_recorded_hardware_snapshot(self):
         with tempfile.TemporaryDirectory() as temporary:
