@@ -33,3 +33,7 @@ Scope, formulation, external contact and publication belong to the author. Recor
 - One substantive change per commit. Say what was overturned. Chain any authorised push to a successful commit with `&&`. Verify the remote branch points to it before reporting publication.
 
 See [Framework](docs/FRAMEWORK.md) for the rationale.
+
+## SYNAPSE project-specific entry point
+
+For this template-derived project, read [START-HERE.md](START-HERE.md) and [docs/SYNAPSE-AGENT-START.md](docs/SYNAPSE-AGENT-START.md) before the first project initialization or domain work. Use the local entry point `python synapse.py init` only for a clean, unnamed template clone; otherwise follow the normal resume procedure. Preserve native ResearchGraph records and generated outputs. The research charter, draft hypothesis, benchmark protocol and dependency roadmap are in docs/SYNAPSE-*.md. Treat the inherited worked example as a framework example only, never SYNAPSE evidence. No physical benchmark, simulator calibration or architecture search has been performed by this bootstrap. Do not make claims until registered experiments support them.

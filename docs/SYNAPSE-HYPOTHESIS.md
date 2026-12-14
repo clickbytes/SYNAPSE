@@ -1,0 +1,33 @@
+# Draft initial formulation — for adoption in ResearchGraph
+
+This is a proposal, not the current approved HYPOTHESIS.md or a research finding. The local agent must resolve the initial formulation question with the author, create assumption and conjecture records using the native CLI, and record the adoption decision before running experiments.
+
+## Statement
+
+Within a specified consumer inference workload distribution, a physically realizable programmable compute/memory architecture may offer a Pareto improvement over an optimized conventional CPU/GPU/SoC baseline through joint optimization of data movement, arithmetic, scheduling, memory hierarchy and packaging, without reducing model quality or violating latency, cost, power, size, reliability and programmability constraints.
+
+The project seeks evidence for or against this bounded statement, not an absolute optimum. Processing-in-memory, heterogeneous engines, dataflow, and custom ISA are candidates, not required conclusions.
+
+## Definitions and scope
+
+- Initial workload: local inference, batch 1, dense decoder-only language models, separate prefill and decode. Expand later to batch 4/8, long context, MoE, SSM, vision and non-transformers.
+- Comparison: identical weights, tokenizer, quantization and evaluation inputs; report any deviation as a different experiment. CPU/GPU/SoC references are optimized and measured where available. Hardware not available locally is reported separately as literature/specification evidence.
+- Feasibility: implementable technology, memory capacity/bandwidth, silicon area, packaging, timing, power and thermal budgets, host/system overhead, reliability and cost bounds.
+- Pareto improvement: no worse on all declared constrained objectives and strictly better on at least one, under matching workload and quality. Report uncertainty; do not collapse everything into a single reward.
+- Provisional target for a compact consumer candidate: >=1.5x tokens/joule and >=0.9x decode throughput relative to the selected comparable reference, with comparable quality and bounded whole-system cost and thermal/size constraints. These are design targets, not observations; preregister exact comparators, confidence rules and limits before testing.
+
+## Assumptions to record separately
+
+A1: Reference workloads represent the stated consumer use case, not all AI.
+A2: Measured baselines and calibration are valid only within their hardware/software/operating-point domain.
+A3: Parameterized physical models require independent evidence and uncertainty bounds; calibration on a GPU does not validate novel PIM or chiplets.
+A4: Hardware changes may alter numerical behavior; accuracy must be checked before interpreting speed and energy.
+A5: A finite search budget and legal component library constrain what a negative result can establish.
+
+## What would count against it
+
+No eligible candidate improves the preregistered reference on the frozen workloads under the registered search budget, or apparent improvements disappear under independent calibration, held-out workloads, communication/energy/cost uncertainty, or RTL/physical validation. Such results reject the bounded tested configuration space, not every possible future processor. A candidate is rejected if it violates any hard constraint or correctness gate. A negative result is publishable.
+
+## Non-goals
+
+No claim that GPUs are obsolete, no general physical theory, no assumption of a proprietary ecosystem, no game rendering in MVP, no fixed-model ASIC requirement, no claim of commercial viability from simulation alone, no predetermined win for RL, no dependency on another internal project.

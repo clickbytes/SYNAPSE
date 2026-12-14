@@ -1,0 +1,63 @@
+# SYNAPSE research charter
+
+**Mission:** discover physically plausible and economically relevant alternatives for consumer AI inference, beginning with reproducible CPU/GPU measurements and proceeding through hardware/software co-design, calibrated simulation and multiobjective design-space exploration. The output may be a novel architecture, a simpler existing design, or a documented negative result.
+
+## Scientific architecture
+
+```mermaid
+flowchart TD
+  A[Physical CPU / GPU baselines] --> C[Calibrate and validate]
+  B[Workload traces and quality tests] --> C
+  D[Hardware genome and constraints] --> E[Multi-fidelity simulator]
+  C --> E
+  E --> F[Random / evolutionary / Bayesian / RL search]
+  F --> G[Candidate archive]
+  G --> E
+  G --> H[Independent holdout and uncertainty]
+  H --> I[Pareto set]
+  I --> J[RTL / FPGA validation]
+  H --> K[Reject or refine]
+  J --> L[ResearchGraph evidence and decisions]
+  K --> L
+  L --> B
+```
+
+## Domain boundaries
+
+| Area | Responsibility |
+|---|---|
+| benchmarks/ | Host inventory, CPU/GPU operators, LLM prefill/decode, power measurements |
+| simulations/synapse/ | Analytical, event, cycle models and external simulator adapters |
+| optimization/ | Legal architecture generation, random/evolutionary/Bayesian/RL policies and Pareto selection |
+| experiments/ | Frozen manifests, evaluation budgets, schemas, run provenance |
+| analysis/ | Reproducible statistics, tables and figures tied to records |
+| data/ | Input provenance and checksums, small approved datasets |
+| proofs/ | Formal derivations and counterexamples |
+| ResearchGraph | Stable scientific records, review, versioning, release and publication |
+
+## Hardware design space
+
+Factor architecture into composable, compatible dimensions: scalar/vector/tensor execution; systolic/SIMT/dataflow; SRAM/DDR/LPDDR/GDDR/HBM/near-memory/PIM; static/dynamic graph schedules; ring/mesh/crossbar/hierarchy; monolithic/chiplets/modules; quantization and accumulation formats; power domains and clocking. Include standard CPU/GPU/SoC and non-PIM designs as controls. Never equate an unlimited parameter range with physically buildable hardware. Each component has technology-specific limits and provenance. Distinguish storage capacity, sustainable bandwidth and internal traffic at every hierarchy. Include serial dependencies, queueing, contention, synchronization, conversion, ECC, DMA and host overhead.
+
+Search objectives: latency (TTFT, TPOT and tail latency), throughput, joules/token at consistent measurement boundary, cost including NRE amortization and yield assumptions, volume, acoustic/thermal limits, memory capacity, quality and flexibility. Use hard constraints for correctness, capacity and physical feasibility before scalar rewards. Pareto comparisons must use uncertainty intervals and a fixed workload mix.
+
+## Fidelity ladder
+
+L0 analytical bounds; L1 discrete-event/trace model; L2 detailed memory/network/cycle simulation; L3 RTL/synthesis/area/timing/power estimates; L4 physical FPGA component validation. Label every output with fidelity and evidence type. FPGA does not by itself establish ASIC cost or power.
+
+## External tools — candidates, not mandatory dependencies
+
+- llama.cpp: https://github.com/ggml-org/llama.cpp — physical model benchmark.
+- LLMCompass: https://github.com/PrincetonUniversity/LLMCompass — architecture model reference/reproduction candidate.
+- ArchGym: https://arxiv.org/abs/2306.08888 — search methodology.
+- Timeloop/Accelergy: https://timeloop.csail.mit.edu/ — dataflow/energy candidate.
+- Ramulator 2: https://github.com/CMU-SAFARI/ramulator2 — memory candidate.
+- Accel-Sim: https://accel-sim.github.io/ and gem5: https://www.gem5.org/ — optional detailed reference models.
+- CENT: https://arxiv.org/abs/2502.07578 — GPU-free PIM research comparator.
+- MLPerf Client: https://mlcommons.org/benchmarks/client/ — benchmark methodology comparator.
+
+These links are starting leads, not verified claims of current compatibility, read full text or source code and record reading level, license, exact revision and limits before relying on them. Do not import every dependency upfront. Prefer minimal Python orchestration and a standard-library bootstrap, C++/CUDA only when profiled bottlenecks justify them, Parquet/DuckDB for later large data, and SystemVerilog/Verilator/Yosys/OpenROAD for selected prototype work.
+
+## Stop conditions
+
+Stop or narrow an experiment when calibration fails, a comparator cannot be matched, a physically necessary input is missing, a policy finds simulator exploits, or the registered evaluation/time budget expires. Record failed trials and alternative explanations. Do not spend resources on RL until simple random search and legal candidate generation are correct. Independent review precedes research release.

@@ -1,0 +1,47 @@
+{
+  "schema": "synapse-experiment/0.1",
+  "status": "example-not-preregistered",
+  "iteration_id": null,
+  "question_id": null,
+  "seed": 20261214,
+  "workload": {
+    "family": "dense-decoder",
+    "model_sha256": null,
+    "format": "GGUF",
+    "quantization": null,
+    "prompt_tokens": [
+      128,
+      512
+    ],
+    "decode_tokens": [
+      64
+    ],
+    "concurrent_requests": 1
+  },
+  "reference": {
+    "backends": [
+      "cpu",
+      "cuda"
+    ],
+    "llama_cpp_revision": null,
+    "threads": null,
+    "gpu_offload_layers": null
+  },
+  "protocol": {
+    "repetitions": 10,
+    "warmup": null,
+    "quality_gate": null,
+    "measurement_boundary": null,
+    "energy_method": null,
+    "stop_criteria": null
+  },
+  "outputs": {
+    "evidence_class": "measured",
+    "raw_artifacts": [],
+    "missing_value_policy": "null; never substitute zero"
+  },
+  "budget": {
+    "max_minutes": null,
+    "max_disk_bytes": null
+  }
+}
