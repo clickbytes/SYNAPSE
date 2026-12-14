@@ -70,3 +70,9 @@ The next assignments are a descriptive analysis of paired process medians by Ter
 Luna confirmed the paired summary preserves incomplete pairs and avoids overflow in the median of two large finite ratios. Coordinator verified six synthetic tests covering the planner and summary. Terra next owns the capture integration. It must compare each derived manifest with the base commands and settings, verify each block independently and bind parsed stdout bytes to retained stream digests. The current verifier handles complete blocks, so a partial block remains unavailable to the automated summary.
 
 The capture integration now enforces those checks. Synthetic integration cases cover a complete two-block report, altered manifest budget and tampered stdout that excludes a whole block. The CLI produces a report for an incomplete submission and rejects a repeated block argument. Full validation passed with 249 tests total and 3 skipped, including a separate release self-test. The coordinator then verified the CLI cases in the targeted integration test.
+
+## Build file inventory
+
+The Windows build proposal is in f93334e. Terra owns the offline check of declared executable and library hashes. Luna reviews Windows path and identity handling. The coordinator owns synthetic tests. The file inventory binds the named bytes on disk; runtime module observation remains a separate preflight requirement.
+
+Terra delivered the offline verifier. Luna reviewed Windows path aliases and the ordering of the optional launch check. The coordinator added manifest integration and capture verification. A launch mismatch aborts before benchmarking. Captures without a required report stay unresolved, and contradictory report hashes fail verification. Synthetic coverage includes altered DLL bytes, aliased paths and missing or contradictory reports. No build was compiled or executed.

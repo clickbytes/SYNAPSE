@@ -59,6 +59,31 @@ def write_fixture(root):
 
 
 class TestCapturedRun(unittest.TestCase):
+    def test_registered_package_report_must_match(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            summary = write_fixture(root)
+            manifest_path = root / "manifest.json"
+            manifest = json.loads(manifest_path.read_bytes())
+            expected = {"path": "ggml.dll", "sha256": "a" * 64}
+            manifest["reference"]["packaged_build_files"] = [expected]
+            raw = json.dumps(manifest).encode()
+            manifest_path.write_bytes(raw)
+            summary["manifest_sha256"] = hashlib.sha256(raw).hexdigest()
+            (root / "run.json").write_text(json.dumps(summary))
+            self.assertFalse(verify_run(root)["checks_passed"])
+            inventory_path = root / "host-inventory.json"
+            inventory = json.loads(inventory_path.read_bytes())
+            row = {"path": expected["path"], "expected_sha256": expected["sha256"],
+                   "observed_sha256": expected["sha256"], "status": "pass"}
+            inventory["packaged_build_files"] = {
+                "schema": "synapse-build-file-verification/draft", "status": "pass", "files": [row]}
+            inventory_path.write_text(json.dumps(inventory))
+            self.assertTrue(verify_run(root)["checks_passed"])
+            row["observed_sha256"] = "b" * 64
+            inventory_path.write_text(json.dumps(inventory))
+            self.assertEqual(verify_run(root)["status"], "failed")
+
     def test_upstream_model_path_is_accepted(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

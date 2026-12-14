@@ -252,6 +252,24 @@ class TestBenchmarkRunnerManifest(unittest.TestCase):
             process.assert_not_called()
             self.assertFalse((root / "dist" / "synapse").exists())
 
+    def test_registered_package_mismatch_halts_before_inventory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            model, bench, library = (root / name for name in ("model.gguf", "bench.exe", "ggml.dll"))
+            for path in (model, bench, library):
+                path.write_bytes(b"synthetic")
+            manifest = valid_manifest()
+            manifest["workload"]["model_sha256"] = runner.sha256_file(model)
+            manifest["reference"]["llama_bench_sha256"] = runner.sha256_file(bench)
+            manifest["reference"]["packaged_build_files"] = [{"path": library.name, "sha256": "0" * 64}]
+            manifest_path = root / "manifest.json"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            with patch.object(runner, "verify_manifest_committed"), patch.object(runner, "host_inventory") as inventory:
+                with self.assertRaisesRegex(ValueError, "packaged build file verification failed"):
+                    runner.run(manifest_path, model, bench, root / "output")
+            inventory.assert_not_called()
+            self.assertFalse((root / "output").exists())
+
     def test_manifest_must_match_file_committed_at_head(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -300,7 +318,7 @@ class TestBenchmarkRunnerManifest(unittest.TestCase):
             ]
             with patch.object(runner, "ROOT", root), patch.object(
                 runner.subprocess, "run", side_effect=command_results
-            ):
+            ), patch.object(runner.platform, "platform", return_value="synthetic"):
                 inventory = runner.host_inventory(bench_path)
 
         self.assertEqual(inventory["project_git_commit"], "abc123")

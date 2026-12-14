@@ -215,11 +215,37 @@ def verify_run(run_dir):
                 passed("executable_sha256", "host inventory executable hash matches the manifest")
             else:
                 failed("executable_sha256", "host inventory executable hash differs from the manifest")
+            expected_files = manifest["reference"].get("packaged_build_files")
+            if expected_files is not None:
+                packaged = inventory.get("packaged_build_files")
+                if packaged is None:
+                    unresolved("packaged_build_files", "registered launch check report is missing")
+                elif not _matches_package_report(packaged, expected_files):
+                    failed("packaged_build_files", "launch report does not match registered file hashes")
+                else:
+                    passed("packaged_build_files", "recorded launch checks match the registered file hashes")
 
         _verify_commands(root, manifest, run_summary, report, passed, failed, unresolved)
 
     report["status"] = "failed" if report["errors"] else "unverified"
     return report
+
+
+def _matches_package_report(report, expected_files):
+    if (not isinstance(report, dict) or report.get("schema") != "synapse-build-file-verification/draft"
+            or report.get("status") != "pass" or not isinstance(report.get("files"), list)):
+        return False
+    files = report["files"]
+    return len(files) == len(expected_files) and all(
+        isinstance(expected, dict) and isinstance(item, dict)
+        and isinstance(expected.get("path"), str)
+        and isinstance(expected.get("sha256"), str) and SHA256.fullmatch(expected["sha256"])
+        and item.get("path") == expected["path"]
+        and item.get("expected_sha256") == expected["sha256"]
+        and item.get("observed_sha256") == expected["sha256"]
+        and item.get("status") == "pass" and item.get("error") is None
+        for expected, item in zip(expected_files, files)
+    )
 
 
 def _verify_commands(root, manifest, run_summary, report, passed, failed, unresolved):

@@ -15,6 +15,11 @@ import sys
 import time
 from pathlib import Path
 
+if __package__:
+    from .verify_build_files import verify_build_files
+else:
+    from verify_build_files import verify_build_files
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_SHA = re.compile(r"^[0-9a-f]{64}$")
@@ -55,6 +60,10 @@ def validate_manifest(manifest):
         raise ValueError("reference.llama_cpp_revision must be a full lowercase 40-character Git commit hash")
     if not EXECUTABLE_SHA.fullmatch(str(reference.get("llama_bench_sha256", ""))):
         raise ValueError("reference.llama_bench_sha256 must pin the executable")
+    if "packaged_build_files" in reference:
+        files = reference["packaged_build_files"]
+        if not isinstance(files, list) or not files:
+            raise ValueError("reference.packaged_build_files must be a non-empty list")
 
     protocol = manifest.get("protocol") or {}
     for key in ("warmup", "repetitions"):
@@ -322,7 +331,16 @@ def run(manifest_path, model_path, bench, output_root):
     executable_sha = sha256_file(bench_path)
     if executable_sha != manifest["reference"]["llama_bench_sha256"]:
         raise ValueError("llama-bench SHA-256 does not match the preregistered manifest")
+    package_report = None
+    if "packaged_build_files" in manifest["reference"]:
+        package_report = verify_build_files(Path(bench_path).resolve().parent,
+                                            manifest["reference"]["packaged_build_files"])
+        if package_report["status"] != "pass":
+            failures = [item["path"] for item in package_report["files"] if item["status"] != "pass"]
+            raise ValueError("packaged build file verification failed: %s" % failures)
     inventory = host_inventory(bench_path)
+    if package_report is not None:
+        inventory["packaged_build_files"] = package_report
     if not inventory.get("project_git_commit"):
         raise ValueError("could not verify the project Git commit")
     if not inventory.get("project_worktree_clean"):
