@@ -1,4 +1,4 @@
-# Research Boilerplate: the hypothesis
+# SYNAPSE: the hypothesis
 
 **Version:** 0.1.0
 

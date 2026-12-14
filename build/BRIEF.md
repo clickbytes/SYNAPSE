@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 2: 1 assumed, 1 computed |
-| Questions | 1 open or proposed, of 2 |
+| Claims | 0: none |
+| Questions | 1 open or proposed, of 1 |
 | Decisions | 1 in force, 0 superseded |
-| Iterations | 1: 1 closed |
-| Sources | 1: 1 not read |
+| Iterations | 0: none |
+| Sources | 0: none |
 | Open tasks | 1, of which 1 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 1 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 0 neutral |
 
 ## What has been overturned
 
@@ -22,8 +22,7 @@ Nothing yet.
 
 ## What stands
 
-- [C-0001](../claims/C-0001.md) · computation, computed · With seed 20261203, the estimator in `analysis/example_estimate.py` returns 3.16800 at 1,000 draws, 3.16720 at 10,000 and 3.14700 at 100,000. The last differs from pi by 0.0054, about one standard error (0.0052) of an estimate from 100,000 draws.
-- [C-0002](../claims/C-0002.md) · assumption, assumed · `random.Random(seed).random()` returns the same sequence of floats for the same seed on every Python version and platform this project supports, so a table computed from a seed can be compared with a saved one.
+Nothing yet.
 
 ## Open questions
 
@@ -41,6 +40,4 @@ None.
 
 ## Latest released changes
 
-**0.1.0 (2026-12-03)**
-
-- [neutral] The repository starts from the research boilerplate: records, one validator, generated views (D-0001). `main` is an index and each iteration is one branch `version/0.Y`; the README is compiled from the records and `VERSIONS.md` lists the released versions.
+Nothing released yet.

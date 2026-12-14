@@ -1,19 +1,5 @@
-# Research Boilerplate
+# SYNAPSE
 
-<!-- fork:start -->
-**ResearchGraph** helps you investigate a question with an AI assistant. You choose the question and approve the conclusions. Your assistant can organise sources, test assumptions, track failed attempts and prepare a paper.
-
-## Start with a conversation
-
-- Fork this repository. Copying only `main` is enough.
-- Open your fork in an AI assistant that can read files and run terminal commands.
-- Describe what you want to explore. For example, try this prompt.
-
-> Read AGENTS.md. Set up my fork and help me investigate whether the local river freezes later than it used to. Show me a testable question, the data we would need and what would change our minds. Ask me before choosing the scope or contacting anyone.
-
-Git and Python `3.10+` are enough to start. Your assistant can run `python init.py --fork` once in a clean clone. See [setup and troubleshooting](docs/FORK.md), [the agent guide](docs/AGENTS-CLI.md) or [a worked historical study](https://github.com/clickbytes/research-boilerplate/blob/research/newton/docs/WALKTHROUGH.md).
-
-<!-- fork:end -->
 ## Ask your assistant
 
 - “Continue from the last handoff. Tell me what changed and which decision needs me.”

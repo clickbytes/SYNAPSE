@@ -1,5 +1,5 @@
 [project]
-name = "research-boilerplate"
+name = "synapse"
 version = "0.1.0"
 description = "A research compendium: hypothesis, records of claims and questions, and the code that checks them."
 readme = "README.md"

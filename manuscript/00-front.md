@@ -1,4 +1,4 @@
-# Research Boilerplate
+# SYNAPSE
 
 clickbytes
 
