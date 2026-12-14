@@ -358,7 +358,10 @@ def _verify_measurement(raw, command, manifest, model_path, label, passed, faile
         if len(rows) != 1:
             failed(label + "_row_count", "supported initial workload requires exactly one result row")
             return
-        summaries = summarize_rows(rows, manifest["protocol"]["repetitions"])
+        summaries = summarize_rows(
+            rows, manifest["protocol"]["repetitions"],
+            registered_revision=manifest["reference"]["llama_cpp_revision"],
+        )
     except (ValueError, TypeError, KeyError) as exc:
         failed(label + "_measurement_json", str(exc))
         return

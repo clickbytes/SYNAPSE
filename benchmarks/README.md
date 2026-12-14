@@ -29,7 +29,7 @@ For retained artifacts, use `python -m benchmarks.verify_captured_run dist/synap
 
 The verifier exits 1 on detected inconsistencies and 0 otherwise, including unresolved cases. Automation must inspect errors, unresolved and checks_passed. The checks_scope field limits that boolean to captured artifact consistency. Status and scientific_acceptance remain unverified even for consistent captures. Recorded model and executable hashes are compared across artifacts without reopening those binaries, so coordinated changes to all records cannot be detected from this capture alone.
 
-Reported type_k and type_v must match -ctk and -ctv. Missing fields are unresolved. The analyzer checks reported standard deviation against sample standard deviation only for source candidate 9fcc40d3d4c42d8187e567243f840899985929e0, or its reported prefix of at least seven characters, reviewed in S-0007. The absolute tolerance includes mean rate times 1e-5 to allow rounding of individual serialized rates. Other revisions retain an unreviewed convention marker. This does not select that candidate as the local build.
+Reported type_k and type_v must match -ctk and -ctv. Missing fields are unresolved. The analyzer applies the S-0007 standard deviation convention to a full reported match of the reviewed revision when used standalone. For a captured run it requires the manifest to register that full revision and accepts a corresponding reported prefix of at least seven characters. The absolute tolerance includes mean rate times 1e-5 to allow rounding of individual serialized rates. Other revisions retain an unreviewed convention marker.
 
 Example invocation after preregistration (replace paths with local files; do not commit them):
 

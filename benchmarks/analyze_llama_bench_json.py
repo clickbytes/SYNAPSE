@@ -70,7 +70,7 @@ def finite_number(row, field, row_number, *, allow_zero=False):
     return float(value)
 
 
-def summarize_rows(rows, expected_repetitions):
+def summarize_rows(rows, expected_repetitions, *, registered_revision=None):
     """Return per-row descriptive summaries; repetitions are not independent runs."""
     if not isinstance(expected_repetitions, int) or isinstance(expected_repetitions, bool) or expected_repetitions < 1:
         raise ValueError("expected_repetitions must be a positive integer")
@@ -115,7 +115,11 @@ def summarize_rows(rows, expected_repetitions):
             reported_average, sample_mean, rel_tol=RATE_REL_TOL, abs_tol=RATE_ABS_TOL
         )
         commit = row["build_commit"]
-        convention_reviewed = (7 <= len(commit) <= 40 and REVIEWED_STDEV_COMMIT.startswith(commit))
+        convention_reviewed = (
+            (registered_revision is None and commit == REVIEWED_STDEV_COMMIT)
+            or (registered_revision == REVIEWED_STDEV_COMMIT
+                and len(commit) >= 7 and registered_revision.startswith(commit))
+        )
         sample_stddev = statistics.stdev(rates) if len(rates) > 1 else 0.0
         stddev_matches_samples = None
         if convention_reviewed:

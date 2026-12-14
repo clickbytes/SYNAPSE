@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from benchmarks.analyze_llama_bench_json import analyze_file, summarize_rows
+from benchmarks.analyze_llama_bench_json import REVIEWED_STDEV_COMMIT, analyze_file, summarize_rows
 
 
 def sample_row():
@@ -39,14 +39,20 @@ class TestLlamaBenchAnalysis(unittest.TestCase):
     def test_reviewed_build_standard_deviation_consistency(self):
         row = sample_row()
         row["build_commit"] = "9fcc40d"
-        checks = summarize_rows([row], expected_repetitions=3)[0]["quality_checks"]
+        checks = summarize_rows([row], 3, registered_revision=REVIEWED_STDEV_COMMIT)[0]["quality_checks"]
         self.assertTrue(checks["stddev_convention_reviewed"])
         self.assertTrue(checks["reported_stddev_matches_samples"])
 
         row["stddev_ts"] = 5.0
-        checks = summarize_rows([row], expected_repetitions=3)[0]["quality_checks"]
+        checks = summarize_rows([row], 3, registered_revision=REVIEWED_STDEV_COMMIT)[0]["quality_checks"]
         self.assertFalse(checks["reported_stddev_matches_samples"])
         self.assertTrue(checks["warnings"])
+
+        for revision in (None, "9fcc40d" + "0" * 33):
+            with self.subTest(revision=revision):
+                checks = summarize_rows([row], 3, registered_revision=revision)[0]["quality_checks"]
+                self.assertIsNone(checks["reported_stddev_matches_samples"])
+                self.assertFalse(checks["stddev_convention_reviewed"])
 
         row["build_commit"] = "0123456789abcdef"
         checks = summarize_rows([row], expected_repetitions=3)[0]["quality_checks"]
