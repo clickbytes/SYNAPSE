@@ -33,7 +33,8 @@ def review_captures(base_manifest_path, blocks, capture_dirs, *, minimum_complet
     for block in plan["blocks"]:
         block_id = block["block_id"]
         item = {"block_id": block_id, "status": "excluded", "reason": None,
-                "manifest_sha256": None, "run_sha256": None, "streams": []}
+                "manifest_sha256": None, "run_sha256": None, "host_inventory_sha256": None,
+                "streams": []}
         reports.append(item)
         if block_id not in capture_dirs:
             item["reason"] = "capture directory missing"
@@ -42,8 +43,12 @@ def review_captures(base_manifest_path, blocks, capture_dirs, *, minimum_complet
             root = Path(capture_dirs[block_id]).resolve(strict=True)
             manifest_path = _direct_file(root, "manifest.json")
             run_path = _direct_file(root, "run.json")
+            inventory_path = _direct_file(root, "host-inventory.json")
             manifest_raw, run_raw = manifest_path.read_bytes(), run_path.read_bytes()
+            inventory_raw = inventory_path.read_bytes()
+            pinned = {manifest_path: manifest_raw, run_path: run_raw, inventory_path: inventory_raw}
             item["manifest_sha256"], item["run_sha256"] = _digest(manifest_raw), _digest(run_raw)
+            item["host_inventory_sha256"] = _digest(inventory_raw)
             manifest = _decode_json(manifest_raw, "block manifest")
             run = _decode_json(run_raw, "block run")
             if not isinstance(manifest, dict):
@@ -67,8 +72,8 @@ def review_captures(base_manifest_path, blocks, capture_dirs, *, minimum_complet
             verification = verify_run(root)
             if not verification.get("checks_passed"):
                 raise ValueError("capture verification did not pass")
-            if manifest_path.read_bytes() != manifest_raw or run_path.read_bytes() != run_raw:
-                raise ValueError("manifest or run changed during verification")
+            if any(path.read_bytes() != raw for path, raw in pinned.items()):
+                raise ValueError("manifest, run or inventory changed during verification")
             block_medians = {}
             for record in run["commands"]:
                 metadata = record["stdout"]
@@ -85,8 +90,8 @@ def review_captures(base_manifest_path, blocks, capture_dirs, *, minimum_complet
                     raise ValueError("measurement analysis has quality warnings")
                 block_medians[record["id"]] = result["throughput_tokens_per_second"]["sample_median"]
                 item["streams"].append({"invocation_id": record["id"], "stdout_sha256": _digest(raw)})
-            if manifest_path.read_bytes() != manifest_raw or run_path.read_bytes() != run_raw:
-                raise ValueError("manifest or run changed during analysis")
+            if any(path.read_bytes() != raw for path, raw in pinned.items()):
+                raise ValueError("manifest, run or inventory changed during analysis")
             medians.update(block_medians)
             item["status"] = "included"
         except (OSError, ValueError, TypeError, KeyError, IndexError) as exc:

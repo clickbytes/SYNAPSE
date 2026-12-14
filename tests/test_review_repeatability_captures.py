@@ -5,9 +5,11 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from benchmarks.plan_repeatability import plan_repeatability
 from benchmarks.review_repeatability_captures import review_captures
+from benchmarks.verify_captured_run import verify_run
 from tests.test_captured_run import write_fixture
 
 
@@ -72,3 +74,26 @@ class TestRepeatabilityCaptureIntegration(unittest.TestCase):
             captures[second["block_id"]] = changed_path
             changed = review_captures(base_path, 2, captures, minimum_complete_blocks=2)
             self.assertEqual(changed["summary"]["cells"][0]["complete_pairs"], 1, changed)
+
+    def test_inventory_changed_after_verification_excludes_block(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            base = root / "base"
+            base.mkdir()
+            write_fixture(base)
+            base_path = base / "manifest.json"
+            block = plan_repeatability(json.loads(base_path.read_bytes()), 1)["blocks"][0]
+            capture = root / "capture"
+            build_capture(capture, block)
+
+            def verify_then_change(path):
+                result = verify_run(path)
+                self.assertTrue(result["checks_passed"])
+                (path / "host-inventory.json").write_bytes(b"{}")
+                return result
+
+            with patch("benchmarks.review_repeatability_captures.verify_run", verify_then_change):
+                report = review_captures(base_path, 1, {block["block_id"]: capture},
+                                         minimum_complete_blocks=1)
+            self.assertEqual(report["blocks"][0]["status"], "excluded")
+            self.assertIn("inventory changed", report["blocks"][0]["reason"])
