@@ -92,6 +92,8 @@ This proposal is subject to author approval and exact-build review.
 - Do not report joules/token without integrated energy at a declared whole-system boundary. The current NVIDIA telemetry is instantaneous component power only.
 - Proposed initial cap: 30 minutes of benchmark execution and 1 GiB of raw output. No downloads or build start until the author approves the model/tool path and cap.
 
+With four workload cells, two backends and three thread counts, this proposal produces 24 measurement commands at 10 repetitions each, before warm-up work. The proposed 30-minute cap is still provisional: per-cell runtime cannot be estimated from the current inventory, and a capped run may be partial. Revisit the cap when the model and exact build are selected; do not treat an unmeasured runtime estimate as evidence.
+
 The current upstream documentation extract is recorded as [S-0001](../sources/S-0001.md). It documents `-r` repetitions, JSON output with individual samples, prompt processing, generation and context-depth controls; it states that tokenization and sampling are outside its timing boundary. The root license reports MIT for the repository at the accessed `master` state. The output implementation extract is [S-0004](../sources/S-0004.md): `backends` is registered-backend metadata and `samples_ts` is derived from sample durations and token counts. Both were inspected on mutable `master` without capturing its commit, so verify documentation, code behavior, license and CLI help at the exact pinned revision before preregistration.
 
 ### Model candidate for author review
