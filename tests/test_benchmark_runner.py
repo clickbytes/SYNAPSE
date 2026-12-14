@@ -26,14 +26,14 @@ def valid_manifest():
                 "cell": "p128-n64",
                 "backend": backend,
                 "phase": "warmup",
-                "argv": ["-m", "{model}", "-p", "128", "-n", "64", "-d", "0", "-b", "1", "-ub", "1", "-t", "16", "-ctk", "f16", "-ctv", "f16", "-ngl", offload, "-r", "1", "-o", "json"],
+                "argv": ["-m", "{model}", "-p", "128", "-n", "64", "-d", "0", "-b", "1", "-ub", "1", "-t", "16", "-ctk", "f16", "-ctv", "f16", "-ngl", offload, "--no-warmup", "-r", "1", "-o", "json"],
             },
             {
                 "id": "%s-measurement" % backend,
                 "cell": "p128-n64",
                 "backend": backend,
                 "phase": "measurement",
-                "argv": ["-m", "{model}", "-p", "128", "-n", "64", "-d", "0", "-b", "1", "-ub", "1", "-t", "16", "-ctk", "f16", "-ctv", "f16", "-ngl", offload, "-r", "10", "-o", "json"],
+                "argv": ["-m", "{model}", "-p", "128", "-n", "64", "-d", "0", "-b", "1", "-ub", "1", "-t", "16", "-ctk", "f16", "-ctv", "f16", "-ngl", offload, "--no-warmup", "-r", "10", "-o", "json"],
             },
         ])
     return {
@@ -135,6 +135,20 @@ class TestBenchmarkRunnerManifest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "protocol.warmup"):
             validate_manifest(manifest)
 
+    def test_builtin_warmup_allows_zero_external_warmup_commands(self):
+        manifest = valid_manifest()
+        manifest["protocol"]["warmup"] = 0
+        manifest["commands"] = [
+            command for command in manifest["commands"] if command["phase"] != "warmup"
+        ]
+        for command in manifest["commands"]:
+            command["argv"].remove("--no-warmup")
+        self.assertIs(validate_manifest(manifest), manifest)
+
+        manifest["commands"][0]["argv"].append("--no-warmup")
+        with self.assertRaisesRegex(ValueError, "built-in warm-up"):
+            validate_manifest(manifest)
+
     def test_output_budget_stops_commands_without_storing_over_cap_bytes(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary) / "repo"
@@ -178,6 +192,11 @@ class TestBenchmarkRunnerManifest(unittest.TestCase):
         manifest = valid_manifest()
         manifest["commands"][0]["argv"][manifest["commands"][0]["argv"].index("-b") + 1] = "2"
         with self.assertRaisesRegex(ValueError, "warm-up and measurement argv"):
+            validate_manifest(manifest)
+
+        manifest = valid_manifest()
+        manifest["commands"][0]["argv"].remove("--no-warmup")
+        with self.assertRaisesRegex(ValueError, "external warm-up commands require"):
             validate_manifest(manifest)
 
 

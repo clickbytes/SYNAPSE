@@ -109,6 +109,11 @@ def validate_manifest(manifest):
             raise ValueError("command %s must pass {model} as the -m model value" % command_id)
         if _one_flag_value(argv, "-o", command_id) != "json":
             raise ValueError("each command must request llama-bench JSON output with -o json")
+        no_warmup_flag = "--no-warmup" in argv
+        if protocol["warmup"] == 0 and no_warmup_flag:
+            raise ValueError("protocol.warmup=0 uses llama-bench built-in warm-up; do not pass --no-warmup")
+        if protocol["warmup"] > 0 and not no_warmup_flag:
+            raise ValueError("external warm-up commands require --no-warmup on every command")
         scalar_options = ("-ngl", "-t", "-d", "-b", "-ub", "-ctk", "-ctv")
         option_values = {flag: _one_flag_value(argv, flag, command_id) for flag in scalar_options}
         if any("," in value for value in option_values.values()):
@@ -167,13 +172,13 @@ def validate_manifest(manifest):
         for backend in ("cpu", "cuda"):
             measurement = commands_by_key[(cell, backend, "measurement")][0]
             expected_backend_argv = _without_flags(measurement["argv"], {"-r"})
-            for warmup in commands_by_key[(cell, backend, "warmup")]:
+            for warmup in commands_by_key.get((cell, backend, "warmup"), []):
                 if _without_flags(warmup["argv"], {"-r"}) != expected_backend_argv:
                     raise ValueError("warm-up and measurement argv must match except for -r")
 
         for phase in ("warmup", "measurement"):
-            cpu_rows = commands_by_key[(cell, "cpu", phase)]
-            cuda_rows = commands_by_key[(cell, "cuda", phase)]
+            cpu_rows = commands_by_key.get((cell, "cpu", phase), [])
+            cuda_rows = commands_by_key.get((cell, "cuda", phase), [])
             cpu_signatures = {
                 tuple(_without_flags(row["argv"], {"-ngl", "-r"})) for row in cpu_rows
             }
