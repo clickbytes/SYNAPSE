@@ -25,6 +25,10 @@ The runner refuses to start unless the preregistered manifest's exact bytes exis
 
 The first nonzero exit stops the matrix. Later commands are recorded as skipped. In `run.json`, `complete` describes process completion and `evidence_class` stays null even on success. Preserve this raw record. Classify evidence separately after reviewing JSON, workload identity, placement, numerical quality and completeness. Stop criteria expressed in prose still require supervision.
 
+For retained artifacts, use `python -m benchmarks.verify_captured_run dist/synapse/RUN_ID` to print a separate verification report. The initial checker targets single-row pure prefill or decode commands. It checks capture consistency and leaves scientific acceptance unverified. A build-commit prefix only establishes consistency with the declared hash. Independent build provenance, actual device placement, fixed-input numerical quality and the selected build's standard-deviation convention remain necessary. The checker leaves the raw directory unchanged.
+
+The verifier exits 1 on detected inconsistencies and 0 otherwise, including unresolved cases. Automation must inspect errors, unresolved and checks_passed. The checks_scope field limits that boolean to captured artifact consistency. Status and scientific_acceptance remain unverified even for consistent captures. Recorded model and executable hashes are compared across artifacts without reopening those binaries, so coordinated changes to all records cannot be detected from this capture alone.
+
 Example invocation after preregistration (replace paths with local files; do not commit them):
 
 ```sh

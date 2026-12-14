@@ -22,3 +22,15 @@ Terra audited the proposal and implemented negative manifest tests. Luna indepen
 T-0005 tracks post-run quality validation and source/build binding. Luna's standard-deviation consistency concern is also retained there. Process status complete remains distinct from accepting evidence, as documented in benchmarks/README.md. No physical result was generated. T-0001 and T-0002 retain the author decisions.
 
 Final Luna review found no regression in the requested checks. Targeted tests passed 25 cases. The final full suite passed with 226 tests total and 3 skipped, followed by release self-test success. This is software validation only.
+
+## T-0005 wave
+
+The same two workers are reused. Luna owns only new benchmarks/verify_captured_run.py. Terra reviews read-only. Coordinator owns tests/test_captured_run.py, records, this packet and benchmark documentation.
+
+The runner's run.json and copied manifest provide command identity, hashes, byte sizes, process status and local model path. The analyzer accepts nonempty arrays and validates repetitions and sample-rate consistency. These are local code observations. No external build convention has been pinned.
+
+The new verifier must preserve raw artifacts and produce a separate report. Check manifest and stream hashes, path containment, command identity and supported pure prefill/decode row metadata. A shortened build_commit can establish prefix consistency only. Report physical placement and numerical quality as unverified. Any error prevents acceptance. Even consistent artifacts remain scientifically unverified until independent quality and placement checks exist. Unsupported workload semantics and standard-deviation conventions remain explicit gaps.
+
+Luna delivered the verifier. Terra found malformed run/inventory and model-path handling errors and repeated artifact-path acceptance. Coordinator fixed those and added regression cases. Terra's final read-only pass confirmed the fixes. Six synthetic test methods passed. Full build.py --test passed all suites with 232 tests total, including 3 skipped. No hardware commands were launched.
+
+The consistent fixture preserves all raw bytes and reports capture checks passed while scientific acceptance remains unverified. Mutation tests reject mismatching files and identity fields. Prefix commits, absent metadata and unsupported workloads remain unresolved. T-0005 stays open for exact-build conventions and independent provenance. The two workers have completed this wave.
