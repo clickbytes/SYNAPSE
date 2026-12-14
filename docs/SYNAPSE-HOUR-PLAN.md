@@ -4,7 +4,7 @@
 
 ## Current starting point
 
-- Branch `version/0.1` is active. The current benchmark-runner provenance update is recorded in commit `a9c57db`.
+- Branch `version/0.1` is active. Benchmark-run provenance capture is in `a9c57db`; committed-manifest and clean-tree enforcement is in `3d2f73b`.
 - The named SYNAPSE setup, workstation inventory, manifest-gated runner and descriptive JSON analyzer are committed.
 - `T-0001` and `Q-0001` remain blocked on the author. The proposed hypothesis has not been adopted.
 - The host inventory is recorded in [`experiments/inventory/host-2026-12-14.json`](../experiments/inventory/host-2026-12-14.json).
