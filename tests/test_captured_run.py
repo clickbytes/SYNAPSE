@@ -1,6 +1,8 @@
 """Synthetic artifact verification without launching hardware commands."""
 import hashlib
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -57,6 +59,38 @@ def write_fixture(root):
 
 
 class TestCapturedRun(unittest.TestCase):
+    def test_oversized_manifest_budget_returns_failed_report(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            write_fixture(root)
+            manifest = json.loads((root / "manifest.json").read_text())
+            manifest["budget"]["max_minutes"] = 10 ** 400
+            (root / "manifest.json").write_text(json.dumps(manifest))
+            self.assertEqual(verify_run(root)["status"], "failed")
+
+    def test_cli_reports_consistency_and_tampering_without_writes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            summary = write_fixture(root)
+            before = {p.name: p.read_bytes() for p in root.iterdir()}
+            command = [sys.executable, "-m", "benchmarks.verify_captured_run", str(root)]
+            result = subprocess.run(command, cwd=Path(__file__).resolve().parents[1],
+                                    capture_output=True, text=True, timeout=30, check=False)
+            report = json.loads(result.stdout, parse_constant=lambda value: self.fail(value))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(report["status"], "unverified")
+            self.assertTrue(report["checks_passed"])
+            self.assertEqual(before, {p.name: p.read_bytes() for p in root.iterdir()})
+
+            (root / summary["commands"][0]["stdout"]["path"]).write_bytes(b"tampered")
+            before = {p.name: p.read_bytes() for p in root.iterdir()}
+            result = subprocess.run(command, cwd=Path(__file__).resolve().parents[1],
+                                    capture_output=True, text=True, timeout=30, check=False)
+            report = json.loads(result.stdout, parse_constant=lambda value: self.fail(value))
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertEqual(report["status"], "failed")
+            self.assertEqual(before, {p.name: p.read_bytes() for p in root.iterdir()})
+
     def test_artifact_file_cannot_be_reused(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -116,7 +150,7 @@ class TestCapturedRun(unittest.TestCase):
     def test_tampering_and_incomplete_runs_fail(self):
         for change in ("stream", "manifest", "missing", "partial", "escape", "metadata", "build", "repetitions",
                        "command_order", "argv", "model_hash", "executable_hash", "duplicate_rows", "empty_json",
-                       "invalid_json", "bool_metadata"):
+                       "invalid_json", "bool_metadata", "oversized_number"):
             with self.subTest(change=change), tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)
                 summary = write_fixture(root)
@@ -143,7 +177,9 @@ class TestCapturedRun(unittest.TestCase):
                         "llama_bench_executable_sha256": "f" * 64}))
                 else:
                     rows = json.loads(path.read_text())
-                    if change == "bool_metadata":
+                    if change == "oversized_number":
+                        rows[0]["samples_ns"][0] = 10 ** 400
+                    elif change == "bool_metadata":
                         rows[0]["n_prompt"] = True
                     elif change == "metadata":
                         rows[0]["n_threads"] = 1

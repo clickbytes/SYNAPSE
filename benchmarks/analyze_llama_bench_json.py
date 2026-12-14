@@ -37,12 +37,21 @@ def reject_nonstandard_constant(value):
     raise ValueError("non-finite JSON constant is not allowed: %s" % value)
 
 
+def is_finite_number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 def finite_positive_samples(row, field, row_number, *, allow_zero=False):
     values = row.get(field)
     if not isinstance(values, list) or not values:
         raise ValueError("row %d must contain a non-empty %s array" % (row_number, field))
     for index, value in enumerate(values, start=1):
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        if not is_finite_number(value):
             raise ValueError("row %d %s[%d] must be finite numeric data" % (row_number, field, index))
         if value < 0 or (value == 0 and not allow_zero):
             raise ValueError("row %d %s[%d] must be positive" % (row_number, field, index))
@@ -51,7 +60,7 @@ def finite_positive_samples(row, field, row_number, *, allow_zero=False):
 
 def finite_number(row, field, row_number, *, allow_zero=False):
     value = row.get(field)
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+    if not is_finite_number(value):
         raise ValueError("row %d must contain finite numeric %s" % (row_number, field))
     if value < 0 or (value == 0 and not allow_zero):
         raise ValueError("row %d %s must be positive" % (row_number, field))

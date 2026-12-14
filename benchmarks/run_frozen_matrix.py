@@ -67,10 +67,14 @@ def validate_manifest(manifest):
 
     budget = manifest.get("budget") or {}
     max_minutes = budget.get("max_minutes")
+    try:
+        finite_minutes = isinstance(max_minutes, (int, float)) and math.isfinite(max_minutes)
+    except OverflowError:
+        finite_minutes = False
     if (
         isinstance(max_minutes, bool)
         or not isinstance(max_minutes, (int, float))
-        or not math.isfinite(max_minutes)
+        or not finite_minutes
         or max_minutes <= 0
     ):
         raise ValueError("budget.max_minutes must be positive")

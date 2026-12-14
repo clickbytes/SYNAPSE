@@ -34,3 +34,11 @@ The new verifier must preserve raw artifacts and produce a separate report. Chec
 Luna delivered the verifier. Terra found malformed run/inventory and model-path handling errors and repeated artifact-path acceptance. Coordinator fixed those and added regression cases. Terra's final read-only pass confirmed the fixes. Six synthetic test methods passed. Full build.py --test passed all suites with 232 tests total, including 3 skipped. No hardware commands were launched.
 
 The consistent fixture preserves all raw bytes and reports capture checks passed while scientific acceptance remains unverified. Mutation tests reject mismatching files and identity fields. Prefix commits, absent metadata and unsupported workloads remain unresolved. T-0005 stays open for exact-build conventions and independent provenance. The two workers have completed this wave.
+
+## CLI verification wave
+
+Coordinator rechecks current records at 81b05a3 and owns documentation and record updates. Terra owns only tests/test_captured_run.py for a real subprocess CLI check using synthetic artifacts. Luna reviews the module and CLI path read-only. The purpose is to verify the documented module invocation and its exit codes, stdout report and preservation of raw files. No benchmark binary is invoked. Author choices in T-0001 and T-0002 have been presented together with concrete resource caps.
+
+The CLI subprocess checks passed for consistent and tampered captures with byte-for-byte input preservation. Root reproduced an OverflowError for a 401-digit integer sample, and Luna identified the same problem in max_minutes. Root added finite-value guards and regression cases. All 33 targeted tests passed after these changes. These malformed-input checks improve controlled rejection and do not establish hardware performance.
+
+Luna's final bounded pass confirmed the guards. Full validation passed with 234 tests total and 3 skipped, plus release self-test success. No physical commands ran. The next discriminating action is to select and inspect an exact permitted build, then validate its output convention and physical quality/placement gates.
