@@ -1,0 +1,133 @@
+"""Review retained CPU memory captures offline without certifying hardware evidence."""
+
+import argparse
+import hashlib
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+from benchmarks.analyze_memory_trial import analyze_memory_trial
+from benchmarks.normalize_cpu_memory_capture import normalize_cpu_capture
+from benchmarks.verify_captured_run import _decode_json, _direct_file
+
+
+def review_runs(directories):
+    if not isinstance(directories, (list, tuple)) or not directories:
+        raise ValueError("at least one run directory is required")
+    reports = []
+    seen = set()
+    seen_attempts = set()
+    for directory in directories:
+        item = {"directory": str(directory), "classification": "invalid", "reason": None,
+                "manifest_sha256": None, "configuration_id": None, "invocation_id": None}
+        reports.append(item)
+        try:
+            root = Path(directory).resolve(strict=True)
+            if root in seen:
+                raise ValueError("duplicate run directory")
+            seen.add(root)
+            manifest_path, run_path = _direct_file(root, "manifest.json"), _direct_file(root, "run.json")
+            manifest_bytes, run_bytes = manifest_path.read_bytes(), run_path.read_bytes()
+            manifest = _decode_json(manifest_bytes, "manifest")
+            run = _decode_json(run_bytes, "run")
+            if (not isinstance(manifest, dict) or manifest.get("schema") != "synapse-memory-manifest/0.1"
+                    or manifest.get("status") != "preregistered" or not isinstance(run, dict)
+                    or run.get("schema") != "synapse-cpu-memory-run/0.1"):
+                raise ValueError("invalid manifest or run schema")
+            digest = hashlib.sha256(manifest_bytes).hexdigest()
+            item["manifest_sha256"] = digest
+            item["configuration_id"], item["invocation_id"] = run.get("configuration_id"), run.get("invocation_id")
+            configuration, invocation = item["configuration_id"], item["invocation_id"]
+            entries = manifest.get("configurations")
+            if (not isinstance(configuration, str) or not configuration.strip()
+                    or not isinstance(invocation, str) or not invocation.strip() or not isinstance(entries, list)
+                    or sum(isinstance(entry, dict) and entry.get("configuration_id") == configuration
+                           and entry.get("invocation_id") == invocation for entry in entries) != 1):
+                raise ValueError("run identity does not match one manifest configuration")
+            if run.get("manifest_sha256") != digest:
+                raise ValueError("manifest hash mismatch")
+            collector_hash = run.get("collector_sha256")
+            if (not isinstance(collector_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", collector_hash)
+                    or not isinstance(manifest.get("reference"), dict)
+                    or collector_hash != manifest["reference"].get("collector_sha256")):
+                raise ValueError("collector hash declaration mismatch")
+            status, process_status, code = run.get("status"), run.get("process_status"), run.get("returncode")
+            if status not in ("complete", "partial") or process_status not in ("complete", "failed", "timed_out", "spawn_failed"):
+                raise ValueError("invalid run or process status")
+            if ((process_status == "complete" and (type(code) is not int or code != 0))
+                    or (process_status == "failed" and (type(code) is not int or code == 0))
+                    or (process_status in ("timed_out", "spawn_failed") and code is not None)
+                    or (status == "complete" and process_status != "complete")):
+                raise ValueError("run status conflicts with process exit")
+            streams = {}
+            omitted = []
+            for name in ("stdout", "stderr"):
+                metadata = run.get(name)
+                if (not isinstance(metadata, dict) or type(metadata.get("stored")) is not bool
+                        or type(metadata.get("bytes")) is not int or metadata["bytes"] < 0
+                        or not isinstance(metadata.get("sha256"), str) or not re.fullmatch(r"[0-9a-f]{64}", metadata["sha256"])):
+                    raise ValueError("invalid %s metadata" % name)
+                if not metadata["stored"]:
+                    omitted.append(name)
+                    continue
+                path = _direct_file(root, metadata.get("path"))
+                if path in streams.values() or path in (manifest_path, run_path):
+                    raise ValueError("reused artifact path")
+                streams[name] = path
+                raw = path.read_bytes()
+                if len(raw) != metadata["bytes"] or hashlib.sha256(raw).hexdigest() != metadata["sha256"]:
+                    raise ValueError("%s integrity mismatch" % name)
+            analysis = None
+            if omitted:
+                cap = manifest.get("budget", {}).get("max_output_bytes") if isinstance(manifest.get("budget"), dict) else None
+                if (status != "partial" or len(omitted) != 2 or type(cap) is not int or cap < 1
+                        or run["stdout"]["bytes"] + run["stderr"]["bytes"] <= cap):
+                    raise ValueError("unexpected omission of captured streams")
+                item["reason"] = "reported output exceeds retention budget"
+            else:
+                try:
+                    trial = normalize_cpu_capture(manifest_path, streams["stdout"], item["configuration_id"], item["invocation_id"], returncode=code)
+                    analysis = analyze_memory_trial(trial)
+                except ValueError as exc:
+                    if status != "partial" or process_status == "complete":
+                        raise
+                    item["reason"] = "partial process output could not be normalized: %s" % exc
+            if manifest_path.read_bytes() != manifest_bytes or run_path.read_bytes() != run_bytes:
+                raise ValueError("manifest or run changed during review")
+            for name, path in streams.items():
+                if hashlib.sha256(path.read_bytes()).hexdigest() != run[name]["sha256"]:
+                    raise ValueError("%s changed during review" % name)
+            if status == "complete" and (analysis is None or analysis["status"] != "complete"):
+                raise ValueError("run claims completeness but raw output does not support it")
+            attempt = hashlib.sha256(run_bytes).hexdigest()
+            if attempt in seen_attempts:
+                raise ValueError("duplicate run metadata")
+            seen_attempts.add(attempt)
+            item["classification"] = status
+            item["analysis"] = analysis
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            item["reason"] = str(exc)
+    counts = Counter(item["classification"] for item in reports)
+    identities = Counter((item["manifest_sha256"], item["configuration_id"], item["invocation_id"])
+                         for item in reports if item["classification"] != "invalid")
+    return {"schema": "synapse-cpu-memory-review/0.1", "scientific_acceptance": "unverified",
+            "counts": {key: counts[key] for key in ("complete", "partial", "invalid")}, "runs": reports,
+            "repeated_invocations": [{"manifest_sha256": digest, "configuration_id": config,
+                                      "invocation_id": invocation, "attempt_count": count}
+                                     for (digest, config, invocation), count in identities.items() if count > 1],
+            "limitations": ["Each run is reported separately; configurations are not pooled.",
+                            "Hashes and declared correctness do not establish physical execution or placement."]}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, epilog="Exit 0 when a report is produced, including reports with invalid captures.")
+    parser.add_argument("directories", nargs="+")
+    args = parser.parse_args(argv)
+    report = review_runs(args.directories)
+    print(json.dumps(report, indent=2, allow_nan=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
