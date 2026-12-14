@@ -11,7 +11,7 @@ Generated from the task records in `tasks/`. A task is made with `python researc
 
 ## Work the project can do unaided
 
-Nothing.
+- [T-0005](tasks/T-0005.md) · Verify captured M01 output against manifest build and workload before accepting results · needs data · raised in 0.1.0
 
 ## Work that needs someone or something outside
 
@@ -23,4 +23,4 @@ Nothing.
 
 ## Closed
 
-1 done.
+2 done.

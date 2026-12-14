@@ -43,7 +43,7 @@ def valid_manifest():
         "question_id": "Q-0001",
         "workload": {"model_sha256": "a" * 64},
         "reference": {
-            "llama_cpp_revision": "0123456789abcdef",
+            "llama_cpp_revision": "0123456789abcdef0123456789abcdef01234567",
             "llama_bench_sha256": "b" * 64,
         },
         "protocol": {
@@ -62,6 +62,45 @@ class TestBenchmarkRunnerManifest(unittest.TestCase):
     def test_complete_preregistration_is_accepted(self):
         manifest = valid_manifest()
         self.assertIs(validate_manifest(manifest), manifest)
+
+    def test_iteration_and_question_ids_cannot_be_swapped(self):
+        manifest = valid_manifest()
+        manifest["iteration_id"] = "Q-0001"
+        manifest["question_id"] = "I-0001"
+        with self.assertRaises(ValueError):
+            validate_manifest(manifest)
+
+        for field, invalid in (("iteration_id", "Q-0001"), ("question_id", "I-0001")):
+            with self.subTest(field=field):
+                manifest = valid_manifest()
+                manifest[field] = invalid
+                with self.assertRaises(ValueError):
+                    validate_manifest(manifest)
+
+    def test_revision_requires_full_lowercase_git_hash(self):
+        for revision in ("master", "0123456789abcdef", "g" * 40, "", "A" * 40):
+            with self.subTest(revision=revision):
+                manifest = valid_manifest()
+                manifest["reference"]["llama_cpp_revision"] = revision
+                with self.assertRaises(ValueError):
+                    validate_manifest(manifest)
+
+    def test_nested_sections_must_be_objects(self):
+        for section in ("workload", "reference", "protocol", "budget"):
+            for value in (None, [], "invalid"):
+                with self.subTest(section=section, value=value):
+                    manifest = valid_manifest()
+                    manifest[section] = value
+                    with self.assertRaises(ValueError):
+                        validate_manifest(manifest)
+
+    def test_external_warmup_must_precede_measurement(self):
+        manifest = valid_manifest()
+        manifest["commands"][0], manifest["commands"][1] = (
+            manifest["commands"][1], manifest["commands"][0]
+        )
+        with self.assertRaises(ValueError):
+            validate_manifest(manifest)
 
     def test_example_fixture_is_rejected(self):
         path = ROOT / "experiments" / "configurations" / "llama-baseline.example.json"

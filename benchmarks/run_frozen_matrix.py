@@ -19,7 +19,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_SHA = re.compile(r"^[0-9a-f]{64}$")
 EXECUTABLE_SHA = MODEL_SHA
-NATIVE_ID = re.compile(r"^[IQ]-[0-9]{4}$")
+ITERATION_ID = re.compile(r"^I-[0-9]{4}$")
+QUESTION_ID = re.compile(r"^Q-[0-9]{4}$")
+SOURCE_REVISION = re.compile(r"^[0-9a-f]{40}$")
 
 
 def sha256_file(path):
@@ -36,18 +38,21 @@ def validate_manifest(manifest):
         raise ValueError("unsupported experiment manifest schema")
     if manifest.get("status") != "preregistered":
         raise ValueError("manifest status must be preregistered")
-    if not NATIVE_ID.fullmatch(str(manifest.get("iteration_id", ""))):
+    if not ITERATION_ID.fullmatch(str(manifest.get("iteration_id", ""))):
         raise ValueError("manifest needs a native iteration_id")
-    if not NATIVE_ID.fullmatch(str(manifest.get("question_id", ""))):
+    if not QUESTION_ID.fullmatch(str(manifest.get("question_id", ""))):
         raise ValueError("manifest needs a native question_id")
+    for section in ("workload", "reference", "protocol", "budget"):
+        if not isinstance(manifest.get(section), dict):
+            raise ValueError("manifest.%s must be an object" % section)
 
     workload = manifest.get("workload") or {}
     if not MODEL_SHA.fullmatch(str(workload.get("model_sha256", ""))):
         raise ValueError("workload.model_sha256 must be a SHA-256 digest")
 
     reference = manifest.get("reference") or {}
-    if not str(reference.get("llama_cpp_revision", "")).strip():
-        raise ValueError("reference.llama_cpp_revision must pin the llama.cpp source")
+    if not SOURCE_REVISION.fullmatch(str(reference.get("llama_cpp_revision", ""))):
+        raise ValueError("reference.llama_cpp_revision must be a full lowercase 40-character Git commit hash")
     if not EXECUTABLE_SHA.fullmatch(str(reference.get("llama_bench_sha256", ""))):
         raise ValueError("reference.llama_bench_sha256 must pin the executable")
 
@@ -80,6 +85,7 @@ def validate_manifest(manifest):
     backends = set()
     counts = {}
     commands_by_key = {}
+    measured = set()
     for item in commands:
         if not isinstance(item, dict):
             raise ValueError("each command must be an object")
@@ -97,6 +103,10 @@ def validate_manifest(manifest):
             raise ValueError("each command needs a workload cell id")
         if phase not in ("warmup", "measurement"):
             raise ValueError("command phase must be warmup or measurement")
+        if phase == "warmup" and (cell, backend) in measured:
+            raise ValueError("external warmup commands must precede their measurement")
+        if phase == "measurement":
+            measured.add((cell, backend))
         counts[(cell, backend, phase)] = counts.get((cell, backend, phase), 0) + 1
         argv = item.get("argv")
         if not isinstance(argv, list) or not argv or not all(isinstance(arg, str) for arg in argv):
