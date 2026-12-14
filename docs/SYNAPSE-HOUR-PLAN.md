@@ -13,49 +13,49 @@
 
 ## Completed engineering checkpoint
 
-- `python build.py --check` and `python research.py validate` passed. `python build.py --test` passed all suites: 222 tests passed, 3 skipped. The focused benchmark-runner suite passed 14 tests. These validate project tooling and synthetic fixtures; they are not physical performance evidence.
-- The runner records the project commit and worktree state, hashes and embeds the existing host inventory, retains fresh `synapse.py doctor` output, and refuses to start unless the exact manifest is committed at `HEAD` and the tree is clean. The gate is covered by targeted tests and the full suite; see the latest commit on this branch.
+- `python build.py --check` and `python research.py validate` passed. `python build.py --test` passed all suites: 222 tests total, 219 passed and 3 skipped at the earlier checkpoint. The focused benchmark-runner suite passed 14 tests. These validate project tooling and synthetic fixtures; they are not physical performance evidence.
+- The runner records the project commit and worktree state, hashes and embeds the existing host inventory, retains fresh `synapse.py doctor` output, and refuses to start unless the exact manifest is committed at `HEAD` and the tree is clean. The gate is covered by targeted tests and the full suite; see 3d2f73b.
 - The output budget prevents over-budget stdout/stderr from being written as raw artifacts and stops later commands, but output is buffered until each process exits. It therefore does not bound peak process memory. The initial local matrix is designed to emit JSON; its actual output size remains unmeasured. Revisit this limitation before using the runner with potentially verbose or untrusted commands.
 - Intel's product page identifies the i5-12600K as 6 P-cores plus 4 E-cores and 16 threads ([S-0006](../sources/S-0006.md)). The M01 thread sweep is therefore revised to 6, 10 and 16 threads as separate paired CPU/CUDA cells; `-t` alone does not establish core placement.
-- ResearchGraph now has 10 records, 6 sources, 0 claims and 0 iterations. `T-0001` and `Q-0001` need the author's formulation and first-question choice; `T-0002` records the separate model/build/budget decision. No physical benchmark, simulator calibration or architecture search was run in this checkpoint.
+- ResearchGraph now has 11 records, 6 sources, 0 claims and 0 iterations. `T-0001` and `Q-0001` need the author's formulation and first-question choice; `T-0002` records the separate model/build/budget decision. No physical benchmark, simulator calibration or architecture search was run in this checkpoint.
 
-## Dependency graph
+## Adaptive graph for the next hour
+
+Start the clock when work resumes. The coordinator reviews each new artifact immediately and updates the ledger at most ten minutes later. Time boxes guide priorities. Only the proposed work queue can change during review. Preserve registered methods, failed attempts and original predictions.
 
 ```mermaid
 flowchart TD
-  A[Author approves bounded hypothesis] --> B[Record assumptions and adoption decision]
-  A --> C[Author selects M01 question and constraints]
-  B --> D[Review pinned llama.cpp source, license and CLI]
-  C --> E[T-0002: choose model, build and resource cap]
-  D --> F[Build or locate pinned CPU/CUDA binary; verify CLI and executable hash]
-  E --> F
-  E --> G[Select permitted model; verify checksum, quality gate and VRAM fit]
-  F --> H[Create M01 iteration and write prediction]
-  G --> H
-  H --> I[Complete paired manifest and correctness gate]
-  I --> J[Commit prediction and manifest before benchmark execution]
-  J --> K[Run frozen physical baseline]
-  K --> L[Validate raw output, placement, repeatability and missing fields]
-  L --> L2[Summarize JSON samples descriptively, preserving each row]
-  L2 --> M[Independent challenge and uncertainty analysis]
-  M --> N[Record result, decision and next question]
-  N --> O[M02 analytical bounds]
-  O --> P[M03 reference simulator and held-out calibration]
-  P --> Q[M04 legal hardware genome]
-  Q --> R[M05 seeded random-search baseline]
+  A[Read start, handoff and working tree] --> B{Author chose hypothesis and M01?}
+  B -->|Pending| C[Review runner, source extracts and fixtures]
+  C --> D[Log defect, alternative explanation and next check]
+  D --> E{New evidence or decision?}
+  E -->|Yes| B
+  E -->|No| Z[Record remaining gaps and hand off]
+  B -->|Yes| F[Record assumptions, decision and first question]
+  F --> G{T-0002 resources agreed?}
+  G -->|Pending| C
+  G -->|Yes| H[Pin build and model, verify hashes and CLI]
+  H --> I[Open iteration and commit prediction alone]
+  I --> J[Commit manifest, order, quality rules and caps]
+  J --> K{Time and prerequisites sufficient?}
+  K -->|No| Z
+  K -->|Yes| L[Check quality, placement and VRAM under protocol]
+  L -->|Failed or unknown| X[Preserve artifacts and flag incomplete comparison]
+  L -->|Passed| M[Run paired CPU and CUDA cells]
+  M -->|Failure or cap| X
+  M -->|Complete| N[Validate rows and challenge interpretation]
+  X --> N
+  N --> O[Record decision, uncertainty and next question]
+  O --> Z
+  O --> P{M01 memory, latency and repeatability covered?}
+  P -->|No| Q[Schedule missing reference work]
+  P -->|Yes| R[M02 analytical bounds]
+  R --> S[M03 held-out validation]
+  S --> T[M04 feasible genome]
+  T --> U[M05 seeded random search]
 ```
 
-The one-hour block is centered on M01 readiness and, if its prerequisites are ready, the first bounded physical run. M02–M05 are dependency order, not work promised for this hour.
-
-## Coordination and inference loop
-
-At each 10-minute checkpoint, the coordinator will:
-
-1. Compare new observations with the current question and registered prediction.
-2. Separate observation from interpretation and label evidence as measured, reported, derived, synthetic or missing.
-3. Challenge the strongest alternative explanation before proposing a conclusion.
-4. Choose the next action by which blocker or uncertainty it removes, and keep architecture search out of the hour unless M01 prerequisites have passed.
-5. Promote a conclusion only when its scope, denominator, method and uncertainty are clear. Inventory and passing software tests establish capability, not processor superiority.
+If approval arrives mid-block, resume at the earliest unmet dependency. If the author chooses a different first question, archive this proposal and replan around that question. Never shorten a registered run to fit the hour. Reserve the final ten minutes for review. A 30-minute run must start by minute 20 with all setup complete, otherwise defer it.
 
 ### Starting status
 
@@ -70,20 +70,36 @@ Current operational findings: the workstation has CUDA-capable hardware and a CU
 
 The [draft formulation](SYNAPSE-HYPOTHESIS.md) remains unadopted. Its `1.5x` tokens-per-joule and `0.9x` decode-throughput thresholds are design targets, not measured support. M01 as currently proposed can establish local CPU/CUDA reference behavior at the selected `llama-bench` timing boundary; it cannot establish a Pareto improvement by a new architecture or test the energy threshold, because no alternative architecture or integrated whole-system energy measurement is in scope. The author still needs to choose the first question and confirm or revise the target and comparison scope before the first scientific iteration is created.
 
-## Time-boxed work block
+## Rolling agenda
 
-| Minutes | Work and review | Output / stop condition |
+| Minutes | Work available immediately | Review and change of direction |
 | --- | --- | --- |
-| 0–10 | Resolve `T-0001` and `Q-0001`: approve or revise the bounded hypothesis, choose M01, and set model/software permissions and runtime cap. | Record the author decision. If it is not supplied, continue only with source and protocol preparation. |
-| 10–20 | Review the pinned llama.cpp benchmark documentation and license; verify flags against the exact build's `llama-bench --help`. Review whether its measurement boundary matches the chosen question. | Pin an exact source revision and build identity. If the binary or source cannot be identified, do not preregister its options. |
-| 20–30 | Identify the permitted GGUF model, tokenizer, quantization and checksum; confirm full GPU placement can fit with runtime buffers and the chosen context. | Complete only from a user-provided model or an explicitly approved model choice. Missing license, checksum or fit evidence blocks the run. |
-| 30–40 | Freeze workload cells, CPU and CUDA settings, correctness rule, repetition count, command order, measurement boundary, stopping rule and execution/storage budget in the manifest. Add the native iteration and write its prediction. | `run_frozen_matrix.py` validates manifest structure. Commit the preregistered prediction, method and manifest before executing any performance command; keep results out of that commit. |
-| 40–55 | If the pinned CPU/CUDA build and model are available and the run is authorized, execute only the frozen matrix within its cap. Otherwise verify the build plan, manifest and explicit blockers without installing or downloading anything. | Keep raw stdout/stderr, exit codes, model/build hashes and placement evidence. Missing power remains null. Stop on the budget, OOM, fallback/offload mismatch or correctness failure. |
-| 55–60 | Independently review the strongest interpretation: look for CPU fallback, incomplete GPU residency, mismatched workload/quality, thermal drift, malformed samples and missing measurement boundaries. | Update the iteration only with observed results. State what is measured, simulated, derived, reported, synthetic or missing; nominate one next question. |
+| 0–10 | Compare the current graph, plan and runner. Check T-0001 and T-0002. | List contradictions with file and revision. Prioritize any error that could turn failure into apparent evidence. |
+| 10–20 | Review the four workloads, thread pairs and timing boundary. Inspect revision and ID checks. | If ready, start the registered protocol by minute 20. Otherwise follow the preparation column below. |
+| 20–30 | Trace synthetic missing rows, nonzero exits and malformed output through capture and analysis. | For a live run monitor failures and caps. Record the first mismatch and preserve raw bytes. |
+| 30–40 | Draft a balanced order for 12 pairs and review confounding by order, scheduling and temperature. | For a live run compare actual order with registration. Never reorder based on speed. |
+| 40–50 | Review the fixed-input quality rule, placement evidence and missing reference workloads. | For a live run reconcile planned and completed cells. Separate missing results from observed failures. |
+| 50–60 | Challenge the strongest reading, update native records, regenerate views, validate and hand off. | Record one next question, its decision criterion and required artifact. Flag independent review as pending until performed. |
+
+### Review ledger for this revision
+
+| Observation and basis | Interpretation to challenge | Action and evidence needed |
+| --- | --- | --- |
+| T-0002 at 2416df4 required a manifest before obtaining the executable whose hash it needs. | Setup and measurement have the same prerequisites. | Move approved setup before freezing hashes. Perform physical checks only after preregistration. |
+| [T-0003](../tasks/T-0003.md) covers a failed measurement after warm-up and malformed stdout with zero exits. | A completed process implies usable data. | Stop on nonzero exit. Require a separate artifact review even on success. |
+| The runner checks both ID fields with the same pattern and accepts a nonempty revision string. | Passing validation proves an active linked iteration and immutable source. | Next check swapped IDs, absent records and mutable revisions against the native graph before launching M01. |
+| The proposal has one process per backend per paired cell. | Ten samples establish repeatability across launches. | Limit this design to within-process dispersion. For repeatability propose independent launches in reversed order and re-budget before registration. |
+| A candidate at 0.9 times reference throughput could meet the provisional floor. | Passing both design targets proves Pareto dominance. | If throughput is an objective, any real loss violates dominance. Keep feasibility and dominance decisions separate. |
+
+Append each review with elapsed minute, artifact or commit, evidence class, alternative explanation, decision, owner and next check. Use native records for significant findings. If the next check changes scope, request the author's decision. If it changes a registered method, preserve the original and register a new attempt before collecting further evidence.
 
 ## M01 protocol proposal
 
 This proposal is subject to author approval and exact-build review.
+
+Proposed question: Can both paths produce a complete, quality-matched reference at the specified timing boundary? Predict 12 usable pairs with 10 valid samples per side. Require matching workload metadata, a successful fixed-input check and independently confirmed placement for every pair. A verified quality or placement failure rejects that configuration. Missing evidence or a time cap leaves the comparison inconclusive. Freeze the input checksum, numerical tolerance and placement check before registration.
+
+Draft order for review: traverse thread counts 6, 10, 16. Within each group visit prefill 128, decode at depth 128, prefill 512 and decode at depth 512. Alternate the starting backend across pairs, reversing the starting backend for the middle group. This gives six CPU-first and six CUDA-first pairs. Thread count remains confounded with time. Reverse the group order and backend order in a separate registered block before attributing differences to thread count.
 
 - One permitted dense decoder-only GGUF that fits fully in the RTX 3070 Ti's 8 GiB VRAM, including context and runtime allocations. CPU and CUDA runs use the same file, tokenizer and quantization; record the SHA-256.
 - Separate prompt-processing cells at 128 and 512 tokens. Separate generation cells of 64 tokens at context depths 128 and 512. Treat request concurrency as one; record llama.cpp evaluation batch and microbatch settings separately.
