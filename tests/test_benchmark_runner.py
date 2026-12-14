@@ -183,6 +183,30 @@ class TestBenchmarkRunnerManifest(unittest.TestCase):
             self.assertFalse(first["stdout"]["stored"])
             self.assertTrue(all(not path.name.endswith((".stdout.txt", ".stderr.txt")) for path in run_dir.iterdir()))
 
+    def test_host_inventory_binds_project_commit_and_recorded_hardware_snapshot(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            inventory_path = root / "experiments" / "inventory" / "host-2026-12-14.json"
+            inventory_path.parent.mkdir(parents=True)
+            inventory_bytes = b'{"evidence_class":"inventory","gpu":"synthetic"}\n'
+            inventory_path.write_bytes(inventory_bytes)
+            bench_path = root / "llama-bench.exe"
+            bench_path.write_bytes(b"synthetic executable")
+            command_results = [
+                SimpleNamespace(returncode=0, stdout="abc123\n", stderr=""),
+                SimpleNamespace(returncode=0, stdout="", stderr=""),
+                SimpleNamespace(returncode=0, stdout='{"hardware_benchmark":false}', stderr=""),
+            ]
+            with patch.object(runner, "ROOT", root), patch.object(
+                runner.subprocess, "run", side_effect=command_results
+            ):
+                inventory = runner.host_inventory(bench_path)
+
+        self.assertEqual(inventory["project_git_commit"], "abc123")
+        self.assertTrue(inventory["project_worktree_clean"])
+        self.assertEqual(inventory["recorded_host_inventory"]["sha256"], hashlib.sha256(inventory_bytes).hexdigest())
+        self.assertEqual(inventory["recorded_host_inventory_snapshot"]["gpu"], "synthetic")
+
     def test_json_precision_and_warmup_configuration_are_explicit(self):
         manifest = valid_manifest()
         manifest["commands"][0]["argv"][-1] = "md"

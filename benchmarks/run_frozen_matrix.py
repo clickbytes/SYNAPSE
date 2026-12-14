@@ -217,6 +217,25 @@ def _without_flags(argv, ignored):
 
 
 def host_inventory(bench_path):
+    inventory_path = ROOT / "experiments" / "inventory" / "host-2026-12-14.json"
+    inventory_snapshot = None
+    inventory_reference = None
+    if inventory_path.is_file():
+        inventory_bytes = inventory_path.read_bytes()
+        inventory_reference = {
+            "path": str(inventory_path.relative_to(ROOT)),
+            "sha256": hashlib.sha256(inventory_bytes).hexdigest(),
+        }
+        inventory_snapshot = json.loads(inventory_bytes.decode("utf-8"))
+
+    project_revision = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=ROOT, capture_output=True, text=True, timeout=30, check=False,
+    )
+    project_status = subprocess.run(
+        ["git", "status", "--porcelain"],
+        cwd=ROOT, capture_output=True, text=True, timeout=30, check=False,
+    )
     result = {
         "captured_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "python": sys.version,
@@ -224,6 +243,11 @@ def host_inventory(bench_path):
         "processor": platform.processor() or None,
         "logical_cpu_count": os.cpu_count(),
         "llama_bench_executable_sha256": sha256_file(bench_path),
+        "project_git_commit": project_revision.stdout.strip() if project_revision.returncode == 0 else None,
+        "project_worktree_status": project_status.stdout,
+        "project_worktree_clean": project_status.returncode == 0 and not project_status.stdout.strip(),
+        "recorded_host_inventory": inventory_reference,
+        "recorded_host_inventory_snapshot": inventory_snapshot,
     }
     doctor = subprocess.run(
         [sys.executable, str(ROOT / "synapse.py"), "doctor"],
