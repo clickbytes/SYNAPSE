@@ -326,7 +326,7 @@ def _verify_commands(root, manifest, run_summary, report, passed, failed, unreso
 
             if expected["phase"] == "measurement" and stream_name == "stdout":
                 measurement_count += 1
-                _verify_measurement(raw, expected, manifest, model_name, label, passed, failed, unresolved)
+                _verify_measurement(raw, expected, manifest, model_path, label, passed, failed, unresolved)
 
     if len(executable_paths) > 1:
         failed("executable_path_consistency", "commands record different executable paths")
@@ -349,7 +349,8 @@ def _verify_commands(root, manifest, run_summary, report, passed, failed, unreso
         failed("raw_output_bytes_stored", "run byte total differs from retained stdout and stderr files")
 
 
-def _verify_measurement(raw, command, manifest, model_name, label, passed, failed, unresolved):
+def _verify_measurement(raw, command, manifest, model_path, label, passed, failed, unresolved):
+    model_name = _model_basename(model_path)
     try:
         rows = _decode_json(raw, label + " measurement stdout")
         if not isinstance(rows, list) or not rows:
@@ -417,10 +418,19 @@ def _verify_measurement(raw, command, manifest, model_name, label, passed, faile
 
     if model_name is None:
         unresolved(label + "_model_filename", "model basename is unavailable")
-    elif row.get("model_filename") == model_name:
-        passed(label + "_model_filename", "reported model filename matches local model basename")
+    elif row.get("model_filename") in (model_name, model_path):
+        passed(label + "_model_filename", "reported model identity matches recorded path or basename")
     else:
         failed(label + "_model_filename", "reported model filename differs from local model basename")
+
+    for field, flag in (("type_k", "-ctk"), ("type_v", "-ctv")):
+        expected_type = argv[argv.index(flag) + 1]
+        if field not in row:
+            unresolved(label + "_" + field, "reported KV cache type is missing")
+        elif row[field] != expected_type:
+            failed(label + "_" + field, "reported KV cache type differs from manifest")
+        else:
+            passed(label + "_" + field, "reported KV cache type matches manifest")
 
     build_commit = row.get("build_commit")
     expected_commit = manifest["reference"]["llama_cpp_revision"]

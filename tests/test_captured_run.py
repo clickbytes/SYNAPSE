@@ -59,6 +59,44 @@ def write_fixture(root):
 
 
 class TestCapturedRun(unittest.TestCase):
+    def test_upstream_model_path_is_accepted(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            summary = write_fixture(root)
+            for record in summary["commands"]:
+                path = root / record["stdout"]["path"]
+                rows = json.loads(path.read_text())
+                rows[0]["model_filename"] = summary["model_path_local"]
+                data = json.dumps(rows).encode()
+                path.write_bytes(data)
+                record["stdout"].update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+            summary["raw_output_bytes_stored"] = sum(
+                record[stream]["bytes"] for record in summary["commands"] for stream in ("stdout", "stderr"))
+            (root / "run.json").write_text(json.dumps(summary))
+            self.assertTrue(verify_run(root)["checks_passed"])
+
+    def test_cache_type_mismatch_and_missing_metadata(self):
+        for mutation in ("mismatch", "missing"):
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                summary = write_fixture(root)
+                record = summary["commands"][0]
+                path = root / record["stdout"]["path"]
+                rows = json.loads(path.read_text())
+                if mutation == "mismatch":
+                    rows[0]["type_k"] = "q8_0"
+                else:
+                    del rows[0]["type_v"]
+                data = json.dumps(rows).encode()
+                path.write_bytes(data)
+                record["stdout"].update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+                summary["raw_output_bytes_stored"] = sum(
+                    item[stream]["bytes"] for item in summary["commands"] for stream in ("stdout", "stderr"))
+                (root / "run.json").write_text(json.dumps(summary))
+                report = verify_run(root)
+                self.assertEqual(report["status"], "failed" if mutation == "mismatch" else "unverified", report)
+                self.assertFalse(report["checks_passed"], report)
+
     def test_oversized_manifest_budget_returns_failed_report(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

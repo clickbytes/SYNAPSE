@@ -12,8 +12,8 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Questions | 1 open or proposed, of 1 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
-| Sources | 6: 6 extract |
-| Open tasks | 3, of which 2 are blocked or need outside input |
+| Sources | 7: 7 extract |
+| Open tasks | 3, of which 3 are blocked or need outside input |
 | Changes, by the way each cut | 0 against, 0 for, 0 neutral |
 
 ## What has been overturned
@@ -38,6 +38,7 @@ None.
 
 - [T-0001](../tasks/T-0001.md) · decide · needs author · Write the first formulation of the hypothesis and choose the question of the first iteration
 - [T-0002](../tasks/T-0002.md) · decide · needs author · Choose M01 model, exact build and execution budget
+- [T-0005](../tasks/T-0005.md) · work · needs author · Verify captured M01 output against manifest build and workload before accepting results
 
 ## Latest released changes
 

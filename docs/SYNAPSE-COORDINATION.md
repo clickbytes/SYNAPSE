@@ -42,3 +42,11 @@ Coordinator rechecks current records at 81b05a3 and owns documentation and recor
 The CLI subprocess checks passed for consistent and tampered captures with byte-for-byte input preservation. Root reproduced an OverflowError for a 401-digit integer sample, and Luna identified the same problem in max_minutes. Root added finite-value guards and regression cases. All 33 targeted tests passed after these changes. These malformed-input checks improve controlled rejection and do not establish hardware performance.
 
 Luna's final bounded pass confirmed the guards. Full validation passed with 234 tests total and 3 skipped, plus release self-test success. No physical commands ran. The next discriminating action is to select and inspect an exact permitted build, then validate its output convention and physical quality/placement gates.
+
+## Pinned source review
+
+Luna reviews source candidate 9fcc40d3d4c42d8187e567243f840899985929e0 read-only. Terra reviews local cache-precision checks and then owns test updates. Coordinator owns records and implementation. S-0007 records the retrieved file hash, functions and reading limits. Sample standard deviation uses n−1 in this candidate and KV output fields are type_k and type_v. The candidate is not an adopted local build.
+
+Terra added reported-cache-type mutations and reviewed-convention standard-deviation tests. Luna confirmed the semantics and found the model_filename path mismatch. Coordinator independently checked the assignment at line 1489 in the hash-recorded file and corrected the verifier, adding a full-path fixture. Some reviewer line numbers differed from the coordinator's raw-file line numbering, so S-0007 retains only independently checked locations. All 36 focused tests passed. No source was compiled and no build was selected.
+
+Full suites passed with 237 tests total and 3 skipped. T-0005 now requires author and data for its remaining actual-build and experiment-dependent work. The candidate-source review removes part of the uncertainty without adopting an executable or authorizing hardware runs.

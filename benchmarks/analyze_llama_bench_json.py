@@ -27,10 +27,13 @@ IDENTITY_FIELDS = (
     "n_prompt",
     "n_gen",
     "n_depth",
+    "type_k",
+    "type_v",
     "test_time",
 )
 RATE_REL_TOL = 1e-5
 RATE_ABS_TOL = 1e-7
+REVIEWED_STDEV_COMMIT = "9fcc40d3d4c42d8187e567243f840899985929e0"
 
 
 def reject_nonstandard_constant(value):
@@ -111,11 +114,21 @@ def summarize_rows(rows, expected_repetitions):
         average_matches_samples = math.isclose(
             reported_average, sample_mean, rel_tol=RATE_REL_TOL, abs_tol=RATE_ABS_TOL
         )
+        commit = row["build_commit"]
+        convention_reviewed = (7 <= len(commit) <= 40 and REVIEWED_STDEV_COMMIT.startswith(commit))
+        sample_stddev = statistics.stdev(rates) if len(rates) > 1 else 0.0
+        stddev_matches_samples = None
+        if convention_reviewed:
+            stddev_matches_samples = math.isclose(
+                reported_stddev, sample_stddev, rel_tol=RATE_REL_TOL,
+                abs_tol=max(RATE_ABS_TOL, abs(sample_mean) * RATE_REL_TOL))
         qc_warnings = []
         if not rates_match_durations:
             qc_warnings.append("samples_ts do not match samples_ns and n_prompt + n_gen within serialization tolerance")
         if not average_matches_samples:
             qc_warnings.append("reported avg_ts does not match the mean of samples_ts within serialization tolerance")
+        if stddev_matches_samples is False:
+            qc_warnings.append("reported stddev_ts differs from sample standard deviation under reviewed S-0007 convention")
         identity = {field: row[field] for field in IDENTITY_FIELDS if field in row}
         summaries.append({
             "row_number": row_number,
@@ -128,12 +141,14 @@ def summarize_rows(rows, expected_repetitions):
                 "sample_median": statistics.median(rates),
                 "sample_min": min(rates),
                 "sample_max": max(rates),
-                "sample_stddev": statistics.stdev(rates) if len(rates) > 1 else 0.0,
+                "sample_stddev": sample_stddev,
                 "sample_population_stddev": statistics.pstdev(rates),
             },
             "quality_checks": {
                 "samples_ts_matches_samples_ns": rates_match_durations,
                 "reported_average_matches_samples": average_matches_samples,
+                "reported_stddev_matches_samples": stddev_matches_samples,
+                "stddev_convention_reviewed": convention_reviewed,
                 "warnings": qc_warnings,
             },
             "duration_nanoseconds": {

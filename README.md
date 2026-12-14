@@ -81,8 +81,7 @@ No claim is recorded yet.
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | T-0005 Verify captured M01 output against manifest build and workload before accepting results |
-| author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget |
+| author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 
 ## Recent versions
 

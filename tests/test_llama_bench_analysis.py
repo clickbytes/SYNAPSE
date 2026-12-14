@@ -12,6 +12,8 @@ def sample_row():
     return {
         "build_commit": "0123456789abcdef",
         "build_number": 1,
+        "type_k": "f16",
+        "type_v": "f16",
         "cpu_info": "synthetic CPU",
         "gpu_info": "synthetic GPU",
         "backends": "CUDA",
@@ -34,6 +36,23 @@ def sample_row():
 
 
 class TestLlamaBenchAnalysis(unittest.TestCase):
+    def test_reviewed_build_standard_deviation_consistency(self):
+        row = sample_row()
+        row["build_commit"] = "9fcc40d"
+        checks = summarize_rows([row], expected_repetitions=3)[0]["quality_checks"]
+        self.assertTrue(checks["stddev_convention_reviewed"])
+        self.assertTrue(checks["reported_stddev_matches_samples"])
+
+        row["stddev_ts"] = 5.0
+        checks = summarize_rows([row], expected_repetitions=3)[0]["quality_checks"]
+        self.assertFalse(checks["reported_stddev_matches_samples"])
+        self.assertTrue(checks["warnings"])
+
+        row["build_commit"] = "0123456789abcdef"
+        checks = summarize_rows([row], expected_repetitions=3)[0]["quality_checks"]
+        self.assertFalse(checks["stddev_convention_reviewed"])
+        self.assertIsNone(checks["reported_stddev_matches_samples"])
+
     def test_summarizes_each_row_descriptively_and_retains_build_metadata(self):
         summary = summarize_rows([sample_row()], expected_repetitions=3)
         self.assertEqual(len(summary), 1)
