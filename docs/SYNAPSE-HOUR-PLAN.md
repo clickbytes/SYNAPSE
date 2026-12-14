@@ -54,7 +54,7 @@ At each 10-minute checkpoint, the coordinator will:
 - **GRAY:** physical CPU/GPU performance, whole-system energy, simulator calibration and alternative architectures have not been investigated.
 - **RED:** no architecture or research hypothesis has been rejected.
 
-The only new operational inference so far is that the workstation has CUDA-capable hardware and a CUDA compiler but lacks `llama-bench` and a selected model. This blocks M01 execution; it says nothing about relative CPU/GPU performance or the architecture hypothesis.
+Current operational findings: the workstation has CUDA-capable hardware and a CUDA compiler but lacks `llama-bench` and a selected model, so M01 cannot run. Microsoft documents WMI's `Speed` and `ConfiguredClockSpeed` properties in different units ([S-0005](../sources/S-0005.md)); the follow-up audit [retains the raw values and corrects their interpretation](../experiments/inventory/host-inventory-review-2026-12-14.json). Two single GPU telemetry reads showed nonzero utilization, so neither is an idle-power measure. These findings do not establish memory bandwidth, CPU/GPU performance or anything about the architecture hypothesis.
 
 ## Time-boxed work block
 
@@ -73,7 +73,7 @@ This proposal is subject to author approval and exact-build review.
 
 - One permitted dense decoder-only GGUF that fits fully in the RTX 3070 Ti's 8 GiB VRAM, including context and runtime allocations. CPU and CUDA runs use the same file, tokenizer and quantization; record the SHA-256.
 - Separate prompt-processing cells at 128 and 512 tokens. Separate generation cells of 64 tokens at context depths 128 and 512. Treat request concurrency as one; record llama.cpp evaluation batch and microbatch settings separately.
-- CPU thread sweep at 10 and 16 threads; CUDA requests all model layers on the GPU and records 16 host threads. Confirm placement from the exact build's output and runtime telemetry; a requested offload count alone is not proof of residency.
+- Use thread-matched CPU/CUDA cells; if evaluating 10- and 16-thread settings, register them as separate paired cells. CUDA requests all model layers on the GPU. Confirm placement from the exact build's output and runtime telemetry; a requested offload count alone is not proof of residency.
 - Use the exact same pinned llama.cpp build for both paths. Run each benchmark cell with 10 repetitions and JSON output; register command order and any thread variants. Preserve individual samples when the pinned JSON format provides them.
 - Use llama-bench's built-in warm-up unless the pinned build's review justifies another method. Keep prefill and decode results separate. These are benchmark throughput measurements, not end-to-end application latency; llama-bench documentation says its timing excludes tokenization and sampling. Add an independent fixed-input correctness check before treating backend speed as quality-matched.
 - Do not report joules/token without integrated energy at a declared whole-system boundary. The current NVIDIA telemetry is instantaneous component power only.

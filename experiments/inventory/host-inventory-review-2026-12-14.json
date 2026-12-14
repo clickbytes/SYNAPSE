@@ -1,0 +1,39 @@
+{
+  "schema": "synapse-host-inventory-review/0.1",
+  "captured_local": "2026-12-14T22:27:09.5840122+01:00",
+  "evidence_class": "inventory",
+  "reviews": [
+    {
+      "source_inventory": "experiments/inventory/host-2026-12-14.json",
+      "issue": "The original summary labels Win32_PhysicalMemory.Speed as MHz and compares it with ConfiguredClockSpeed.",
+      "new_source_id": "S-0005",
+      "raw_wmi_values": {
+        "dimm_count": 4,
+        "capacity_per_dimm_bytes": 34359738368,
+        "speed_property_value": 2400,
+        "configured_clock_speed_value": 3000,
+        "device_locators": ["DDR4-A1", "DDR4-A2", "DDR4-B1", "DDR4-B2"]
+      },
+      "derived_interpretation": "Microsoft documents Speed in nanoseconds and ConfiguredClockSpeed in MHz. These property values have different documented units; they cannot be compared as two frequency values. The effective memory data rate remains unknown because the firmware's WMI/SMBIOS reporting has not been independently checked.",
+      "status": "interpretation corrected; original raw inventory retained"
+    },
+    {
+      "source_inventory": "experiments/inventory/host-2026-12-14.json",
+      "issue": "The original GPU power/utilization fields are one-time telemetry, not idle power.",
+      "followup_snapshot": {
+        "gpu": "NVIDIA GeForce RTX 3070 Ti",
+        "pstate": "P8",
+        "temperature_c": 59,
+        "power_draw_w": 20.16,
+        "power_limit_w": 290.0,
+        "utilization_percent": 25
+      },
+      "interpretation": "This second single GPU telemetry read was also non-idle. Neither snapshot establishes idle or loaded board power, integrated energy or the cause of utilization. No process was started by this inventory read."
+    }
+  ],
+  "limits": [
+    "The WMI documentation describes property units; it does not validate this system's firmware values.",
+    "No memory bandwidth, DRAM data rate, channel configuration, inference performance or controlled power measurement was collected.",
+    "The original inventory is retained unchanged; this file corrects the interpretation and preserves the follow-up telemetry snapshot."
+  ]
+}
