@@ -1,0 +1,93 @@
+# SYNAPSE: one-hour coordination plan
+
+**Status:** planning proposal for a 60-minute working block. This is not a ResearchGraph iteration, prediction, preregistration, or finding. No new scientific IDs are allocated until the author chooses the formulation and first question.
+
+## Current starting point
+
+- Branch `version/0.1` is clean at the workstation-inventory commit.
+- The named SYNAPSE setup and the manifest-gated llama-bench runner are committed.
+- `T-0001` and `Q-0001` remain blocked on the author. The proposed hypothesis has not been adopted.
+- The host inventory is recorded in [`experiments/inventory/host-2026-12-14.json`](../experiments/inventory/host-2026-12-14.json).
+- `llama-bench` and a selected, licensed GGUF model are not available in the checkout. The next measurement therefore depends on the author's model/tool choice and a frozen manifest.
+- There are no SYNAPSE performance claims or physical benchmark results.
+
+## Dependency graph
+
+```mermaid
+flowchart TD
+  A[Author approves bounded hypothesis] --> B[Record assumptions and adoption decision]
+  A --> C[Author selects M01 question and constraints]
+  B --> D[Review pinned llama.cpp source, license and CLI]
+  C --> D
+  D --> E[Select permitted model and verify its checksum and VRAM fit]
+  E --> F[Complete CPU/CUDA manifest and correctness gate]
+  F --> G[Create M01 iteration and write prediction]
+  G --> H[Build or locate pinned CPU/CUDA llama.cpp]
+  H --> I[Commit prediction before benchmark execution]
+  I --> J[Run frozen physical baseline]
+  J --> K[Validate raw output, placement, repeatability and missing fields]
+  K --> L[Independent challenge and uncertainty analysis]
+  L --> M[Record result, decision and next question]
+  M --> N[M02 analytical bounds]
+  N --> O[M03 reference simulator and held-out calibration]
+  O --> P[M04 legal hardware genome]
+  P --> Q[M05 seeded random-search baseline]
+```
+
+The one-hour block is centered on M01 readiness and, if its prerequisites are ready, the first bounded physical run. M02–M05 are dependency order, not work promised for this hour.
+
+## Coordination and inference loop
+
+At each 10-minute checkpoint, the coordinator will:
+
+1. Compare new observations with the current question and registered prediction.
+2. Separate observation from interpretation and label evidence as measured, reported, derived, synthetic or missing.
+3. Challenge the strongest alternative explanation before proposing a conclusion.
+4. Choose the next action by which blocker or uncertainty it removes, and keep architecture search out of the hour unless M01 prerequisites have passed.
+5. Promote a conclusion only when its scope, denominator, method and uncertainty are clear. Inventory and passing software tests establish capability, not processor superiority.
+
+### Starting status
+
+- **GREEN:** project initialization, synthetic smoke check, ResearchGraph validation and benchmark-runner manifest checks passed in their tested conditions.
+- **YELLOW:** hypothesis adoption, M01 scope, model choice, pinned llama.cpp build and preregistration are unresolved.
+- **GRAY:** physical CPU/GPU performance, whole-system energy, simulator calibration and alternative architectures have not been investigated.
+- **RED:** no architecture or research hypothesis has been rejected.
+
+The only new operational inference so far is that the workstation has CUDA-capable hardware and a CUDA compiler but lacks `llama-bench` and a selected model. This blocks M01 execution; it says nothing about relative CPU/GPU performance or the architecture hypothesis.
+
+## Time-boxed work block
+
+| Minutes | Work and review | Output / stop condition |
+| --- | --- | --- |
+| 0–10 | Resolve `T-0001` and `Q-0001`: approve or revise the bounded hypothesis, choose M01, and set model/software permissions and runtime cap. | Record the author decision. If it is not supplied, continue only with source and protocol preparation. |
+| 10–20 | Review the pinned llama.cpp benchmark documentation and license; verify flags against the exact build's `llama-bench --help`. Review whether its measurement boundary matches the chosen question. | Pin an exact source revision and build identity. If the binary or source cannot be identified, do not preregister its options. |
+| 20–30 | Identify the permitted GGUF model, tokenizer, quantization and checksum; confirm full GPU placement can fit with runtime buffers and the chosen context. | Complete only from a user-provided model or an explicitly approved model choice. Missing license, checksum or fit evidence blocks the run. |
+| 30–40 | Freeze workload cells, CPU and CUDA settings, correctness rule, repetition count, command order, measurement boundary, stopping rule and execution/storage budget in the manifest. Add the native iteration and write its prediction. | `run_frozen_matrix.py` validates manifest structure. Commit the preregistered prediction, method and manifest before executing any performance command; keep results out of that commit. |
+| 40–55 | If the pinned CPU/CUDA build and model are available and the run is authorized, execute only the frozen matrix within its cap. Otherwise verify the build plan, manifest and explicit blockers without installing or downloading anything. | Keep raw stdout/stderr, exit codes, model/build hashes and placement evidence. Missing power remains null. Stop on the budget, OOM, fallback/offload mismatch or correctness failure. |
+| 55–60 | Independently review the strongest interpretation: look for CPU fallback, incomplete GPU residency, mismatched workload/quality, thermal drift, malformed samples and missing measurement boundaries. | Update the iteration only with observed results. State what is measured, simulated, derived, reported, synthetic or missing; nominate one next question. |
+
+## M01 protocol proposal
+
+This proposal is subject to author approval and exact-build review.
+
+- One permitted dense decoder-only GGUF that fits fully in the RTX 3070 Ti's 8 GiB VRAM, including context and runtime allocations. CPU and CUDA runs use the same file, tokenizer and quantization; record the SHA-256.
+- Separate prompt-processing cells at 128 and 512 tokens. Separate generation cells of 64 tokens at context depths 128 and 512. Treat request concurrency as one; record llama.cpp evaluation batch and microbatch settings separately.
+- CPU thread sweep at 10 and 16 threads; CUDA requests all model layers on the GPU and records 16 host threads. Confirm placement from the exact build's output and runtime telemetry; a requested offload count alone is not proof of residency.
+- Use the exact same pinned llama.cpp build for both paths. Run each benchmark cell with 10 repetitions and JSON output; register command order and any thread variants. Preserve individual samples when the pinned JSON format provides them.
+- Use llama-bench's built-in warm-up unless the pinned build's review justifies another method. Keep prefill and decode results separate. These are benchmark throughput measurements, not end-to-end application latency; llama-bench documentation says its timing excludes tokenization and sampling. Add an independent fixed-input correctness check before treating backend speed as quality-matched.
+- Do not report joules/token without integrated energy at a declared whole-system boundary. The current NVIDIA telemetry is instantaneous component power only.
+- Proposed initial cap: 30 minutes of benchmark execution and 1 GiB of raw output. No downloads or build start until the author approves the model/tool path and cap.
+
+The current upstream extract is recorded as [S-0001](../sources/S-0001.md). It documents `-r` repetitions, JSON output with individual samples, prompt processing, generation and context-depth controls; it states that tokenization and sampling are outside its timing boundary. The root license reports MIT for the repository at the accessed `master` state. `master` is mutable and the commit SHA was not captured, so verify these details and the license again at the exact pinned revision before preregistration.
+
+## Review ledger
+
+At the end of the hour, the coordinator will classify each outcome as:
+
+- **Measured:** observations from the approved, frozen physical run, with raw artifacts and provenance.
+- **Reported:** statements from reviewed external documentation, with revision and reading limits.
+- **Derived:** calculations from explicit inputs and assumptions.
+- **Synthetic:** fixture or test output, excluded from hardware findings.
+- **Missing:** uncollected power, model quality, placement, bandwidth or other required information.
+
+No architecture is promoted because the CPU/GPU baseline ran successfully. M01 can establish benchmark capability and reference measurements only. Novel architectures remain untested until a legal candidate space and independently calibrated evaluation exist.
