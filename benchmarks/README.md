@@ -15,6 +15,8 @@ Adjust batch/thread/offload to actual backend behavior and preregister it. In ll
 
 During M01, use the statistical checker and analysis. Preserve stdout/stderr, exit status, hardware inventory, model hash and raw samples; use ignored dist/synapse/ for runs. Do not claim energy without measurement. Do not put models or private file paths in public commits. Keep CPU-only tests possible.
 
+The [M01 preflight draft](../docs/SYNAPSE-M01-PREFLIGHT.md) specifies how to compare normalized fixed-token CPU and CUDA outputs, document device placement and assess VRAM headroom before the throughput run.
+
 The manifest requires iteration_id in I-NNNN form, question_id in Q-NNNN form and a full lowercase 40-character llama.cpp commit hash. These syntax checks do not verify that native records exist, link to each other or contain a committed prediction. Before launch, review the native records and exact build provenance independently.
 
 All workload, reference, protocol and budget sections must be JSON objects. External warm-up commands must precede the measurement for their cell and backend. Completion status refers to process execution. A post-run check against the manifest and actual build is still required before accepting any result, as tracked by T-0005.

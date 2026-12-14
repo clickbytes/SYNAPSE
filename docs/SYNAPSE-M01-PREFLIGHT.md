@@ -1,0 +1,73 @@
+# M01 preflight protocol draft
+
+**Status:** proposal for author and independent review, not an adopted method or authorization to run. [T-0001](../tasks/T-0001.md) and [T-0002](../tasks/T-0002.md) retain the author's choices. No model, build, numerical tolerance or placement method has been selected; no physical preflight or benchmark has been performed. The [hour plan](SYNAPSE-HOUR-PLAN.md) describes the proposed comparison and [T-0005](../tasks/T-0005.md) tracks remaining provenance and output checks.
+
+## Before any physical check
+
+1. The author selects the first question, model and permitted acquisition path, build path, workload, resource caps and quality and placement gate. Obtain only authorized artifacts. Record model SHA-256, source revision, executable SHA-256, build provenance, and exact-build behavior and options. A source revision or executable hash by itself does not establish their relationship.
+2. Define a fixed token sequence and serialization, including token IDs, ordering and context position; record the exact input bytes and SHA-256. Freeze the reference output representation, extraction method, comparison implementation and its version or hash. Verify that both backends receive identical tokens, workload and numerical settings, including model, quantization and cache types; the registered device selection and offload differ. Do not rely on sampled text alone to establish equivalence.
+3. Before collecting physical results, select the numerical quantities, comparison positions, absolute and relative tolerances, aggregation and acceptance rule. State how zeros, non-finite values, missing tokens and shape mismatches are handled. Justify tolerances independently of the outputs to be judged. State whether the rule applies to every required position and output component or a specified subset; define that subset in advance. If a valid fixed-token output interface cannot be verified for the selected build, leave the gate unresolved.
+4. Freeze the placement evidence method, device identification, VRAM observation method and coverage for the registered contexts and configurations. Specify time, storage and output caps for preflight as well as the separate benchmark cap, and define abort conditions. Confirm the methods can distinguish CPU execution from requested GPU offload and can support the proposed full-residency decision. Record known limitations and the evidence required for each cell.
+5. Open the authorized iteration, commit its prediction separately, then commit the manifest, check methods, command order and caps before physical checks. Follow [T-0002](../tasks/T-0002.md); do not change the registered method after seeing results. If prerequisites cannot be frozen or resources are insufficient, defer the physical work.
+
+## Fixed-token numerical gate
+
+Using the registered method, execute the same fixed input on CPU and CUDA with the selected model and build. Preserve the raw input and outputs or their permitted retained form, output hashes, invocation and settings, timing of the checks, exit status, environment, and any diagnostic errors. Link each output to its input, model, executable and manifest hashes. Verify the input identity and output shape before applying the frozen comparison. Record the compared quantities, observed differences, tolerance and the resulting decision without adjusting the threshold to fit the observations.
+
+A verified violation of the registered rule is a **fail** for the affected configuration. Missing output, non-finite data, a mismatch in input identity, an unsupported interface, interrupted execution or incomplete coverage is **inconclusive**, unless the registered rule explicitly classifies that condition as a failure. Never treat missing data as zero or as a pass. A pass covers only the specified inputs, outputs, configurations and tolerance; it does not prove general model equivalence.
+
+## Placement and VRAM gate
+
+Capture the registered placement evidence for both paths and each required configuration, including device identity and observations sufficient to assess model-layer residency and unintended CPU offload. Keep exact-build diagnostics and independent runtime telemetry with timestamps and configuration identifiers. Record measurement method and limitations; requested offload settings or a backend label alone do not prove execution placement. Record available affinity and scheduling details where relevant, without inferring core placement from thread count.
+
+For the CUDA configuration, record VRAM usage and available capacity using the frozen observation method at the registered context and workload conditions, including runtime and context allocations. Record competing usage and coverage limits. Weight file size alone is not a fit test; a single telemetry snapshot cannot establish a peak unless the registered method supports that conclusion. If the chosen method cannot establish the required full-residency fit, mark the gate inconclusive.
+
+Verified wrong placement, unintended offload or insufficient VRAM fails the affected configuration. Missing, ambiguous or incomplete placement or memory evidence leaves it inconclusive. Preserve failed attempts and artifacts; do not silently substitute a smaller workload or different allocation.
+
+## Benchmark and interpretation boundary
+
+Only configurations passing the registered preflight gates may enter the proposed paired measurement, subject to the author's approved scope and caps. Record preflight separately from the benchmark; diagnostic instrumentation and preflight timings are not throughput samples. A cap, missing pair or incomplete gate leaves the comparison inconclusive. Preserve all raw outputs and run the separate capture verification after measurement; a complete process or passing capture checks does not by itself establish placement, numerical quality or scientific acceptance.
+
+[S-0007](../sources/S-0007.md) describes selected output conventions for one candidate source revision only. Verify conventions for the actual selected build and retain independent build provenance. The proposed benchmark does not measure whole-system energy, and within-process repetitions do not establish repeatability across launches. Any changed method or budget requires a newly registered attempt, preserving the original and its outcomes.
+
+## Draft normalized comparison artifact
+
+Record the fixed token input digest under `protocol.fixed_token_input_sha256` before using manifest mode. The comparison report records the checked manifest digest. A successful comparison still requires review of raw-output provenance and the normalization method.
+
+The candidate source at `9fcc40d3d4c42d8187e567243f840899985929e0` exposes explicit tokens and positions through `llama_batch`, output selection through `llama_batch_ext_set_output_logits`, and indexed retrieval through `llama_get_logits_ith`. The retrieved header SHA-256 is `c959c06ffe64453f92101420bcd152dae5874a7751232b84679bb637322580a0`. Verify position mapping and getter lifetime with the actual selected API before writing an extractor. [Pinned header](https://github.com/ggml-org/llama.cpp/blob/9fcc40d3d4c42d8187e567243f840899985929e0/include/llama.h#L1093)
+
+The model loader reports offloaded layers. The retrieved source SHA-256 is `dfc03b94e395ce594e33dedfdf905e52de66059eb62ebc3210646b2e27953539`. Record these diagnostics alongside independent placement and memory evidence. A layer count alone cannot establish where every operation ran or the peak VRAM use. [Pinned model loader](https://github.com/ggml-org/llama.cpp/blob/9fcc40d3d4c42d8187e567243f840899985929e0/src/llama-model.cpp#L2122)
+
+Compare two retained artifacts with `python -m benchmarks.compare_fixed_token_outputs CPU.json CUDA.json --manifest MANIFEST.json`. Store numeric `atol` and `rtol` under `protocol.fixed_token_tolerances` and the output-producing helper's hash under `protocol.fixed_token_executable_sha256`. Both artifacts must identify the exact manifest bytes, its model and its preflight helper. Record the benchmark binary separately. Explicit tolerance arguments remain available for standalone checks. The JSON report exits with 0 for pass, 1 for fail and 2 for inconclusive. Keep the report, manifest and both input files with the preflight evidence.
+
+This is a proposed interchange shape, not an implemented parser or a claim that the selected build exposes these quantities. Freeze the concrete extraction and serialization rules before running. Retain raw outputs separately; normalization must be reproducible from them. Each artifact identifies one backend, configuration and independent subprocess invocation:
+
+```json
+{
+  "schema": "m01-fixed-token-output/draft",
+  "manifest_sha256": "<digest>",
+  "input_sha256": "<digest>",
+  "model_sha256": "<digest>",
+  "executable_sha256": "<digest>",
+  "backend": "<cpu or cuda>",
+  "configuration_id": "<registered configuration>",
+  "invocation_id": "<unique registered invocation>",
+  "raw_output_sha256": "<digest>",
+  "quantity": "<registered numeric quantity and units>",
+  "dtype": "<serialized numeric representation>",
+  "axes": ["position", "component"],
+  "positions": ["<registered token position identifiers>"],
+  "components": ["<registered component identifiers>"],
+  "values": [["<numeric values in declared axis order>"]]
+}
+```
+
+The actual arrays must be numeric, rectangular and finite, with lengths and ordering matching the declared axes and identifiers. The schema illustration uses placeholders and does not prescribe a tensor size. Register how positions map to input tokens and how components map to the selected output quantity. CPU and CUDA artifacts must have identical quantity, units, axes, identifiers, shape, input and configuration identity except for the registered backend difference. A changed or unavailable mapping makes comparison inconclusive. Record the extractor and normalization implementation and hashes alongside the artifacts.
+
+For each registered element, use CPU as the reference `c` and CUDA as the comparison `g`. A proposed elementwise rule is `abs(g - c) <= atol + rtol * abs(c)`, with nonnegative `atol` and `rtol` chosen and justified before physical checks. Register the aggregation rule and required coverage, including whether every element must pass. Preserve the maximum observed absolute error and the location of each violation or an explicitly registered bounded representation of violations. Non-finite values, missing elements, changed axes or unequal shapes cannot pass; apply the preregistered failure or inconclusive rule. This rule does not establish that CPU is an exact ground truth.
+
+Register whether the artifact covers all output components and positions or a specified sample. For a sample, fix the selection method, seed if applicable, and selected identifiers before observing results. State assumptions about determinism, tokenization, numerical representation and backend settings. A passing sample supports only that sample; it does not establish full-output equivalence.
+
+Register the number and order of independent CPU and CUDA subprocess invocations and the rule for comparing them, including within-backend variation. Samples from a single process are not independent subprocess repeats. If the required independent invocations are absent or interrupted, mark repeatability inconclusive; do not infer it from the benchmark's repetitions.
+
+The transfer from preflight to uninstrumented performance runs requires matching model and executable hashes, input or workload identity as applicable, registered numerical settings, device and placement, and relevant environment. Record any diagnostic instrumentation and assess whether it changes execution or memory placement. Recheck placement and relevant settings under the uninstrumented measurement conditions using the preregistered evidence method; the preflight alone does not establish their persistence. Any unverified difference limits the gate's applicability to the performance run and leaves the affected comparison inconclusive.

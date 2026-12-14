@@ -50,3 +50,13 @@ Luna reviews source candidate 9fcc40d3d4c42d8187e567243f840899985929e0 read-only
 Terra added reported-cache-type mutations and reviewed-convention standard-deviation tests. Luna confirmed the semantics and found the model_filename path mismatch. Coordinator independently checked the assignment at line 1489 in the hash-recorded file and corrected the verifier, adding a full-path fixture. Some reviewer line numbers differed from the coordinator's raw-file line numbering, so S-0007 retains only independently checked locations. All 36 focused tests passed. No source was compiled and no build was selected.
 
 Full suites passed with 237 tests total and 3 skipped. T-0005 now requires author and data for its remaining actual-build and experiment-dependent work. The candidate-source review removes part of the uncertainty without adopting an executable or authorizing hardware runs.
+
+## M01 preflight preparation
+
+The author requested Luna high for smaller assignments and Terra 6.1 for larger assignments, with the coordinator holding the full context. Luna independently checked the standard deviation revision guard in e900c25 and reviewed the preflight draft. Terra owns the preflight draft and offline comparator. The coordinator owns integration and synthetic tests.
+
+The preflight draft uses T-0001, T-0002, T-0005, the hour plan and S-0007 as its inputs. It proposes a normalized fixed-token artifact and a CPU-referenced tolerance rule. Luna flagged that workload and numerical settings must match while registered placement settings may differ. The draft must make this distinction explicit. Any local extractor, numeric thresholds, runtime evidence and physical run remain subject to the selected build and registered protocol.
+
+The offline comparator and synthetic CLI checks exercise all three decisions and preserve the original inputs. Four comparison tests passed. The full suite passed with 241 tests total and 3 skipped. Terra's follow-up feasibility review identified explicit token and position inputs and indexed logit output in the candidate public header. The model loader exposes placement diagnostics. Getter behavior and diagnostic transfer remain to be verified before an extractor is used. Retain the candidate source review separately from physical preflight.
+
+Luna identified the risk of supplying different tolerances or two matching artifacts associated with the wrong model. Terra added manifest mode. The coordinator bound its comparisons to the registered model, token input and preflight executable and tested substituted manifest bytes and a wrong model shared by both artifacts. The full suite passed with 242 tests total and 3 skipped. This is offline validation with synthetic inputs.
