@@ -22,3 +22,13 @@ Example invocation after preregistration (replace paths with local files; do not
 ```sh
 python benchmarks/run_frozen_matrix.py --manifest experiments/configurations/llama-baseline.json --model /local/path/model.gguf --bench /local/path/llama-bench
 ```
+
+## Descriptive JSON analysis
+
+After a successful run, pass one raw `llama-bench -o json` stdout file to the checker:
+
+```sh
+python benchmarks/analyze_llama_bench_json.py /path/to/measurement.stdout.txt --repetitions 10 --output /path/to/analysis.json
+```
+
+The checker verifies the per-row sample arrays and repetition count, checks sample throughput against duration and token count, hashes the exact input bytes, and reports descriptive statistics separately for each row. Review its quality-check warnings before interpreting the summary. It does not merge duplicate rows, rank CPU against GPU, calculate confidence intervals, infer placement from the `backends` field, or produce energy estimates. The output itself marks raw input provenance unverified; hardware, artifact and execution-placement checks still depend on the frozen manifest and independent run records. The inspected output implementation is recorded in ../sources/S-0004.md, but remains unpinned and must be checked against the selected build. Parser fixtures are synthetic and are not benchmark evidence.

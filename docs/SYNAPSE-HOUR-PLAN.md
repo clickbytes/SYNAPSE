@@ -26,7 +26,8 @@ flowchart TD
   H --> I[Commit prediction before benchmark execution]
   I --> J[Run frozen physical baseline]
   J --> K[Validate raw output, placement, repeatability and missing fields]
-  K --> L[Independent challenge and uncertainty analysis]
+  K --> K2[Summarize JSON samples descriptively, preserving each row]
+  K2 --> L[Independent challenge and uncertainty analysis]
   L --> M[Record result, decision and next question]
   M --> N[M02 analytical bounds]
   N --> O[M03 reference simulator and held-out calibration]
@@ -78,7 +79,13 @@ This proposal is subject to author approval and exact-build review.
 - Do not report joules/token without integrated energy at a declared whole-system boundary. The current NVIDIA telemetry is instantaneous component power only.
 - Proposed initial cap: 30 minutes of benchmark execution and 1 GiB of raw output. No downloads or build start until the author approves the model/tool path and cap.
 
-The current upstream extract is recorded as [S-0001](../sources/S-0001.md). It documents `-r` repetitions, JSON output with individual samples, prompt processing, generation and context-depth controls; it states that tokenization and sampling are outside its timing boundary. The root license reports MIT for the repository at the accessed `master` state. `master` is mutable and the commit SHA was not captured, so verify these details and the license again at the exact pinned revision before preregistration.
+The current upstream documentation extract is recorded as [S-0001](../sources/S-0001.md). It documents `-r` repetitions, JSON output with individual samples, prompt processing, generation and context-depth controls; it states that tokenization and sampling are outside its timing boundary. The root license reports MIT for the repository at the accessed `master` state. The output implementation extract is [S-0004](../sources/S-0004.md): `backends` is registered-backend metadata and `samples_ts` is derived from sample durations and token counts. Both were inspected on mutable `master` without capturing its commit, so verify documentation, code behavior, license and CLI help at the exact pinned revision before preregistration.
+
+### Model candidate for author review
+
+The pinned Qwen3-4B-GGUF repository revision is recorded in [S-0002](../sources/S-0002.md), and its license extract is [S-0003](../sources/S-0003.md). The revision's README lists 4.0B parameters and native 32,768-token context. Its Q4_K_M artifact page reports 2.5 GB and remote SHA-256 `7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5`. The repository marks Apache-2.0; this is a source extract, not legal advice. This is only a traceable candidate for author review: no model is selected, no file was downloaded, no local hash or VRAM-fit test exists, and no numerical-quality equivalence is established. Weight size alone does not demonstrate full 8 GiB GPU-resident fit.
+
+The initial JSON checker is [analyze_llama_bench_json.py](../benchmarks/analyze_llama_bench_json.py). It keeps every output row separate, verifies sample counts and numeric fields, and emits only descriptive summaries with the raw-input hash. This avoids treating the JSON `backends` metadata as proof of the execution device or treating repetitions from a single process as independent runs. Its fixture tests are synthetic.
 
 ## Review ledger
 
