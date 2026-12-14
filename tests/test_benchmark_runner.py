@@ -13,16 +13,23 @@ ROOT = Path(__file__).resolve().parents[1]
 def valid_manifest():
     commands = []
     for backend in ("cpu", "cuda"):
-        for phase, count in (("warmup", 1), ("measurement", 10)):
-            for index in range(count):
-                offload = "0" if backend == "cpu" else "999"
-                commands.append({
-                    "id": "%s-%s-%02d" % (backend, phase, index + 1),
-                    "cell": "p128-n64",
-                    "backend": backend,
-                    "phase": phase,
-                    "argv": ["-m", "{model}", "-ngl", offload],
-                })
+        offload = "0" if backend == "cpu" else "999"
+        commands.extend([
+            {
+                "id": "%s-warmup" % backend,
+                "cell": "p128-n64",
+                "backend": backend,
+                "phase": "warmup",
+                "argv": ["-m", "{model}", "-ngl", offload, "-r", "1"],
+            },
+            {
+                "id": "%s-measurement" % backend,
+                "cell": "p128-n64",
+                "backend": backend,
+                "phase": "measurement",
+                "argv": ["-m", "{model}", "-ngl", offload, "-r", "10"],
+            },
+        ])
     return {
         "schema": "synapse-experiment/0.1",
         "status": "preregistered",
@@ -65,6 +72,11 @@ class TestBenchmarkRunnerManifest(unittest.TestCase):
         manifest = valid_manifest()
         manifest["commands"][0]["argv"] = ["-m", "model.gguf"]
         with self.assertRaisesRegex(ValueError, "placeholder"):
+            validate_manifest(manifest)
+
+        manifest = valid_manifest()
+        manifest["commands"][1]["argv"][-1] = "9"
+        with self.assertRaisesRegex(ValueError, "declared warmup or measurement count"):
             validate_manifest(manifest)
 
 

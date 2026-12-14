@@ -93,14 +93,24 @@ def validate_manifest(manifest):
             raise ValueError("each command needs an argv string list")
         if argv.count("{model}") != 1:
             raise ValueError("each command argv must contain exactly one {model} placeholder")
+        repeat_flags = [i for i, arg in enumerate(argv) if arg == "-r"]
+        if len(repeat_flags) != 1 or repeat_flags[0] + 1 >= len(argv):
+            raise ValueError("each command argv must set one llama-bench -r count")
+        try:
+            argv_repetitions = int(argv[repeat_flags[0] + 1])
+        except ValueError as exc:
+            raise ValueError("llama-bench -r must have an integer count") from exc
+        expected_repetitions = 1 if phase == "warmup" else protocol["repetitions"]
+        if argv_repetitions != expected_repetitions:
+            raise ValueError("llama-bench -r must match the declared warmup or measurement count")
     if backends != {"cpu", "cuda"}:
         raise ValueError("commands must cover both cpu and cuda backends")
     for cell in {item["cell"] for item in commands}:
         for backend in ("cpu", "cuda"):
             if counts.get((cell, backend, "warmup"), 0) != protocol["warmup"]:
                 raise ValueError("each cell/backend needs the declared warmup command count")
-            if counts.get((cell, backend, "measurement"), 0) != protocol["repetitions"]:
-                raise ValueError("each cell/backend needs the declared measurement repetition count")
+            if counts.get((cell, backend, "measurement"), 0) != 1:
+                raise ValueError("each cell/backend needs one measurement command with the declared -r count")
     return manifest
 
 
@@ -227,6 +237,7 @@ def run(manifest_path, model_path, bench, output_root):
             "cell": command["cell"],
             "backend": command["backend"],
             "phase": command["phase"],
+            "llama_bench_repetitions": 1 if command["phase"] == "warmup" else manifest["protocol"]["repetitions"],
             "status": status,
             "argv": argv,
             "started_utc": start,
