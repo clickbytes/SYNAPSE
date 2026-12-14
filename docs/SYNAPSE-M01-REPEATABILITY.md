@@ -32,7 +32,11 @@ Record the same provenance, quality and placement evidence for every required co
 
 ## Estimands and reporting
 
+Use `python -m benchmarks.review_repeatability_captures BASE.json --blocks B --minimum-complete-blocks MIN --capture block-1 CAPTURE_DIR`. Repeat `--capture` for each available block. Exit code 0 means the command produced a JSON report. Read the reported exclusions and coverage before interpreting the aggregate values.
+
 The offline `summarize_repeatability` function takes positive finite medians in tokens/s keyed by planned invocation ID. Supply medians only after reviewing their capture and provenance. The minimum complete blocks per cell is an explicit input. Ratios divide the CUDA process median by the CPU process median for the same pair. The report retains incomplete pairs and their missing invocation IDs, so the descriptive median and range can be read alongside coverage and possible selective missingness.
+
+The offline `review_captures` integration derives these medians from capture directories. It requires the derived block manifest to match the base manifest, including the budget, with only command ordering and invocation IDs changed. It verifies all captures individually, checks the stream hashes again for the bytes it analyzes, and excludes incomplete or inconsistent blocks with reasons. A short reported build revision remains unresolved in the capture verifier and therefore excludes a block from this automated path. Review full build provenance separately before deciding how to handle such captures.
 
 Within each process, summarize its individual repetitions separately as descriptive within-process dispersion. For each completed paired cell and block, retain the two process summaries and their registered paired contrast. Across independent subprocess launches, describe the distribution of process summaries and paired contrasts by cell; the unit for between-process repeatability is the process or paired block, not each internal repetition. Register the summary, contrast and minimum completeness rule before collection. Two blocks cannot establish a stable distribution, and additional launches on one host do not establish generalization across machines or days.
 
