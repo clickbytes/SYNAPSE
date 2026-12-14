@@ -1,0 +1,30 @@
+{
+  "evidence_class": "inventory",
+  "date": "2026-12-15",
+  "method": [
+    "Get-CimInstance Win32_Processor | Select-Object Name,L2CacheSize,L3CacheSize,NumberOfCores,NumberOfLogicalProcessors",
+    "Get-CimInstance Win32_CacheMemory | Select-Object DeviceID,Purpose,InstalledSize,MaxCacheSize,Level"
+  ],
+  "processor": {
+    "Name": "12th Gen Intel(R) Core(TM) i5-12600K",
+    "L2CacheSize": 2048,
+    "L3CacheSize": 20480,
+    "NumberOfCores": 10,
+    "NumberOfLogicalProcessors": 16
+  },
+  "cache_records": [
+    {"DeviceID": "Cache Memory 0", "Purpose": "L1 Cache", "InstalledSize": 288, "MaxCacheSize": 288, "Level": 3},
+    {"DeviceID": "Cache Memory 1", "Purpose": "L1 Cache", "InstalledSize": 192, "MaxCacheSize": 192, "Level": 3},
+    {"DeviceID": "Cache Memory 2", "Purpose": "L2 Cache", "InstalledSize": 7680, "MaxCacheSize": 7680, "Level": 4},
+    {"DeviceID": "Cache Memory 3", "Purpose": "L3 Cache", "InstalledSize": 20480, "MaxCacheSize": 20480, "Level": 5},
+    {"DeviceID": "Cache Memory 4", "Purpose": "L1 Cache", "InstalledSize": 128, "MaxCacheSize": 128, "Level": 3},
+    {"DeviceID": "Cache Memory 5", "Purpose": "L1 Cache", "InstalledSize": 256, "MaxCacheSize": 256, "Level": 3},
+    {"DeviceID": "Cache Memory 6", "Purpose": "L2 Cache", "InstalledSize": 2048, "MaxCacheSize": 2048, "Level": 4},
+    {"DeviceID": "Cache Memory 7", "Purpose": "L3 Cache", "InstalledSize": 20480, "MaxCacheSize": 20480, "Level": 5}
+  ],
+  "limits": [
+    "Raw reported properties. No per-core mapping, cache sharing or usable capacity was established.",
+    "Repeated records and differing class views cannot be summed without independent topology evidence.",
+    "No bandwidth, latency or cache-residency measurement was performed."
+  ]
+}
