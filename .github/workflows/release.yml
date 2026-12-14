@@ -1,0 +1,99 @@
+# The merge of a branch version/0.Y into the main branch is the release. Nobody pushes a tag.
+#
+# tools/release.py --decide answers one of three things:
+#   release vX.Y.Z   the version is released (the changelog has its section) and has no tag yet: check, tag, publish
+#   nothing          the template, a first draft with only inherited template tags, or an unchanged tagged version
+#   refuse           the reader's files changed under a number already tagged, or main holds a version still in progress after an earlier tag: the job fails
+#
+# The self-test simulates Git history locally. Check attachments on the first real release.
+name: release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    outputs:
+      answer: ${{ steps.decide.outputs.answer }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Identity for the tests that commit in a scratch repository
+        run: |
+          git config --global user.name "ci"
+          git config --global user.email "ci@users.noreply.github.com"
+
+      - name: Is this push a release?
+        id: decide
+        run: |
+          answer="$(python tools/release.py --decide)"
+          if [[ "$answer" == release* ]] && ! python -c "import sys; sys.path.insert(0,'tools'); import settings; sys.exit(0 if settings.load()['publication']['github_releases'] else 1)"; then
+            echo "GitHub Releases disabled in research.toml"
+            answer=nothing
+          fi
+          echo "$answer"
+          echo "answer=$answer" >> "$GITHUB_OUTPUT"
+
+      - name: Validate, and compare the generated files with the sources
+        if: startsWith(steps.decide.outputs.answer, 'release ')
+        run: python build.py --check
+
+      - name: Every test suite
+        if: startsWith(steps.decide.outputs.answer, 'release ')
+        run: python build.py --test
+
+      - name: Build and verify the publication package
+        if: startsWith(steps.decide.outputs.answer, 'release ')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+          python research.py publish --prepare release
+          python research.py publish --verify
+          python tools/release.py --notes > dist/publication/notes.md
+
+      - uses: actions/upload-artifact@v6
+        if: startsWith(steps.decide.outputs.answer, 'release ')
+        with:
+          name: reviewed-publication
+          if-no-files-found: error
+          path: |
+            dist/publication/notes.md
+            dist/publication/release/
+
+  publish:
+    needs: check
+    if: startsWith(needs.check.outputs.answer, 'release ')
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: reviewed-publication
+      - name: Verify artifact and publish the exact merge commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ANSWER: ${{ needs.check.outputs.answer }}
+        run: |
+          tag="${ANSWER#release }"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test -s notes.md
+          (cd release && sha256sum --check SHA256SUMS)
+          gh api --method POST "repos/$GH_REPO/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA"
+          gh release create "$tag" --verify-tag --title "$tag" --notes-file notes.md release/*
