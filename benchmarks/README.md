@@ -19,7 +19,7 @@ During M01, use the statistical checker and analysis. Preserve stdout/stderr, ex
 
 The runner refuses to start unless the preregistered manifest's exact bytes exist in a file at project `HEAD`, it can identify the project Git commit, and the worktree is clean. This binds the manifest and code to the recorded revision. The host inventory artifact also includes the repository's `experiments/inventory/host-2026-12-14.json` snapshot with its SHA-256, and preserves fresh `synapse.py doctor` output. This records the inventory's capture date rather than treating it as a new hardware measurement.
 
-In `run.json`, `evidence_class: measured` means at least one requested process exited successfully. It classifies the captured execution record; it does not certify valid JSON, actual backend placement, numerical quality, a complete CPU/CUDA comparison or a validated finding. Check those separately before interpreting or citing performance.
+The first nonzero exit stops the matrix. Later commands are recorded as skipped. In `run.json`, `complete` describes process completion and `evidence_class` stays null even on success. Preserve this raw record. Classify evidence separately after reviewing JSON, workload identity, placement, numerical quality and completeness. Stop criteria expressed in prose still require supervision.
 
 Example invocation after preregistration (replace paths with local files; do not commit them):
 

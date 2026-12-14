@@ -434,7 +434,7 @@ def run(manifest_path, model_path, bench, output_root):
         summary["status"] = "running"
         summary["raw_output_bytes_stored"] = stored_output_bytes
         write_json(run_dir / "run.json", summary)
-        if status in ("timed_out", "spawn_failed", "output_budget_exceeded"):
+        if status != "complete":
             pending_status = (
                 "not_started_after_output_budget" if status == "output_budget_exceeded"
                 else "not_started_after_previous_interruption"
@@ -449,10 +449,8 @@ def run(manifest_path, model_path, bench, output_root):
                 })
             break
 
-    successful = any(item.get("status") == "complete" for item in results)
     all_complete = len(results) == len(manifest["commands"]) and all(item.get("status") == "complete" for item in results)
     summary["status"] = "complete" if all_complete else "partial"
-    summary["evidence_class"] = "measured" if successful else None
     summary["finished_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
     summary["commands"] = results
     write_json(run_dir / "run.json", summary)
