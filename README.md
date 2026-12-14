@@ -81,7 +81,7 @@ No claim is recorded yet.
 
 | Needs | Open |
 | --- | --- |
-| author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration |
+| author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget |
 
 ## Recent versions
 

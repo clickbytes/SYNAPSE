@@ -6,7 +6,7 @@
 
 - Branch `version/0.1` is active. Benchmark-run provenance capture is in `a9c57db`; committed-manifest and clean-tree enforcement is in `3d2f73b`.
 - The named SYNAPSE setup, workstation inventory, manifest-gated runner and descriptive JSON analyzer are committed.
-- `T-0001` and `Q-0001` remain blocked on the author. The proposed hypothesis has not been adopted.
+- `T-0001`, `T-0002` and `Q-0001` remain blocked on the author. The proposed hypothesis has not been adopted.
 - The host inventory is recorded in [`experiments/inventory/host-2026-12-14.json`](../experiments/inventory/host-2026-12-14.json).
 - `llama-bench` and a selected, licensed GGUF model are not available in the checkout. The next measurement therefore depends on the author's model/tool choice and a frozen manifest.
 - There are no SYNAPSE performance claims or physical benchmark results.
@@ -17,7 +17,7 @@
 - The runner records the project commit and worktree state, hashes and embeds the existing host inventory, retains fresh `synapse.py doctor` output, and refuses to start unless the exact manifest is committed at `HEAD` and the tree is clean. The gate is covered by targeted tests and the full suite; see the latest commit on this branch.
 - The output budget prevents over-budget stdout/stderr from being written as raw artifacts and stops later commands, but output is buffered until each process exits. It therefore does not bound peak process memory. The initial local matrix is designed to emit JSON; its actual output size remains unmeasured. Revisit this limitation before using the runner with potentially verbose or untrusted commands.
 - Intel's product page identifies the i5-12600K as 6 P-cores plus 4 E-cores and 16 threads ([S-0006](../sources/S-0006.md)). The M01 thread sweep is therefore revised to 6, 10 and 16 threads as separate paired CPU/CUDA cells; `-t` alone does not establish core placement.
-- ResearchGraph now has 9 records, 6 sources, 0 claims and 0 iterations. `T-0001` and `Q-0001` still need the author's formulation and first-question choice. No physical benchmark, simulator calibration or architecture search was run in this checkpoint.
+- ResearchGraph now has 10 records, 6 sources, 0 claims and 0 iterations. `T-0001` and `Q-0001` need the author's formulation and first-question choice; `T-0002` records the separate model/build/budget decision. No physical benchmark, simulator calibration or architecture search was run in this checkpoint.
 
 ## Dependency graph
 
@@ -26,21 +26,23 @@ flowchart TD
   A[Author approves bounded hypothesis] --> B[Record assumptions and adoption decision]
   A --> C[Author selects M01 question and constraints]
   B --> D[Review pinned llama.cpp source, license and CLI]
-  C --> D
-  D --> E[Select permitted model and verify its checksum and VRAM fit]
-  E --> F[Complete CPU/CUDA manifest and correctness gate]
-  F --> G[Create M01 iteration and write prediction]
-  G --> H[Build or locate pinned CPU/CUDA llama.cpp]
-  H --> I[Commit prediction before benchmark execution]
-  I --> J[Run frozen physical baseline]
-  J --> K[Validate raw output, placement, repeatability and missing fields]
-  K --> K2[Summarize JSON samples descriptively, preserving each row]
-  K2 --> L[Independent challenge and uncertainty analysis]
-  L --> M[Record result, decision and next question]
-  M --> N[M02 analytical bounds]
-  N --> O[M03 reference simulator and held-out calibration]
-  O --> P[M04 legal hardware genome]
-  P --> Q[M05 seeded random-search baseline]
+  C --> E[T-0002: choose model, build and resource cap]
+  D --> F[Build or locate pinned CPU/CUDA binary; verify CLI and executable hash]
+  E --> F
+  E --> G[Select permitted model; verify checksum, quality gate and VRAM fit]
+  F --> H[Create M01 iteration and write prediction]
+  G --> H
+  H --> I[Complete paired manifest and correctness gate]
+  I --> J[Commit prediction and manifest before benchmark execution]
+  J --> K[Run frozen physical baseline]
+  K --> L[Validate raw output, placement, repeatability and missing fields]
+  L --> L2[Summarize JSON samples descriptively, preserving each row]
+  L2 --> M[Independent challenge and uncertainty analysis]
+  M --> N[Record result, decision and next question]
+  N --> O[M02 analytical bounds]
+  O --> P[M03 reference simulator and held-out calibration]
+  P --> Q[M04 legal hardware genome]
+  Q --> R[M05 seeded random-search baseline]
 ```
 
 The one-hour block is centered on M01 readiness and, if its prerequisites are ready, the first bounded physical run. M02–M05 are dependency order, not work promised for this hour.
