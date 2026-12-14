@@ -1,0 +1,111 @@
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from subprocess import CompletedProcess, TimeoutExpired
+from unittest.mock import patch
+
+from benchmarks import run_cpu_memory as launcher
+
+
+def fixture(root):
+    executable = root / "collector.exe"
+    executable.write_bytes(b"synthetic executable")
+    manifest = root / "manifest.json"
+    manifest.write_text(json.dumps({
+        "schema": "synapse-memory-manifest/0.1",
+        "status": "preregistered", "iteration_id": "I-0001", "question_id": "Q-0001",
+        "reference": {"collector_sha256": hashlib.sha256(executable.read_bytes()).hexdigest()},
+        "budget": {"max_allocation_bytes": 64, "max_read_bytes": 128,
+                   "max_seconds": 1, "max_output_bytes": 2048},
+        "configurations": [{
+            "configuration_id": "small", "invocation_id": "one",
+            "operation": "streaming", "boundary": "one timed read",
+            "expected_samples": 2, "read_bytes": 24, "write_bytes": 0,
+            "provenance": {"kernel": "synthetic", "device": "synthetic CPU",
+                           "footprint": "24 bytes", "placement": "unverified"},
+        }],
+    }), encoding="utf-8")
+    return manifest, executable
+
+
+class TestRunCpuMemory(unittest.TestCase):
+    def test_manifest_mismatch_aborts_before_process(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            manifest, executable = fixture(root)
+            with (patch.object(launcher, "ROOT", root),
+                  patch.object(launcher, "verify_manifest_committed", side_effect=ValueError("manifest mismatch")),
+                  patch.object(launcher.subprocess, "run") as process):
+                with self.assertRaisesRegex(ValueError, "manifest mismatch"):
+                    launcher.run_cpu_memory(manifest, executable, "small", "one", root / "dist" / "synapse")
+            process.assert_not_called()
+            self.assertFalse((root / "dist").exists())
+
+    def test_bad_executable_hash_never_starts_collector(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            manifest, executable = fixture(root)
+            executable.write_bytes(b"changed")
+            output = root / "dist" / "synapse"
+            with (patch.object(launcher, "ROOT", root),
+                  patch.object(launcher, "verify_manifest_committed"),
+                  patch.object(launcher.subprocess, "run") as process):
+                with self.assertRaises(ValueError):
+                    launcher.run_cpu_memory(manifest, executable, "small", "one", output)
+            process.assert_not_called()
+            self.assertFalse(output.exists())
+
+    def test_timeout_preserves_valid_capture_as_partial(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            manifest, executable = fixture(root)
+            checksum = str(sum(i ^ 0x9E3779B97F4A7C15 for i in range(3)) % (1 << 64))
+            raw = json.dumps({
+                "schema": "synapse-memory-cpu-raw/draft", "elements": 3,
+                "process_status": "complete", "declared_read_bytes_per_sample": 24,
+                "requested_samples": 2, "expected_checksum": checksum,
+                "samples": [{"index": i, "elapsed_seconds": 1,
+                             "checksum": checksum, "checksum_matches": True} for i in (1, 2)],
+            }).encode()
+            argv = [str(executable), "--elements", "3", "--samples", "2",
+                    "--max-bytes", "64", "--max-read-bytes", "128"]
+            responses = [CompletedProcess([], 0, "synthetic-head\n"), CompletedProcess([], 0, ""),
+                         TimeoutExpired(argv, 1, output=raw, stderr=b"prefix")]
+            with (patch.object(launcher, "ROOT", root),
+                  patch.object(launcher, "verify_manifest_committed"),
+                  patch.object(launcher.subprocess, "run", side_effect=responses) as process):
+                directory, summary = launcher.run_cpu_memory(manifest, executable, "small", "one",
+                                                              root / "dist" / "synapse")
+            self.assertEqual(process.call_args.args[0], argv)
+            self.assertEqual(summary["status"], "partial")
+            self.assertEqual(summary["process_status"], "timed_out")
+            self.assertIsNone(summary["returncode"])
+            self.assertEqual((directory / "stdout.txt").read_bytes(), raw)
+            self.assertEqual((directory / "stderr.txt").read_bytes(), b"prefix")
+            trial = json.loads((directory / "trial.json").read_bytes())
+            self.assertEqual(trial["process_status"], "partial")
+
+    def test_real_child_timeout_retains_flushed_output(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            manifest, executable = fixture(root)
+            original_run = subprocess.run
+
+            def invoke(argv, **kwargs):
+                if argv[0] == "git":
+                    return CompletedProcess(argv, 0, "synthetic-head\n" if argv[1] == "rev-parse" else "")
+                return original_run([sys.executable, "-c",
+                                     "import time; print('synthetic prefix', flush=True); time.sleep(60)"], **kwargs)
+
+            with (patch.object(launcher, "ROOT", root),
+                  patch.object(launcher, "verify_manifest_committed"),
+                  patch.object(launcher.subprocess, "run", side_effect=invoke)):
+                directory, summary = launcher.run_cpu_memory(manifest, executable, "small", "one",
+                                                              root / "dist" / "synapse")
+            self.assertEqual(summary["status"], "partial")
+            self.assertEqual(summary["process_status"], "timed_out")
+            self.assertEqual((directory / "stdout.txt").read_bytes().splitlines(), [b"synthetic prefix"])
