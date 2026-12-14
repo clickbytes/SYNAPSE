@@ -7,6 +7,22 @@ from pathlib import Path
 from benchmarks.verify_captured_run import _decode_json
 
 
+def declared_cpu_affinity(configuration):
+    """Return the optional single-logical-CPU declaration for a CPU collector."""
+    if "affinity" not in configuration:
+        return None
+    affinity = configuration["affinity"]
+    if not isinstance(affinity, dict) or type(affinity.get("cpu")) is not int:
+        raise ValueError("affinity requires a platform and integer logical CPU")
+    if (affinity.get("platform") == "windows" and set(affinity) == {"platform", "cpu", "group"}
+            and type(affinity["group"]) is int and 0 <= affinity["group"] <= 65535 and 0 <= affinity["cpu"] < 64):
+        return affinity
+    if (affinity.get("platform") == "linux" and set(affinity) == {"platform", "cpu"}
+            and 0 <= affinity["cpu"] < 1024):
+        return affinity
+    raise ValueError("unsupported CPU affinity declaration")
+
+
 def _expected_checksum(count):
     """Sum (i XOR constant) modulo 2^64 using per-bit population counts."""
     constant = 0x9e3779b97f4a7c15
@@ -57,6 +73,20 @@ def normalize_cpu_capture(manifest_path, raw_path, configuration_id, invocation_
     raw_status = raw.get("process_status")
     if raw_status not in ("complete", "partial"):
         raise ValueError("collector must report complete or partial process_status")
+    affinity = declared_cpu_affinity(entry)
+    observed_affinity = raw.get("affinity")
+    if affinity is None and "affinity" in raw:
+        raise ValueError("collector reported unregistered affinity")
+    if affinity is not None:
+        if (not isinstance(observed_affinity, dict) or type(observed_affinity.get("verified_after")) is not bool
+                or type(observed_affinity.get("cpu")) is not int
+                or ("group" in affinity and type(observed_affinity.get("group")) is not int)
+                or observed_affinity != dict(affinity, verified_before=True,
+                                             verified_after=observed_affinity["verified_after"])
+                or observed_affinity["verified_before"] is not True):
+            raise ValueError("collector affinity evidence differs from the declared logical CPU")
+        if raw_status == "complete" and not observed_affinity["verified_after"]:
+            raise ValueError("complete collector output requires matching affinity after sampling")
     if (type(raw.get("elements")) is not int or raw["elements"] != read_bytes // 8
             or type(raw.get("declared_read_bytes_per_sample")) is not int or raw["declared_read_bytes_per_sample"] != read_bytes
             or type(raw.get("requested_samples")) is not int or raw["requested_samples"] != expected):
@@ -88,7 +118,7 @@ def normalize_cpu_capture(manifest_path, raw_path, configuration_id, invocation_
                                       or any(s["correctness_status"] != "pass" for s in samples)):
         raise ValueError("complete collector output contradicts its sample records")
     complete = returncode == 0 and raw_status == "complete"
-    return {"schema": "synapse-memory-trial/0.1", "manifest_sha256": hashlib.sha256(manifest_raw).hexdigest(),
+    trial = {"schema": "synapse-memory-trial/0.1", "manifest_sha256": hashlib.sha256(manifest_raw).hexdigest(),
             "raw_capture_sha256": hashlib.sha256(raw_bytes).hexdigest(), "configuration_id": configuration_id,
             "invocation_id": invocation_id, "operation": "streaming", "boundary": entry["boundary"],
             "read_bytes": read_bytes, "write_bytes": write_bytes, "expected_samples": expected,
@@ -96,3 +126,6 @@ def normalize_cpu_capture(manifest_path, raw_path, configuration_id, invocation_
             "collector_returncode_reported": returncode,
             "samples": samples, "scientific_acceptance": "unverified",
             "normalization_limit": "Manifest provenance and collector bytes are declarations, not proof of execution or placement."}
+    if observed_affinity is not None:
+        trial["affinity"] = observed_affinity
+    return trial

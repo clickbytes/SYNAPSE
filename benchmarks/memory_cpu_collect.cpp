@@ -8,6 +8,7 @@
 #include <iostream>
 #include <limits>
 #include <vector>
+#include "memory_cpu_affinity.h"
 
 extern "C" std::uint64_t synapse_memory_read_once(const std::uint64_t*, std::size_t);
 
@@ -30,7 +31,7 @@ static std::uint64_t expected_checksum(std::uint64_t count) {
     return sum;
 }
 
-static bool parse_positive(const char* text, std::uint64_t& value) {
+static bool parse_integer(const char* text, std::uint64_t& value) {
     if (!text || !*text) return false;
     value = 0;
     for (const char* p = text; *p; ++p) {
@@ -39,7 +40,7 @@ static bool parse_positive(const char* text, std::uint64_t& value) {
         if (value > (std::numeric_limits<std::uint64_t>::max() - digit) / 10) return false;
         value = value * 10 + digit;
     }
-    return value != 0;
+    return true;
 }
 
 int main(int argc, char** argv) {
@@ -53,24 +54,44 @@ int main(int argc, char** argv) {
         std::cout << "{\"self_test\":\"" << (ok ? "pass" : "fail") << "\"}\n";
         return ok ? 0 : 1;
     }
-    std::uint64_t elements = 0, samples = 0, max_bytes = 0, max_read_bytes = 0;
+    std::uint64_t elements = 0, samples = 0, max_bytes = 0, max_read_bytes = 0, cpu = 0, group = 0;
     bool seen_elements = false, seen_samples = false, seen_max_bytes = false, seen_max_read_bytes = false;
+    bool seen_cpu = false, seen_group = false, affinity_test = false;
     for (int i = 1; i < argc; ++i) {
+        if (std::strcmp(argv[i], "--affinity-self-test") == 0 && !affinity_test) { affinity_test = true; continue; }
         if (i + 1 >= argc) { std::cerr << "missing option value\n"; return 2; }
         std::uint64_t* destination = nullptr;
         if (std::strcmp(argv[i], "--elements") == 0 && !seen_elements) { destination = &elements; seen_elements = true; }
         else if (std::strcmp(argv[i], "--samples") == 0 && !seen_samples) { destination = &samples; seen_samples = true; }
         else if (std::strcmp(argv[i], "--max-bytes") == 0 && !seen_max_bytes) { destination = &max_bytes; seen_max_bytes = true; }
         else if (std::strcmp(argv[i], "--max-read-bytes") == 0 && !seen_max_read_bytes) { destination = &max_read_bytes; seen_max_read_bytes = true; }
+        else if (std::strcmp(argv[i], "--affinity-cpu") == 0 && !seen_cpu) { destination = &cpu; seen_cpu = true; }
+        else if (std::strcmp(argv[i], "--affinity-group") == 0 && !seen_group) { destination = &group; seen_group = true; }
         else { std::cerr << "unknown or duplicate option\n"; return 2; }
-        if (!parse_positive(argv[++i], *destination)) { std::cerr << "expected positive integer\n"; return 2; }
+        if (!parse_integer(argv[++i], *destination)) { std::cerr << "expected non-negative integer\n"; return 2; }
+    }
+#if defined(_WIN32)
+    if (seen_cpu != seen_group) { std::cerr << "Windows affinity requires cpu and group\n"; return 2; }
+#else
+    if (seen_group) { std::cerr << "affinity group unsupported\n"; return 2; }
+#endif
+    if (affinity_test && (!seen_cpu || seen_elements || seen_samples || seen_max_bytes || seen_max_read_bytes)) {
+        std::cerr << "affinity self-test requires only affinity options\n"; return 2;
     }
     constexpr std::uint64_t HARD_MAX_BYTES = UINT64_C(1073741824);
     constexpr std::uint64_t HARD_MAX_SAMPLES = 10000;
-    if (!seen_elements || !seen_samples || !seen_max_bytes || !seen_max_read_bytes || max_bytes > HARD_MAX_BYTES || samples > HARD_MAX_SAMPLES ||
+    if (!affinity_test && (!seen_elements || !seen_samples || !seen_max_bytes || !seen_max_read_bytes ||
+        !elements || !samples || !max_bytes || !max_read_bytes || max_bytes > HARD_MAX_BYTES || samples > HARD_MAX_SAMPLES ||
         elements > max_bytes / sizeof(std::uint64_t) || elements > std::numeric_limits<std::size_t>::max() / sizeof(std::uint64_t) ||
-        elements > (max_read_bytes / samples) / sizeof(std::uint64_t)) {
+        elements > (max_read_bytes / samples) / sizeof(std::uint64_t))) {
         std::cerr << "missing or out-of-range resource limit\n"; return 2;
+    }
+    if (seen_cpu && (!synapse_affinity::set(group, cpu) || !synapse_affinity::verify(group, cpu))) {
+        std::cerr << "affinity setup or verification failed\n"; return 1;
+    }
+    if (affinity_test) {
+        std::cout << "{\"affinity_self_test\":\"pass\"}\n";
+        return 0;
     }
     try {
         std::vector<std::uint64_t> data(static_cast<std::size_t>(elements));
@@ -90,6 +111,8 @@ int main(int argc, char** argv) {
             results.push_back({seconds, checksum});
             if (checksum != expected || !(seconds > 0)) { valid = false; break; }
         }
+        const bool affinity_after = !seen_cpu || synapse_affinity::verify(group, cpu);
+        if (!affinity_after) valid = false;
         std::cout.precision(std::numeric_limits<double>::max_digits10);
         std::cout << "{\"schema\":\"synapse-memory-cpu-raw/draft\",\"elements\":" << elements
                   << ",\"declared_read_bytes_per_sample\":" << elements * sizeof(std::uint64_t)
@@ -101,7 +124,16 @@ int main(int argc, char** argv) {
                       << ",\"checksum\":\"" << results[i].checksum << "\",\"checksum_matches\":"
                       << (results[i].checksum == expected ? "true" : "false") << '}';
         }
-        std::cout << "],\"process_status\":\"" << (valid && results.size() == samples ? "complete" : "partial")
+        std::cout << ']';
+        if (seen_cpu) {
+#if defined(_WIN32)
+            std::cout << ",\"affinity\":{\"platform\":\"windows\",\"group\":" << group << ",\"cpu\":" << cpu;
+#else
+            std::cout << ",\"affinity\":{\"platform\":\"linux\",\"cpu\":" << cpu;
+#endif
+            std::cout << ",\"verified_before\":true,\"verified_after\":" << (affinity_after ? "true" : "false") << '}';
+        }
+        std::cout << ",\"process_status\":\"" << (valid && results.size() == samples ? "complete" : "partial")
                   << "\",\"scientific_acceptance\":\"unverified\"}\n";
         return valid ? 0 : 1;
     } catch (const std::exception& error) {

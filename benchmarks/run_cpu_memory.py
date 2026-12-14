@@ -8,10 +8,11 @@ import json
 import math
 import re
 import subprocess
+import sys
 import time
 from pathlib import Path
 
-from benchmarks.normalize_cpu_memory_capture import normalize_cpu_capture
+from benchmarks.normalize_cpu_memory_capture import declared_cpu_affinity, normalize_cpu_capture
 from benchmarks.run_frozen_matrix import ROOT, as_bytes, sha256_file, verify_manifest_committed, write_json
 from benchmarks.verify_captured_run import _decode_json
 from benchmarks.verify_memory_trial import verify_memory_trial
@@ -63,10 +64,14 @@ def run_cpu_memory(manifest_path, collector_path, configuration_id, invocation_i
         if not isinstance(provenance, dict) or any(not isinstance(provenance.get(k), str) or not provenance[k].strip()
                                                    for k in ("kernel", "device", "footprint", "placement")):
             raise ValueError("configuration provenance declarations required")
+        declared_cpu_affinity(entry)
     selected = [entry for entry in entries if entry["configuration_id"] == configuration_id and entry["invocation_id"] == invocation_id]
     if len(selected) != 1:
         raise ValueError("selected configuration/invocation not found")
     entry = selected[0]
+    affinity = declared_cpu_affinity(entry)
+    if affinity is not None and affinity["platform"] != {"win32": "windows", "linux": "linux"}.get(sys.platform):
+        raise ValueError("registered affinity platform differs from the current host")
     verify_manifest_committed(manifest_path, manifest_raw)
     collector = Path(collector_path).resolve(strict=True)
     if not collector.is_file() or sha256_file(collector) != expected_hash:
@@ -89,6 +94,10 @@ def run_cpu_memory(manifest_path, collector_path, configuration_id, invocation_i
     (run_dir / "manifest.json").write_bytes(manifest_raw)
     argv = [str(collector), "--elements", str(entry["read_bytes"] // 8), "--samples", str(entry["expected_samples"]),
             "--max-bytes", str(budget["max_allocation_bytes"]), "--max-read-bytes", str(budget["max_read_bytes"])]
+    if affinity is not None:
+        argv.extend(["--affinity-cpu", str(affinity["cpu"])])
+        if "group" in affinity:
+            argv.extend(["--affinity-group", str(affinity["group"])])
     summary = {"schema": "synapse-cpu-memory-run/0.1", "status": "running", "scientific_acceptance": "unverified",
                "manifest_sha256": digest, "collector_sha256": expected_hash, "project_git_commit": head.stdout.strip(),
                "configuration_id": configuration_id, "invocation_id": invocation_id, "argv": argv,

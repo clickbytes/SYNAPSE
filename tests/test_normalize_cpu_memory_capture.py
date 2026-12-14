@@ -35,6 +35,27 @@ class TestNormalizeCpuMemoryCapture(unittest.TestCase):
                 report = normalize_cpu_capture(manifest, raw_path, "cpu-read", "probe-1",
                                                returncode=returncode)
                 self.assertEqual(analyze_memory_trial(report)["status"], status)
+            config["affinity"] = {"platform": "windows", "group": 0, "cpu": 0}
+            manifest.write_text(json.dumps({"schema": "synapse-memory-manifest/0.1",
+                                            "configurations": [config]}))
+            capture["affinity"] = dict(config["affinity"], verified_before=True, verified_after=True)
+            raw_path.write_text(json.dumps(capture))
+            report = normalize_cpu_capture(manifest, raw_path, "cpu-read", "probe-1", returncode=0)
+            self.assertEqual(report["affinity"], capture["affinity"])
+            for field, rejected in (("cpu", True), ("group", 1), ("verified_before", 1), ("verified_after", False)):
+                previous = capture["affinity"][field]
+                capture["affinity"][field] = rejected
+                raw_path.write_text(json.dumps(capture))
+                with self.assertRaisesRegex(ValueError, "affinity"):
+                    normalize_cpu_capture(manifest, raw_path, "cpu-read", "probe-1", returncode=0)
+                capture["affinity"][field] = previous
+            capture["affinity"]["verified_after"] = False
+            capture["process_status"] = "partial"
+            raw_path.write_text(json.dumps(capture))
+            report = normalize_cpu_capture(manifest, raw_path, "cpu-read", "probe-1", returncode=1)
+            self.assertEqual(report["process_status"], "partial")
+            capture["affinity"]["verified_after"] = True
+            capture["process_status"] = "complete"
             capture["samples"][0]["checksum"] = str((int(checksum) + 1) % (1 << 64))
             raw_path.write_text(json.dumps(capture))
             try:

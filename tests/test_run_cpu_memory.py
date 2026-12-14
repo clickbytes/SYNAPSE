@@ -89,6 +89,24 @@ class TestRunCpuMemory(unittest.TestCase):
             trial = json.loads((directory / "trial.json").read_bytes())
             self.assertEqual(trial["process_status"], "partial")
 
+    def test_selected_affinity_is_mapped_to_platform_specific_arguments(self):
+        cases = [("win32", {"platform": "windows", "cpu": 0, "group": 0}, ["--affinity-cpu", "0", "--affinity-group", "0"]),
+                 ("linux", {"platform": "linux", "cpu": 1}, ["--affinity-cpu", "1"])]
+        for platform, affinity, suffix in cases:
+            with self.subTest(platform=platform), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                manifest, executable = fixture(root)
+                document = json.loads(manifest.read_bytes())
+                document["configurations"][0]["affinity"] = affinity
+                manifest.write_text(json.dumps(document), encoding="utf-8")
+                responses = [CompletedProcess([], 0, "synthetic-head\n"), CompletedProcess([], 0, ""),
+                             CompletedProcess([], 1, b"", b"synthetic failure")]
+                with (patch.object(launcher, "ROOT", root), patch.object(launcher.sys, "platform", platform),
+                      patch.object(launcher, "verify_manifest_committed"),
+                      patch.object(launcher.subprocess, "run", side_effect=responses) as process):
+                    launcher.run_cpu_memory(manifest, executable, "small", "one", root / "dist" / "synapse")
+                self.assertEqual(process.call_args.args[0][-len(suffix):], suffix)
+
     def test_real_child_timeout_retains_flushed_output(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
