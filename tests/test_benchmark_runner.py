@@ -1,9 +1,15 @@
 """Manifest checks only; these tests do not launch a benchmark."""
 
 import json
+import hashlib
+import math
 import unittest
+import tempfile
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
+import benchmarks.run_frozen_matrix as runner
 from benchmarks.run_frozen_matrix import validate_manifest
 
 
@@ -20,18 +26,18 @@ def valid_manifest():
                 "cell": "p128-n64",
                 "backend": backend,
                 "phase": "warmup",
-                "argv": ["-m", "{model}", "-ngl", offload, "-r", "1"],
+                "argv": ["-m", "{model}", "-p", "128", "-n", "64", "-d", "0", "-b", "1", "-ub", "1", "-t", "16", "-ctk", "f16", "-ctv", "f16", "-ngl", offload, "-r", "1", "-o", "json"],
             },
             {
                 "id": "%s-measurement" % backend,
                 "cell": "p128-n64",
                 "backend": backend,
                 "phase": "measurement",
-                "argv": ["-m", "{model}", "-ngl", offload, "-r", "10"],
+                "argv": ["-m", "{model}", "-p", "128", "-n", "64", "-d", "0", "-b", "1", "-ub", "1", "-t", "16", "-ctk", "f16", "-ctv", "f16", "-ngl", offload, "-r", "10", "-o", "json"],
             },
         ])
     return {
-        "schema": "synapse-experiment/0.1",
+        "schema": "synapse-experiment/0.2",
         "status": "preregistered",
         "iteration_id": "I-0001",
         "question_id": "Q-0001",
@@ -47,7 +53,7 @@ def valid_manifest():
             "measurement_boundary": "llama-bench process wall time",
             "stop_criteria": "stop at the frozen run budget",
         },
-        "budget": {"max_minutes": 30},
+        "budget": {"max_minutes": 30, "max_output_bytes": 1024 * 1024},
         "commands": commands,
     }
 
@@ -75,8 +81,103 @@ class TestBenchmarkRunnerManifest(unittest.TestCase):
             validate_manifest(manifest)
 
         manifest = valid_manifest()
-        manifest["commands"][1]["argv"][-1] = "9"
+        measurement_argv = manifest["commands"][1]["argv"]
+        measurement_argv[measurement_argv.index("-r") + 1] = "9"
         with self.assertRaisesRegex(ValueError, "declared warmup or measurement count"):
+            validate_manifest(manifest)
+
+    def test_backend_labels_must_match_requested_gpu_layer_offload(self):
+        manifest = valid_manifest()
+        cpu_argv = manifest["commands"][0]["argv"]
+        cpu_argv[cpu_argv.index("-ngl") + 1] = "999"
+        with self.assertRaisesRegex(ValueError, "cpu command.*-ngl 0"):
+            validate_manifest(manifest)
+
+        manifest = valid_manifest()
+        cuda_argv = manifest["commands"][2]["argv"]
+        cuda_argv[cuda_argv.index("-ngl") + 1] = "0"
+        with self.assertRaisesRegex(ValueError, "cuda command.*-ngl"):
+            validate_manifest(manifest)
+
+    def test_cpu_and_cuda_cells_must_match_except_offload_and_repetitions(self):
+        manifest = valid_manifest()
+        for item in manifest["commands"][2:4]:
+            item["argv"][item["argv"].index("-p") + 1] = "512"
+        with self.assertRaisesRegex(ValueError, "match except for -ngl and -r"):
+            validate_manifest(manifest)
+
+    def test_multi_value_sweeps_must_be_split_into_cells(self):
+        manifest = valid_manifest()
+        argv = manifest["commands"][0]["argv"]
+        argv[argv.index("-t") + 1] = "10,16"
+        with self.assertRaisesRegex(ValueError, "split comma sweeps into cells"):
+            validate_manifest(manifest)
+
+    def test_explicit_positive_output_budget_is_required(self):
+        manifest = valid_manifest()
+        manifest["budget"]["max_output_bytes"] = 0
+        with self.assertRaisesRegex(ValueError, "max_output_bytes"):
+            validate_manifest(manifest)
+
+    def test_nonfinite_or_boolean_budgets_and_counts_are_rejected(self):
+        manifest = valid_manifest()
+        manifest["budget"]["max_minutes"] = math.nan
+        with self.assertRaisesRegex(ValueError, "max_minutes"):
+            validate_manifest(manifest)
+
+        manifest = valid_manifest()
+        manifest["budget"]["max_minutes"] = True
+        with self.assertRaisesRegex(ValueError, "max_minutes"):
+            validate_manifest(manifest)
+
+        manifest = valid_manifest()
+        manifest["protocol"]["warmup"] = True
+        with self.assertRaisesRegex(ValueError, "protocol.warmup"):
+            validate_manifest(manifest)
+
+    def test_output_budget_stops_commands_without_storing_over_cap_bytes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "repo"
+            root.mkdir()
+            model_path = root / "model.gguf"
+            bench_path = root / "llama-bench.exe"
+            model_path.write_bytes(b"synthetic model")
+            bench_path.write_bytes(b"synthetic executable")
+            manifest = valid_manifest()
+            manifest["budget"]["max_output_bytes"] = 2
+            manifest["workload"]["model_sha256"] = hashlib.sha256(model_path.read_bytes()).hexdigest()
+            manifest["reference"]["llama_bench_sha256"] = hashlib.sha256(bench_path.read_bytes()).hexdigest()
+            manifest_path = root / "manifest.json"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+            with patch.object(runner, "ROOT", root), \
+                    patch.object(runner, "host_inventory", return_value={"synthetic": True}), \
+                    patch.object(runner.shutil, "which", return_value=None), \
+                    patch.object(runner.subprocess, "run", return_value=SimpleNamespace(
+                        stdout=b"output exceeds limit", stderr=b"", returncode=0
+                    )) as process:
+                run_dir, summary = runner.run(
+                    manifest_path, model_path, bench_path, root / "dist" / "synapse"
+                )
+
+            self.assertEqual(process.call_count, 1)
+            self.assertEqual(summary["status"], "partial")
+            self.assertEqual(summary["raw_output_bytes_stored"], 0)
+            first = summary["commands"][0]
+            self.assertEqual(first["status"], "output_budget_exceeded")
+            self.assertEqual(first["process_status"], "complete")
+            self.assertFalse(first["stdout"]["stored"])
+            self.assertTrue(all(not path.name.endswith((".stdout.txt", ".stderr.txt")) for path in run_dir.iterdir()))
+
+    def test_json_precision_and_warmup_configuration_are_explicit(self):
+        manifest = valid_manifest()
+        manifest["commands"][0]["argv"][-1] = "md"
+        with self.assertRaisesRegex(ValueError, "JSON output"):
+            validate_manifest(manifest)
+
+        manifest = valid_manifest()
+        manifest["commands"][0]["argv"][manifest["commands"][0]["argv"].index("-b") + 1] = "2"
+        with self.assertRaisesRegex(ValueError, "warm-up and measurement argv"):
             validate_manifest(manifest)
 
 

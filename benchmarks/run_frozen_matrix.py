@@ -5,6 +5,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import os
 import platform
 import re
@@ -31,7 +32,7 @@ def sha256_file(path):
 
 def validate_manifest(manifest):
     """Reject planning fixtures and incomplete manifests before execution."""
-    if not isinstance(manifest, dict) or manifest.get("schema") != "synapse-experiment/0.1":
+    if not isinstance(manifest, dict) or manifest.get("schema") != "synapse-experiment/0.2":
         raise ValueError("unsupported experiment manifest schema")
     if manifest.get("status") != "preregistered":
         raise ValueError("manifest status must be preregistered")
@@ -53,7 +54,7 @@ def validate_manifest(manifest):
     protocol = manifest.get("protocol") or {}
     for key in ("warmup", "repetitions"):
         value = protocol.get(key)
-        if not isinstance(value, int) or value < (0 if key == "warmup" else 1):
+        if not isinstance(value, int) or isinstance(value, bool) or value < (0 if key == "warmup" else 1):
             raise ValueError("protocol.%s must be a valid count" % key)
     for key in ("quality_gate", "measurement_boundary", "stop_criteria"):
         if not isinstance(protocol.get(key), str) or not protocol[key].strip():
@@ -61,8 +62,16 @@ def validate_manifest(manifest):
 
     budget = manifest.get("budget") or {}
     max_minutes = budget.get("max_minutes")
-    if not isinstance(max_minutes, (int, float)) or max_minutes <= 0:
+    if (
+        isinstance(max_minutes, bool)
+        or not isinstance(max_minutes, (int, float))
+        or not math.isfinite(max_minutes)
+        or max_minutes <= 0
+    ):
         raise ValueError("budget.max_minutes must be positive")
+    max_output_bytes = budget.get("max_output_bytes")
+    if not isinstance(max_output_bytes, int) or isinstance(max_output_bytes, bool) or max_output_bytes <= 0:
+        raise ValueError("budget.max_output_bytes must be a positive integer")
 
     commands = manifest.get("commands")
     if not isinstance(commands, list) or not commands:
@@ -70,6 +79,7 @@ def validate_manifest(manifest):
     seen = set()
     backends = set()
     counts = {}
+    commands_by_key = {}
     for item in commands:
         if not isinstance(item, dict):
             raise ValueError("each command must be an object")
@@ -93,6 +103,47 @@ def validate_manifest(manifest):
             raise ValueError("each command needs an argv string list")
         if argv.count("{model}") != 1:
             raise ValueError("each command argv must contain exactly one {model} placeholder")
+        for flag in ("-m", "-ngl", "-t", "-o", "-d", "-b", "-ub", "-ctk", "-ctv"):
+            _one_flag_value(argv, flag, command_id)
+        if _one_flag_value(argv, "-m", command_id) != "{model}":
+            raise ValueError("command %s must pass {model} as the -m model value" % command_id)
+        if _one_flag_value(argv, "-o", command_id) != "json":
+            raise ValueError("each command must request llama-bench JSON output with -o json")
+        scalar_options = ("-ngl", "-t", "-d", "-b", "-ub", "-ctk", "-ctv")
+        option_values = {flag: _one_flag_value(argv, flag, command_id) for flag in scalar_options}
+        if any("," in value for value in option_values.values()):
+            raise ValueError("command %s must define one scalar value per cell; split comma sweeps into cells" % command_id)
+        thread_count = _integer_value(option_values["-t"], "-t", command_id)
+        if thread_count < 1:
+            raise ValueError("command %s -t must be positive" % command_id)
+        offload = _integer_value(option_values["-ngl"], "-ngl", command_id)
+        if backend == "cpu" and offload != 0:
+            raise ValueError("cpu command %s must request -ngl 0" % command_id)
+        if backend == "cuda" and (offload == 0 or offload < -1):
+            raise ValueError("cuda command %s must request GPU layers with -ngl > 0 or -1" % command_id)
+        depth = _integer_value(option_values["-d"], "-d", command_id)
+        batch = _integer_value(option_values["-b"], "-b", command_id)
+        microbatch = _integer_value(option_values["-ub"], "-ub", command_id)
+        if depth < 0 or batch < 1 or microbatch < 1 or microbatch > batch:
+            raise ValueError("command %s needs non-negative -d and 1 <= -ub <= -b" % command_id)
+
+        has_prompt = "-p" in argv
+        has_generation = "-n" in argv
+        has_combined = "-pg" in argv
+        if has_combined == (has_prompt or has_generation) or (not has_combined and not (has_prompt and has_generation)):
+            raise ValueError("each command must set either both -p and -n, or one -pg workload")
+        if has_combined:
+            prompt_and_generation = _one_flag_value(argv, "-pg", command_id).split(",")
+            if len(prompt_and_generation) != 2:
+                raise ValueError("command %s -pg must be one prompt,generation pair" % command_id)
+            prompt, generation = [
+                _integer_value(value, "-pg", command_id) for value in prompt_and_generation
+            ]
+        else:
+            prompt = _integer_value(_one_flag_value(argv, "-p", command_id), "-p", command_id)
+            generation = _integer_value(_one_flag_value(argv, "-n", command_id), "-n", command_id)
+        if prompt < 0 or generation < 0 or prompt + generation < 1:
+            raise ValueError("command %s needs non-negative prompt and generation counts with a non-empty workload" % command_id)
         repeat_flags = [i for i, arg in enumerate(argv) if arg == "-r"]
         if len(repeat_flags) != 1 or repeat_flags[0] + 1 >= len(argv):
             raise ValueError("each command argv must set one llama-bench -r count")
@@ -103,6 +154,7 @@ def validate_manifest(manifest):
         expected_repetitions = 1 if phase == "warmup" else protocol["repetitions"]
         if argv_repetitions != expected_repetitions:
             raise ValueError("llama-bench -r must match the declared warmup or measurement count")
+        commands_by_key.setdefault((cell, backend, phase), []).append(item)
     if backends != {"cpu", "cuda"}:
         raise ValueError("commands must cover both cpu and cuda backends")
     for cell in {item["cell"] for item in commands}:
@@ -111,7 +163,52 @@ def validate_manifest(manifest):
                 raise ValueError("each cell/backend needs the declared warmup command count")
             if counts.get((cell, backend, "measurement"), 0) != 1:
                 raise ValueError("each cell/backend needs one measurement command with the declared -r count")
+
+        for backend in ("cpu", "cuda"):
+            measurement = commands_by_key[(cell, backend, "measurement")][0]
+            expected_backend_argv = _without_flags(measurement["argv"], {"-r"})
+            for warmup in commands_by_key[(cell, backend, "warmup")]:
+                if _without_flags(warmup["argv"], {"-r"}) != expected_backend_argv:
+                    raise ValueError("warm-up and measurement argv must match except for -r")
+
+        for phase in ("warmup", "measurement"):
+            cpu_rows = commands_by_key[(cell, "cpu", phase)]
+            cuda_rows = commands_by_key[(cell, "cuda", phase)]
+            cpu_signatures = {
+                tuple(_without_flags(row["argv"], {"-ngl", "-r"})) for row in cpu_rows
+            }
+            cuda_signatures = {
+                tuple(_without_flags(row["argv"], {"-ngl", "-r"})) for row in cuda_rows
+            }
+            if cpu_signatures != cuda_signatures:
+                raise ValueError("CPU and CUDA commands for each cell must match except for -ngl and -r")
     return manifest
+
+
+def _one_flag_value(argv, flag, command_id):
+    positions = [index for index, value in enumerate(argv) if value == flag]
+    if len(positions) != 1 or positions[0] + 1 >= len(argv):
+        raise ValueError("command %s must set %s exactly once with a value" % (command_id, flag))
+    return argv[positions[0] + 1]
+
+
+def _integer_value(value, flag, command_id):
+    try:
+        return int(value)
+    except ValueError as exc:
+        raise ValueError("command %s %s value must be an integer" % (command_id, flag)) from exc
+
+
+def _without_flags(argv, ignored):
+    result = []
+    index = 0
+    while index < len(argv):
+        if argv[index] in ignored:
+            index += 2
+        else:
+            result.append(argv[index])
+            index += 1
+    return result
 
 
 def host_inventory(bench_path):
@@ -183,8 +280,9 @@ def run(manifest_path, model_path, bench, output_root):
     started = dt.datetime.now(dt.timezone.utc).isoformat()
     deadline = time.monotonic() + float(manifest["budget"]["max_minutes"]) * 60
     results = []
+    stored_output_bytes = 0
     summary = {
-        "schema": "synapse-benchmark-run/0.1",
+        "schema": "synapse-benchmark-run/0.2",
         "run_id": run_id,
         "status": "running",
         "evidence_class": None,
@@ -196,6 +294,8 @@ def run(manifest_path, model_path, bench, output_root):
         "started_utc": started,
         "energy_joules": None,
         "energy_missing_reason": "This runner does not measure system energy.",
+        "raw_output_budget_bytes": manifest["budget"]["max_output_bytes"],
+        "raw_output_bytes_stored": stored_output_bytes,
         "commands": results,
     }
     write_json(run_dir / "run.json", summary)
@@ -227,11 +327,41 @@ def run(manifest_path, model_path, bench, output_root):
             returncode = None
             status = "spawn_failed"
 
-        stem = "%03d-%s" % (index, re.sub(r"[^A-Za-z0-9_.-]", "_", command["id"]))
-        stdout_path = run_dir / (stem + ".stdout.txt")
-        stderr_path = run_dir / (stem + ".stderr.txt")
-        stdout_path.write_bytes(as_bytes(stdout))
-        stderr_path.write_bytes(as_bytes(stderr))
+        stdout_bytes = as_bytes(stdout)
+        stderr_bytes = as_bytes(stderr)
+        process_status = status
+        output_size = len(stdout_bytes) + len(stderr_bytes)
+        if stored_output_bytes + output_size > manifest["budget"]["max_output_bytes"]:
+            status = "output_budget_exceeded"
+            stdout_metadata = {
+                "sha256": hashlib.sha256(stdout_bytes).hexdigest(),
+                "bytes": len(stdout_bytes),
+                "stored": False,
+            }
+            stderr_metadata = {
+                "sha256": hashlib.sha256(stderr_bytes).hexdigest(),
+                "bytes": len(stderr_bytes),
+                "stored": False,
+            }
+        else:
+            stem = "%03d-%s" % (index, re.sub(r"[^A-Za-z0-9_.-]", "_", command["id"]))
+            stdout_path = run_dir / (stem + ".stdout.txt")
+            stderr_path = run_dir / (stem + ".stderr.txt")
+            stdout_path.write_bytes(stdout_bytes)
+            stderr_path.write_bytes(stderr_bytes)
+            stored_output_bytes += output_size
+            stdout_metadata = {
+                "path": stdout_path.name,
+                "sha256": sha256_file(stdout_path),
+                "bytes": len(stdout_bytes),
+                "stored": True,
+            }
+            stderr_metadata = {
+                "path": stderr_path.name,
+                "sha256": sha256_file(stderr_path),
+                "bytes": len(stderr_bytes),
+                "stored": True,
+            }
         results.append({
             "id": command["id"],
             "cell": command["cell"],
@@ -239,24 +369,30 @@ def run(manifest_path, model_path, bench, output_root):
             "phase": command["phase"],
             "llama_bench_repetitions": 1 if command["phase"] == "warmup" else manifest["protocol"]["repetitions"],
             "status": status,
+            "process_status": process_status,
             "argv": argv,
             "started_utc": start,
             "elapsed_seconds": time.monotonic() - before,
             "returncode": returncode,
-            "stdout": {"path": stdout_path.name, "sha256": sha256_file(stdout_path)},
-            "stderr": {"path": stderr_path.name, "sha256": sha256_file(stderr_path)},
+            "stdout": stdout_metadata,
+            "stderr": stderr_metadata,
         })
         summary["commands"] = results
         summary["status"] = "running"
+        summary["raw_output_bytes_stored"] = stored_output_bytes
         write_json(run_dir / "run.json", summary)
-        if status in ("timed_out", "spawn_failed"):
+        if status in ("timed_out", "spawn_failed", "output_budget_exceeded"):
+            pending_status = (
+                "not_started_after_output_budget" if status == "output_budget_exceeded"
+                else "not_started_after_previous_interruption"
+            )
             for pending in manifest["commands"][index:]:
                 results.append({
                     "id": pending["id"],
                     "cell": pending["cell"],
                     "backend": pending["backend"],
                     "phase": pending["phase"],
-                    "status": "not_started_after_previous_interruption",
+                    "status": pending_status,
                 })
             break
 

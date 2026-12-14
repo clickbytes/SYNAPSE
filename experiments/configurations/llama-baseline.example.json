@@ -1,5 +1,5 @@
 {
-  "schema": "synapse-experiment/0.1",
+  "schema": "synapse-experiment/0.2",
   "status": "example-not-preregistered",
   "iteration_id": null,
   "question_id": null,
@@ -36,12 +36,13 @@
     "stop_criteria": null
   },
   "outputs": {
-    "evidence_class": "measured",
+    "evidence_class": null,
     "raw_artifacts": [],
     "missing_value_policy": "null; never substitute zero"
   },
   "budget": {
     "max_minutes": null,
-    "max_disk_bytes": null
+    "max_disk_bytes": null,
+    "max_output_bytes": null
   }
 }
