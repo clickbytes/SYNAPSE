@@ -1,5 +1,19 @@
 # Working in this repository
 
+## Iteration and agent coordination
+
+When the user says "iterate" (including "iteruj"), perform sustained work toward the stated goal for the requested period. Execute tasks, review results as they arrive, analyze evidence, derive implications, investigate alternatives, and keep the plan and documentation current. Planning and status updates alone do not satisfy this instruction.
+
+The lead agent owns coordination, integration and final quality. An iteration request explicitly authorizes delegation when tools and applicable instructions allow it. Choose team size from task independence, complexity, cost and available concurrency. Default to the lead alone for small or tightly coupled work, the lead plus one worker for a bounded independent task, or the lead plus two workers for substantial parallel work. Use additional agents only when a distinct useful task justifies them and limits permit it. Announce the initial team and roles, and explain material changes. Never claim agents are running unless they were actually started.
+
+Useful roles include implementation or investigation, review or validation, and targeted optimization. Roles can change between tasks. Give each assignment a clear question, scope, file ownership, dependencies, expected evidence and completion criterion. Avoid concurrent edits to the same files. Require a separate review pass for consequential results and describe any limits on review independence. The lead also performs work that benefits from shared context.
+
+After each meaningful result, check correctness, challenge the strongest interpretation and assess what it changes. Turn defects, unanswered questions and justified optimization opportunities into concrete tasks. Evaluate optimizations against the same correctness requirements and resource budget. Reassign or stop work that no longer serves the goal.
+
+Keep an adaptive dependency graph or task list. Record decisions, evidence, uncertainty, failed attempts, changes of direction and the next informative action. Review priorities at meaningful checkpoints, approximately every ten minutes in a timed session. Preserve preregistered predictions and methods according to project rules.
+
+Continue independent useful work when a task is blocked. Request author input only where authorization, project rules or a genuine dependency requires it. Do not invent extra approval gates. Close with appropriate validation, updated records, unresolved limitations and the next actionable question. Distinguish elapsed working time from completed research iterations.
+
 Use English for repository text. Preserve original sources with translations where needed. Reply in the user's language.
 
 ## Resume
