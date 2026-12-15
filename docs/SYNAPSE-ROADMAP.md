@@ -4,7 +4,7 @@ Milestones below are planning labels, not reserved ResearchGraph IDs or promises
 
 | Milestone | Depends on | Output and gate |
 |---|---|---|
-| M00 Setup / literature | none | Clean named clone, approved scope, source records and competitor map; no claims of novelty |
+| M00 Setup / literature | none | Clean named clone, approved scope, source records and [candidate reference systems](SYNAPSE-REFERENCES.md). Novelty remains a separate research question. |
 | M01 Physical reference | M00 | Frozen manifest; repeat CPU/GPU prefill, decode, memory and latency benchmarks; record capability, failures, measurement uncertainty |
 | M02 Analytical bounds | M01 | Roofline and traffic bounds cross-checked against synthetic fixtures; measured vs modeled separated |
 | M03 Reference simulator | M02 | Reproduce an external published case (LLMCompass or alternative), pin version; compare held-out CPU/GPU traces, publish residuals |
