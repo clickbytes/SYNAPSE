@@ -6,6 +6,8 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+- [neutral] Q-0034 finds that pair latency improvements can delay the operator that completed first in the serial control. C-0065 retains the completion vectors and tolerance sensitivity.
+
 - [neutral] Q-0033 switches the warmed recurrence timing regime by reversing stream roles twice in the same process. C-0064 establishes reversibility for the measured epochs and leaves immediate transition cost open.
 
 - [neutral] Q-0031 rejects transfer of the strong worker-route signature from the recurrence case to both tested cuBLAS SGEMM sizes. C-0063 preserves the smaller envelope differences under both requested-eight routes.

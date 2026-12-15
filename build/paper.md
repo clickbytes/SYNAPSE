@@ -90,6 +90,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0062](../claims/C-0062.md) | Longer traced compute spans accompanied the adverse local envelope | observation | checked | unknown | not compared |
 | [C-0063](../claims/C-0063.md) | The strong worker-route signature did not transfer to the tested cuBLAS pair | observation | checked | unknown | not compared |
 | [C-0064](../claims/C-0064.md) | Within-process stream role reversals switched the local recurrence timing regime | observation | checked | unknown | not compared |
+| [C-0065](../claims/C-0065.md) | A faster measured pair sometimes delayed its serial-first operator | observation | checked | unknown | not compared |
 
 ## 3. What is open
 
@@ -101,4 +102,3 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0034](../questions/Q-0034.md) | Does a faster measured pair also preserve both operator completion times? | proposed | actionable · data | Apply a frozen paired comparison to the retained event records. Compare both operator completion offsets and the pair envelope against the serial control with the same launch order. Keep process-level mixed and incompar… |

@@ -66,9 +66,8 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 ## What is happening now
 
 - No iteration has been closed yet.
-- Recommended next: [Q-0034](questions/Q-0034.md) Does a faster measured pair also preserve both operator completion times?
-  - Needs: data
-  - To be worked on the branch `version/0.1`
+- No additional question is ready for the project to take up unaided.
+- Choose the first question for the branch `version/0.1` with the author.
 
 ## What has been overturned
 
@@ -76,7 +75,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-64 claims stand: 10 assumed, 6 reported, 19 checked, 14 computed, 15 derived.
+65 claims stand: 10 assumed, 6 reported, 20 checked, 14 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -142,12 +141,12 @@ Nothing has been refuted yet.
 - [C-0062](claims/C-0062.md) · observation, checked · In the retrospective Q-0032 calculation on 2026-12-15, the common-mode compute span lengthened by more than the absolute change in memory span in all 39 positive common-minus-serial kernel envelope pairs from the two previously identified…
 - [C-0063](claims/C-0063.md) · observation, checked · On 2026-12-15 in Q-0031, none of 32 verified cuBLAS SGEMM and streaming processes met either two-order 5% timing threshold.
 - [C-0064](claims/C-0064.md) · observation, checked · On 2026-12-15 in Q-0033, all 16 verified CUDA recurrence and streaming processes followed their registered three-epoch timing class sequences.
+- [C-0065](claims/C-0065.md) · observation, checked · In the retrospective Q-0034 analysis on 2026-12-15, at a symmetric 2 microsecond tolerance, the common schedule improved the paired CUDA event envelope in 61 of 162 recurrence comparisons and 31 of 64 SGEMM comparisons.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0034 Does a faster measured pair also preserve both operator completion times? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 | author, Q-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?<br>Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU? |
 

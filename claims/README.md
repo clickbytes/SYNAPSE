@@ -70,3 +70,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0062](../claims/C-0062.md) | Longer traced compute spans accompanied the adverse local envelope | observation | checked | unknown | not compared |
 | [C-0063](../claims/C-0063.md) | The strong worker-route signature did not transfer to the tested cuBLAS pair | observation | checked | unknown | not compared |
 | [C-0064](../claims/C-0064.md) | Within-process stream role reversals switched the local recurrence timing regime | observation | checked | unknown | not compared |
+| [C-0065](../claims/C-0065.md) | A faster measured pair sometimes delayed its serial-first operator | observation | checked | unknown | not compared |

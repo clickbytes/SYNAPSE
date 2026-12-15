@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 64: 10 assumed, 6 reported, 19 checked, 14 computed, 15 derived |
-| Questions | 5 open or proposed, of 34 |
+| Claims | 65: 10 assumed, 6 reported, 20 checked, 14 computed, 15 derived |
+| Questions | 4 open or proposed, of 34 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 41: 41 extract |
 | Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 29 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 30 neutral |
 
 ## What has been overturned
 
@@ -86,6 +86,7 @@ Nothing yet.
 - [C-0062](../claims/C-0062.md) · observation, checked · In the retrospective Q-0032 calculation on 2026-12-15, the common-mode compute span lengthened by more than the absolute change in memory span in all 39 positive common-minus-serial kernel envelope pairs from the two previously identified adverse trace groups…
 - [C-0063](../claims/C-0063.md) · observation, checked · On 2026-12-15 in Q-0031, none of 32 verified cuBLAS SGEMM and streaming processes met either two-order 5% timing threshold. The two requested-eight predictions for the own and other primer routes failed for both n=512 and n=1024. The requested-one no-faster p…
 - [C-0064](../claims/C-0064.md) · observation, checked · On 2026-12-15 in Q-0033, all 16 verified CUDA recurrence and streaming processes followed their registered three-epoch timing class sequences. The eight switching processes followed fast-slow-fast or slow-fast-slow while keeping the original primer, context a…
+- [C-0065](../claims/C-0065.md) · observation, checked · In the retrospective Q-0034 analysis on 2026-12-15, at a symmetric 2 microsecond tolerance, the common schedule improved the paired CUDA event envelope in 61 of 162 recurrence comparisons and 31 of 64 SGEMM comparisons. It also delayed the operator submitted…
 
 ## Open questions
 
@@ -95,7 +96,6 @@ Nothing yet.
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0034](../questions/Q-0034.md) | Does a faster measured pair also preserve both operator completion times? | proposed | actionable · data | Apply a frozen paired comparison to the retained event records. Compare both operator completion offsets and the pair envelope against the serial control with the same launch order. Keep process-level mixed and incompar… |
 
 ## Iterations under way
 
