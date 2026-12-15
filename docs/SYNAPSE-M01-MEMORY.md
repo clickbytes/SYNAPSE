@@ -60,6 +60,8 @@ For the four directional CE and SM cases, `review_transfer_output` checks a reta
 
 Run the offline review with `python -m benchmarks.review_nvbandwidth_transfer OUTPUT.json TESTCASE --device-index N --returncode N`. Supply the collector's actual exit code alongside its retained JSON. The reviewer exits 0 for a reported matching cell from a successful process, 1 for an incomplete result and 2 for invalid input. An omitted exit code leaves process completion unverified.
 
+The pinned tool's JSON does not retain the requested buffer size, sample count or mean-versus-median setting. Preserve the exact argument vector and defaults alongside the output. The per-stream copy calculation truncates the CUDA event duration to an integer microsecond before division. Without raw durations the offline reviewer cannot quantify that contribution for a short interval. A complete review describes the reported cell. Workload eligibility and raw timing uncertainty need separate evidence. [S-0008](../sources/S-0008.md)
+
 A read-only `nvidia-smi` query on 2026-12-15 reported current PCIe Gen 1 x16 and maximum Gen 4 x16 for the GPU and system. The theoretical one-direction Gen 4 x16 link rate after line encoding is `16*16*128/130/8`, about 31.5 decimal GB/s before packet and transaction overhead. The current generation came from one observation outside a benchmark. Record the negotiated link during the selected transfer runs, and treat application payload rate as a separate observation. [NVIDIA PCIe fields](https://docs.nvidia.com/deploy/nvidia-smi/index.html#gpu-link-information) [PCI-SIG data rates](https://pcisig.com/sites/default/files/files/PCIe_Specification_Webinar_Rev%206_FINAL_0.pdf#page=4)
 
 ## Dependent-load latency
