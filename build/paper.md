@@ -142,6 +142,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0107](../claims/C-0107.md) | P1 synthesized issue tags and completion reproduce drained tile timing | computation | computed | unknown | not compared |
 | [C-0108](../claims/C-0108.md) | P1 global arithmetic holds preserve final retirement across drained switches | computation | computed | unknown | not compared |
 | [C-0109](../claims/C-0109.md) | P1 local backpressure recovers cycles under intermittent input and issue | computation | computed | unknown | not compared |
+| [C-0110](../claims/C-0110.md) | P1 local enable advantage survives intermittent phase shifts but vanishes with continuous input | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
