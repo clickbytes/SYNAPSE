@@ -42,6 +42,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Compare both reversal paths with matched fixed-role controls across three epochs and four process blocks. Require fast and slow classifications to alternate with the requested roles in both directions.
 
+## Q-0034 · Does a faster measured pair also preserve both operator completion times?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0034.md)
+
+**What would close it.** Apply a frozen paired comparison to the retained event records. Compare both operator completion offsets and the pair envelope against the serial control with the same launch order. Keep process-level mixed and incomparable cases visible.
+
 ## Settled
 
 - [Q-0005](questions/Q-0005.md) · Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget? · answered by C-0004, C-0005
