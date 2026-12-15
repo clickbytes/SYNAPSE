@@ -8,7 +8,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 110: 12 assumed, 6 reported, 28 checked, 49 computed, 15 derived |
+| Claims | 111: 12 assumed, 6 reported, 28 checked, 50 computed, 15 derived |
 | Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 2: 2 closed |
@@ -132,6 +132,7 @@ Nothing yet.
 - [C-0108](../claims/C-0108.md) · computation, computed · In 18 P1 Q/V/Q tile replays, global arithmetic holds preserved the behavioral FP32 outputs and packed byte counts. Blocking the final retirement for 17 cycles delayed each affected acknowledgement by exactly 17 cycles.
 - [C-0109](../claims/C-0109.md) · computation, computed · Under the tested periodic retirement pauses, local P1 arithmetic backpressure tied occupancy-aware global control with continuous input and issue. With intermittent input and issue it reduced simulated cycles by 13.06 percent on Q and 12.61 percent on V relat…
 - [C-0110](../claims/C-0110.md) · computation, computed · Across the registered intermittent phases, local P1 arithmetic enables saved at least 11.09 percent of cycles relative to occupancy-aware global enables at equal clock. With continuous input and issue all tested retirement phases tied.
+- [C-0111](../claims/C-0111.md) · computation, computed · For an equal Q/V serial tile mix with half intermittent tiles, local enables reduce derived time by 1.91 percent at an assumed five percent clock loss but increase it by 3.54 percent at ten percent loss.
 
 ## Open questions
 

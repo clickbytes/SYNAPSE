@@ -13,8 +13,15 @@ table{width:100%;font:14px monospace;border-collapse:collapse;text-align:right}
 td,th{padding:9px;border-bottom:1px solid #254159}th{position:sticky;top:0;background:#20384e}
 tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18px;border-radius:12px}
 .bar{background:#7ee9cc;height:8px;margin:6px 0 16px}label{margin-right:12px}
+#mix{scroll-margin:20px}#mix h2{margin:6px 0}#mix label{display:block;margin:10px 0}
+#mix input{display:block;width:100%;margin:12px 0;accent-color:#7ee9cc}
+#mix output{float:right;color:#7ee9cc;font-weight:600}
+.mixlayout{display:grid;grid-template-columns:1fr 1.65fr;gap:24px}
+#mix svg{width:100%;display:block}#mixResult{font-size:1.55rem;font-weight:650}
+#mix details{overflow:auto}#mix summary{cursor:pointer;color:#7ee9cc}
+@media(max-width:700px){.mixlayout{grid-template-columns:1fr;gap:4px}#mixResult{font-size:1.2rem}#mixPlot text{font-size:17px}}
 </style><a href="index.html">ISA 1 / Synthetic fixture</a>
-<h1>Qwen3-4B · P1 replay</h1>
+<a href="#mix" style="float:right">Pipeline trade-offs</a><h1>Qwen3-4B · P1 replay</h1>
 <small>FUNCTIONALLY VERIFIED · FOUR POSITIONS / SIMULATED CYCLES · UNCALIBRATED</small>
 <p>36 layers · FP32 KV · 16 rows per tile · 4 MiB SRAM budget · 32 external bytes/cycle</p>
 <label>Position <select id="pos"></select></label>
@@ -23,6 +30,24 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <section id="summary"></section>
 <main><table><thead><tr><th>PC<th>Instruction<th>Start<th>Cycles<th>Weights B<th>KV B<th>Local B</thead><tbody id="rows"></tbody></table></main>
 <p>Cycles restart at each position. The second buffer overlaps DMA and compute within a matrix. Traffic is logical payload. Probe copies, host I/O, cache lines, control wiring and silicon costs are excluded.</p>
+<section id="mix">
+<small>DERIVED FROM SIMULATED TILES &nbsp; / &nbsp; C-0110 &middot; C-0111</small>
+<h2>When does local control save time?</h2>
+<p>Compare local stage enables with a global pipeline that stops only when its output is blocked. Adjust the tile mix and the assumed clock penalty for local control.</p>
+<div class="mixlayout"><div>
+<label>Intermittent tiles <output id="stallLabel"></output><input type="range" id="stallShare" value="50"></label>
+<label>Q tiles &middot; 4 rows <output id="qLabel"></output><input type="range" id="qShare" value="50"></label>
+<label>Local clock loss <output id="lossLabel"></output><input type="range" id="clockLoss" max="20" value="5"></label>
+<button id="resetMix">Reset scenario</button>
+</div><div>
+<div id="mixResult" aria-live="polite"></div>
+<small>Time saved by local control</small><svg id="mixPlot" role="img" aria-label="Local time saved by intermittent tile share" viewBox="0 0 510 206"></svg>
+<div id="mixTie"></div></div></div>
+<p id="mixMean"></p>
+<details><summary>Logic cost and assumptions</summary><div id="mixLogic"></div>
+<p>Only enable logic is counted. Gate depth excludes fanout and routing. The clock loss is hypothetical. Both local networks produce identical enables.</p>
+<p>The remaining tiles are V with 8 rows. Each tile covers 16 output rows of one projection. Intermittent tiles have source and issue pauses. Both conditions have periodic retirement stalls. Each condition weights its tested phases equally. Times use serial mean cycles with no overlap and fixed cycle-relative pauses. These controls are independent of the instruction replay above.</p>
+</details></section>
 <h2>KV capacity and numerical quality</h2>
 <p>Designs 137 and 167, 4 MiB SRAM. The long sequences test one synthetic attention layer. Only four positions were checked on the full Qwen model.</p>
 <label>Positions <select id="length"></select></label>
@@ -67,7 +92,7 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <label>Method and seed <select id="trial"></select></label>
 <section id="coverage"></section><main id="history"></main>
 <script>
-const [check,timing,events,names,ports,search,groups,pair,dispatch,composition,profiles,residency,precision,half,traffic,service,budget]=DATA;
+const [check,timing,events,names,ports,search,groups,pair,dispatch,composition,profiles,residency,precision,half,traffic,service,budget,mix]=DATA;
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
 check.tokens.forEach((id,i)=>$('pos').add(new Option(i+' / ID '+id,i)));
 names.forEach(n=>$('filter').add(new Option(n)));
@@ -155,6 +180,29 @@ function costsView(){
  r.central_lanes+' + '+r.remote_lanes,r.cycles,(100*r.saved/base).toFixed(2)+'%',(100*r.area_headroom_ratio).toFixed(2)+'%',r.storage.additional]))+
  '<p>Net link payload saved per offloaded step: '+fmt(rows[1].energy_headroom_link_bytes)+' B. Extra non-link energy must stay below this saving times energy per link byte.</p>';
 }
+function mixView(){
+ const q=+$('qShare').value,s=+$('stallShare').value,loss=+$('clockLoss').value;
+ for(const [id,v] of [['q',q],['stall',s],['loss',loss]])$(id+'Label').textContent=v+'%';
+ const [a,b,c,d]=mix.totals;
+ function mean(p,i){return (q*((100-p)*a[i]+p*b[i])+(100-q)*((100-p)*c[i]+p*d[i]))/6930000}
+ function saving(p){return 100*(1-mean(p,1)/mean(p,0)*100/(100-loss))}
+ const delta=saving(s),color=delta>=0?'#7ee9cc':'#ffb784';
+ $('mixResult').textContent=Math.abs(delta)<1e-8?'Equal modeled time':'Local takes '+Math.abs(delta).toFixed(2)+'% '+(delta>0?'less':'more')+' time';
+ $('mixResult').style.color=color;
+ const margin=p=>mean(p,0)*(100-loss)-mean(p,1)*100;
+ const cross=-100*margin(0)/(margin(100)-margin(0));
+ $('mixTie').textContent=cross>=100?'Local never leads in this range.':'Local leads above '+cross.toFixed(2)+'% intermittent tiles.';
+ $('mixMean').textContent='Mean cycles per tile  /  Global '+mean(s,0).toFixed(2)+'  ·  Local '+mean(s,1).toFixed(2)+'  ·  Break-even clock loss '+(100*(1-mean(s,1)/mean(s,0))).toFixed(2)+'%';
+ const x=p=>60+4.25*p,y=v=>74-3.6*v;
+ const points=Array.from({length:101},(_,p)=>x(p)+','+y(saving(p))).join(' ');
+ $('mixPlot').innerHTML='<g fill="#c6d9e8" font-size="13">'+[15,0,-10,-25].map(v=>'<text x="50" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text><path d="M60 '+y(v)+'h425" stroke="'+(v?'#325069':'#aac1cc')+'"/>').join('')+
+ '<text x="60" y="193">0%</text><text x="273" y="193" text-anchor="middle">Intermittent tiles</text><text x="485" y="193" text-anchor="end">100%</text></g>'+
+ '<polyline fill="none" stroke="#7ee9cc" stroke-width="3" points="'+points+'"/><path stroke="#aac1cc" stroke-dasharray="4 4" d="M'+x(s)+' 14V170"/><circle cx="'+x(s)+'" cy="'+y(delta)+'" r="6" fill="'+color+'" stroke="#132a3c" stroke-width="2"/>';
+}
+$('mixLogic').innerHTML=grid(['Enable network','Generic cells','Gate levels'],mix.networks.map((n,i)=>[['Global','Local ripple','Local balanced'][i],n.cells,n.depth]));
+for(const id of ['qShare','stallShare','clockLoss'])$(id).oninput=mixView;
+$('resetMix').onclick=()=>{$('qShare').value=$('stallShare').value=50;$('clockLoss').value=5;mixView()};
+mixView();
 document.onchange=()=>{costsView();transportView();cacheView();draw();historyView();reuseView();queueView();allocationView()};document.onchange()
 </script>"""
 
@@ -189,6 +237,7 @@ def render(folder):
             json.loads((folder.parent / "memory-side.json").read_text()),
             json.loads((folder.parent / "service.json").read_text()),
             json.loads((folder.parent / "step-budget.json").read_text()),
+            json.loads((folder.parent / "mix.json").read_text()),
         ],
         separators=(",", ":"),
     ).replace("<", r"\u003c")

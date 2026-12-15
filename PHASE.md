@@ -351,3 +351,9 @@ All three predictions held. Local control has zero frequency headroom for contin
 ### P1 mixed tile registration
 
 At 15ce2e4 combine C-0110 paired cycles as a derived serial tile mix. Weight each phase uniformly within each condition, Q and V equally by tile count by default. Mix continuous and intermittent mean cycles by tile fraction before taking ratios. Sweep both fractions from 0 to 100% in 1% steps. Derive time ratio local / occupied as mean local cycles divided by mean occupied cycles and relative local clock. Predict at equal Q/V, 50% intermittent and 5% local clock loss local is faster, but at 10% loss slower. Check 0%, 5% and 10% losses, exact tie handling and crossover fractions. No actual request distribution, overlap or mapped timing claim.
+
+### P1 mixed tile result (C-0111)
+
+Run python -m simulations.mix and python -m simulations.p1_view. Open dashboard/processor/p1.html#mix offline. The four totals pairs are Q continuous, Q intermittent, V continuous and V intermittent. Each condition is normalized to 693 phases by repeating each continuous phase 77 times. First-win arrays are indexed by Q share from 0 to 100. Exact integer comparisons preserve ties. At zero loss the 101 continuous cases tie. At equal Q/V and 50 percent intermittent the break-even clock reduction is 6.81 percent.
+
+The dashboard is a derived scenario calculator independent of the instruction replay. Chrome offline checks at 390 and 1280 pixels covered the default, tie, crossover, slower and reset states. Measured request traces and mapped clock limits remain open.
