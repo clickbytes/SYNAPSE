@@ -1,0 +1,130 @@
+[
+  {
+    "grouped": false,
+    "resident": false,
+    "allocation": {
+      "vectors": 751104,
+      "packed": 383040,
+      "decoded": 38912,
+      "gain": 10240,
+      "kv": 32768,
+      "scores": 32,
+      "latches": 38912,
+      "history": 0
+    },
+    "prompt": {
+      "weights": 7473978012,
+      "cycles": 258772890,
+      "local_bytes": 15023556408,
+      "macs": 12068585472,
+      "tiles": 235848,
+      "kv_write": 884736,
+      "kv_read": 1769472,
+      "external": 7476632220
+    },
+    "feedback": {
+      "weights": 2491326004,
+      "cycles": 86285350,
+      "local_bytes": 5009031784,
+      "macs": 4023451648,
+      "tiles": 78616,
+      "kv_write": 294912,
+      "kv_read": 1179648,
+      "external": 2492800564
+    }
+  },
+  {
+    "grouped": true,
+    "resident": false,
+    "allocation": {
+      "vectors": 2253312,
+      "packed": 383040,
+      "decoded": 38912,
+      "gain": 10240,
+      "kv": 32768,
+      "scores": 32,
+      "latches": 116736,
+      "history": 0
+    },
+    "prompt": {
+      "weights": 2492898972,
+      "cycles": 146372982,
+      "local_bytes": 5061398328,
+      "macs": 12068585472,
+      "tiles": 78616,
+      "kv_write": 884736,
+      "kv_read": 1769472,
+      "external": 2495553180
+    },
+    "feedback": {
+      "weights": 2491326004,
+      "cycles": 86285350,
+      "local_bytes": 5009031784,
+      "macs": 4023451648,
+      "tiles": 78616,
+      "kv_write": 294912,
+      "kv_read": 1179648,
+      "external": 2492800564
+    }
+  },
+  {
+    "grouped": false,
+    "resident": true,
+    "allocation": {
+      "vectors": 751104,
+      "packed": 383040,
+      "decoded": 38912,
+      "gain": 10240,
+      "kv": 32768,
+      "scores": 32,
+      "latches": 38912,
+      "history": 1179648
+    },
+    "prompt": {
+      "weights": 7473978012,
+      "cycles": 258701178,
+      "local_bytes": 15022671672,
+      "macs": 12068585472,
+      "tiles": 235848,
+      "external": 7473978012
+    },
+    "feedback": {
+      "weights": 2491326004,
+      "cycles": 86243014,
+      "local_bytes": 5008147048,
+      "macs": 4023451648,
+      "tiles": 78616,
+      "external": 2491326004
+    }
+  },
+  {
+    "grouped": true,
+    "resident": true,
+    "allocation": {
+      "vectors": 2253312,
+      "packed": 383040,
+      "decoded": 38912,
+      "gain": 10240,
+      "kv": 32768,
+      "scores": 32,
+      "latches": 116736,
+      "history": 1179648
+    },
+    "prompt": {
+      "weights": 2492898972,
+      "cycles": 146301270,
+      "local_bytes": 5060513592,
+      "macs": 12068585472,
+      "tiles": 78616,
+      "external": 2492898972
+    },
+    "feedback": {
+      "weights": 2491326004,
+      "cycles": 86243014,
+      "local_bytes": 5008147048,
+      "macs": 4023451648,
+      "tiles": 78616,
+      "external": 2491326004
+    }
+  }
+]

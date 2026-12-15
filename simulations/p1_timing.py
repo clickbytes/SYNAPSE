@@ -38,8 +38,10 @@ class BankPolicy:
     early: bool
 
 
-def tiles(n, width, stride, h, policy=None):
+def tiles(n, width, stride, h, policy=None, *, lanes=1):
     """Blocking DMA into each slot. Default ownership lasts through writeback."""
+    if type(lanes) is not int or lanes < 1:
+        raise ValueError("invalid group")
     free = [0] * h.buffers
     bus = alu = read_end = 0
     for i, start in enumerate(range(0, n, h.rows)):
@@ -56,21 +58,21 @@ def tiles(n, width, stride, h, policy=None):
         alu = (
             read_end
             + ceil(size * width, h.decode)
-            + ceil(size * width, h.mac)
-            + ceil(size * 4, h.local)
+            + ceil(size * width * lanes, h.mac)
+            + ceil(size * 4 * lanes, h.local)
         )
         free[slot] = read_end if policy and policy.early else alu
         yield slot, begin, bus, compute, alu
 
 
-def matrix_cycles(n, width, stride, h, policy=None):
+def matrix_cycles(n, width, stride, h, policy=None, *, lanes=1):
     """Exact initiation interval for uniform tiles. Replay ragged final tiles."""
     count, tail = divmod(n, h.rows)
     if tail:
-        for *_, end in tiles(n, width, stride, h, policy):
+        for *_, end in tiles(n, width, stride, h, policy, lanes=lanes):
             pass
         return end
-    _, _, dma, _, first = next(tiles(n, width, stride, h, policy))
+    _, _, dma, _, first = next(tiles(n, width, stride, h, policy, lanes=lanes))
     service = first - dma
     if h.buffers == 1 and not (policy and policy.early):
         period = first
