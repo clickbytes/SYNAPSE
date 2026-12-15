@@ -11,12 +11,18 @@ import tempfile
 SOURCE = Path(__file__).with_name("logic") / "row_control.v"
 
 
-def synthesize(rows, mutation=False, *, drain=False, ignore_idle=False):
+def synthesize(
+    rows, mutation=False, *, drain=False, ignore_idle=False, issue=False, early=False
+):
     tool = shutil.which("yowasp-yosys") or shutil.which("yosys")
     if not tool:
         raise RuntimeError("missing Yosys")
     source = SOURCE.read_text()
-    if drain:
+    if issue:
+        source = "`define ISSUE\n" + source
+        if early:
+            source = source.replace("complete = flight[11]", "complete = flight[10]")
+    if drain or issue:
         source = "`define DRAIN\n" + source
     if ignore_idle:
         source = source.replace("request && idle &&", "request &&")
@@ -45,7 +51,9 @@ class Machine:
             else:
                 self.gates[pins["Y"]] = (kind, pins)
 
-    def step(self, state, reset, eight, valid, ready, request=0, idle=0):
+    def step(
+        self, state, reset, eight, valid, ready, request=0, idle=0, last_column=19
+    ):
         values = {"0": 0, "1": 1}
         for p, v in zip(self.regs, state, strict=True):
             values[p["Q"]] = v
@@ -56,9 +64,15 @@ class Machine:
 
         if "ack" in self.ports:
             values[self.ports["request"][0]] = request
-            values[self.ports["idle"][0]] = idle
+            if "issue" in self.ports:
+                for i, pin in enumerate(self.ports["last_column"]):
+                    values[pin] = (last_column >> i) & 1
+            else:
+                values[self.ports["idle"][0]] = idle
 
         def bit(pin):
+            if pin == "x":
+                raise ArithmeticError("consumed undefined netlist bit")
             if pin not in values:
                 kind, p = self.gates[pin]
                 a = bit(p["A"])
@@ -97,6 +111,10 @@ class Machine:
         )
         if "ack" in self.ports:
             outputs += (port("ack"),)
+        if "issue" in self.ports:
+            outputs += tuple(
+                map(port, ("slot_ready", "issue", "row", "column", "complete", "idle"))
+            )
         after = tuple(
             0
             if bit(p.get("R", "0"))

@@ -15,7 +15,7 @@ def tree(products):
     return products[..., 0]
 
 
-def replay(machine, state, tensor, x, r, next_r, stalled):
+def replay(machine, state, tensor, x, r, next_r, stalled, shadow=None):
     blocks = x.size // 256
     stride = tensor.data.shape[-1] // blocks
     raw = tensor.data[:16].reshape(16, blocks, stride)
@@ -42,7 +42,8 @@ def replay(machine, state, tensor, x, r, next_r, stalled):
     beat = None
     valid = False
     for t in range(10000):
-        if t in pending:
+        retiring = t in pending
+        if retiring:
             row, total = pending.pop(t)
             result[row] += total
         request = count == len(source)
@@ -57,6 +58,29 @@ def replay(machine, state, tensor, x, r, next_r, stalled):
         out, state = machine.step(
             state, 0, int(next_r == 8), int(valid), int(accept), int(request), int(idle)
         )
+        if shadow is not None:
+            checked, shadow[1] = shadow[0].step(
+                shadow[1],
+                0,
+                int(next_r == 8),
+                int(valid),
+                int(not stalled or t % 11 not in (1, 2, 3)),
+                int(request),
+                last_column=x.size // 128 - 1,
+            )
+            if (
+                checked[:9] != out
+                or checked[9:11] != (accept, take)
+                or checked[14] != idle
+            ):
+                raise ArithmeticError("control")
+            if checked[13] != retiring:
+                raise ArithmeticError("retirement")
+            if take:
+                if checked[11:13] != beat[:2]:
+                    raise ArithmeticError("issue address")
+                beat = (*checked[11:13], beat[2])
+            out = checked[:9]
         ir, ov, wb, wl, part, rb, rl, half, ack = out
         if ack != int(request and not banks and idle):
             raise AssertionError("drain")
@@ -118,7 +142,7 @@ def replay(machine, state, tensor, x, r, next_r, stalled):
     raise TimeoutError("tile")
 
 
-def run(model=Path("dist/q.gguf")):
+def fixture(model):
     if sha(model) != SHA:
         raise ValueError("model")
     tensors = {t.name: t for t in GGUFReader(model).tensors}
@@ -130,6 +154,11 @@ def run(model=Path("dist/q.gguf")):
         * tensors["blk.0.attn_norm.weight"].data
     )
     q, v = [tensors[f"blk.0.attn_{name}.weight"] for name in ("q", "v")]
+    return x, q, v
+
+
+def run(model=Path("dist/q.gguf")):
+    x, q, v = fixture(model)
     rows = []
     for mutant in (False, True):
         m = Machine(synthesize(0, drain=True, ignore_idle=mutant))

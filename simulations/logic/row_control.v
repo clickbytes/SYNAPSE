@@ -5,7 +5,15 @@ module row_control #(parameter ROWS=0)(
     output reg wr_bank, rd_bank,
     output wire [2:0] wr_lane, rd_lane,
 `ifdef DRAIN
+`ifdef ISSUE
+    input wire request,
+    input wire [6:0] last_column,
+    output wire idle, issue, complete, slot_ready,
+    output reg [6:0] column,
+    output reg [3:0] row,
+`else
     input wire request, idle,
+`endif
     output wire ack,
 `endif
     output wire wr_part, rd_half
@@ -30,7 +38,37 @@ module row_control #(parameter ROWS=0)(
     assign rd_lane = {wide && r[2],r[1:0]};
     assign rd_half = wide ? r[3] : r[2];
     wire push = in_ready && in_valid;
+`ifdef ISSUE
+    // out_ready means arithmetic can accept the forwarded beat this cycle.
+    reg occupied;
+    reg [11:0] flight;
+    assign issue = occupied && out_ready && !reset;
+    assign slot_ready = !occupied || issue;
+    wire pop = out_valid && slot_ready;
+    assign complete = flight[11] && !reset;
+    // The final stage retires before the acknowledgement edge.
+    assign idle = !occupied && !(|flight[10:0]);
+    wire [3:0] mask = wide ? 4'd7 : 4'd3;
+    always @(posedge clk) begin
+        if (initialize) begin
+            occupied <= 0;
+            flight <= 0;
+            column <= 0;
+            row <= 0;
+        end else begin
+            flight <= {flight[10:0], issue};
+            if (slot_ready)
+                occupied <= out_valid;
+            row <= !issue ? row :
+                   ((row & mask) == mask && column != last_column) ?
+                   (row & ~mask) : row + 1'b1;
+            column <= issue && ((row & mask) == mask) ?
+                      (column == last_column ? 0 : column + 1'b1) : column;
+        end
+    end
+`else
     wire pop = out_valid && out_ready;
+`endif
     always @(posedge clk) begin
         if (initialize) begin
             mode <= eight;

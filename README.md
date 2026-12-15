@@ -85,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-106 claims stand: 12 assumed, 6 reported, 28 checked, 45 computed, 15 derived.
+107 claims stand: 12 assumed, 6 reported, 28 checked, 46 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -193,6 +193,7 @@ Nothing has been refuted yet.
 - [C-0104](claims/C-0104.md) · computation, computed · On fixed Qwen3-4B positions 1000, 1001, 1002 and 88, four-row and eight-row C++ P1 rotations each matched all 5031424 serial FP32 tree projection outputs bitwise and reproduced the C-0101 trace digest.
 - [C-0105](claims/C-0105.md) · computation, computed · The P1 selectable packed bank address controller matched the FIFO monitor on all 11776 reachable post-reset binary transitions.
 - [C-0106](claims/C-0106.md) · computation, computed · In two Qwen3-4B layer-zero Q/V/Q tile sequences, the synthesized P1 controller switched four to eight to four rows at drained boundaries.
+- [C-0107](claims/C-0107.md) · computation, computed · P1 synthesized issue control matched the C-0106 reference across 2458 replay cycles with internal activation indices and a fixed 12-cycle retirement tracker.
 
 ## What is open, and who has to move it
 

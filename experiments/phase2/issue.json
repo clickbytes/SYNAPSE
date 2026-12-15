@@ -1,0 +1,52 @@
+{
+  "cells": [
+    {
+      "registers": 13,
+      "logic": 83
+    },
+    {
+      "registers": 37,
+      "logic": 156
+    }
+  ],
+  "synthetic": [
+    {
+      "width": 2560,
+      "r": 4,
+      "issues": 320,
+      "cycles": 437
+    },
+    {
+      "width": 2560,
+      "r": 8,
+      "issues": 320,
+      "cycles": 445
+    },
+    {
+      "width": 4096,
+      "r": 4,
+      "issues": 512,
+      "cycles": 686
+    },
+    {
+      "width": 4096,
+      "r": 8,
+      "issues": 512,
+      "cycles": 694
+    },
+    {
+      "width": 9728,
+      "r": 4,
+      "issues": 1216,
+      "cycles": 1602
+    },
+    {
+      "width": 9728,
+      "r": 8,
+      "issues": 1216,
+      "cycles": 1609
+    }
+  ],
+  "mutation_rejected": true,
+  "matched_cycles": 2458
+}

@@ -139,6 +139,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0104](../claims/C-0104.md) | P1 rotated FP32 projections match serial tree outputs on four Qwen positions | computation | computed | unknown | not compared |
 | [C-0105](../claims/C-0105.md) | Selectable P1 bank control preserves FIFO order across reachable stalls | computation | computed | unknown | not compared |
 | [C-0106](../claims/C-0106.md) | P1 drained switching preserves packed Q and V tile outputs under stalls | computation | computed | unknown | not compared |
+| [C-0107](../claims/C-0107.md) | P1 synthesized issue tags and completion reproduce drained tile timing | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
