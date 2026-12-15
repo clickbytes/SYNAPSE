@@ -8,7 +8,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 120: 12 assumed, 6 reported, 28 checked, 59 computed, 15 derived |
+| Claims | 121: 12 assumed, 6 reported, 28 checked, 60 computed, 15 derived |
 | Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 2: 2 closed |
@@ -142,6 +142,7 @@ Nothing yet.
 - [C-0118](../claims/C-0118.md) · computation, computed · In 264 paired P1 serial request replays, R8/64 beat R4/128 only for intermittent service at 128 B/cycle projection DMA. Its cycle saving there ranged from 1.2786 to 1.2839 percent. Releasing staging slots after final packed transfer instead of output commit c…
 - [C-0119](../claims/C-0119.md) · computation, computed · For separately mapped joined logic and register-based packed stores, R8/64 used 61.915 percent more library cell area than R4/128. Its equal-clock simulated throughput per mapped subset area was only 62.56 percent of R4/128 across the 114 intermittent DMA 128…
 - [C-0120](../claims/C-0120.md) · computation, computed · Rolling eight slots reduced the mapped R8 subset area by 38.203 percent against sixteen slots. At zero offsets with intermittent DMA 128 the compact design required 193843912 simulated cycles versus 192394860 for R4 and 189927680 for full R8. Its throughput p…
+- [C-0121](../claims/C-0121.md) · computation, computed · In zero-offset intermittent DMA 128 replay, rolling R8 with nine slots used 190033904 cycles versus 192394860 for R4. Ten through sixteen tied at 189917856. R4 retained the lowest cycle count in all three continuous producer and issue conditions.
 
 ## Open questions
 

@@ -19,11 +19,13 @@ int main() {
     istringstream input(line);
     if (!(input >> tiles >> width >> bytes >> r >> path >> bus >> stalled >> joint))
       throw runtime_error("invalid case");
-    int release=0, src=0, issue=0, out=0, compact=0;
+    int release=0, src=0, issue=0, out=0, compact=0, extra=0;
     if (input >> release) {
       require(bool(input >> src >> issue >> out));
       input >> ws;
       if (!input.eof()) require(bool(input >> compact) && compact==1 && r==8 && path==64);
+      input >> ws;
+      if (!input.eof()) require(bool(input >> extra) && extra>=0 && extra<=8);
       require((release==0 || release==1) && src>=0 && src<7 &&
               issue>=0 && issue<11 && out>=0 && out<9);
     }
@@ -34,6 +36,8 @@ int main() {
     const int dma=bus ? 12+(width/16*bytes+bus-1)/bus : 0;
     int sent=0, captured=0, issued=0, retired=0, loaded=0, committed=0;
     int started=0, available=0, dma_end=0, commit=-1, early=0;
+    const int depth=r+extra;
+    int drain=0, blocked=0, masked=0, activation=0, weight=0, denied=0;
     bool offer=false, beat=false;
     unsigned pipe=0;
     for (int t=0;;++t) {
@@ -44,7 +48,14 @@ int main() {
         if (committed==tiles) {
           require(retired==count && sent==count && issued==count && captured==count &&
                   loaded==count/r*parts && !pipe && !beat && available==tiles);
-          cout << t+1 << ' ' << early << '\n';
+          ++drain;
+          require(drain+blocked+masked+activation+weight+issued==t+1);
+          cout << t+1 << ' ' << early;
+#ifdef P1_ACCOUNT
+          cout << ' ' << drain << ' ' << blocked << ' ' << masked << ' '
+               << activation << ' ' << weight << ' ' << issued << ' ' << denied;
+#endif
+          cout << '\n';
           break;
         }
       }
@@ -74,16 +85,27 @@ int main() {
           (1u<<bit_width((~pipe)&255u))-1;
       const bool take=beat && (move&1u) && (!stalled || (t+issue)%11==0 || (t+issue)%11>3)
                       && loaded/parts>issued/r;
+      if (issued==count) ++drain;
+      else if (!(move&1u)) ++blocked;
+      else if (stalled && (t+issue)%11>=1 && (t+issue)%11<=3) ++masked;
+      else if (loaded/parts<=issued/r) ++activation;
+      else if (!beat) ++weight;
+      else require(take);
       if (take) require(issued/size<committed+2);
       const bool load=loaded<limit/r*parts && loaded/parts<issued/r+2;
       offer=offer || (sent<limit && sent/size<available &&
                       (!stalled || ((t+src)%7!=2 && (t+src)%7!=3)));
       const int group=captured/length*r;
       const int released=group+max(0,captured%length-r);
-      const bool push=offer && (compact ? sent/2<released+r : sent/length<captured/length+2);
+      const bool push=offer && (compact ? sent/2<released+depth : sent/length<captured/length+2);
       const bool pop=(!beat || take) && (compact ? sent/2>group+captured%r :
                                          captured/length<sent/length);
-      if (compact && push && pop) require(sent/2%r!=captured%r);
+      denied+=offer && !push;
+      if (compact) {
+        const int read=group+captured%r;
+        require(sent/2>=released && (sent+1)/2<=released+depth);
+        if (push && pop) require(sent/2%depth!=read%depth);
+      }
       if (push) {
         require(sent/size<available && (!bus || sent/size<committed+2));
         early+=sent/size>committed;

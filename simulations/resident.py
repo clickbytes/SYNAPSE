@@ -11,11 +11,19 @@ from simulations.request_enable import ROOT, load, simulate, Hardware, ceil
 DESIGNS = ((4, 64), (4, 128), (8, 64))
 
 
-def evaluate(cases):
+def evaluate(cases, *, account=False):
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp) / "resident.exe"
         subprocess.run(
-            ["g++", "-std=c++20", "-O3", Path(__file__).with_suffix(".cpp"), "-o", exe],
+            [
+                "g++",
+                "-std=c++20",
+                "-O3",
+                *(["-DP1_ACCOUNT"] if account else []),
+                Path(__file__).with_suffix(".cpp"),
+                "-o",
+                exe,
+            ],
             check=True,
         )
         data = "".join(" ".join(map(str, map(int, key))) + "\n" for key in cases)
