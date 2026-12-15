@@ -1,5 +1,6 @@
 import hashlib
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -33,6 +34,73 @@ def fixture(root, process_status="complete"):
 
 
 class TestReviewCpuMemoryRun(unittest.TestCase):
+    def test_modern_run_id_and_arguments(self):
+        with tempfile.TemporaryDirectory() as folder:
+            first, copy = (Path(folder) / name for name in ("first", "copy"))
+            first.mkdir()
+            fixture(first)
+            manifest = json.loads((first / "manifest.json").read_bytes())
+            manifest["budget"].update(max_allocation_bytes=24, max_read_bytes=24)
+            manifest["configurations"][0]["affinity"] = {"platform": "linux", "cpu": 2}
+            raw = json.dumps(manifest).encode()
+            (first / "manifest.json").write_bytes(raw)
+            run = json.loads((first / "run.json").read_bytes())
+            stdout = json.loads((first / "stdout.txt").read_bytes())
+            stdout["affinity"] = {"platform": "linux", "cpu": 2, "verified_before": True, "verified_after": True}
+            stdout_raw = json.dumps(stdout).encode()
+            (first / "stdout.txt").write_bytes(stdout_raw)
+            run["stdout"].update(bytes=len(stdout_raw), sha256=hashlib.sha256(stdout_raw).hexdigest())
+            run.update(manifest_sha256=hashlib.sha256(raw).hexdigest(), run_id="attempt-1",
+                       argv=["collector", "--elements", "3", "--samples", "1", "--max-bytes", "24",
+                             "--max-read-bytes", "24", "--affinity-cpu", "2"])
+            (first / "run.json").write_text(json.dumps(run, indent=2))
+            shutil.copytree(first, copy)
+            (copy / "run.json").write_text(json.dumps(run, separators=(",", ":")))
+            report = review_runs([first, copy])
+            self.assertEqual(report["runs"][1]["reason"], "duplicate run ID")
+            run["run_id"] = "attempt-2"
+            (copy / "run.json").write_text(json.dumps(run))
+            report = review_runs([first, copy])
+            self.assertEqual(report["counts"]["complete"], 2)
+            self.assertEqual(report["repeated_invocations"][0]["capture_count"], 2)
+            self.assertEqual(report["repeated_invocations"][0]["distinct_declared_run_ids"], 2)
+            for index in (2, 6, 10):
+                changed = dict(run, argv=run["argv"].copy())
+                changed["argv"][index] = "9999"
+                (copy / "run.json").write_text(json.dumps(changed))
+                self.assertEqual(review_runs([copy])["counts"]["invalid"], 1)
+
+    def test_legacy_identity_limit_is_explicit(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            fixture(root)
+            report = review_runs([root])
+            self.assertIn("legacy receipt", report["runs"][0]["identity_verification"])
+            self.assertEqual(report["counts"]["complete"], 1)
+
+    def test_legacy_arguments_without_run_id_are_checked(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            fixture(root)
+            manifest = json.loads((root / "manifest.json").read_bytes())
+            manifest["budget"].update(max_allocation_bytes=24, max_read_bytes=24)
+            raw = json.dumps(manifest).encode()
+            (root / "manifest.json").write_bytes(raw)
+            run = json.loads((root / "run.json").read_bytes())
+            run.update(manifest_sha256=hashlib.sha256(raw).hexdigest(),
+                       argv=["collector", "--elements", "3", "--samples", "1", "--max-bytes", "24", "--max-read-bytes", "24"])
+            (root / "run.json").write_text(json.dumps(run))
+            report = review_runs([root])
+            self.assertEqual(report["counts"]["complete"], 1)
+            self.assertIn("run ID unavailable", report["runs"][0]["identity_verification"])
+            run["argv"][2] = "9999"
+            (root / "run.json").write_text(json.dumps(run))
+            self.assertEqual(review_runs([root])["counts"]["invalid"], 1)
+            del run["argv"]
+            run["run_id"] = "attempt"
+            (root / "run.json").write_text(json.dumps(run))
+            self.assertEqual(review_runs([root])["counts"]["invalid"], 1)
+
     def test_complete_partial_and_tampered_are_separate(self):
         with tempfile.TemporaryDirectory() as folder:
             roots = [Path(folder) / str(i) for i in range(3)]
@@ -45,7 +113,8 @@ class TestReviewCpuMemoryRun(unittest.TestCase):
             report = review_runs(roots)
             self.assertEqual(report["counts"], {"complete": 1, "partial": 1, "invalid": 1})
             self.assertEqual(report["scientific_acceptance"], "unverified")
-            self.assertEqual(report["repeated_invocations"][0]["attempt_count"], 2)
+            self.assertEqual(report["repeated_invocations"][0]["capture_count"], 2)
+            self.assertEqual(report["repeated_invocations"][0]["distinct_declared_run_ids"], 0)
 
     def test_over_budget_capture_is_partial(self):
         with tempfile.TemporaryDirectory() as folder:

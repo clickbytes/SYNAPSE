@@ -9,7 +9,7 @@ from pathlib import Path
 
 from benchmarks.analyze_memory_trial import analyze_memory_trial
 from benchmarks.normalize_cpu_memory_capture import declared_cpu_affinity, normalize_cpu_capture
-from benchmarks.run_cpu_memory import windows_topology_receipt
+from benchmarks.run_cpu_memory import collector_argv, windows_topology_receipt
 from benchmarks.verify_captured_run import _decode_json, _direct_file
 
 
@@ -18,7 +18,7 @@ def review_runs(directories):
         raise ValueError("at least one run directory is required")
     reports = []
     seen = set()
-    seen_attempts = set()
+    seen_attempts, seen_run_ids = set(), set()
     for directory in directories:
         item = {"directory": str(directory), "classification": "invalid", "reason": None,
                 "manifest_sha256": None, "configuration_id": None, "invocation_id": None}
@@ -67,7 +67,27 @@ def review_runs(directories):
                 item["windows_topology"] = topology
             elif "windows_topology" in run:
                 raise ValueError("Windows topology receipt is not registered")
-            attempt = hashlib.sha256(run_bytes).hexdigest()
+            run_id = None
+            if "run_id" in run:
+                run_id = run["run_id"]
+                if not isinstance(run_id, str) or not run_id.strip():
+                    raise ValueError("invalid run ID")
+                if run_id in seen_run_ids:
+                    raise ValueError("duplicate run ID")
+                if "argv" not in run:
+                    raise ValueError("run ID requires collector arguments")
+            if "argv" in run:
+                argv = run["argv"]
+                if (not isinstance(argv, list) or not argv or not isinstance(argv[0], str)
+                        or not argv[0].strip() or argv != collector_argv(argv[0], matches[0], manifest["budget"])):
+                    raise ValueError("collector arguments differ from registered configuration or budget")
+            if run_id is not None:
+                item["identity_verification"] = "declared run ID is unique in this review and arguments match the manifest"
+            else:
+                item["identity_verification"] = ("legacy receipt: run ID unavailable; "
+                                                 + ("registered arguments checked" if "argv" in run else "collector arguments unavailable"))
+            item["run_id"] = run_id
+            attempt = hashlib.sha256(json.dumps(run, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()).hexdigest()
             if attempt in seen_attempts:
                 raise ValueError("duplicate run metadata")
             status, process_status, code = run.get("status"), run.get("process_status"), run.get("returncode")
@@ -77,6 +97,8 @@ def review_runs(directories):
                 if topology_path is not None and topology_path.read_bytes() != topology_bytes:
                     raise ValueError("Windows topology snapshot changed during review")
                 seen_attempts.add(attempt)
+                if run_id is not None:
+                    seen_run_ids.add(run_id)
                 item.update(classification="partial", reason="capture has no final process receipt", analysis=None)
                 continue
             if status not in ("complete", "partial") or process_status not in ("complete", "failed", "timed_out", "spawn_failed"):
@@ -129,19 +151,25 @@ def review_runs(directories):
             if status == "complete" and (analysis is None or analysis["status"] != "complete"):
                 raise ValueError("run claims completeness but raw output does not support it")
             seen_attempts.add(attempt)
+            if run_id is not None:
+                seen_run_ids.add(run_id)
             item["classification"] = status
             item["analysis"] = analysis
         except (OSError, ValueError, TypeError, KeyError) as exc:
             item["reason"] = str(exc)
     counts = Counter(item["classification"] for item in reports)
-    identities = Counter((item["manifest_sha256"], item["configuration_id"], item["invocation_id"])
-                         for item in reports if item["classification"] != "invalid")
+    receipts = [(item["manifest_sha256"], item["configuration_id"], item["invocation_id"], item["run_id"])
+                for item in reports if item["classification"] != "invalid"]
+    identities = Counter(receipt[:3] for receipt in receipts)
+    declared_ids = Counter(receipt[:3] for receipt in receipts if receipt[3] is not None)
     return {"schema": "synapse-cpu-memory-review/0.1", "scientific_acceptance": "unverified",
             "counts": {key: counts[key] for key in ("complete", "partial", "invalid")}, "runs": reports,
             "repeated_invocations": [{"manifest_sha256": digest, "configuration_id": config,
-                                      "invocation_id": invocation, "attempt_count": count}
+                                      "invocation_id": invocation, "capture_count": count,
+                                      "distinct_declared_run_ids": declared_ids[digest, config, invocation]}
                                      for (digest, config, invocation), count in identities.items() if count > 1],
             "limitations": ["Each run is reported separately; configurations are not pooled.",
+                            "Legacy receipts may lack run IDs or collector arguments; distinct attempts without IDs cannot be established reliably.",
                             "Hashes and declared correctness do not establish physical execution or placement."]}
 
 

@@ -43,6 +43,18 @@ def windows_topology_receipt(raw, reference, affinity):
             "target": describe_logical_cpu(snapshot, affinity["group"], affinity["cpu"])}
 
 
+def collector_argv(collector, entry, budget):
+    """Construct the registered collector command without inspecting the host."""
+    affinity = declared_cpu_affinity(entry)
+    argv = [str(collector), "--elements", str(entry["read_bytes"] // 8), "--samples", str(entry["expected_samples"]),
+            "--max-bytes", str(budget["max_allocation_bytes"]), "--max-read-bytes", str(budget["max_read_bytes"])]
+    if affinity is not None:
+        argv.extend(["--affinity-cpu", str(affinity["cpu"])])
+        if "group" in affinity:
+            argv.extend(["--affinity-group", str(affinity["group"])])
+    return argv
+
+
 def run_cpu_memory(manifest_path, collector_path, configuration_id, invocation_id, output_root):
     manifest_path = Path(manifest_path).resolve()
     manifest_raw = manifest_path.read_bytes()
@@ -128,12 +140,7 @@ def run_cpu_memory(manifest_path, collector_path, configuration_id, invocation_i
     (run_dir / "manifest.json").write_bytes(manifest_raw)
     if topology is not None:
         (run_dir / topology["path"]).write_bytes(topology_raw)
-    argv = [str(collector), "--elements", str(entry["read_bytes"] // 8), "--samples", str(entry["expected_samples"]),
-            "--max-bytes", str(budget["max_allocation_bytes"]), "--max-read-bytes", str(budget["max_read_bytes"])]
-    if affinity is not None:
-        argv.extend(["--affinity-cpu", str(affinity["cpu"])])
-        if "group" in affinity:
-            argv.extend(["--affinity-group", str(affinity["group"])])
+    argv = collector_argv(collector, entry, budget)
     summary = {"schema": "synapse-cpu-memory-run/0.1", "status": "running", "scientific_acceptance": "unverified",
                "run_id": run_id,
                "manifest_sha256": digest, "collector_sha256": expected_hash, "project_git_commit": head.stdout.strip(),
