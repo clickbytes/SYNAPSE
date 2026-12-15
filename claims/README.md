@@ -36,3 +36,5 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0028](../claims/C-0028.md) | Admission overlap reduces capacity on each contended resource | assumption | assumed | known | not compared |
 | [C-0029](../claims/C-0029.md) | The two-request crossover depends on irreducible contention and handoff work | theorem | derived | unknown | not compared |
 | [C-0030](../claims/C-0030.md) | Handoff work reverses the static split ordering at fixed modeled loss | computation | computed | unknown | not compared |
+| [C-0031](../claims/C-0031.md) | Resource arbitration consumes at least one setup on the critical middle path | theorem | derived | unknown | not compared |
+| [C-0032](../claims/C-0032.md) | Local arbitration removes some apparent static wins at fixed contention | computation | computed | unknown | not compared |

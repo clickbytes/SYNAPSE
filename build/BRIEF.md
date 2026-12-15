@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 30: 8 assumed, 3 reported, 9 computed, 10 derived |
-| Questions | 5 open or proposed, of 14 |
+| Claims | 32: 8 assumed, 3 reported, 10 computed, 11 derived |
+| Questions | 4 open or proposed, of 14 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 36: 36 extract |
 | Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 9 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 10 neutral |
 
 ## What has been overturned
 
@@ -52,6 +52,8 @@ Nothing yet.
 - [C-0028](../claims/C-0028.md) · assumption, assumed · Under Q-0013, when both admitted phase heads have positive unfinished work on a resource, its total rate is 1-g even if one head is allocated zero service. Otherwise its rate is one. The scheduler chooses admissions and resource allocation over time and canno…
 - [C-0029](../claims/C-0029.md) · theorem, derived · For Q-0013, the optimal shared makespan is 13+min(g/(1-g),3g). At the chosen proportional shares including incremental work h, the isolated split makespan is 15+3h. The latter is strictly earlier exactly when g>2/3+h.
 - [C-0030](../claims/C-0030.md) · computation, computed · In the 48 Q-0013 grid cases evaluated on 2026-12-15, the tested static candidate wins 10 times, ties twice and loses 36 times against the optimal shared scheduler. At g=3/4 the shared makespan is 61/4 abstract time units. The candidate wins with h=0, ties wit…
+- [C-0031](../claims/C-0031.md) · theorem, derived · Under Q-0014, the optimal exclusive-arbitration makespan is 13+s. The selected isolated candidate is strictly faster than both that arrival-compatible shared arbitration policy and the C-0029 shared admission policy exactly if g>2/3+h and s>2+3h.
+- [C-0032](../claims/C-0032.md) · computation, computed · In the 336 Q-0014 cases evaluated on 2026-12-15, the tested static candidate strictly wins in 70 cases versus the optimized contention control alone and in 29 cases when the shared comparator can also use local arbitration. For g=3/4 and h=1/24, the candidate…
 
 ## Open questions
 
@@ -61,7 +63,6 @@ Nothing yet.
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0014](../questions/Q-0014.md) | Can local arbitration remove the modeled advantage of static isolation? | proposed | actionable · data | Derive an exact arbitration makespan with explicit ownership-change cost, and check its crossover against both shared modes and static isolation on the frozen grid. |
 
 ## Iterations under way
 

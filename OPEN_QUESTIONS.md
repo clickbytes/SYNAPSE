@@ -36,12 +36,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio rule. Use matched unprofiled runs to evaluate the ratio. An eligible contrast at or below the predeclared factor counts against the prediction within these conditions. Failure to establish the actual work, boundary or comparable conditions leaves the contrast inconclusive. Keep profiler diagnostics separate and retain replay, cache and clock settings. A latency contrast alone leaves cache residency, translation effects and DRAM traffic unresolved.
 
-## Q-0014 · Can local arbitration remove the modeled advantage of static isolation?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0014.md)
-
-**What would close it.** Derive an exact arbitration makespan with explicit ownership-change cost, and check its crossover against both shared modes and static isolation on the frozen grid.
-
 ## Settled
 
 - [Q-0005](questions/Q-0005.md) · Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget? · answered by C-0004, C-0005
@@ -53,3 +47,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0011](questions/Q-0011.md) · When are resource-based scheduling decisions robust to bounded probe error? · answered by C-0024, C-0025
 - [Q-0012](questions/Q-0012.md) · Does elastic shared phase execution capture the resource complementarity attributed to a static split? · answered by C-0026, C-0027
 - [Q-0013](questions/Q-0013.md) · When can contention justify static separation after accounting for transfer work? · answered by C-0029, C-0030
+- [Q-0014](questions/Q-0014.md) · Can local arbitration remove the modeled advantage of static isolation? · answered by C-0031, C-0032

@@ -1,0 +1,9 @@
+# Exact local arbitration bound
+
+The two middle heads, prefill 2 and decode 1, become eligible after prefill 1 finishes. This happens no earlier than time 4 due to prefill 1's compute work. Right at its final compute service the compute resource belongs to prefill. Prefill 2 and decode 1 still require four and one units of compute work, respectively. Before both have completed, the same resource must have provided all five units of this middle work and changed from prefill to decode at least once after prefill 1's final compute service. Even if that last compute service precedes global prefill 1 completion, it occurs no earlier than time 4. Thus the middle heads cannot both complete before `9+s`. This lower bound does not require either middle job to be uninterrupted.
+
+Decode 2 can start only after both middle heads finish and requires four memory units, so the overall earliest completion is at least `13+s`.
+
+To attain the bound, execute prefill 1 first at both full rates and start prefill 2 at time 4. Each resource processes prefill 2's coordinate, switches exactly once to decode and processes decode 1's coordinate as soon as the switch completes. On each resource the prefill 2 and decode 1 demands sum to five. However, the phase barrier on decode 1 is the completion of prefill 1, which has already occurred at time 4. Decode 1 can therefore start immediately on its first available resource. Its two coordinates finish at time `9+s`, and prefill 2 is also done. Decode 2 then has both decode-owned resources at full rates and finishes at `13+s`.
+
+The shared comparator can also choose C-0029, which includes the 16-unit serial fallback. Its best bound is the minimum of the two attained mode values. The static candidate at `15+3*h` is strictly earlier than arbitration exactly if `s>2+3*h`, and by C-0029 strictly earlier than the contention mode exactly if `g>2/3+h`.

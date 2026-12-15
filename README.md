@@ -66,9 +66,8 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 ## What is happening now
 
 - No iteration has been closed yet.
-- Recommended next: [Q-0014](questions/Q-0014.md) Can local arbitration remove the modeled advantage of static isolation?
-  - Needs: data
-  - To be worked on the branch `version/0.1`
+- No additional question is ready for the project to take up unaided.
+- Choose the first question for the branch `version/0.1` with the author.
 
 ## What has been overturned
 
@@ -76,7 +75,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-30 claims stand: 8 assumed, 3 reported, 9 computed, 10 derived.
+32 claims stand: 8 assumed, 3 reported, 10 computed, 11 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -108,12 +107,13 @@ Nothing has been refuted yet.
 - [C-0028](claims/C-0028.md) · assumption, assumed · Under Q-0013, when both admitted phase heads have positive unfinished work on a resource, its total rate is 1-g even if one head is allocated zero service.
 - [C-0029](claims/C-0029.md) · theorem, derived · For Q-0013, the optimal shared makespan is 13+min(g/(1-g),3g).
 - [C-0030](claims/C-0030.md) · computation, computed · In the 48 Q-0013 grid cases evaluated on 2026-12-15, the tested static candidate wins 10 times, ties twice and loses 36 times against the optimal shared scheduler.
+- [C-0031](claims/C-0031.md) · theorem, derived · Under Q-0014, the optimal exclusive-arbitration makespan is 13+s.
+- [C-0032](claims/C-0032.md) · computation, computed · In the 336 Q-0014 cases evaluated on 2026-12-15, the tested static candidate strictly wins in 70 cases versus the optimized contention control alone and in 29 cases when the shared comparator can also use local arbitration.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0014 Can local arbitration remove the modeled advantage of static isolation? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 | author, Q-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?<br>Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU? |
 
