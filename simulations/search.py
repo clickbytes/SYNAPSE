@@ -111,7 +111,7 @@ def pipeline(stages, tiles):
     return path + pairs*max(2*bottleneck, path) + tail*bottleneck
 
 
-def predict(genome, context, factor=1, *, queue=True):
+def predict(genome, context, factor=1, *, queue=True, bandwidth=None, routing=1, unpack=1, measured_layout=False, stall_ns=0, compute_factor=1):
     """Return (prefill ms, 32-step teacher-forced decode ms).
 
     Factor scales attained rates only, with explicit nameplate ceilings.
@@ -126,7 +126,7 @@ def predict(genome, context, factor=1, *, queue=True):
     p = POLICY[g["family"]]
     c, f = g["clusters"], g["mhz"]/1000
     # Effective service capacities in bytes or FLOPs per millisecond.
-    dram = g["bandwidth"] * min(1, .77*factor) * 1e6
+    dram = (g["bandwidth"] if bandwidth is None else bandwidth) * min(1, .77*factor) * 1e6
     hops = {"bus": 1, "ring": max(1, c/4), "mesh": math.sqrt(c)*2/3}[p.topology]
     ports = min(c, 4) if p.topology == "bus" else c
     fabric = ports*g["link_bytes"]*f*min(1, .75*factor)*1e6
@@ -137,13 +137,13 @@ def predict(genome, context, factor=1, *, queue=True):
     # Reserve one query by rejecting zero query capacity at legality check.
     if queries < 1:
         raise ValueError("insufficient attention scratch")
-    barrier = (p.dispatch_ns + hops*4/f + 80)*1e-6
+    barrier = (p.dispatch_ns + hops*4/f + 80 + stall_ns)*1e-6
 
     def operation(weights, kv, activations, flops, utilization):
         external = weights + kv + activations
         # Two unpack operations per weight, approx. 1.6 weights per byte.
-        compute = (flops + 3.2*weights)/(g["peak_tflops"]*min(1, utilization*factor)*1e9)
-        route = external * (1-p.local)*hops / fabric
+        compute = (flops + unpack*3.2*weights)/(g["peak_tflops"]*min(1, utilization*factor*compute_factor)*1e9)
+        route = external * (1-p.local)*hops * routing / fabric
         # Local reads + writes and expanded weight delivery share compute time.
         local = (2*external + 3.2*weights)/sram
         stages = (external/dram, route, max(local, compute))
@@ -155,11 +155,11 @@ def predict(genome, context, factor=1, *, queue=True):
         blocks = math.ceil(count/queries)
         keys = blocks*past + queries*(blocks-1)*blocks/2 + count
         attention = count*past + count*(count+1)/2
-        return 36*operation(2250000000/36, KV*(count+keys)/36,
+        return 36*operation((2172248064 if measured_layout else 2250000000)/36, KV*(count+keys)/36,
                             count*2560*2*2*p.spills,
-                            (7.2e9*count + 589824*attention)/36, utilization)
+                            ((7266631680 if measured_layout else 7.2e9)*count + 589824*attention)/36, utilization)
 
-    head = operation(240000000, 0, 151936*4, .78e9, p.vector)
+    head = operation(319075840 if measured_layout else 240000000, 0, 151936*4, 777912320 if measured_layout else .78e9, p.vector)
     prefill = head + sum(body(min(512, context-i), i, p.matrix)
                          for i in range(0, context, 512))
     decode = STEPS*head + sum(body(1, context+i, p.vector) for i in range(STEPS))
