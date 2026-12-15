@@ -1,0 +1,1758 @@
+{
+  "root": [
+    {
+      "owners": 4,
+      "regime": "root",
+      "designs": {
+        "bus-1": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 9604800,
+              "hops": 790364160,
+              "beats": 12349440,
+              "packets": 5040,
+              "sink_bytes": 790364160,
+              "source_bytes": 153354240,
+              "gather": 2784960,
+              "fixed": 267633072,
+              "cycles": 280022832,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1948160,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 361440,
+              "hops": 59277312,
+              "beats": 463104,
+              "packets": 504,
+              "sink_bytes": 59277312,
+              "source_bytes": 11501568,
+              "gather": 105696,
+              "fixed": 32164236,
+              "cycles": 32631372,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 2322688,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 312654204,
+            "fixed": 299797308,
+            "beats": 12812544,
+            "hops": 849641472,
+            "multicast": 9966240,
+            "gather": 2890656,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 849641472
+          }
+        },
+        "bus-2": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 483655680,
+              "beats": 7557120,
+              "packets": 5040,
+              "sink_bytes": 790364160,
+              "source_bytes": 153354240,
+              "gather": 2784960,
+              "fixed": 267633072,
+              "cycles": 275220432,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1948160,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 36274176,
+              "beats": 283392,
+              "packets": 504,
+              "sink_bytes": 59277312,
+              "source_bytes": 11501568,
+              "gather": 105696,
+              "fixed": 32164236,
+              "cycles": 32450652,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 2322688,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 307671084,
+            "fixed": 299797308,
+            "beats": 7840512,
+            "hops": 519929856,
+            "multicast": 4983120,
+            "gather": 2890656,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 849641472
+          }
+        },
+        "bus-3": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 483655680,
+              "beats": 7557120,
+              "packets": 5040,
+              "sink_bytes": 790364160,
+              "source_bytes": 153354240,
+              "gather": 2784960,
+              "fixed": 267633072,
+              "cycles": 275220432,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1948160,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 36274176,
+              "beats": 283392,
+              "packets": 504,
+              "sink_bytes": 59277312,
+              "source_bytes": 11501568,
+              "gather": 105696,
+              "fixed": 32164236,
+              "cycles": 32450652,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 2322688,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 307671084,
+            "fixed": 299797308,
+            "beats": 7840512,
+            "hops": 519929856,
+            "multicast": 4983120,
+            "gather": 2890656,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 849641472
+          }
+        },
+        "bus-4": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 2401200,
+              "hops": 330301440,
+              "beats": 5160960,
+              "packets": 5040,
+              "sink_bytes": 790364160,
+              "source_bytes": 153354240,
+              "gather": 2784960,
+              "fixed": 267633072,
+              "cycles": 272819232,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1948160,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 90360,
+              "hops": 24772608,
+              "beats": 193536,
+              "packets": 504,
+              "sink_bytes": 59277312,
+              "source_bytes": 11501568,
+              "gather": 105696,
+              "fixed": 32164236,
+              "cycles": 32360292,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 2322688,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 305179524,
+            "fixed": 299797308,
+            "beats": 5354496,
+            "hops": 355074048,
+            "multicast": 2491560,
+            "gather": 2890656,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 849641472
+          }
+        },
+        "rounds": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 9594720,
+              "hops": 878837760,
+              "beats": 27463680,
+              "packets": 5040,
+              "sink_bytes": 790364160,
+              "source_bytes": 153354240,
+              "gather": 5539680,
+              "fixed": 267633072,
+              "cycles": 282767472,
+              "width": 32,
+              "installed": 128,
+              "fifo_bytes": 622592,
+              "scratch_per_owner": 1948160,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 360432,
+              "hops": 65912832,
+              "beats": 1029888,
+              "packets": 504,
+              "sink_bytes": 59277312,
+              "source_bytes": 11501568,
+              "gather": 208368,
+              "fixed": 32164236,
+              "cycles": 32733036,
+              "width": 64,
+              "installed": 256,
+              "fifo_bytes": 466944,
+              "scratch_per_owner": 2322688,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 315500508,
+            "fixed": 299797308,
+            "beats": 28493568,
+            "hops": 944750592,
+            "multicast": 9955152,
+            "gather": 5748048,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 849641472
+          }
+        },
+        "pipeline": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4804920,
+              "hops": 878837760,
+              "beats": 27463680,
+              "packets": 5040,
+              "sink_bytes": 790364160,
+              "source_bytes": 153354240,
+              "gather": 4152240,
+              "fixed": 267633072,
+              "cycles": 276590232,
+              "width": 32,
+              "installed": 128,
+              "fifo_bytes": 384,
+              "scratch_per_owner": 1948160,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180972,
+              "hops": 65912832,
+              "beats": 1029888,
+              "packets": 504,
+              "sink_bytes": 59277312,
+              "source_bytes": 11501568,
+              "gather": 156024,
+              "fixed": 32164236,
+              "cycles": 32501232,
+              "width": 64,
+              "installed": 256,
+              "fifo_bytes": 768,
+              "scratch_per_owner": 2322688,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 309091464,
+            "fixed": 299797308,
+            "beats": 28493568,
+            "hops": 944750592,
+            "multicast": 4985892,
+            "gather": 4308264,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 849641472
+          }
+        }
+      },
+      "bounds": {
+        "rounds": {
+          "first_strict_bus_capacity": 1,
+          "tie_beat_time": "217715/74368",
+          "tie_hop_price": "149/56",
+          "bus_two_minus_tree": -7829424,
+          "bus_derating": {
+            "1": -10320984,
+            "2": -4966488,
+            "3": 388008,
+            "4": 5742504,
+            "8": 27160488
+          }
+        },
+        "pipeline": {
+          "first_strict_bus_capacity": 2,
+          "tie_beat_time": "257401/148736",
+          "tie_hop_price": "149/56",
+          "bus_two_minus_tree": -1420380,
+          "bus_derating": {
+            "1": -3911940,
+            "2": 1442556,
+            "3": 6797052,
+            "4": 12151548,
+            "8": 33569532
+          }
+        }
+      }
+    },
+    {
+      "owners": 8,
+      "regime": "root",
+      "designs": {
+        "bus-1": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 19209600,
+              "hops": 1403781120,
+              "beats": 21934080,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 296034192,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 722880,
+              "hops": 105283584,
+              "beats": 822528,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33620472,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 329654664,
+            "fixed": 306809352,
+            "beats": 22756608,
+            "hops": 1509064704,
+            "multicast": 19932480,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-2": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 9604800,
+              "hops": 790364160,
+              "beats": 12349440,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 286429392,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 361440,
+              "hops": 59277312,
+              "beats": 463104,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33259032,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 319688424,
+            "fixed": 306809352,
+            "beats": 12812544,
+            "hops": 849641472,
+            "multicast": 9966240,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-3": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 7203600,
+              "hops": 637009920,
+              "beats": 9953280,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 284028192,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 271080,
+              "hops": 47775744,
+              "beats": 373248,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33168672,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 317196864,
+            "fixed": 306809352,
+            "beats": 10326528,
+            "hops": 684785664,
+            "multicast": 7474680,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-4": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 483655680,
+              "beats": 7557120,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 281626992,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 36274176,
+              "beats": 283392,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33078312,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 314705304,
+            "fixed": 306809352,
+            "beats": 7840512,
+            "hops": 519929856,
+            "multicast": 4983120,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-5": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 483655680,
+              "beats": 7557120,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 281626992,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 36274176,
+              "beats": 283392,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33078312,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 314705304,
+            "fixed": 306809352,
+            "beats": 7840512,
+            "hops": 519929856,
+            "multicast": 4983120,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-6": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 483655680,
+              "beats": 7557120,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 281626992,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 36274176,
+              "beats": 283392,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33078312,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 314705304,
+            "fixed": 306809352,
+            "beats": 7840512,
+            "hops": 519929856,
+            "multicast": 4983120,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-7": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 483655680,
+              "beats": 7557120,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 281626992,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 36274176,
+              "beats": 283392,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33078312,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 314705304,
+            "fixed": 306809352,
+            "beats": 7840512,
+            "hops": 519929856,
+            "multicast": 4983120,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-8": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 2401200,
+              "hops": 330301440,
+              "beats": 5160960,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 279225792,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 90360,
+              "hops": 24772608,
+              "beats": 193536,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 32987952,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 312213744,
+            "fixed": 306809352,
+            "beats": 5354496,
+            "hops": 355074048,
+            "multicast": 2491560,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "rounds": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 14392080,
+              "hops": 1580728320,
+              "beats": 49397760,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 6235920,
+              "fixed": 274019472,
+              "cycles": 294647472,
+              "width": 32,
+              "installed": 256,
+              "fifo_bytes": 1245184,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 540648,
+              "hops": 118554624,
+              "beats": 1852416,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 234792,
+              "fixed": 32789880,
+              "cycles": 33565320,
+              "width": 64,
+              "installed": 512,
+              "fifo_bytes": 933888,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 328212792,
+            "fixed": 306809352,
+            "beats": 51250176,
+            "hops": 1699282944,
+            "multicast": 14932728,
+            "gather": 6470712,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "pipeline": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4812480,
+              "hops": 1580728320,
+              "beats": 49397760,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 3461040,
+              "fixed": 274019472,
+              "cycles": 282292992,
+              "width": 32,
+              "installed": 256,
+              "fifo_bytes": 768,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 181728,
+              "hops": 118554624,
+              "beats": 1852416,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 130104,
+              "fixed": 32789880,
+              "cycles": 33101712,
+              "width": 64,
+              "installed": 512,
+              "fifo_bytes": 1536,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 315394704,
+            "fixed": 306809352,
+            "beats": 51250176,
+            "hops": 1699282944,
+            "multicast": 4994208,
+            "gather": 3591144,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        }
+      },
+      "bounds": {
+        "rounds": {
+          "first_strict_bus_capacity": 2,
+          "tie_beat_time": "296577/74368",
+          "tie_hop_price": "67/14",
+          "bus_two_minus_tree": -8524368,
+          "bus_derating": {
+            "1": -15999048,
+            "2": -10644552,
+            "3": -5290056,
+            "4": 64440,
+            "8": 21482424
+          }
+        },
+        "pipeline": {
+          "first_strict_bus_capacity": 4,
+          "tie_beat_time": "29637/18592",
+          "tie_hop_price": "67/14",
+          "bus_two_minus_tree": 4293720,
+          "bus_derating": {
+            "1": -3180960,
+            "2": 2173536,
+            "3": 7528032,
+            "4": 12882528,
+            "8": 34300512
+          }
+        }
+      }
+    }
+  ],
+  "replay": [
+    {
+      "regime": "link",
+      "owners": 4,
+      "results": {
+        "bus-1": [
+          {
+            "multicast": 9604800,
+            "hops": 790364160,
+            "synthetic_toggles": 3161171160,
+            "gather": 2784960,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 361440,
+            "hops": 59277312,
+            "synthetic_toggles": 236802348,
+            "gather": 105696,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-2": [
+          {
+            "multicast": 4802400,
+            "hops": 483655680,
+            "synthetic_toggles": 1934808120,
+            "gather": 2784960,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 36274176,
+            "synthetic_toggles": 144910764,
+            "gather": 105696,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-3": [
+          {
+            "multicast": 4802400,
+            "hops": 483655680,
+            "synthetic_toggles": 1934808120,
+            "gather": 2784960,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 36274176,
+            "synthetic_toggles": 144910764,
+            "gather": 105696,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-4": [
+          {
+            "multicast": 2401200,
+            "hops": 330301440,
+            "synthetic_toggles": 1321626600,
+            "gather": 2784960,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 90360,
+            "hops": 24772608,
+            "synthetic_toggles": 98964972,
+            "gather": 105696,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "rounds": [
+          {
+            "multicast": 4802400,
+            "hops": 878837760,
+            "synthetic_toggles": 3515147640,
+            "gather": 2774880,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 65912832,
+            "synthetic_toggles": 263363184,
+            "gather": 104688,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "pipeline": [
+          {
+            "multicast": 2408760,
+            "hops": 878837760,
+            "synthetic_toggles": 3515147640,
+            "gather": 2078640,
+            "peak_pipeline_bytes": 384
+          },
+          {
+            "multicast": 91116,
+            "hops": 65912832,
+            "synthetic_toggles": 263363184,
+            "gather": 78264,
+            "peak_pipeline_bytes": 768
+          }
+        ]
+      }
+    },
+    {
+      "regime": "aggregate",
+      "owners": 4,
+      "results": {
+        "bus-1": [
+          {
+            "multicast": 9604800,
+            "hops": 790364160,
+            "synthetic_toggles": 3161171160,
+            "gather": 2784960,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 361440,
+            "hops": 59277312,
+            "synthetic_toggles": 236802348,
+            "gather": 105696,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-2": [
+          {
+            "multicast": 4802400,
+            "hops": 483655680,
+            "synthetic_toggles": 1934808120,
+            "gather": 2784960,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 36274176,
+            "synthetic_toggles": 144910764,
+            "gather": 105696,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-3": [
+          {
+            "multicast": 4802400,
+            "hops": 483655680,
+            "synthetic_toggles": 1934808120,
+            "gather": 2784960,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 36274176,
+            "synthetic_toggles": 144910764,
+            "gather": 105696,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-4": [
+          {
+            "multicast": 2401200,
+            "hops": 330301440,
+            "synthetic_toggles": 1321626600,
+            "gather": 2784960,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 90360,
+            "hops": 24772608,
+            "synthetic_toggles": 98964972,
+            "gather": 105696,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "rounds": [
+          {
+            "multicast": 19179360,
+            "hops": 878837760,
+            "synthetic_toggles": 3516105960,
+            "gather": 11069280,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 719856,
+            "hops": 65912832,
+            "synthetic_toggles": 263857752,
+            "gather": 415728,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "pipeline": [
+          {
+            "multicast": 9597240,
+            "hops": 878837760,
+            "synthetic_toggles": 3516105960,
+            "gather": 8299440,
+            "peak_pipeline_bytes": 96
+          },
+          {
+            "multicast": 360684,
+            "hops": 65912832,
+            "synthetic_toggles": 263857752,
+            "gather": 311544,
+            "peak_pipeline_bytes": 192
+          }
+        ]
+      }
+    },
+    {
+      "regime": "link",
+      "owners": 8,
+      "results": {
+        "bus-1": [
+          {
+            "multicast": 19209600,
+            "hops": 1403781120,
+            "synthetic_toggles": 5611575960,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 722880,
+            "hops": 105283584,
+            "synthetic_toggles": 420800544,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-2": [
+          {
+            "multicast": 9604800,
+            "hops": 790364160,
+            "synthetic_toggles": 3160255320,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 361440,
+            "hops": 59277312,
+            "synthetic_toggles": 236971584,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-3": [
+          {
+            "multicast": 7203600,
+            "hops": 637009920,
+            "synthetic_toggles": 2547425160,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 271080,
+            "hops": 47775744,
+            "synthetic_toggles": 191014344,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-4": [
+          {
+            "multicast": 4802400,
+            "hops": 483655680,
+            "synthetic_toggles": 1934595000,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 36274176,
+            "synthetic_toggles": 145057104,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-5": [
+          {
+            "multicast": 4802400,
+            "hops": 483655680,
+            "synthetic_toggles": 1934595000,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 36274176,
+            "synthetic_toggles": 145057104,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-6": [
+          {
+            "multicast": 4802400,
+            "hops": 483655680,
+            "synthetic_toggles": 1934595000,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 36274176,
+            "synthetic_toggles": 145057104,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-7": [
+          {
+            "multicast": 4802400,
+            "hops": 483655680,
+            "synthetic_toggles": 1934595000,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 36274176,
+            "synthetic_toggles": 145057104,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-8": [
+          {
+            "multicast": 2401200,
+            "hops": 330301440,
+            "synthetic_toggles": 1321764840,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 90360,
+            "hops": 24772608,
+            "synthetic_toggles": 99099864,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "rounds": [
+          {
+            "multicast": 7203600,
+            "hops": 1580728320,
+            "synthetic_toggles": 6320019960,
+            "gather": 3125520,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 271080,
+            "hops": 118554624,
+            "synthetic_toggles": 473948244,
+            "gather": 118152,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "pipeline": [
+          {
+            "multicast": 2416320,
+            "hops": 1580728320,
+            "synthetic_toggles": 6320019960,
+            "gather": 1733040,
+            "peak_pipeline_bytes": 1152
+          },
+          {
+            "multicast": 91872,
+            "hops": 118554624,
+            "synthetic_toggles": 473948244,
+            "gather": 65304,
+            "peak_pipeline_bytes": 2304
+          }
+        ]
+      }
+    },
+    {
+      "regime": "aggregate",
+      "owners": 8,
+      "results": {
+        "bus-1": [
+          {
+            "multicast": 19209600,
+            "hops": 1403781120,
+            "synthetic_toggles": 5611575960,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 722880,
+            "hops": 105283584,
+            "synthetic_toggles": 420800544,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-2": [
+          {
+            "multicast": 9604800,
+            "hops": 790364160,
+            "synthetic_toggles": 3160255320,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 361440,
+            "hops": 59277312,
+            "synthetic_toggles": 236971584,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-3": [
+          {
+            "multicast": 7203600,
+            "hops": 637009920,
+            "synthetic_toggles": 2547425160,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 271080,
+            "hops": 47775744,
+            "synthetic_toggles": 191014344,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-4": [
+          {
+            "multicast": 4802400,
+            "hops": 483655680,
+            "synthetic_toggles": 1934595000,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 36274176,
+            "synthetic_toggles": 145057104,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-5": [
+          {
+            "multicast": 4802400,
+            "hops": 483655680,
+            "synthetic_toggles": 1934595000,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 36274176,
+            "synthetic_toggles": 145057104,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-6": [
+          {
+            "multicast": 4802400,
+            "hops": 483655680,
+            "synthetic_toggles": 1934595000,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 36274176,
+            "synthetic_toggles": 145057104,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-7": [
+          {
+            "multicast": 4802400,
+            "hops": 483655680,
+            "synthetic_toggles": 1934595000,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 36274176,
+            "synthetic_toggles": 145057104,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-8": [
+          {
+            "multicast": 2401200,
+            "hops": 330301440,
+            "synthetic_toggles": 1321764840,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 90360,
+            "hops": 24772608,
+            "synthetic_toggles": 99099864,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "rounds": [
+          {
+            "multicast": 57522960,
+            "hops": 1580728320,
+            "synthetic_toggles": 6326596440,
+            "gather": 24898320,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 2158056,
+            "hops": 118554624,
+            "synthetic_toggles": 474350112,
+            "gather": 934632,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "pipeline": [
+          {
+            "multicast": 19189440,
+            "hops": 1580728320,
+            "synthetic_toggles": 6326596440,
+            "gather": 13829040,
+            "peak_pipeline_bytes": 144
+          },
+          {
+            "multicast": 720864,
+            "hops": 118554624,
+            "synthetic_toggles": 474350112,
+            "gather": 518904,
+            "peak_pipeline_bytes": 288
+          }
+        ]
+      }
+    },
+    {
+      "regime": "root",
+      "owners": 4,
+      "results": {
+        "bus-1": [
+          {
+            "multicast": 9604800,
+            "hops": 790364160,
+            "synthetic_toggles": 3161171160,
+            "gather": 2784960,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 361440,
+            "hops": 59277312,
+            "synthetic_toggles": 236802348,
+            "gather": 105696,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-2": [
+          {
+            "multicast": 4802400,
+            "hops": 483655680,
+            "synthetic_toggles": 1934808120,
+            "gather": 2784960,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 36274176,
+            "synthetic_toggles": 144910764,
+            "gather": 105696,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-3": [
+          {
+            "multicast": 4802400,
+            "hops": 483655680,
+            "synthetic_toggles": 1934808120,
+            "gather": 2784960,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 36274176,
+            "synthetic_toggles": 144910764,
+            "gather": 105696,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-4": [
+          {
+            "multicast": 2401200,
+            "hops": 330301440,
+            "synthetic_toggles": 1321626600,
+            "gather": 2784960,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 90360,
+            "hops": 24772608,
+            "synthetic_toggles": 98964972,
+            "gather": 105696,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "rounds": [
+          {
+            "multicast": 9594720,
+            "hops": 878837760,
+            "synthetic_toggles": 3517962840,
+            "gather": 5539680,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 360432,
+            "hops": 65912832,
+            "synthetic_toggles": 263520432,
+            "gather": 208368,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "pipeline": [
+          {
+            "multicast": 4804920,
+            "hops": 878837760,
+            "synthetic_toggles": 3517962840,
+            "gather": 4152240,
+            "peak_pipeline_bytes": 192
+          },
+          {
+            "multicast": 180972,
+            "hops": 65912832,
+            "synthetic_toggles": 263520432,
+            "gather": 156024,
+            "peak_pipeline_bytes": 384
+          }
+        ]
+      }
+    },
+    {
+      "regime": "root",
+      "owners": 8,
+      "results": {
+        "bus-1": [
+          {
+            "multicast": 19209600,
+            "hops": 1403781120,
+            "synthetic_toggles": 5611575960,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 722880,
+            "hops": 105283584,
+            "synthetic_toggles": 420800544,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-2": [
+          {
+            "multicast": 9604800,
+            "hops": 790364160,
+            "synthetic_toggles": 3160255320,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 361440,
+            "hops": 59277312,
+            "synthetic_toggles": 236971584,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-3": [
+          {
+            "multicast": 7203600,
+            "hops": 637009920,
+            "synthetic_toggles": 2547425160,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 271080,
+            "hops": 47775744,
+            "synthetic_toggles": 191014344,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-4": [
+          {
+            "multicast": 4802400,
+            "hops": 483655680,
+            "synthetic_toggles": 1934595000,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 36274176,
+            "synthetic_toggles": 145057104,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-5": [
+          {
+            "multicast": 4802400,
+            "hops": 483655680,
+            "synthetic_toggles": 1934595000,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 36274176,
+            "synthetic_toggles": 145057104,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-6": [
+          {
+            "multicast": 4802400,
+            "hops": 483655680,
+            "synthetic_toggles": 1934595000,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 36274176,
+            "synthetic_toggles": 145057104,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-7": [
+          {
+            "multicast": 4802400,
+            "hops": 483655680,
+            "synthetic_toggles": 1934595000,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 180720,
+            "hops": 36274176,
+            "synthetic_toggles": 145057104,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "bus-8": [
+          {
+            "multicast": 2401200,
+            "hops": 330301440,
+            "synthetic_toggles": 1321764840,
+            "gather": 2805120,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 90360,
+            "hops": 24772608,
+            "synthetic_toggles": 99099864,
+            "gather": 107712,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "rounds": [
+          {
+            "multicast": 14392080,
+            "hops": 1580728320,
+            "synthetic_toggles": 6326728200,
+            "gather": 6235920,
+            "peak_pipeline_bytes": null
+          },
+          {
+            "multicast": 540648,
+            "hops": 118554624,
+            "synthetic_toggles": 474665652,
+            "gather": 234792,
+            "peak_pipeline_bytes": null
+          }
+        ],
+        "pipeline": [
+          {
+            "multicast": 4812480,
+            "hops": 1580728320,
+            "synthetic_toggles": 6326728200,
+            "gather": 3461040,
+            "peak_pipeline_bytes": 576
+          },
+          {
+            "multicast": 181728,
+            "hops": 118554624,
+            "synthetic_toggles": 474665652,
+            "gather": 130104,
+            "peak_pipeline_bytes": 1152
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,2048 @@
+{
+  "cases": [
+    [
+      "prefill",
+      0,
+      40,
+      1,
+      64,
+      4
+    ],
+    [
+      "decode",
+      1535,
+      1,
+      3,
+      128,
+      4
+    ]
+  ],
+  "controls": [
+    {
+      "case": [
+        "prefill",
+        0,
+        24,
+        2,
+        48,
+        4
+      ],
+      "owners": 4,
+      "mode": "rounds",
+      "old": 279071352,
+      "new": 279073296,
+      "grant_delta": 0,
+      "padding_delta": 1944
+    },
+    {
+      "case": [
+        "prefill",
+        0,
+        24,
+        2,
+        48,
+        4
+      ],
+      "owners": 4,
+      "mode": "bus",
+      "old": 275230872,
+      "new": 275241888,
+      "grant_delta": 9072,
+      "padding_delta": 1944
+    },
+    {
+      "case": [
+        "prefill",
+        0,
+        24,
+        2,
+        48,
+        4
+      ],
+      "owners": 8,
+      "mode": "rounds",
+      "old": 287669880,
+      "new": 287676144,
+      "grant_delta": 0,
+      "padding_delta": 6264
+    },
+    {
+      "case": [
+        "prefill",
+        0,
+        24,
+        2,
+        48,
+        4
+      ],
+      "owners": 8,
+      "mode": "bus",
+      "old": 279435096,
+      "new": 279462528,
+      "grant_delta": 21168,
+      "padding_delta": 6264
+    },
+    {
+      "case": [
+        "decode",
+        3071,
+        1,
+        2,
+        96,
+        4
+      ],
+      "owners": 4,
+      "mode": "rounds",
+      "old": 31418928,
+      "new": 31419360,
+      "grant_delta": 0,
+      "padding_delta": 432
+    },
+    {
+      "case": [
+        "decode",
+        3071,
+        1,
+        2,
+        96,
+        4
+      ],
+      "owners": 4,
+      "mode": "bus",
+      "old": 31337892,
+      "new": 31339836,
+      "grant_delta": 1512,
+      "padding_delta": 432
+    },
+    {
+      "case": [
+        "decode",
+        3071,
+        1,
+        2,
+        96,
+        4
+      ],
+      "owners": 8,
+      "mode": "rounds",
+      "old": 32120460,
+      "new": 32121180,
+      "grant_delta": 0,
+      "padding_delta": 720
+    },
+    {
+      "case": [
+        "decode",
+        3071,
+        1,
+        2,
+        96,
+        4
+      ],
+      "owners": 8,
+      "mode": "bus",
+      "old": 31946760,
+      "new": 31951008,
+      "grant_delta": 3528,
+      "padding_delta": 720
+    }
+  ],
+  "comparisons": [
+    {
+      "owners": 4,
+      "regime": "link",
+      "designs": {
+        "bus-1": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 9604800,
+              "hops": 790364160,
+              "beats": 12349440,
+              "packets": 5040,
+              "sink_bytes": 790364160,
+              "source_bytes": 153354240,
+              "gather": 2784960,
+              "fixed": 267633072,
+              "cycles": 280022832,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1948160,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 361440,
+              "hops": 59277312,
+              "beats": 463104,
+              "packets": 504,
+              "sink_bytes": 59277312,
+              "source_bytes": 11501568,
+              "gather": 105696,
+              "fixed": 32164236,
+              "cycles": 32631372,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 2322688,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 312654204,
+            "fixed": 299797308,
+            "beats": 12812544,
+            "hops": 849641472,
+            "multicast": 9966240,
+            "gather": 2890656,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 849641472
+          }
+        },
+        "bus-2": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 483655680,
+              "beats": 7557120,
+              "packets": 5040,
+              "sink_bytes": 790364160,
+              "source_bytes": 153354240,
+              "gather": 2784960,
+              "fixed": 267633072,
+              "cycles": 275220432,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1948160,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 36274176,
+              "beats": 283392,
+              "packets": 504,
+              "sink_bytes": 59277312,
+              "source_bytes": 11501568,
+              "gather": 105696,
+              "fixed": 32164236,
+              "cycles": 32450652,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 2322688,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 307671084,
+            "fixed": 299797308,
+            "beats": 7840512,
+            "hops": 519929856,
+            "multicast": 4983120,
+            "gather": 2890656,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 849641472
+          }
+        },
+        "bus-3": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 483655680,
+              "beats": 7557120,
+              "packets": 5040,
+              "sink_bytes": 790364160,
+              "source_bytes": 153354240,
+              "gather": 2784960,
+              "fixed": 267633072,
+              "cycles": 275220432,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1948160,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 36274176,
+              "beats": 283392,
+              "packets": 504,
+              "sink_bytes": 59277312,
+              "source_bytes": 11501568,
+              "gather": 105696,
+              "fixed": 32164236,
+              "cycles": 32450652,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 2322688,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 307671084,
+            "fixed": 299797308,
+            "beats": 7840512,
+            "hops": 519929856,
+            "multicast": 4983120,
+            "gather": 2890656,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 849641472
+          }
+        },
+        "bus-4": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 2401200,
+              "hops": 330301440,
+              "beats": 5160960,
+              "packets": 5040,
+              "sink_bytes": 790364160,
+              "source_bytes": 153354240,
+              "gather": 2784960,
+              "fixed": 267633072,
+              "cycles": 272819232,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1948160,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 90360,
+              "hops": 24772608,
+              "beats": 193536,
+              "packets": 504,
+              "sink_bytes": 59277312,
+              "source_bytes": 11501568,
+              "gather": 105696,
+              "fixed": 32164236,
+              "cycles": 32360292,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 2322688,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 305179524,
+            "fixed": 299797308,
+            "beats": 5354496,
+            "hops": 355074048,
+            "multicast": 2491560,
+            "gather": 2890656,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 849641472
+          }
+        },
+        "rounds": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 878837760,
+              "beats": 13731840,
+              "packets": 5040,
+              "sink_bytes": 790364160,
+              "source_bytes": 153354240,
+              "gather": 2774880,
+              "fixed": 267633072,
+              "cycles": 275210352,
+              "width": 64,
+              "installed": 256,
+              "fifo_bytes": 622592,
+              "scratch_per_owner": 1948160,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 65912832,
+              "beats": 514944,
+              "packets": 504,
+              "sink_bytes": 59277312,
+              "source_bytes": 11501568,
+              "gather": 104688,
+              "fixed": 32164236,
+              "cycles": 32449644,
+              "width": 128,
+              "installed": 512,
+              "fifo_bytes": 466944,
+              "scratch_per_owner": 2322688,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 307659996,
+            "fixed": 299797308,
+            "beats": 14246784,
+            "hops": 944750592,
+            "multicast": 4983120,
+            "gather": 2879568,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 849641472
+          }
+        },
+        "pipeline": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 2408760,
+              "hops": 878837760,
+              "beats": 13731840,
+              "packets": 5040,
+              "sink_bytes": 790364160,
+              "source_bytes": 153354240,
+              "gather": 2078640,
+              "fixed": 267633072,
+              "cycles": 272120472,
+              "width": 64,
+              "installed": 256,
+              "fifo_bytes": 768,
+              "scratch_per_owner": 1948160,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 91116,
+              "hops": 65912832,
+              "beats": 514944,
+              "packets": 504,
+              "sink_bytes": 59277312,
+              "source_bytes": 11501568,
+              "gather": 78264,
+              "fixed": 32164236,
+              "cycles": 32333616,
+              "width": 128,
+              "installed": 512,
+              "fifo_bytes": 1536,
+              "scratch_per_owner": 2322688,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 304454088,
+            "fixed": 299797308,
+            "beats": 14246784,
+            "hops": 944750592,
+            "multicast": 2499876,
+            "gather": 2156904,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 849641472
+          }
+        }
+      },
+      "bounds": {
+        "rounds": {
+          "first_strict_bus_capacity": 4,
+          "tie_beat_time": "108819/74368",
+          "tie_hop_price": "149/56",
+          "bus_two_minus_tree": 11088,
+          "bus_derating": {
+            "1": -2480472,
+            "2": 2874024,
+            "3": 8228520,
+            "4": 13583016,
+            "8": 35001000
+          }
+        },
+        "pipeline": {
+          "first_strict_bus_capacity": null,
+          "tie_beat_time": "128585/148736",
+          "tie_hop_price": "149/56",
+          "bus_two_minus_tree": 3216996,
+          "bus_derating": {
+            "1": 725436,
+            "2": 6079932,
+            "3": 11434428,
+            "4": 16788924,
+            "8": 38206908
+          }
+        }
+      }
+    },
+    {
+      "owners": 4,
+      "regime": "aggregate",
+      "designs": {
+        "bus-1": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 9604800,
+              "hops": 790364160,
+              "beats": 12349440,
+              "packets": 5040,
+              "sink_bytes": 790364160,
+              "source_bytes": 153354240,
+              "gather": 2784960,
+              "fixed": 267633072,
+              "cycles": 280022832,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1948160,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 361440,
+              "hops": 59277312,
+              "beats": 463104,
+              "packets": 504,
+              "sink_bytes": 59277312,
+              "source_bytes": 11501568,
+              "gather": 105696,
+              "fixed": 32164236,
+              "cycles": 32631372,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 2322688,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 312654204,
+            "fixed": 299797308,
+            "beats": 12812544,
+            "hops": 849641472,
+            "multicast": 9966240,
+            "gather": 2890656,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 849641472
+          }
+        },
+        "bus-2": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 483655680,
+              "beats": 7557120,
+              "packets": 5040,
+              "sink_bytes": 790364160,
+              "source_bytes": 153354240,
+              "gather": 2784960,
+              "fixed": 267633072,
+              "cycles": 275220432,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1948160,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 36274176,
+              "beats": 283392,
+              "packets": 504,
+              "sink_bytes": 59277312,
+              "source_bytes": 11501568,
+              "gather": 105696,
+              "fixed": 32164236,
+              "cycles": 32450652,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 2322688,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 307671084,
+            "fixed": 299797308,
+            "beats": 7840512,
+            "hops": 519929856,
+            "multicast": 4983120,
+            "gather": 2890656,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 849641472
+          }
+        },
+        "bus-3": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 483655680,
+              "beats": 7557120,
+              "packets": 5040,
+              "sink_bytes": 790364160,
+              "source_bytes": 153354240,
+              "gather": 2784960,
+              "fixed": 267633072,
+              "cycles": 275220432,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1948160,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 36274176,
+              "beats": 283392,
+              "packets": 504,
+              "sink_bytes": 59277312,
+              "source_bytes": 11501568,
+              "gather": 105696,
+              "fixed": 32164236,
+              "cycles": 32450652,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 2322688,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 307671084,
+            "fixed": 299797308,
+            "beats": 7840512,
+            "hops": 519929856,
+            "multicast": 4983120,
+            "gather": 2890656,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 849641472
+          }
+        },
+        "bus-4": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 2401200,
+              "hops": 330301440,
+              "beats": 5160960,
+              "packets": 5040,
+              "sink_bytes": 790364160,
+              "source_bytes": 153354240,
+              "gather": 2784960,
+              "fixed": 267633072,
+              "cycles": 272819232,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1948160,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 90360,
+              "hops": 24772608,
+              "beats": 193536,
+              "packets": 504,
+              "sink_bytes": 59277312,
+              "source_bytes": 11501568,
+              "gather": 105696,
+              "fixed": 32164236,
+              "cycles": 32360292,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 2322688,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 305179524,
+            "fixed": 299797308,
+            "beats": 5354496,
+            "hops": 355074048,
+            "multicast": 2491560,
+            "gather": 2890656,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 849641472
+          }
+        },
+        "rounds": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 19179360,
+              "hops": 878837760,
+              "beats": 54927360,
+              "packets": 5040,
+              "sink_bytes": 790364160,
+              "source_bytes": 153354240,
+              "gather": 11069280,
+              "fixed": 267633072,
+              "cycles": 297881712,
+              "width": 16,
+              "installed": 64,
+              "fifo_bytes": 622592,
+              "scratch_per_owner": 1948160,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 719856,
+              "hops": 65912832,
+              "beats": 2059776,
+              "packets": 504,
+              "sink_bytes": 59277312,
+              "source_bytes": 11501568,
+              "gather": 415728,
+              "fixed": 32164236,
+              "cycles": 33299820,
+              "width": 32,
+              "installed": 128,
+              "fifo_bytes": 466944,
+              "scratch_per_owner": 2322688,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 331181532,
+            "fixed": 299797308,
+            "beats": 56987136,
+            "hops": 944750592,
+            "multicast": 19899216,
+            "gather": 11485008,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 849641472
+          }
+        },
+        "pipeline": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 9597240,
+              "hops": 878837760,
+              "beats": 54927360,
+              "packets": 5040,
+              "sink_bytes": 790364160,
+              "source_bytes": 153354240,
+              "gather": 8299440,
+              "fixed": 267633072,
+              "cycles": 285529752,
+              "width": 16,
+              "installed": 64,
+              "fifo_bytes": 192,
+              "scratch_per_owner": 1948160,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 360684,
+              "hops": 65912832,
+              "beats": 2059776,
+              "packets": 504,
+              "sink_bytes": 59277312,
+              "source_bytes": 11501568,
+              "gather": 311544,
+              "fixed": 32164236,
+              "cycles": 32836464,
+              "width": 32,
+              "installed": 128,
+              "fifo_bytes": 384,
+              "scratch_per_owner": 2322688,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 318366216,
+            "fixed": 299797308,
+            "beats": 56987136,
+            "hops": 944750592,
+            "multicast": 9957924,
+            "gather": 8610984,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 849641472
+          }
+        }
+      },
+      "bounds": {
+        "rounds": {
+          "first_strict_bus_capacity": 1,
+          "tie_beat_time": "435507/74368",
+          "tie_hop_price": "149/56",
+          "bus_two_minus_tree": -23510448,
+          "bus_derating": {
+            "1": -26002008,
+            "2": -20647512,
+            "3": -15293016,
+            "4": -9938520,
+            "8": 11479464
+          }
+        },
+        "pipeline": {
+          "first_strict_bus_capacity": 1,
+          "tie_beat_time": "515033/148736",
+          "tie_hop_price": "149/56",
+          "bus_two_minus_tree": -10695132,
+          "bus_derating": {
+            "1": -13186692,
+            "2": -7832196,
+            "3": -2477700,
+            "4": 2876796,
+            "8": 24294780
+          }
+        }
+      }
+    },
+    {
+      "owners": 8,
+      "regime": "link",
+      "designs": {
+        "bus-1": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 19209600,
+              "hops": 1403781120,
+              "beats": 21934080,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 296034192,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 722880,
+              "hops": 105283584,
+              "beats": 822528,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33620472,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 329654664,
+            "fixed": 306809352,
+            "beats": 22756608,
+            "hops": 1509064704,
+            "multicast": 19932480,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-2": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 9604800,
+              "hops": 790364160,
+              "beats": 12349440,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 286429392,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 361440,
+              "hops": 59277312,
+              "beats": 463104,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33259032,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 319688424,
+            "fixed": 306809352,
+            "beats": 12812544,
+            "hops": 849641472,
+            "multicast": 9966240,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-3": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 7203600,
+              "hops": 637009920,
+              "beats": 9953280,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 284028192,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 271080,
+              "hops": 47775744,
+              "beats": 373248,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33168672,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 317196864,
+            "fixed": 306809352,
+            "beats": 10326528,
+            "hops": 684785664,
+            "multicast": 7474680,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-4": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 483655680,
+              "beats": 7557120,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 281626992,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 36274176,
+              "beats": 283392,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33078312,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 314705304,
+            "fixed": 306809352,
+            "beats": 7840512,
+            "hops": 519929856,
+            "multicast": 4983120,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-5": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 483655680,
+              "beats": 7557120,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 281626992,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 36274176,
+              "beats": 283392,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33078312,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 314705304,
+            "fixed": 306809352,
+            "beats": 7840512,
+            "hops": 519929856,
+            "multicast": 4983120,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-6": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 483655680,
+              "beats": 7557120,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 281626992,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 36274176,
+              "beats": 283392,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33078312,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 314705304,
+            "fixed": 306809352,
+            "beats": 7840512,
+            "hops": 519929856,
+            "multicast": 4983120,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-7": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 483655680,
+              "beats": 7557120,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 281626992,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 36274176,
+              "beats": 283392,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33078312,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 314705304,
+            "fixed": 306809352,
+            "beats": 7840512,
+            "hops": 519929856,
+            "multicast": 4983120,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-8": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 2401200,
+              "hops": 330301440,
+              "beats": 5160960,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 279225792,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 90360,
+              "hops": 24772608,
+              "beats": 193536,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 32987952,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 312213744,
+            "fixed": 306809352,
+            "beats": 5354496,
+            "hops": 355074048,
+            "multicast": 2491560,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "rounds": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 7203600,
+              "hops": 1580728320,
+              "beats": 24698880,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 3125520,
+              "fixed": 274019472,
+              "cycles": 284348592,
+              "width": 64,
+              "installed": 512,
+              "fifo_bytes": 1245184,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 271080,
+              "hops": 118554624,
+              "beats": 926208,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 118152,
+              "fixed": 32789880,
+              "cycles": 33179112,
+              "width": 128,
+              "installed": 1024,
+              "fifo_bytes": 933888,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 317527704,
+            "fixed": 306809352,
+            "beats": 25625088,
+            "hops": 1699282944,
+            "multicast": 7474680,
+            "gather": 3243672,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "pipeline": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 2416320,
+              "hops": 1580728320,
+              "beats": 24698880,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 1733040,
+              "fixed": 274019472,
+              "cycles": 278168832,
+              "width": 64,
+              "installed": 512,
+              "fifo_bytes": 1536,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 91872,
+              "hops": 118554624,
+              "beats": 926208,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 65304,
+              "fixed": 32789880,
+              "cycles": 32947056,
+              "width": 128,
+              "installed": 1024,
+              "fifo_bytes": 3072,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 311115888,
+            "fixed": 306809352,
+            "beats": 25625088,
+            "hops": 1699282944,
+            "multicast": 2508192,
+            "gather": 1798344,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        }
+      },
+      "bounds": {
+        "rounds": {
+          "first_strict_bus_capacity": 3,
+          "tie_beat_time": "148173/74368",
+          "tie_hop_price": "67/14",
+          "bus_two_minus_tree": 2160720,
+          "bus_derating": {
+            "1": -5313960,
+            "2": 40536,
+            "3": 5395032,
+            "4": 10749528,
+            "8": 32167512
+          }
+        },
+        "pipeline": {
+          "first_strict_bus_capacity": null,
+          "tie_beat_time": "3695/4648",
+          "tie_hop_price": "67/14",
+          "bus_two_minus_tree": 8572536,
+          "bus_derating": {
+            "1": 1097856,
+            "2": 6452352,
+            "3": 11806848,
+            "4": 17161344,
+            "8": 38579328
+          }
+        }
+      }
+    },
+    {
+      "owners": 8,
+      "regime": "aggregate",
+      "designs": {
+        "bus-1": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 19209600,
+              "hops": 1403781120,
+              "beats": 21934080,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 296034192,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 722880,
+              "hops": 105283584,
+              "beats": 822528,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33620472,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 329654664,
+            "fixed": 306809352,
+            "beats": 22756608,
+            "hops": 1509064704,
+            "multicast": 19932480,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-2": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 9604800,
+              "hops": 790364160,
+              "beats": 12349440,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 286429392,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 361440,
+              "hops": 59277312,
+              "beats": 463104,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33259032,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 319688424,
+            "fixed": 306809352,
+            "beats": 12812544,
+            "hops": 849641472,
+            "multicast": 9966240,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-3": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 7203600,
+              "hops": 637009920,
+              "beats": 9953280,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 284028192,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 271080,
+              "hops": 47775744,
+              "beats": 373248,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33168672,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 317196864,
+            "fixed": 306809352,
+            "beats": 10326528,
+            "hops": 684785664,
+            "multicast": 7474680,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-4": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 483655680,
+              "beats": 7557120,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 281626992,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 36274176,
+              "beats": 283392,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33078312,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 314705304,
+            "fixed": 306809352,
+            "beats": 7840512,
+            "hops": 519929856,
+            "multicast": 4983120,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-5": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 483655680,
+              "beats": 7557120,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 281626992,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 36274176,
+              "beats": 283392,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33078312,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 314705304,
+            "fixed": 306809352,
+            "beats": 7840512,
+            "hops": 519929856,
+            "multicast": 4983120,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-6": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 483655680,
+              "beats": 7557120,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 281626992,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 36274176,
+              "beats": 283392,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33078312,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 314705304,
+            "fixed": 306809352,
+            "beats": 7840512,
+            "hops": 519929856,
+            "multicast": 4983120,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-7": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 4802400,
+              "hops": 483655680,
+              "beats": 7557120,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 281626992,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 180720,
+              "hops": 36274176,
+              "beats": 283392,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 33078312,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 314705304,
+            "fixed": 306809352,
+            "beats": 7840512,
+            "hops": 519929856,
+            "multicast": 4983120,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "bus-8": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 2401200,
+              "hops": 330301440,
+              "beats": 5160960,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 2805120,
+              "fixed": 274019472,
+              "cycles": 279225792,
+              "width": 64,
+              "installed": 64,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 90360,
+              "hops": 24772608,
+              "beats": 193536,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 107712,
+              "fixed": 32789880,
+              "cycles": 32987952,
+              "width": 128,
+              "installed": 128,
+              "fifo_bytes": 0,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 312213744,
+            "fixed": 306809352,
+            "beats": 5354496,
+            "hops": 355074048,
+            "multicast": 2491560,
+            "gather": 2912832,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "rounds": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 57522960,
+              "hops": 1580728320,
+              "beats": 197591040,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 24898320,
+              "fixed": 274019472,
+              "cycles": 356440752,
+              "width": 8,
+              "installed": 64,
+              "fifo_bytes": 1245184,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 2158056,
+              "hops": 118554624,
+              "beats": 7409664,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 934632,
+              "fixed": 32789880,
+              "cycles": 35882568,
+              "width": 16,
+              "installed": 128,
+              "fifo_bytes": 933888,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 392323320,
+            "fixed": 306809352,
+            "beats": 205000704,
+            "hops": 1699282944,
+            "multicast": 59681016,
+            "gather": 25832952,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        },
+        "pipeline": {
+          "phases": [
+            {
+              "base_service": 5181120,
+              "base_bytes": 330301440,
+              "multicast": 19189440,
+              "hops": 1580728320,
+              "beats": 197591040,
+              "packets": 5040,
+              "sink_bytes": 1403781120,
+              "source_bytes": 153354240,
+              "gather": 13829040,
+              "fixed": 274019472,
+              "cycles": 307037952,
+              "width": 8,
+              "installed": 64,
+              "fifo_bytes": 192,
+              "scratch_per_owner": 1817088,
+              "backing": 21976104960,
+              "macs": 145574461440,
+              "other_link": 96215040
+            },
+            {
+              "base_service": 195552,
+              "base_bytes": 24772608,
+              "multicast": 720864,
+              "hops": 118554624,
+              "beats": 7409664,
+              "packets": 504,
+              "sink_bytes": 105283584,
+              "source_bytes": 11501568,
+              "gather": 518904,
+              "fixed": 32789880,
+              "cycles": 34029648,
+              "width": 16,
+              "installed": 128,
+              "fifo_bytes": 384,
+              "scratch_per_owner": 1929472,
+              "backing": 3532087296,
+              "macs": 12258902016,
+              "other_link": 7409664
+            }
+          ],
+          "total": {
+            "cycles": 341067600,
+            "fixed": 306809352,
+            "beats": 205000704,
+            "hops": 1699282944,
+            "multicast": 19910304,
+            "gather": 14347944,
+            "macs": 157833363456,
+            "backing": 25508192256,
+            "sink_bytes": 1509064704
+          }
+        }
+      },
+      "bounds": {
+        "rounds": {
+          "first_strict_bus_capacity": 1,
+          "tie_beat_time": "1187001/74368",
+          "tie_hop_price": "67/14",
+          "bus_two_minus_tree": -72634896,
+          "bus_derating": {
+            "1": -80109576,
+            "2": -74755080,
+            "3": -69400584,
+            "4": -64046088,
+            "8": -42628104
+          }
+        },
+        "pipeline": {
+          "first_strict_bus_capacity": 1,
+          "tie_beat_time": "118779/18592",
+          "tie_hop_price": "67/14",
+          "bus_two_minus_tree": -21379176,
+          "bus_derating": {
+            "1": -28853856,
+            "2": -23499360,
+            "3": -18144864,
+            "4": -12790368,
+            "8": 8627616
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1148 @@
+{
+  "stage": "select",
+  "model": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "tokens": [
+    1000,
+    1001,
+    1002,
+    88
+  ],
+  "layer": 35,
+  "input_sha256": "29b927bc26fa5b08215a5c30736d07e7a6182bfb8640aba102475276914d17df",
+  "residual_sha256": "0cac052a19cb68ee5bc676d6c27febef89854251de9a8918eb5fa92925b18d4b",
+  "norm_sha256": "eb9e9d23cd22a0f9c073b9c5175af55b8d3862c1d67888da5bdecb508a59b96d",
+  "product_sha256": "a4e3699c521381bf2a7ea89b5be1728a66003746a03e2e67d35fa2f3396fd028",
+  "atol": 2e-05,
+  "rtol": 2e-05,
+  "methods": {
+    "forward": {
+      "vs_fp64": {
+        "gate_input": {
+          "values": 38912,
+          "max_abs": 8.396118096243299e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gate": {
+          "values": 38912,
+          "max_abs": 8.396118096243299e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "up": {
+          "values": 38912,
+          "max_abs": 0.0004541242428786063,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "product": {
+          "values": 38912,
+          "max_abs": 0.0013096901980134135,
+          "misses": 1,
+          "misses_by_position": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "down": {
+          "values": 10240,
+          "max_abs": 0.000509736015619211,
+          "misses": 24,
+          "misses_by_position": [
+            24,
+            0,
+            0,
+            0
+          ]
+        },
+        "output": {
+          "values": 10240,
+          "max_abs": 0.0005211801073983224,
+          "misses": 22,
+          "misses_by_position": [
+            22,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "vs_fp32": {
+        "gate_input": {
+          "values": 38912,
+          "max_abs": 6.103515625e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gate": {
+          "values": 38912,
+          "max_abs": 6.103515625e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "up": {
+          "values": 38912,
+          "max_abs": 0.00048828125,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "product": {
+          "values": 38912,
+          "max_abs": 0.001708984375,
+          "misses": 1,
+          "misses_by_position": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "down": {
+          "values": 10240,
+          "max_abs": 0.0009765625,
+          "misses": 32,
+          "misses_by_position": [
+            32,
+            0,
+            0,
+            0
+          ]
+        },
+        "output": {
+          "values": 10240,
+          "max_abs": 0.0009765625,
+          "misses": 24,
+          "misses_by_position": [
+            24,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "output_sha256": "e998ba514b8879d7cf27f21514a5ec6b2f91182086d05e85e874654daa60a8da",
+      "costs": {
+        "product_bits": 32,
+        "accumulator_bits": 32,
+        "stored_partial_bits": 32,
+        "projection_output_bits": 32,
+        "final_output_bits": 32,
+        "projections": {
+          "gate": {
+            "dots": 38912,
+            "columns": 2560,
+            "multiplies": 99614720,
+            "adds": 99575808,
+            "inner_adds": 99225600,
+            "cross_adds": 350208,
+            "inner_depth": 255,
+            "cross_depth": 9,
+            "full_depth_bounds": null
+          },
+          "up": {
+            "dots": 38912,
+            "columns": 2560,
+            "multiplies": 99614720,
+            "adds": 99575808,
+            "inner_adds": 99225600,
+            "cross_adds": 350208,
+            "inner_depth": 255,
+            "cross_depth": 9,
+            "full_depth_bounds": null
+          },
+          "down": {
+            "dots": 10240,
+            "columns": 9728,
+            "multiplies": 99614720,
+            "adds": 99604480,
+            "inner_adds": 99225600,
+            "cross_adds": 378880,
+            "inner_depth": 255,
+            "cross_depth": 37,
+            "full_depth_bounds": null
+          }
+        },
+        "silu_elements": 38912,
+        "gate_times_up": 38912,
+        "residual_adds": 10240
+      }
+    },
+    "sequential_balanced": {
+      "vs_fp64": {
+        "gate_input": {
+          "values": 38912,
+          "max_abs": 8.396118096243299e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gate": {
+          "values": 38912,
+          "max_abs": 8.396118096243299e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "up": {
+          "values": 38912,
+          "max_abs": 0.0003930890866286063,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "product": {
+          "values": 38912,
+          "max_abs": 0.0014317605105134135,
+          "misses": 1,
+          "misses_by_position": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "down": {
+          "values": 10240,
+          "max_abs": 0.0007182433901107288,
+          "misses": 26,
+          "misses_by_position": [
+            26,
+            0,
+            0,
+            0
+          ]
+        },
+        "output": {
+          "values": 10240,
+          "max_abs": 0.0007182433901107288,
+          "misses": 25,
+          "misses_by_position": [
+            25,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "vs_fp32": {
+        "gate_input": {
+          "values": 38912,
+          "max_abs": 4.57763671875e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gate": {
+          "values": 38912,
+          "max_abs": 4.57763671875e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "up": {
+          "values": 38912,
+          "max_abs": 0.00042724609375,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "product": {
+          "values": 38912,
+          "max_abs": 0.0018310546875,
+          "misses": 1,
+          "misses_by_position": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "down": {
+          "values": 10240,
+          "max_abs": 0.00030517578125,
+          "misses": 30,
+          "misses_by_position": [
+            30,
+            0,
+            0,
+            0
+          ]
+        },
+        "output": {
+          "values": 10240,
+          "max_abs": 0.00030517578125,
+          "misses": 28,
+          "misses_by_position": [
+            28,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "output_sha256": "189ee1ebbced8643bc96b3da178123ffd31ed30ea6043cf7f1cd40c2736e92de",
+      "costs": {
+        "product_bits": 32,
+        "accumulator_bits": 32,
+        "stored_partial_bits": 32,
+        "projection_output_bits": 32,
+        "final_output_bits": 32,
+        "projections": {
+          "gate": {
+            "dots": 38912,
+            "columns": 2560,
+            "multiplies": 99614720,
+            "adds": 99575808,
+            "inner_adds": 99225600,
+            "cross_adds": 350208,
+            "inner_depth": 255,
+            "cross_depth": 4,
+            "full_depth_bounds": null
+          },
+          "up": {
+            "dots": 38912,
+            "columns": 2560,
+            "multiplies": 99614720,
+            "adds": 99575808,
+            "inner_adds": 99225600,
+            "cross_adds": 350208,
+            "inner_depth": 255,
+            "cross_depth": 4,
+            "full_depth_bounds": null
+          },
+          "down": {
+            "dots": 10240,
+            "columns": 9728,
+            "multiplies": 99614720,
+            "adds": 99604480,
+            "inner_adds": 99225600,
+            "cross_adds": 378880,
+            "inner_depth": 255,
+            "cross_depth": 6,
+            "full_depth_bounds": null
+          }
+        },
+        "silu_elements": 38912,
+        "gate_times_up": 38912,
+        "residual_adds": 10240
+      }
+    },
+    "balanced_balanced": {
+      "vs_fp64": {
+        "gate_input": {
+          "values": 38912,
+          "max_abs": 2.0674004730381057e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gate": {
+          "values": 38912,
+          "max_abs": 2.0674004730381057e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "up": {
+          "values": 38912,
+          "max_abs": 0.00012647220660255698,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "product": {
+          "values": 38912,
+          "max_abs": 0.00045519801051341346,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "down": {
+          "values": 10240,
+          "max_abs": 0.0002299621401107288,
+          "misses": 1,
+          "misses_by_position": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "output": {
+          "values": 10240,
+          "max_abs": 0.0002299621401107288,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "vs_fp32": {
+        "gate_input": {
+          "values": 38912,
+          "max_abs": 7.62939453125e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gate": {
+          "values": 38912,
+          "max_abs": 7.62939453125e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "up": {
+          "values": 38912,
+          "max_abs": 0.00042724609375,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "product": {
+          "values": 38912,
+          "max_abs": 0.001953125,
+          "misses": 1,
+          "misses_by_position": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "down": {
+          "values": 10240,
+          "max_abs": 0.00048828125,
+          "misses": 18,
+          "misses_by_position": [
+            18,
+            0,
+            0,
+            0
+          ]
+        },
+        "output": {
+          "values": 10240,
+          "max_abs": 0.00048828125,
+          "misses": 15,
+          "misses_by_position": [
+            15,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "output_sha256": "1fc3f11f948028589e37be61f974713cac08efaf46ace3fa07537bd9c4f2f94f",
+      "costs": {
+        "product_bits": 32,
+        "accumulator_bits": 32,
+        "stored_partial_bits": 32,
+        "projection_output_bits": 32,
+        "final_output_bits": 32,
+        "projections": {
+          "gate": {
+            "dots": 38912,
+            "columns": 2560,
+            "multiplies": 99614720,
+            "adds": 99575808,
+            "inner_adds": 99225600,
+            "cross_adds": 350208,
+            "inner_depth": 8,
+            "cross_depth": 4,
+            "full_depth_bounds": null
+          },
+          "up": {
+            "dots": 38912,
+            "columns": 2560,
+            "multiplies": 99614720,
+            "adds": 99575808,
+            "inner_adds": 99225600,
+            "cross_adds": 350208,
+            "inner_depth": 8,
+            "cross_depth": 4,
+            "full_depth_bounds": null
+          },
+          "down": {
+            "dots": 10240,
+            "columns": 9728,
+            "multiplies": 99614720,
+            "adds": 99604480,
+            "inner_adds": 99225600,
+            "cross_adds": 378880,
+            "inner_depth": 8,
+            "cross_depth": 6,
+            "full_depth_bounds": null
+          }
+        },
+        "silu_elements": 38912,
+        "gate_times_up": 38912,
+        "residual_adds": 10240
+      }
+    },
+    "inner64_balanced": {
+      "vs_fp64": {
+        "gate_input": {
+          "values": 38912,
+          "max_abs": 1.4997147076201145e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gate": {
+          "values": 38912,
+          "max_abs": 1.4997147076201145e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "up": {
+          "values": 38912,
+          "max_abs": 0.00011946562847242603,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "product": {
+          "values": 38912,
+          "max_abs": 0.00022841403301754326,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "down": {
+          "values": 10240,
+          "max_abs": 0.0002583191098892712,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "output": {
+          "values": 10240,
+          "max_abs": 0.0002583191098892712,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "vs_fp32": {
+        "gate_input": {
+          "values": 38912,
+          "max_abs": 7.62939453125e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gate": {
+          "values": 38912,
+          "max_abs": 7.62939453125e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "up": {
+          "values": 38912,
+          "max_abs": 0.0003662109375,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "product": {
+          "values": 38912,
+          "max_abs": 0.0018310546875,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "down": {
+          "values": 10240,
+          "max_abs": 0.0009765625,
+          "misses": 21,
+          "misses_by_position": [
+            21,
+            0,
+            0,
+            0
+          ]
+        },
+        "output": {
+          "values": 10240,
+          "max_abs": 0.0009765625,
+          "misses": 16,
+          "misses_by_position": [
+            16,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "output_sha256": "ba7458f9c2ffc86d738fd8610824b746b3edd371e2c68da3e5372cb06a4f9d9f",
+      "costs": {
+        "product_bits": 32,
+        "accumulator_bits": 64,
+        "stored_partial_bits": 32,
+        "projection_output_bits": 32,
+        "final_output_bits": 32,
+        "projections": {
+          "gate": {
+            "dots": 38912,
+            "columns": 2560,
+            "multiplies": 99614720,
+            "adds": 99575808,
+            "inner_adds": 99225600,
+            "cross_adds": 350208,
+            "inner_depth": 255,
+            "cross_depth": 4,
+            "full_depth_bounds": null
+          },
+          "up": {
+            "dots": 38912,
+            "columns": 2560,
+            "multiplies": 99614720,
+            "adds": 99575808,
+            "inner_adds": 99225600,
+            "cross_adds": 350208,
+            "inner_depth": 255,
+            "cross_depth": 4,
+            "full_depth_bounds": null
+          },
+          "down": {
+            "dots": 10240,
+            "columns": 9728,
+            "multiplies": 99614720,
+            "adds": 99604480,
+            "inner_adds": 99225600,
+            "cross_adds": 378880,
+            "inner_depth": 255,
+            "cross_depth": 6,
+            "full_depth_bounds": null
+          }
+        },
+        "silu_elements": 38912,
+        "gate_times_up": 38912,
+        "residual_adds": 10240
+      }
+    },
+    "projection64": {
+      "vs_fp64": {
+        "gate_input": {
+          "values": 38912,
+          "max_abs": 7.591553412567009e-06,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gate": {
+          "values": 38912,
+          "max_abs": 7.591553412567009e-06,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "up": {
+          "values": 38912,
+          "max_abs": 3.0204631343622168e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "product": {
+          "values": 38912,
+          "max_abs": 0.00019582900836212502,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "down": {
+          "values": 10240,
+          "max_abs": 0.0002583191098892712,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "output": {
+          "values": 10240,
+          "max_abs": 0.0002583191098892712,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "vs_fp32": {
+        "gate_input": {
+          "values": 38912,
+          "max_abs": 9.1552734375e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gate": {
+          "values": 38912,
+          "max_abs": 9.1552734375e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "up": {
+          "values": 38912,
+          "max_abs": 0.00042724609375,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "product": {
+          "values": 38912,
+          "max_abs": 0.001708984375,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "down": {
+          "values": 10240,
+          "max_abs": 0.0009765625,
+          "misses": 18,
+          "misses_by_position": [
+            18,
+            0,
+            0,
+            0
+          ]
+        },
+        "output": {
+          "values": 10240,
+          "max_abs": 0.0009765625,
+          "misses": 17,
+          "misses_by_position": [
+            17,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "output_sha256": "9a59c8debdccec08027b9255952173812770c13c140a11dc79a006002b13bf7c",
+      "costs": {
+        "product_bits": 64,
+        "accumulator_bits": 64,
+        "stored_partial_bits": null,
+        "projection_output_bits": 32,
+        "final_output_bits": 32,
+        "projections": {
+          "gate": {
+            "dots": 38912,
+            "columns": 2560,
+            "multiplies": 99614720,
+            "adds": 99575808,
+            "inner_adds": null,
+            "cross_adds": null,
+            "inner_depth": null,
+            "cross_depth": null,
+            "full_depth_bounds": [
+              12,
+              2559
+            ]
+          },
+          "up": {
+            "dots": 38912,
+            "columns": 2560,
+            "multiplies": 99614720,
+            "adds": 99575808,
+            "inner_adds": null,
+            "cross_adds": null,
+            "inner_depth": null,
+            "cross_depth": null,
+            "full_depth_bounds": [
+              12,
+              2559
+            ]
+          },
+          "down": {
+            "dots": 10240,
+            "columns": 9728,
+            "multiplies": 99614720,
+            "adds": 99604480,
+            "inner_adds": null,
+            "cross_adds": null,
+            "inner_depth": null,
+            "cross_depth": null,
+            "full_depth_bounds": [
+              14,
+              9727
+            ]
+          }
+        },
+        "silu_elements": 38912,
+        "gate_times_up": 38912,
+        "residual_adds": 10240
+      }
+    },
+    "full64": {
+      "vs_fp64": {
+        "gate_input": {
+          "values": 38912,
+          "max_abs": 0.0,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gate": {
+          "values": 38912,
+          "max_abs": 0.0,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "up": {
+          "values": 38912,
+          "max_abs": 0.0,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "product": {
+          "values": 38912,
+          "max_abs": 0.0,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "down": {
+          "values": 10240,
+          "max_abs": 0.0,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "output": {
+          "values": 10240,
+          "max_abs": 2.360783719268511e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "vs_fp32": {
+        "gate_input": {
+          "values": 38912,
+          "max_abs": 8.396118096243299e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gate": {
+          "values": 38912,
+          "max_abs": 8.396118096243299e-05,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "up": {
+          "values": 38912,
+          "max_abs": 0.00040675298680525884,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "product": {
+          "values": 38912,
+          "max_abs": 0.0016240844286130596,
+          "misses": 0,
+          "misses_by_position": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "down": {
+          "values": 10240,
+          "max_abs": 0.0007182433901107288,
+          "misses": 16,
+          "misses_by_position": [
+            16,
+            0,
+            0,
+            0
+          ]
+        },
+        "output": {
+          "values": 10240,
+          "max_abs": 0.000732421875,
+          "misses": 16,
+          "misses_by_position": [
+            16,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "output_sha256": "10ee2db81a9325bf88d5901567f17641eb01655e24cbe8306dedca467c79f2ec",
+      "costs": {
+        "product_bits": 64,
+        "accumulator_bits": 64,
+        "stored_partial_bits": null,
+        "projection_output_bits": 64,
+        "final_output_bits": 32,
+        "projections": {
+          "gate": {
+            "dots": 38912,
+            "columns": 2560,
+            "multiplies": 99614720,
+            "adds": 99575808,
+            "inner_adds": null,
+            "cross_adds": null,
+            "inner_depth": null,
+            "cross_depth": null,
+            "full_depth_bounds": [
+              12,
+              2559
+            ]
+          },
+          "up": {
+            "dots": 38912,
+            "columns": 2560,
+            "multiplies": 99614720,
+            "adds": 99575808,
+            "inner_adds": null,
+            "cross_adds": null,
+            "inner_depth": null,
+            "cross_depth": null,
+            "full_depth_bounds": [
+              12,
+              2559
+            ]
+          },
+          "down": {
+            "dots": 10240,
+            "columns": 9728,
+            "multiplies": 99614720,
+            "adds": 99604480,
+            "inner_adds": null,
+            "cross_adds": null,
+            "inner_depth": null,
+            "cross_depth": null,
+            "full_depth_bounds": [
+              14,
+              9727
+            ]
+          }
+        },
+        "silu_elements": 38912,
+        "gate_times_up": 38912,
+        "residual_adds": 10240
+      }
+    }
+  },
+  "accounting": "Mathematical counts and add depths only. BLAS reduction order unspecified. No cycle estimates.",
+  "targets": "Original FP32 and unrounded FP64 from the same FP32 norm and residual. Full64 rounds only output.",
+  "chosen": "balanced_balanced",
+  "reproduced": [
+    "forward",
+    "balanced"
+  ]
+}
