@@ -58,6 +58,34 @@ def valid_manifest():
     }
 
 
+class TestRunnerReceiptWrite(unittest.TestCase):
+    def test_atomic_replacement_keeps_legacy_json_bytes(self):
+        value = {"status": "complete", "detail": "é", "commands": []}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "run.json"
+            runner.write_json(path, {"status": "running"})
+            runner.write_json(path, value)
+            expected = Path(folder) / "expected.json"
+            expected.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
+            self.assertEqual(path.read_bytes(), expected.read_bytes())
+            self.assertEqual(sorted(entry.name for entry in path.parent.iterdir()), ["expected.json", "run.json"])
+
+    def test_failed_flush_or_replace_preserves_previous_receipt(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "run.json"
+            runner.write_json(path, {"status": "running"})
+            previous = path.read_bytes()
+            for operation in ("fsync", "replace"):
+                with self.subTest(operation=operation), patch.object(runner.os, operation, side_effect=OSError(operation)):
+                    with self.assertRaisesRegex(OSError, operation):
+                        runner.write_json(path, {"status": "complete"})
+                self.assertEqual(path.read_bytes(), previous)
+                self.assertEqual(list(path.parent.iterdir()), [path])
+            with self.assertRaises(ValueError):
+                runner.write_json(path, {"seconds": float("nan")})
+            self.assertEqual(path.read_bytes(), previous)
+
+
 class TestBenchmarkRunnerManifest(unittest.TestCase):
     def test_complete_preregistration_is_accepted(self):
         manifest = valid_manifest()
