@@ -68,8 +68,12 @@ def storage(h):
 
 @lru_cache(None)
 def private(h, p):
+    return private_ops(h, p, workload()[1][p])
+
+
+def private_ops(h, p, instructions):
     r = Counter()
-    for op, w, n, k in workload()[1][p]:
+    for op, w, n, k in instructions:
         cost = 1
         local = 0
         if w or k:
@@ -99,8 +103,12 @@ def private(h, p):
 
 @lru_cache(None)
 def matrices(h, batch):
+    return matrix_ops(h, batch, workload()[0])
+
+
+def matrix_ops(h, batch, shapes):
     r = Counter()
-    for (n, width, stride), repeats in workload()[0].items():
+    for (n, width, stride), repeats in shapes.items():
         if n % h.rows:
             raise ValueError("ragged tile")
         t = tile(h, width, stride, batch)
