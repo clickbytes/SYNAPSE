@@ -19,9 +19,11 @@ int main() {
     istringstream input(line);
     if (!(input >> tiles >> width >> bytes >> r >> path >> bus >> stalled >> joint))
       throw runtime_error("invalid case");
-    int release=0, src=0, issue=0, out=0;
+    int release=0, src=0, issue=0, out=0, compact=0;
     if (input >> release) {
       require(bool(input >> src >> issue >> out));
+      input >> ws;
+      if (!input.eof()) require(bool(input >> compact) && compact==1 && r==8 && path==64);
       require((release==0 || release==1) && src>=0 && src<7 &&
               issue>=0 && issue<11 && out>=0 && out<9);
     }
@@ -76,8 +78,12 @@ int main() {
       const bool load=loaded<limit/r*parts && loaded/parts<issued/r+2;
       offer=offer || (sent<limit && sent/size<available &&
                       (!stalled || ((t+src)%7!=2 && (t+src)%7!=3)));
-      const bool push=offer && sent/length<captured/length+2;
-      const bool pop=(!beat || take) && captured/length<sent/length;
+      const int group=captured/length*r;
+      const int released=group+max(0,captured%length-r);
+      const bool push=offer && (compact ? sent/2<released+r : sent/length<captured/length+2);
+      const bool pop=(!beat || take) && (compact ? sent/2>group+captured%r :
+                                         captured/length<sent/length);
+      if (compact && push && pop) require(sent/2%r!=captured%r);
       if (push) {
         require(sent/size<available && (!bus || sent/size<committed+2));
         early+=sent/size>committed;

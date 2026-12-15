@@ -21,11 +21,12 @@ def synthesize(
     early=False,
     hold=False,
     drop=False,
+    compact=False,
 ):
     tool = shutil.which("yowasp-yosys") or shutil.which("yosys")
     if not tool:
         raise RuntimeError("missing Yosys")
-    source = SOURCE.read_text()
+    source = (SOURCE.with_name("compact.v") if compact else SOURCE).read_text()
     if hold:
         issue = True
         source = "`define HOLD\n" + source

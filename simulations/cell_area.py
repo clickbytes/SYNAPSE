@@ -27,13 +27,20 @@ def library(path):
     return result
 
 
-def mapped(lib, areas, top, r=0, b=0):
+def mapped(lib, areas, top, r=0, b=0, *, compact=False):
+    if compact and (top, r, b) != ("joined", 8, 64):
+        raise ValueError("compact geometry")
     tool = shutil.which("yowasp-yosys") or shutil.which("yosys")
     source = "module reference(input a,b,output y);assign y=a&b;endmodule"
     params = ""
     if r:
         names = (
-            ("vector_store", "row_control", "stage_enable", "joined")
+            (
+                "vector_store",
+                "compact" if compact else "row_control",
+                "stage_enable",
+                "joined",
+            )
             if b
             else ("packed_store",)
         )

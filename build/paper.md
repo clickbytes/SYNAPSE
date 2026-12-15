@@ -152,6 +152,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0117](../claims/C-0117.md) | P1 early tile delivery gains vanish at the narrowest tested DMA rate | computation | computed | unknown | not compared |
 | [C-0118](../claims/C-0118.md) | P1 R8 leads only under high DMA and intermittent input in the tested phase sweep | computation | computed | unknown | not compared |
 | [C-0119](../claims/C-0119.md) | P1 register-mapped weight banks outweigh the R8 cycle gain in the compared subset | computation | computed | unknown | not compared |
+| [C-0120](../claims/C-0120.md) | Rolling R8 slots cut mapped storage but lose the intermittent cycle advantage | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
