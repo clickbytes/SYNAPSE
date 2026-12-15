@@ -1,0 +1,81 @@
+[
+  {
+    "method": "full",
+    "seconds": 0.005207800306379795
+  },
+  {
+    "method": "random",
+    "seed": 17,
+    "seconds": 0.0031169001013040543
+  },
+  {
+    "method": "unseen",
+    "seed": 17,
+    "seconds": 0.0035349996760487556
+  },
+  {
+    "method": "epsilon",
+    "seed": 17,
+    "seconds": 0.005497300066053867
+  },
+  {
+    "method": "random",
+    "seed": 41,
+    "seconds": 0.00351679977029562
+  },
+  {
+    "method": "unseen",
+    "seed": 41,
+    "seconds": 0.004239900037646294
+  },
+  {
+    "method": "epsilon",
+    "seed": 41,
+    "seconds": 0.005254900082945824
+  },
+  {
+    "method": "random",
+    "seed": 79,
+    "seconds": 0.0033819004893302917
+  },
+  {
+    "method": "unseen",
+    "seed": 79,
+    "seconds": 0.0036907000467181206
+  },
+  {
+    "method": "epsilon",
+    "seed": 79,
+    "seconds": 0.010627100244164467
+  },
+  {
+    "method": "random",
+    "seed": 131,
+    "seconds": 0.0032450994476675987
+  },
+  {
+    "method": "unseen",
+    "seed": 131,
+    "seconds": 0.0037683993577957153
+  },
+  {
+    "method": "epsilon",
+    "seed": 131,
+    "seconds": 0.005945099517703056
+  },
+  {
+    "method": "random",
+    "seed": 211,
+    "seconds": 0.0034940997138619423
+  },
+  {
+    "method": "unseen",
+    "seed": 211,
+    "seconds": 0.006550700403749943
+  },
+  {
+    "method": "epsilon",
+    "seed": 211,
+    "seconds": 0.008627199567854404
+  }
+]

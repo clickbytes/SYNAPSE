@@ -67,7 +67,7 @@ def instructions(segments, inputs):
         raise ValueError("incomplete program")
 
 
-def run(model):
+def run(model, schedules=None):
     from gguf import GGUFReader
     from simulations.packed import compile_program, sha, SHA, WIDTHS
 
@@ -104,8 +104,9 @@ def run(model):
             ],
             check=True,
         )
-        for name in ("mixed", "suspended"):
-            segments, budget = plan(name)
+        if schedules is None:
+            schedules = {key: plan(key) for key in ("mixed", "suspended")}
+        for name, (segments, budget) in schedules.items():
             trace = folder / (name + ".f32")
             log = folder / (name + ".txt")
             schedule = [
