@@ -66,9 +66,8 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 ## What is happening now
 
 - No iteration has been closed yet.
-- Recommended next: [Q-0009](questions/Q-0009.md) How do coupled resource shares and transfer work limit phase-split throughput?
-  - Needs: data
-  - To be worked on the branch `version/0.1`
+- No additional question is ready for the project to take up unaided.
+- Choose the first question for the branch `version/0.1` with the author.
 
 ## What has been overturned
 
@@ -76,7 +75,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-15 claims stand: 6 assumed, 4 computed, 5 derived.
+18 claims stand: 7 assumed, 5 computed, 6 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -93,12 +92,14 @@ Nothing has been refuted yet.
 - [C-0013](claims/C-0013.md) · assumption, assumed · In the Q-0008 model, homogeneous requests require positive compute and memory service in both phases.
 - [C-0014](claims/C-0014.md) · theorem, derived · Under C-0013, the optimal saturated split interval is the larger of the combined compute work and combined memory work per request.
 - [C-0015](claims/C-0015.md) · computation, computed · In the Q-0008 grid evaluated on 2026-12-15, the proportional split strictly improves saturated completion interval in 18 of 81 work pairs, and the nine fixed share pairs improve it in 14 of 729 work-and-allocation cases.
+- [C-0016](claims/C-0016.md) · assumption, assumed · Retain C-0013 with the additional split-only memory work h per decode, where h is nonnegative.
+- [C-0017](claims/C-0017.md) · theorem, derived · Under C-0016, write Dm = dm + h for total decode memory service.
+- [C-0018](claims/C-0018.md) · computation, computed · In the 2026-12-15 Q-0009 grid, the split strictly beats serial in 141 of 2025 cases.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0009 How do coupled resource shares and transfer work limit phase-split throughput? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 | author, Q-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?<br>Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU? |
 

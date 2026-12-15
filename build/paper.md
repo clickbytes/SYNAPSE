@@ -41,6 +41,9 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0013](../claims/C-0013.md) | Two independently partitionable resource capacities | assumption | assumed | known | not compared |
 | [C-0014](../claims/C-0014.md) | Exact throughput bound for complementary phase demands | theorem | derived | unknown | not compared |
 | [C-0015](../claims/C-0015.md) | Complementarity and finite bursts in the frozen two-resource grid | computation | computed | unknown | not compared |
+| [C-0016](../claims/C-0016.md) | The constrained tandem charges transfer work to decode memory | assumption | assumed | known | not compared |
+| [C-0017](../claims/C-0017.md) | Coupled resource shares yield an exact minimum split interval | theorem | derived | unknown | not compared |
+| [C-0018](../claims/C-0018.md) | Coupling can reverse a throughput gain at fixed transfer work | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -52,4 +55,3 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0009](../questions/Q-0009.md) | How do coupled resource shares and transfer work limit phase-split throughput? | proposed | actionable · data | Derive necessary and sufficient conditions for a feasible split interval, then verify every case in the frozen grid using an independent allocation construction. |

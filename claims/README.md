@@ -21,3 +21,6 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0013](../claims/C-0013.md) | Two independently partitionable resource capacities | assumption | assumed | known | not compared |
 | [C-0014](../claims/C-0014.md) | Exact throughput bound for complementary phase demands | theorem | derived | unknown | not compared |
 | [C-0015](../claims/C-0015.md) | Complementarity and finite bursts in the frozen two-resource grid | computation | computed | unknown | not compared |
+| [C-0016](../claims/C-0016.md) | The constrained tandem charges transfer work to decode memory | assumption | assumed | known | not compared |
+| [C-0017](../claims/C-0017.md) | Coupled resource shares yield an exact minimum split interval | theorem | derived | unknown | not compared |
+| [C-0018](../claims/C-0018.md) | Coupling can reverse a throughput gain at fixed transfer work | computation | computed | unknown | not compared |
