@@ -22,7 +22,7 @@ int main(int argc, char **argv) try {
     const std::string backend = argv[2];
     const bool gpu = backend == "gpu";
     const int n = std::stoi(argv[3]), reps = std::stoi(argv[4]);
-    if ((!gpu && backend != "cpu") || n < 128 || n > 1536 || n % 128 || reps < 0)
+    if ((!gpu && backend != "cpu") || n < 128 || n > 1536 || n % 64  || reps < 0)
         throw std::runtime_error("invalid arguments");
     std::ofstream out;
     out.exceptions(std::ios::failbit | std::ios::badbit);

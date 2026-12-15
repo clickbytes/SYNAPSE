@@ -177,6 +177,11 @@ def evaluate(root, stage):
                 f.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
             ).hexdigest(),
         }
+        if f.name == "matched.cpp" and b"n % 64 " in f.read_bytes():
+            fixed = f.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+            variants = {
+                hashlib.sha256(fixed.replace(b"n % 64 ", b"n % 128")).hexdigest()
+            }
         require(ident["files"][f.name] in variants, "source")
     list(read_pair(root, 128, 0))
     rows = []
@@ -187,6 +192,20 @@ def evaluate(root, stage):
             all(continued[k] == v for k, v in ident.items() if k != "project"),
             "build changed",
         )
+        from benchmarks.paired import check_bridge
+
+        corrected = json.loads((root / "corrected.json").read_text())
+        bridge = json.loads((root / "bridge/identity.json").read_text())
+        require(
+            corrected == dict(bridge, registration=continued["registration"]),
+            "corrected build",
+        )
+        require(
+            bridge["files"]["matched.cpp"] == hashlib.sha256(fixed).hexdigest(),
+            "guard source",
+        )
+        check_bridge(root, ident, bridge)
+        list(read_pair(root / "bridge", 128, 0))
         reg = BASE / "short.md"
         require(
             continued["registration"]

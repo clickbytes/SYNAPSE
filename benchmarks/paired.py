@@ -139,6 +139,21 @@ SHORT = {
 }
 
 
+def check_bridge(root, first, second):
+    for key in ("model", "revision", "size"):
+        require(first[key] == second[key], "different model")
+    for name, digest in first["files"].items():
+        if name not in ("matched.exe", "matched.cpp"):
+            require(second["files"][name] == digest, "different " + name)
+    require(eligible(check_pair(root / "bridge/gate", 128, 0)), "bridge quality")
+    for backend in ("cpu", "gpu"):
+        require(
+            sha(root / "gate" / (backend + ".f32"))
+            == sha(root / "bridge/gate" / (backend + ".f32")),
+            "endpoint changed",
+        )
+
+
 def run(root, stage):
     continuation = stage in ("short-validation", "short-test")
     require(stage in ("gate", *SPLIT) or continuation, "unknown stage")
@@ -155,11 +170,12 @@ def run(root, stage):
     if continuation:
         old = json.loads(manifest.read_text())
         require(
-            all(identity[k] == v for k, v in old.items() if k != "project"),
-            "initial build mismatch",
+            json.loads((root / "bridge/identity.json").read_text()) == identity,
+            "rebuild mismatch",
         )
+        check_bridge(root, old, identity)
         identity["registration"] = sha(Path("experiments/mission/short.md"))
-        manifest = root / "continuation.json"
+        manifest = root / "corrected.json"
     if manifest.exists():
         require(json.loads(manifest.read_text()) == identity, "changed identity")
     else:
@@ -171,6 +187,12 @@ def run(root, stage):
         if not continuation
         or f.parent.name in {str(n) for n in SHORT["test"] + SHORT["validation"]}
     )
+    if continuation:
+        prior += sum(
+            json.loads(f.read_text())["seconds"]
+            for pattern in ("failed576/*.receipt", "bridge/gate/*.receipt")
+            for f in root.glob(pattern)
+        )
     deadline = started + 1800 - prior
     schedule = [("gate", 128, 0)] + [(s, n, 10) for s in SPLIT for n in SPLIT[s]]
     if continuation:
