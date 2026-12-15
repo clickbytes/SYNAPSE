@@ -72,15 +72,32 @@ def expected(length, balanced):
     )
 
 
-def wave(exe, length, balanced, contexts, words, issue, mul, add, keep=False):
+def wave(
+    exe,
+    length,
+    balanced,
+    contexts,
+    words,
+    issue,
+    mul,
+    add,
+    keep=False,
+    organization="single",
+    operands=None,
+):
     args = (length, balanced, contexts, words, issue, mul, add)
     path = exe.parent / "source.bin"
     trace = exe.parent / "wave.bin"
     if trace.exists():
         trace.unlink()
-    path.write_bytes(fixture(length)[: contexts + 1].tobytes())
+    data = fixture(length)[: contexts + 1] if operands is None else operands
+    if data.shape != (contexts + 1, length) or data.dtype != np.dtype("<f4"):
+        raise ValueError("operand geometry")
+    path.write_bytes(data.tobytes())
     row = json.loads(
-        subprocess.check_output([exe, *map(lambda x: str(int(x)), args), path, trace])
+        subprocess.check_output(
+            [exe, *map(lambda x: str(int(x)), args), path, trace, organization]
+        )
     )
     peak = row["peak_words"]
     if length in LENGTHS:
@@ -89,17 +106,22 @@ def wave(exe, length, balanced, contexts, words, issue, mul, add, keep=False):
         expected_peak = 9 + ((length // 256).bit_length() - 1) if balanced else 3
         if peak != expected_peak:
             raise ArithmeticError("independent stack bound")
-    if row["legal"] != (peak * contexts <= words):
+    partitions = 2 * ((contexts + 1) // 2) if organization == "parity" else contexts
+    if row["legal"] != (peak * partitions <= words):
         raise ArithmeticError("capacity")
     if not row["legal"]:
         if trace.exists():
             raise ArithmeticError("scheduled illegal wave")
         return row
     events = trace.read_bytes()
-    check = verify(events, *args)
+    check = verify(events, *args, organization=organization)
     if row["cycles"] != check["cycles"] or peak != check["peak_words"]:
         raise ArithmeticError("independent timing")
-    if length % 256 == 0 and row["bits"] != expected(length, balanced)[:contexts]:
+    if (
+        operands is None
+        and length % 256 == 0
+        and row["bits"] != expected(length, balanced)[:contexts]
+    ):
         raise ArithmeticError("FP32 mismatch")
     if row["reads"] != row["writes"] or row["reads"] != contexts * (2 * length - 1):
         raise ArithmeticError("register traffic")
@@ -119,7 +141,7 @@ def wave(exe, length, balanced, contexts, words, issue, mul, add, keep=False):
     return row
 
 
-def tile(exe, length, balanced, c, w, q, a):
+def tile(exe, length, balanced, c, w, q, a, organization="single"):
     # Rows have no shared partials. Drain before each identical new cohort.
     r = wave(
         exe,
@@ -130,6 +152,7 @@ def tile(exe, length, balanced, c, w, q, a):
         q,
         2,
         a,
+        organization=organization,
         keep=q == 2 and w == 224 and c == 4 and a == 4,
     )
     result = dict(
@@ -203,7 +226,7 @@ def summarize(rows):
     return points
 
 
-def run():
+def run(organization="single"):
     with TemporaryDirectory() as tmp:
         exe = build(Path(tmp))
         for length, flag in product(LENGTHS, (False, True)):
@@ -211,7 +234,7 @@ def run():
             if sanity["cycles"] != 2 * length:
                 raise ArithmeticError("unit latency control")
         rows = [
-            tile(exe, length, b, c, w, q, a)
+            tile(exe, length, b, c, w, q, a, organization)
             for length, b, c, w, q, a in product(
                 LENGTHS, (False, True), CONTEXTS, (48, 224), (1, 2), (1, 4)
             )

@@ -80,7 +80,10 @@ void emit(std::ofstream& file, int clock, int context, Op op) {
         file.put(char(v & 255)).put(char(v >> 8));
     }
 }
-void simulate(Geometry g, const char* input, const char* trace) {
+void simulate(Geometry g, const char* input, const char* trace, const std::string& layout) {
+    if (layout != "single" && layout != "dual" && layout != "parity")
+        throw std::invalid_argument("write organization");
+    if (layout == "parity" && g.words % 2) throw std::invalid_argument("bank capacity");
     const auto ops = program(g);
     int peak = 0, sp = 0;
     for (auto op : ops) {
@@ -88,7 +91,8 @@ void simulate(Geometry g, const char* input, const char* trace) {
         peak = std::max(sp, peak);
     }
     if (sp || int(ops.size()) != 2 * g.length) throw std::logic_error("bad program");
-    if (peak * g.contexts > g.words) {
+    const int partitions = layout == "parity" ? 2 * ((g.contexts + 1) / 2) : g.contexts;
+    if (peak * partitions > g.words) {
         std::cout << "{\"legal\":false,\"peak_words\":" << peak << "}\n";
         return;
     }
@@ -103,8 +107,8 @@ void simulate(Geometry g, const char* input, const char* trace) {
     out.exceptions(std::ios::failbit | std::ios::badbit);
     std::vector<Context> rows(g.contexts);
     // Latencies are smaller than this rotating future write calendar.
-    std::array<int, 64> writes;
-    writes.fill(-1);
+    std::array<std::array<int, 64>, 2> ports;
+    for (auto& slots : ports) slots.fill(-1);
     int clock = 0, start = 0, stores = 0, idle = 0, dual = 0;
     u64 live = 0, read_count = 0, write_count = 0;
     std::array<u64, 7> denial{};
@@ -129,6 +133,9 @@ void simulate(Geometry g, const char* input, const char* trace) {
             if (op.code == 'A' && add) { ++denial[3]; continue; }
             if (op.code == 'S' && store) { ++denial[4]; continue; }
             if (reads + need > 2) { ++denial[5]; continue; }
+            // The dual bound assigns one port per fixed-latency execution unit.
+            const int port = layout == "parity" ? id % 2 : int(layout == "dual" && op.code == 'A');
+            auto& writes = ports[port];
             if (op.code != 'S' && writes[completion % 64] == completion) {
                 ++denial[6]; continue;
             }
@@ -187,8 +194,8 @@ void simulate(Geometry g, const char* input, const char* trace) {
 } // namespace
 int main(int argc, char** argv) {
     try {
-        if (argc != 10) throw std::invalid_argument("expected L balanced C words issue mul add input trace");
-        simulate(geometry(argv),argv[8],argv[9]);
+        if (argc != 10 && argc != 11) throw std::invalid_argument("expected L balanced C words issue mul add input trace");
+        simulate(geometry(argv),argv[8],argv[9],argc == 11 ? argv[10] : "single");
         return 0;
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';

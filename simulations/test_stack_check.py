@@ -110,3 +110,70 @@ class StackCheckTest(unittest.TestCase):
                 verify(malformed, *args)
         with self.assertRaises(ValueError):
             verify(raw, 2, False, 1, 2, 0, 2, 4)
+
+    def test_equal_banks_and_single_context_capacity(self):
+        trace = unit_trace(7, True)
+        for org in ("single", "dual"):
+            self.assertEqual(
+                verify(trace, 7, True, 1, 4, 1, 1, 1, organization=org)["cycles"], 14
+            )
+        for words in (4, 7):
+            with self.assertRaises(ValueError):
+                verify(trace, 7, True, 1, words, 1, 1, 1, organization="parity")
+        self.assertEqual(
+            verify(trace, 7, True, 1, 6, 1, 1, 1, organization="parity")["peak_words"],
+            3,
+        )
+        with self.assertRaises(ValueError):
+            verify(trace, 7, True, 1, 6, 1, 1, 1, organization="unknown")
+
+    def test_cross_bank_pending_write(self):
+        # A0 issues at 4 and completes at 5 with the preceding M1.
+        trace = encode(
+            (0, 0, "M", 0, 1, 0),
+            (1, 1, "M", 0, 1, 0),
+            (2, 0, "M", 1, 2, 0),
+            (3, 1, "M", 1, 2, 0),
+            (4, 0, "A", 0, 2, 1),
+            (5, 1, "A", 0, 2, 1),
+            (6, 0, "S", 0, 2, 0),
+            (7, 1, "S", 0, 2, 0),
+        )
+        for org in ("dual", "parity"):
+            self.assertEqual(
+                verify(trace, 2, False, 2, 4, 2, 2, 1, organization=org)["cycles"], 8
+            )
+        with self.assertRaises(ValueError):
+            verify(trace, 2, False, 2, 4, 2, 2, 1, organization="single")
+
+    def test_same_bank_write_and_skip(self):
+        # M2 and A0 could issue at 6 with identical latencies but both
+        # write the even bank. At 7, M3 can issue alongside A0.
+        products = [(t, t % 4, "M", t // 4, 1 + t // 4, 0) for t in range(8)]
+
+        def trace(start):
+            adds = [(start + i, i, "A", 0, 2, 1) for i in range(4)]
+            stores = [(start + 4 + i, i, "S", 0, 2, 0) for i in range(4)]
+            if start == 6:
+                # After A0 the cursor visits A1 before M3, then wraps
+                # to S0 and S1 before the last two additions.
+                return encode(
+                    *products[:7],
+                    adds[0],
+                    adds[1],
+                    products[7],
+                    (8, 0, "S", 0, 2, 0),
+                    (9, 1, "S", 0, 2, 0),
+                    (10, 2, "A", 0, 2, 1),
+                    (11, 3, "A", 0, 2, 1),
+                    *stores[2:],
+                )
+            return encode(*sorted(products + adds + stores, key=lambda row: row[0]))
+
+        args = (2, False, 4, 8, 2, 2, 2)
+        self.assertEqual(verify(trace(6), *args, organization="dual")["cycles"], 14)
+        self.assertEqual(verify(trace(7), *args, organization="parity")["cycles"], 15)
+        self.assertEqual(verify(trace(8), *args, organization="single")["cycles"], 16)
+        for start, org in ((6, "parity"), (7, "single"), (7, "dual"), (8, "parity")):
+            with self.assertRaises(ValueError):
+                verify(trace(start), *args, organization=org)

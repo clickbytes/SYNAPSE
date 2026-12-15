@@ -73,10 +73,12 @@ def verify(
     issue: int,
     mul: int,
     add: int,
+    organization: str = "single",
 ) -> dict:
     """Require the exact greedy schedule, including omissions and grant order.
 
-    Words are divided equally before execution. Peak words refer to a single
+    Parity assigns contexts to equal banks with one write per bank. Single
+    and dual share the full storage pool. Peak words refer to a single
     context. Tiny one-block synthetic programs may have fewer than 256 leaves.
     """
     if (
@@ -89,10 +91,16 @@ def verify(
         or (length > 256 and length % 256)
         or contexts > 256
         or issue > 2
+        or organization not in ("single", "parity", "dual")
     ):
         raise ValueError("invalid wave configuration")
+    capacity = words // contexts
+    if organization == "parity":
+        if words % 2:
+            raise ValueError("parity requires equal bank capacity")
+        capacity = (words // 2) // ((contexts + 1) // 2)
     program, peak = _program(length, balanced)
-    if peak > words // contexts:
+    if peak > capacity:
         raise ValueError("insufficient per-context stack")
     count = len(program) * contexts
     if not isinstance(payload, bytes) or len(payload) != count * _RECORD.size:
@@ -102,10 +110,17 @@ def verify(
     # destinations. A completed word may be read in its writeback cycle.
     ready = [[] for _ in range(contexts)]
     pc = [0] * contexts
-    writebacks = set()
+    # Each fixed-latency unit starts at most once per cycle. Two global
+    # writes are therefore equivalent to dedicated M and A write ports.
+    ports = (set(), set())
+    product_ports = [
+        ports[i % 2 if organization == "parity" else 0] for i in range(contexts)
+    ]
+    add_ports = [ports[1]] * contexts if organization == "dual" else product_ports
     cursor = cycle = offset = 0
     while offset < len(payload):
-        writebacks.discard(cycle)
+        for port in ports:
+            port.discard(cycle)
         granted = 0
         product_used = read_used = False
         first = cursor
@@ -116,22 +131,22 @@ def verify(
             op, lo, hi, split = program[pc[context]]
             stack = ready[context]
             if op == _M:
-                if product_used or cycle + mul in writebacks:
+                if product_used or cycle + mul in product_ports[context]:
                     continue
                 product_used = True
                 stack.append(cycle + mul)
-                writebacks.add(cycle + mul)
+                product_ports[context].add(cycle + mul)
             else:
                 # With one store unit, the two shared reads permit at
                 # most one add or one store, even with two issue slots.
                 if read_used or stack[-1] > cycle:
                     continue
                 if op == _A:
-                    if stack[-2] > cycle or cycle + add in writebacks:
+                    if stack[-2] > cycle or cycle + add in add_ports[context]:
                         continue
                     stack.pop()
                     stack[-1] = cycle + add
-                    writebacks.add(cycle + add)
+                    add_ports[context].add(cycle + add)
                 else:
                     stack.pop()
                 read_used = True
@@ -150,6 +165,6 @@ def verify(
         if not granted and _RECORD.unpack_from(payload, offset)[0] <= cycle:
             raise ValueError(f"issue during a blocked cycle at {cycle}")
         cycle += 1
-    if any(ready) or writebacks:
+    if any(ready) or any(ports):
         raise ValueError("incomplete drain")
     return dict(cycles=cycle, peak_words=peak)
