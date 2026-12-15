@@ -1,0 +1,5486 @@
+{
+  "checks": {
+    "attention_explicit": 1344,
+    "base": 36,
+    "four_owner": 8,
+    "matrix_explicit": 1344
+  },
+  "raw": {
+    "bytes": 3948078,
+    "rows": 5376,
+    "sha256": "f3e81a8aa7d93676e003b9fae0faecfd03e892ba15855c739cb68097fa216760"
+  },
+  "source_sha": {
+    "docs/RESOURCE-FLOOR-PROTOCOL.md": "932e0e9dac103a04e53c667259893e775d361eaf4c80fce9bc3da5a0d41582f0",
+    "experiments/mission/comparison.md": "ddc63859cc76f899132795c2a7858ad2a9a85b359840a8ef7b09a1b21357f146",
+    "simulations/cost_engine.py": "76494c2fa2d8d4341dbb271972bead7dcce0aa0de99246ddfe1ff620f06e1fca",
+    "simulations/rejoin_shards.py": "f1275188d6b1fbf90991af3494cece2aee50813b370b357d627b182c08bddf52",
+    "simulations/resource_floor.py": "2114c9e08a0bb0cf1815739d2f7d2883bfb0f58aeaae31c699c310141d44c4c9",
+    "simulations/sharing_service.py": "1b3d4d3e728b56fc13290fc78ae24120575f290672028fec330a2678be421c83"
+  },
+  "summary": {
+    "16384": {
+      "backing_bytes_per_three": 21972146844,
+      "floors": {
+        "10": {
+          "CC_link_GBs": 73.24048948,
+          "NN_link_GBs": 0.11136564,
+          "backing_GBs": 73.24048948,
+          "fp64_vector_Gops": 120.8107008,
+          "model_GBs": 24.91326004,
+          "projection_lanes": 41
+        },
+        "120": {
+          "CC_link_GBs": 878.88587376,
+          "NN_link_GBs": 1.33638768,
+          "backing_GBs": 878.88587376,
+          "fp64_vector_Gops": 1449.7284096,
+          "model_GBs": 298.95912048,
+          "projection_lanes": 483
+        },
+        "20": {
+          "CC_link_GBs": 146.48097896,
+          "NN_link_GBs": 0.22273128,
+          "backing_GBs": 146.48097896,
+          "fp64_vector_Gops": 241.6214016,
+          "model_GBs": 49.82652008,
+          "projection_lanes": 81
+        },
+        "40": {
+          "CC_link_GBs": 292.96195792,
+          "NN_link_GBs": 0.44546256,
+          "backing_GBs": 292.96195792,
+          "fp64_vector_Gops": 483.2428032,
+          "model_GBs": 99.65304016,
+          "projection_lanes": 161
+        },
+        "80": {
+          "CC_link_GBs": 585.92391584,
+          "NN_link_GBs": 0.89092512,
+          "backing_GBs": 585.92391584,
+          "fp64_vector_Gops": 966.4856064,
+          "model_GBs": 199.30608032,
+          "projection_lanes": 322
+        }
+      },
+      "link_CC_per_three": 21972146844,
+      "link_NN_per_three": 33409692,
+      "projection_macs_per_three": 12066816000,
+      "recurrence": {
+        "1": {
+          "base_max": {
+            "CC": 2.259132945362944,
+            "NN": 2.25829600676786
+          },
+          "best": {
+            "CC/cycles": {
+              "rate": 16.991217036019478,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            },
+            "NN/cycles": {
+              "rate": 16.983548257589,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            },
+            "NN/penalized": {
+              "rate": 16.972226428034222,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            }
+          },
+          "matched_penalized_gain": {
+            "at_least_5": 218,
+            "count": 336,
+            "max": 93.42649304369004,
+            "median": 15.519388224394348,
+            "min": -0.2708752472982745
+          },
+          "targets": {
+            "10": {
+              "CC/cycles": {
+                "count": 10,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    8
+                  ],
+                  [
+                    2048,
+                    512,
+                    512,
+                    512,
+                    4
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 31,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    2048,
+                    512,
+                    512,
+                    32,
+                    4
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 31,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    2048,
+                    512,
+                    512,
+                    32,
+                    4
+                  ]
+                ]
+              }
+            },
+            "120": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "20": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "40": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "80": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            }
+          }
+        },
+        "4": {
+          "base_max": {
+            "CC": 1.4943935665950483,
+            "NN": 1.494027302401738
+          },
+          "best": {
+            "CC/cycles": {
+              "rate": 11.470611284475382,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            },
+            "NN/cycles": {
+              "rate": 11.467115746440376,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            },
+            "NN/penalized": {
+              "rate": 11.461953221132655,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            }
+          },
+          "matched_penalized_gain": {
+            "at_least_5": 204,
+            "count": 336,
+            "max": 90.33828699223005,
+            "median": 10.30722443952643,
+            "min": -0.21864101754369702
+          },
+          "targets": {
+            "10": {
+              "CC/cycles": {
+                "count": 9,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    8
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 25,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    32,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    8
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 25,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    32,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    8
+                  ]
+                ]
+              }
+            },
+            "120": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "20": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "40": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "80": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            }
+          }
+        }
+      },
+      "resident": 7330003200
+    },
+    "2053": {
+      "backing_bytes_per_three": 9292995228,
+      "floors": {
+        "10": {
+          "CC_link_GBs": 30.97665076,
+          "NN_link_GBs": 0.11136564,
+          "backing_GBs": 30.97665076,
+          "fp64_vector_Gops": 15.151104,
+          "model_GBs": 24.91326004,
+          "projection_lanes": 41
+        },
+        "120": {
+          "CC_link_GBs": 371.71980912,
+          "NN_link_GBs": 1.33638768,
+          "backing_GBs": 371.71980912,
+          "fp64_vector_Gops": 181.813248,
+          "model_GBs": 298.95912048,
+          "projection_lanes": 483
+        },
+        "20": {
+          "CC_link_GBs": 61.95330152,
+          "NN_link_GBs": 0.22273128,
+          "backing_GBs": 61.95330152,
+          "fp64_vector_Gops": 30.302208,
+          "model_GBs": 49.82652008,
+          "projection_lanes": 81
+        },
+        "40": {
+          "CC_link_GBs": 123.90660304,
+          "NN_link_GBs": 0.44546256,
+          "backing_GBs": 123.90660304,
+          "fp64_vector_Gops": 60.604416,
+          "model_GBs": 99.65304016,
+          "projection_lanes": 161
+        },
+        "80": {
+          "CC_link_GBs": 247.81320608,
+          "NN_link_GBs": 0.89092512,
+          "backing_GBs": 247.81320608,
+          "fp64_vector_Gops": 121.208832,
+          "model_GBs": 199.30608032,
+          "projection_lanes": 322
+        }
+      },
+      "link_CC_per_three": 9292995228,
+      "link_NN_per_three": 33409692,
+      "projection_macs_per_three": 12066816000,
+      "recurrence": {
+        "1": {
+          "base_max": {
+            "CC": 7.816228646385757,
+            "NN": 7.806219225785891
+          },
+          "best": {
+            "CC/cycles": {
+              "rate": 65.04975525680082,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            },
+            "NN/cycles": {
+              "rate": 64.93749798287897,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            },
+            "NN/penalized": {
+              "rate": 64.77228880849496,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            }
+          },
+          "matched_penalized_gain": {
+            "at_least_5": 237,
+            "count": 336,
+            "max": 95.67326758003487,
+            "median": 39.71747939477439,
+            "min": -0.6383607715896522
+          },
+          "targets": {
+            "10": {
+              "CC/cycles": {
+                "count": 174,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    64,
+                    4
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    32,
+                    4
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    64,
+                    2
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    32,
+                    4
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    64,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 306,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    4
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    8,
+                    2
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 306,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    4
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    8,
+                    2
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "120": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "20": {
+              "CC/cycles": {
+                "count": 36,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    512,
+                    64,
+                    8
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    2
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 118,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    512,
+                    64,
+                    8
+                  ],
+                  [
+                    512,
+                    256,
+                    128,
+                    8,
+                    8
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    2
+                  ],
+                  [
+                    1024,
+                    256,
+                    128,
+                    8,
+                    4
+                  ],
+                  [
+                    2048,
+                    256,
+                    128,
+                    32,
+                    2
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 118,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    512,
+                    64,
+                    8
+                  ],
+                  [
+                    512,
+                    256,
+                    128,
+                    8,
+                    8
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    2
+                  ],
+                  [
+                    1024,
+                    256,
+                    128,
+                    8,
+                    4
+                  ],
+                  [
+                    2048,
+                    256,
+                    128,
+                    32,
+                    2
+                  ]
+                ]
+              }
+            },
+            "40": {
+              "CC/cycles": {
+                "count": 12,
+                "pareto": [
+                  [
+                    1024,
+                    256,
+                    512,
+                    256,
+                    4
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 34,
+                "pareto": [
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    32,
+                    4
+                  ],
+                  [
+                    2048,
+                    256,
+                    512,
+                    8,
+                    4
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 34,
+                "pareto": [
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    32,
+                    4
+                  ],
+                  [
+                    2048,
+                    256,
+                    512,
+                    8,
+                    4
+                  ]
+                ]
+              }
+            },
+            "80": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            }
+          }
+        },
+        "4": {
+          "base_max": {
+            "CC": 6.396018749519619,
+            "NN": 6.389314734941163
+          },
+          "best": {
+            "CC/cycles": {
+              "rate": 52.83843865372731,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            },
+            "NN/cycles": {
+              "rate": 52.76434793212035,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            },
+            "NN/penalized": {
+              "rate": 52.65522114166102,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            }
+          },
+          "matched_penalized_gain": {
+            "at_least_5": 231,
+            "count": 336,
+            "max": 94.75895242831353,
+            "median": 33.66285012252438,
+            "min": -0.5962548194371475
+          },
+          "targets": {
+            "10": {
+              "CC/cycles": {
+                "count": 138,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    64,
+                    8
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    32,
+                    4
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    32,
+                    8
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    64,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 255,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    8
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    1
+                  ],
+                  [
+                    2048,
+                    256,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 255,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    8
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    1
+                  ],
+                  [
+                    2048,
+                    256,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "120": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "20": {
+              "CC/cycles": {
+                "count": 24,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    256,
+                    2
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 96,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    128,
+                    32,
+                    8
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    128,
+                    8,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    128,
+                    64,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    2
+                  ],
+                  [
+                    2048,
+                    256,
+                    128,
+                    8,
+                    4
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 94,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    128,
+                    32,
+                    8
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    128,
+                    8,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    2
+                  ],
+                  [
+                    2048,
+                    256,
+                    128,
+                    8,
+                    4
+                  ]
+                ]
+              }
+            },
+            "40": {
+              "CC/cycles": {
+                "count": 6,
+                "pareto": [
+                  [
+                    1024,
+                    256,
+                    512,
+                    256,
+                    8
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 18,
+                "pareto": [
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    8
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 18,
+                "pareto": [
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    8
+                  ]
+                ]
+              }
+            },
+            "80": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            }
+          }
+        }
+      },
+      "resident": 3103619328
+    },
+    "320": {
+      "backing_bytes_per_three": 7759747740,
+      "floors": {
+        "10": {
+          "CC_link_GBs": 25.8658258,
+          "NN_link_GBs": 0.11136564,
+          "backing_GBs": 25.8658258,
+          "fp64_vector_Gops": 2.3740416,
+          "model_GBs": 24.91326004,
+          "projection_lanes": 41
+        },
+        "118.309": {
+          "CC_link_GBs": 306.01599845722,
+          "NN_link_GBs": 1.317555750276,
+          "backing_GBs": 306.01599845722,
+          "fp64_vector_Gops": 28.08704876544,
+          "model_GBs": 294.746288207236,
+          "projection_lanes": 476
+        },
+        "120": {
+          "CC_link_GBs": 310.3899096,
+          "NN_link_GBs": 1.33638768,
+          "backing_GBs": 310.3899096,
+          "fp64_vector_Gops": 28.4884992,
+          "model_GBs": 298.95912048,
+          "projection_lanes": 483
+        },
+        "20": {
+          "CC_link_GBs": 51.7316516,
+          "NN_link_GBs": 0.22273128,
+          "backing_GBs": 51.7316516,
+          "fp64_vector_Gops": 4.7480832,
+          "model_GBs": 49.82652008,
+          "projection_lanes": 81
+        },
+        "40": {
+          "CC_link_GBs": 103.4633032,
+          "NN_link_GBs": 0.44546256,
+          "backing_GBs": 103.4633032,
+          "fp64_vector_Gops": 9.4961664,
+          "model_GBs": 99.65304016,
+          "projection_lanes": 161
+        },
+        "6.209": {
+          "CC_link_GBs": 16.06009123922,
+          "NN_link_GBs": 0.06914692587599999,
+          "backing_GBs": 16.06009123922,
+          "fp64_vector_Gops": 1.4740424294399999,
+          "model_GBs": 15.468643158835999,
+          "projection_lanes": 25
+        },
+        "80": {
+          "CC_link_GBs": 206.9266064,
+          "NN_link_GBs": 0.89092512,
+          "backing_GBs": 206.9266064,
+          "fp64_vector_Gops": 18.9923328,
+          "model_GBs": 199.30608032,
+          "projection_lanes": 322
+        }
+      },
+      "link_CC_per_three": 7759747740,
+      "link_NN_per_three": 33409692,
+      "projection_macs_per_three": 12066816000,
+      "recurrence": {
+        "1": {
+          "base_max": {
+            "CC": 11.125666078330319,
+            "NN": 11.105397137497265
+          },
+          "best": {
+            "CC/cycles": {
+              "rate": 98.69891146944519,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            },
+            "NN/cycles": {
+              "rate": 98.44070901330022,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            },
+            "NN/penalized": {
+              "rate": 98.06154872330238,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            }
+          },
+          "matched_penalized_gain": {
+            "at_least_5": 234,
+            "count": 336,
+            "max": 96.43807314753712,
+            "median": 48.33797389708444,
+            "min": -0.7631566884769292
+          },
+          "targets": {
+            "10": {
+              "CC/cycles": {
+                "count": 240,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    32,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "118.309": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "120": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "20": {
+              "CC/cycles": {
+                "count": 108,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    64,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 252,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 252,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "40": {
+              "CC/cycles": {
+                "count": 33,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    2
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    256,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 97,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    32,
+                    2
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 97,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    32,
+                    2
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "6.209": {
+              "CC/cycles": {
+                "count": 240,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    32,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "80": {
+              "CC/cycles": {
+                "count": 5,
+                "pareto": [
+                  [
+                    2048,
+                    256,
+                    512,
+                    256,
+                    8
+                  ],
+                  [
+                    2048,
+                    512,
+                    512,
+                    512,
+                    2
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 15,
+                "pareto": [
+                  [
+                    2048,
+                    256,
+                    512,
+                    32,
+                    8
+                  ],
+                  [
+                    2048,
+                    512,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    2048,
+                    512,
+                    512,
+                    256,
+                    2
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 15,
+                "pareto": [
+                  [
+                    2048,
+                    256,
+                    512,
+                    32,
+                    8
+                  ],
+                  [
+                    2048,
+                    512,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    2048,
+                    512,
+                    512,
+                    256,
+                    2
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        "4": {
+          "base_max": {
+            "CC": 10.60067820807026,
+            "NN": 10.582275418850429
+          },
+          "best": {
+            "CC/cycles": {
+              "rate": 93.47010377424802,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            },
+            "NN/cycles": {
+              "rate": 93.23850231739635,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            },
+            "NN/penalized": {
+              "rate": 92.89828817253367,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            }
+          },
+          "matched_penalized_gain": {
+            "at_least_5": 232,
+            "count": 336,
+            "max": 96.26371248919094,
+            "median": 47.130431920811986,
+            "min": -0.7530149260660313
+          },
+          "targets": {
+            "10": {
+              "CC/cycles": {
+                "count": 240,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    32,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "118.309": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "120": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "20": {
+              "CC/cycles": {
+                "count": 90,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    64,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 234,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 234,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "40": {
+              "CC/cycles": {
+                "count": 30,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    256,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 86,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    32,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    2
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    32,
+                    1
+                  ],
+                  [
+                    2048,
+                    256,
+                    512,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 86,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    32,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    2
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    32,
+                    1
+                  ],
+                  [
+                    2048,
+                    256,
+                    512,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "6.209": {
+              "CC/cycles": {
+                "count": 240,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    32,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "80": {
+              "CC/cycles": {
+                "count": 2,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    512,
+                    4
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 9,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    2048,
+                    512,
+                    512,
+                    32,
+                    4
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 9,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    2048,
+                    512,
+                    512,
+                    32,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        }
+      },
+      "resident": 2592536832
+    },
+    "4096": {
+      "backing_bytes_per_three": 11100510876,
+      "floors": {
+        "10": {
+          "CC_link_GBs": 37.00170292,
+          "NN_link_GBs": 0.11136564,
+          "backing_GBs": 37.00170292,
+          "fp64_vector_Gops": 30.2137344,
+          "model_GBs": 24.91326004,
+          "projection_lanes": 41
+        },
+        "120": {
+          "CC_link_GBs": 444.02043504,
+          "NN_link_GBs": 1.33638768,
+          "backing_GBs": 444.02043504,
+          "fp64_vector_Gops": 362.5648128,
+          "model_GBs": 298.95912048,
+          "projection_lanes": 483
+        },
+        "20": {
+          "CC_link_GBs": 74.00340584,
+          "NN_link_GBs": 0.22273128,
+          "backing_GBs": 74.00340584,
+          "fp64_vector_Gops": 60.4274688,
+          "model_GBs": 49.82652008,
+          "projection_lanes": 81
+        },
+        "40": {
+          "CC_link_GBs": 148.00681168,
+          "NN_link_GBs": 0.44546256,
+          "backing_GBs": 148.00681168,
+          "fp64_vector_Gops": 120.8549376,
+          "model_GBs": 99.65304016,
+          "projection_lanes": 161
+        },
+        "80": {
+          "CC_link_GBs": 296.01362336,
+          "NN_link_GBs": 0.89092512,
+          "backing_GBs": 296.01362336,
+          "fp64_vector_Gops": 241.7098752,
+          "model_GBs": 199.30608032,
+          "projection_lanes": 322
+        }
+      },
+      "link_CC_per_three": 11100510876,
+      "link_NN_per_three": 33409692,
+      "projection_macs_per_three": 12066816000,
+      "recurrence": {
+        "1": {
+          "base_max": {
+            "CC": 5.786929235386523,
+            "NN": 5.781440716178975
+          },
+          "best": {
+            "CC/cycles": {
+              "rate": 46.32968798993645,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            },
+            "NN/cycles": {
+              "rate": 46.27271649118433,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            },
+            "NN/penalized": {
+              "rate": 46.188768415750644,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            }
+          },
+          "matched_penalized_gain": {
+            "at_least_5": 234,
+            "count": 336,
+            "max": 95.03884862137068,
+            "median": 31.712004851032017,
+            "min": -0.5347262633927707
+          },
+          "targets": {
+            "10": {
+              "CC/cycles": {
+                "count": 99,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    512,
+                    64,
+                    4
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    64,
+                    2
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    256,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 231,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 231,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "120": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "20": {
+              "CC/cycles": {
+                "count": 18,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    4
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 66,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    128,
+                    8,
+                    8
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 66,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    128,
+                    8,
+                    8
+                  ]
+                ]
+              }
+            },
+            "40": {
+              "CC/cycles": {
+                "count": 3,
+                "pareto": [
+                  [
+                    2048,
+                    256,
+                    512,
+                    256,
+                    8
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 9,
+                "pareto": [
+                  [
+                    2048,
+                    256,
+                    512,
+                    8,
+                    8
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 9,
+                "pareto": [
+                  [
+                    2048,
+                    256,
+                    512,
+                    8,
+                    8
+                  ]
+                ]
+              }
+            },
+            "80": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            }
+          }
+        },
+        "4": {
+          "base_max": {
+            "CC": 4.3581725591491285,
+            "NN": 4.355058911992442
+          },
+          "best": {
+            "CC/cycles": {
+              "rate": 34.87219202135406,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            },
+            "NN/cycles": {
+              "rate": 34.83990488845325,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            },
+            "NN/penalized": {
+              "rate": 34.79229366004039,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            }
+          },
+          "matched_penalized_gain": {
+            "at_least_5": 225,
+            "count": 336,
+            "max": 93.51071294688033,
+            "median": 24.855045278409825,
+            "min": -0.4782557941495069
+          },
+          "targets": {
+            "10": {
+              "CC/cycles": {
+                "count": 69,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    512,
+                    64,
+                    8
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    64,
+                    4
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    2
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 165,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    2
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 165,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    2
+                  ]
+                ]
+              }
+            },
+            "120": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "20": {
+              "CC/cycles": {
+                "count": 15,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    256,
+                    4
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 41,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    64,
+                    4
+                  ],
+                  [
+                    2048,
+                    256,
+                    512,
+                    8,
+                    4
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 41,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    64,
+                    4
+                  ],
+                  [
+                    2048,
+                    256,
+                    512,
+                    8,
+                    4
+                  ]
+                ]
+              }
+            },
+            "40": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "80": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            }
+          }
+        }
+      },
+      "resident": 3706124544
+    },
+    "512": {
+      "backing_bytes_per_three": 7929617052,
+      "floors": {
+        "10": {
+          "CC_link_GBs": 26.43205684,
+          "NN_link_GBs": 0.11136564,
+          "backing_GBs": 26.43205684,
+          "fp64_vector_Gops": 3.7896192,
+          "model_GBs": 24.91326004,
+          "projection_lanes": 41
+        },
+        "106.27": {
+          "CC_link_GBs": 280.89346803868,
+          "NN_link_GBs": 1.1834826562799998,
+          "backing_GBs": 280.89346803868,
+          "fp64_vector_Gops": 40.2722832384,
+          "model_GBs": 264.75321444508,
+          "projection_lanes": 428
+        },
+        "120": {
+          "CC_link_GBs": 317.18468208,
+          "NN_link_GBs": 1.33638768,
+          "backing_GBs": 317.18468208,
+          "fp64_vector_Gops": 45.4754304,
+          "model_GBs": 298.95912048,
+          "projection_lanes": 483
+        },
+        "20": {
+          "CC_link_GBs": 52.86411368,
+          "NN_link_GBs": 0.22273128,
+          "backing_GBs": 52.86411368,
+          "fp64_vector_Gops": 7.5792384,
+          "model_GBs": 49.82652008,
+          "projection_lanes": 81
+        },
+        "40": {
+          "CC_link_GBs": 105.72822736,
+          "NN_link_GBs": 0.44546256,
+          "backing_GBs": 105.72822736,
+          "fp64_vector_Gops": 15.1584768,
+          "model_GBs": 99.65304016,
+          "projection_lanes": 161
+        },
+        "5.032": {
+          "CC_link_GBs": 13.300611001888,
+          "NN_link_GBs": 0.056039190047999995,
+          "backing_GBs": 13.300611001888,
+          "fp64_vector_Gops": 1.90693638144,
+          "model_GBs": 12.536352452128002,
+          "projection_lanes": 21
+        },
+        "80": {
+          "CC_link_GBs": 211.45645472,
+          "NN_link_GBs": 0.89092512,
+          "backing_GBs": 211.45645472,
+          "fp64_vector_Gops": 30.3169536,
+          "model_GBs": 199.30608032,
+          "projection_lanes": 322
+        }
+      },
+      "link_CC_per_three": 7929617052,
+      "link_NN_per_three": 33409692,
+      "projection_macs_per_three": 12066816000,
+      "recurrence": {
+        "1": {
+          "base_max": {
+            "CC": 10.627153041280252,
+            "NN": 10.60865829678182
+          },
+          "best": {
+            "CC/cycles": {
+              "rate": 93.3344284572939,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            },
+            "NN/cycles": {
+              "rate": 93.10349803807654,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            },
+            "NN/penalized": {
+              "rate": 92.76426661081021,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            }
+          },
+          "matched_penalized_gain": {
+            "at_least_5": 235,
+            "count": 336,
+            "max": 96.33858962595532,
+            "median": 47.666343446920344,
+            "min": -0.7469321325547229
+          },
+          "targets": {
+            "10": {
+              "CC/cycles": {
+                "count": 240,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    32,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "106.27": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "120": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "20": {
+              "CC/cycles": {
+                "count": 90,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    64,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 234,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 234,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "40": {
+              "CC/cycles": {
+                "count": 30,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    256,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 88,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    32,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 88,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    32,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "5.032": {
+              "CC/cycles": {
+                "count": 240,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    32,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "80": {
+              "CC/cycles": {
+                "count": 2,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    512,
+                    4
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 9,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    2048,
+                    512,
+                    512,
+                    32,
+                    4
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 9,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    2048,
+                    512,
+                    512,
+                    32,
+                    4
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        "4": {
+          "base_max": {
+            "CC": 9.881021142272722,
+            "NN": 9.865030305422424
+          },
+          "best": {
+            "CC/cycles": {
+              "rate": 86.1124697745231,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            },
+            "NN/cycles": {
+              "rate": 85.91585658753387,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            },
+            "NN/penalized": {
+              "rate": 85.62689979332235,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            }
+          },
+          "matched_penalized_gain": {
+            "at_least_5": 234,
+            "count": 336,
+            "max": 96.06797918501307,
+            "median": 45.38626196572474,
+            "min": -0.7316422016306667
+          },
+          "targets": {
+            "10": {
+              "CC/cycles": {
+                "count": 234,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    32,
+                    2
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    32,
+                    1
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    32,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 327,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    8,
+                    1
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 327,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    8,
+                    1
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "106.27": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "120": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "20": {
+              "CC/cycles": {
+                "count": 81,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    64,
+                    4
+                  ],
+                  [
+                    512,
+                    64,
+                    512,
+                    64,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 216,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    64,
+                    512,
+                    32,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    1
+                  ],
+                  [
+                    1024,
+                    256,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 216,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    64,
+                    512,
+                    32,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    1
+                  ],
+                  [
+                    1024,
+                    256,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "40": {
+              "CC/cycles": {
+                "count": 21,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    256,
+                    2
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 63,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    2
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 63,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    2
+                  ]
+                ]
+              }
+            },
+            "5.032": {
+              "CC/cycles": {
+                "count": 240,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    32,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "80": {
+              "CC/cycles": {
+                "count": 1,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    512,
+                    8
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 4,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    32,
+                    8
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 4,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    32,
+                    8
+                  ]
+                ]
+              }
+            }
+          }
+        }
+      },
+      "resident": 2649159936
+    },
+    "641": {
+      "backing_bytes_per_three": 8043747996,
+      "floors": {
+        "10": {
+          "CC_link_GBs": 26.81249332,
+          "NN_link_GBs": 0.11136564,
+          "backing_GBs": 26.81249332,
+          "fp64_vector_Gops": 4.7407104,
+          "model_GBs": 24.91326004,
+          "projection_lanes": 41
+        },
+        "120": {
+          "CC_link_GBs": 321.74991984,
+          "NN_link_GBs": 1.33638768,
+          "backing_GBs": 321.74991984,
+          "fp64_vector_Gops": 56.8885248,
+          "model_GBs": 298.95912048,
+          "projection_lanes": 483
+        },
+        "20": {
+          "CC_link_GBs": 53.62498664,
+          "NN_link_GBs": 0.22273128,
+          "backing_GBs": 53.62498664,
+          "fp64_vector_Gops": 9.4814208,
+          "model_GBs": 49.82652008,
+          "projection_lanes": 81
+        },
+        "40": {
+          "CC_link_GBs": 107.24997328,
+          "NN_link_GBs": 0.44546256,
+          "backing_GBs": 107.24997328,
+          "fp64_vector_Gops": 18.9628416,
+          "model_GBs": 99.65304016,
+          "projection_lanes": 161
+        },
+        "80": {
+          "CC_link_GBs": 214.49994656,
+          "NN_link_GBs": 0.89092512,
+          "backing_GBs": 214.49994656,
+          "fp64_vector_Gops": 37.9256832,
+          "model_GBs": 199.30608032,
+          "projection_lanes": 322
+        }
+      },
+      "link_CC_per_three": 8043747996,
+      "link_NN_per_three": 33409692,
+      "projection_macs_per_three": 12066816000,
+      "recurrence": {
+        "1": {
+          "base_max": {
+            "CC": 10.316572379900887,
+            "NN": 10.299141977451944
+          },
+          "best": {
+            "CC/cycles": {
+              "rate": 90.07074516608324,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            },
+            "NN/cycles": {
+              "rate": 89.85566394844298,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            },
+            "NN/penalized": {
+              "rate": 89.53964712604147,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            }
+          },
+          "matched_penalized_gain": {
+            "at_least_5": 235,
+            "count": 336,
+            "max": 96.2745926777683,
+            "median": 46.65323531092017,
+            "min": -0.7364936622812346
+          },
+          "targets": {
+            "10": {
+              "CC/cycles": {
+                "count": 237,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    32,
+                    2
+                  ],
+                  [
+                    128,
+                    64,
+                    128,
+                    64,
+                    1
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    32,
+                    1
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    32,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "120": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "20": {
+              "CC/cycles": {
+                "count": 90,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    64,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 230,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    128,
+                    64,
+                    1
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    1
+                  ],
+                  [
+                    1024,
+                    256,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 228,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    1
+                  ],
+                  [
+                    1024,
+                    256,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "40": {
+              "CC/cycles": {
+                "count": 27,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    256,
+                    2
+                  ],
+                  [
+                    2048,
+                    256,
+                    512,
+                    256,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 78,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    32,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    2
+                  ],
+                  [
+                    2048,
+                    256,
+                    512,
+                    32,
+                    1
+                  ],
+                  [
+                    2048,
+                    512,
+                    512,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 78,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    32,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    2
+                  ],
+                  [
+                    2048,
+                    256,
+                    512,
+                    32,
+                    1
+                  ],
+                  [
+                    2048,
+                    512,
+                    512,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "80": {
+              "CC/cycles": {
+                "count": 1,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    512,
+                    8
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 5,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    8,
+                    8
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 4,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    32,
+                    8
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        "4": {
+          "base_max": {
+            "CC": 9.449987035090286,
+            "NN": 9.435359854576195
+          },
+          "best": {
+            "CC/cycles": {
+              "rate": 81.81881256684596,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            },
+            "NN/cycles": {
+              "rate": 81.64129704181741,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            },
+            "NN/penalized": {
+              "rate": 81.38033416555575,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            }
+          },
+          "matched_penalized_gain": {
+            "at_least_5": 235,
+            "count": 336,
+            "max": 95.94206533897237,
+            "median": 44.41394028491487,
+            "min": -0.7180552231329296
+          },
+          "targets": {
+            "10": {
+              "CC/cycles": {
+                "count": 213,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    32,
+                    2
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    64,
+                    1
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    64,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 327,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    8,
+                    1
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 327,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    8,
+                    1
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "120": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "20": {
+              "CC/cycles": {
+                "count": 72,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    64,
+                    4
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 204,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    256,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    1
+                  ],
+                  [
+                    2048,
+                    256,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 204,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    256,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    1
+                  ],
+                  [
+                    2048,
+                    256,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "40": {
+              "CC/cycles": {
+                "count": 21,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    256,
+                    2
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 59,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    32,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    32,
+                    2
+                  ],
+                  [
+                    2048,
+                    256,
+                    512,
+                    8,
+                    2
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 59,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    32,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    32,
+                    2
+                  ],
+                  [
+                    2048,
+                    256,
+                    512,
+                    8,
+                    2
+                  ]
+                ]
+              }
+            },
+            "80": {
+              "CC/cycles": {
+                "count": 1,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    512,
+                    8
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 3,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    64,
+                    8
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 3,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    64,
+                    8
+                  ]
+                ]
+              }
+            }
+          }
+        }
+      },
+      "resident": 2687203584
+    },
+    "8197": {
+      "backing_bytes_per_three": 14728813212,
+      "floors": {
+        "10": {
+          "CC_link_GBs": 49.09604404,
+          "NN_link_GBs": 0.11136564,
+          "backing_GBs": 49.09604404,
+          "fp64_vector_Gops": 60.4495872,
+          "model_GBs": 24.91326004,
+          "projection_lanes": 41
+        },
+        "120": {
+          "CC_link_GBs": 589.15252848,
+          "NN_link_GBs": 1.33638768,
+          "backing_GBs": 589.15252848,
+          "fp64_vector_Gops": 725.3950464,
+          "model_GBs": 298.95912048,
+          "projection_lanes": 483
+        },
+        "20": {
+          "CC_link_GBs": 98.19208808,
+          "NN_link_GBs": 0.22273128,
+          "backing_GBs": 98.19208808,
+          "fp64_vector_Gops": 120.8991744,
+          "model_GBs": 49.82652008,
+          "projection_lanes": 81
+        },
+        "40": {
+          "CC_link_GBs": 196.38417616,
+          "NN_link_GBs": 0.44546256,
+          "backing_GBs": 196.38417616,
+          "fp64_vector_Gops": 241.7983488,
+          "model_GBs": 99.65304016,
+          "projection_lanes": 161
+        },
+        "80": {
+          "CC_link_GBs": 392.76835232,
+          "NN_link_GBs": 0.89092512,
+          "backing_GBs": 392.76835232,
+          "fp64_vector_Gops": 483.5966976,
+          "model_GBs": 199.30608032,
+          "projection_lanes": 322
+        }
+      },
+      "link_CC_per_three": 14728813212,
+      "link_NN_per_three": 33409692,
+      "projection_macs_per_three": 12066816000,
+      "recurrence": {
+        "1": {
+          "base_max": {
+            "CC": 3.8042894116365504,
+            "NN": 3.8019166883943036
+          },
+          "best": {
+            "CC/cycles": {
+              "rate": 29.405191780660793,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            },
+            "NN/cycles": {
+              "rate": 29.382231242567215,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            },
+            "NN/penalized": {
+              "rate": 29.34836102463698,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            }
+          },
+          "matched_penalized_gain": {
+            "at_least_5": 227,
+            "count": 336,
+            "max": 94.23741852170082,
+            "median": 23.88216808922793,
+            "min": -0.4036615962910606
+          },
+          "targets": {
+            "10": {
+              "CC/cycles": {
+                "count": 63,
+                "pareto": [
+                  [
+                    128,
+                    256,
+                    512,
+                    256,
+                    8
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    64,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    256,
+                    2
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 150,
+                "pareto": [
+                  [
+                    128,
+                    256,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    8
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    32,
+                    4
+                  ],
+                  [
+                    512,
+                    64,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    256,
+                    128,
+                    8,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    2
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 147,
+                "pareto": [
+                  [
+                    128,
+                    256,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    8
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    64,
+                    4
+                  ],
+                  [
+                    512,
+                    64,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    256,
+                    128,
+                    8,
+                    4
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    2
+                  ]
+                ]
+              }
+            },
+            "120": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "20": {
+              "CC/cycles": {
+                "count": 9,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    8
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 27,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    8
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 27,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    8
+                  ]
+                ]
+              }
+            },
+            "40": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "80": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            }
+          }
+        },
+        "4": {
+          "base_max": {
+            "CC": 2.658131194749829,
+            "NN": 2.6569725923419734
+          },
+          "best": {
+            "CC/cycles": {
+              "rate": 20.756706491867522,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            },
+            "NN/cycles": {
+              "rate": 20.74526320812011,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            },
+            "NN/penalized": {
+              "rate": 20.72837305715291,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            }
+          },
+          "matched_penalized_gain": {
+            "at_least_5": 213,
+            "count": 336,
+            "max": 91.93385306408315,
+            "median": 16.825135078734576,
+            "min": -0.3426390373170163
+          },
+          "targets": {
+            "10": {
+              "CC/cycles": {
+                "count": 36,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    64,
+                    8
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    4
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 90,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    8
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    4
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 90,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    8
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    4
+                  ]
+                ]
+              }
+            },
+            "120": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "20": {
+              "CC/cycles": {
+                "count": 1,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    512,
+                    8
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 5,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    8,
+                    8
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 5,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    8,
+                    8
+                  ]
+                ]
+              }
+            },
+            "40": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "80": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            }
+          }
+        }
+      },
+      "resident": 4915558656
+    },
+    "832": {
+      "backing_bytes_per_three": 8212732572,
+      "floors": {
+        "10": {
+          "CC_link_GBs": 27.37577524,
+          "NN_link_GBs": 0.11136564,
+          "backing_GBs": 27.37577524,
+          "fp64_vector_Gops": 6.1489152,
+          "model_GBs": 24.91326004,
+          "projection_lanes": 41
+        },
+        "120": {
+          "CC_link_GBs": 328.50930288,
+          "NN_link_GBs": 1.33638768,
+          "backing_GBs": 328.50930288,
+          "fp64_vector_Gops": 73.7869824,
+          "model_GBs": 298.95912048,
+          "projection_lanes": 483
+        },
+        "20": {
+          "CC_link_GBs": 54.75155048,
+          "NN_link_GBs": 0.22273128,
+          "backing_GBs": 54.75155048,
+          "fp64_vector_Gops": 12.2978304,
+          "model_GBs": 49.82652008,
+          "projection_lanes": 81
+        },
+        "4.443": {
+          "CC_link_GBs": 12.163056939131998,
+          "NN_link_GBs": 0.049479753852,
+          "backing_GBs": 12.163056939131998,
+          "fp64_vector_Gops": 2.7319630233599996,
+          "model_GBs": 11.068961435772,
+          "projection_lanes": 18
+        },
+        "40": {
+          "CC_link_GBs": 109.50310096,
+          "NN_link_GBs": 0.44546256,
+          "backing_GBs": 109.50310096,
+          "fp64_vector_Gops": 24.5956608,
+          "model_GBs": 99.65304016,
+          "projection_lanes": 161
+        },
+        "75.342": {
+          "CC_link_GBs": 206.25456581320802,
+          "NN_link_GBs": 0.839051004888,
+          "backing_GBs": 206.25456581320802,
+          "fp64_vector_Gops": 46.32715689984,
+          "model_GBs": 187.701483793368,
+          "projection_lanes": 304
+        },
+        "80": {
+          "CC_link_GBs": 219.00620192,
+          "NN_link_GBs": 0.89092512,
+          "backing_GBs": 219.00620192,
+          "fp64_vector_Gops": 49.1913216,
+          "model_GBs": 199.30608032,
+          "projection_lanes": 322
+        }
+      },
+      "link_CC_per_three": 8212732572,
+      "link_NN_per_three": 33409692,
+      "projection_macs_per_three": 12066816000,
+      "recurrence": {
+        "1": {
+          "base_max": {
+            "CC": 9.88867536931409,
+            "NN": 9.87265976868536
+          },
+          "best": {
+            "CC/cycles": {
+              "rate": 85.5818539083521,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            },
+            "NN/cycles": {
+              "rate": 85.38765354301125,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            },
+            "NN/penalized": {
+              "rate": 85.10223288685582,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                1
+              ]
+            }
+          },
+          "matched_penalized_gain": {
+            "at_least_5": 238,
+            "count": 336,
+            "max": 96.18189370650867,
+            "median": 46.28572584518815,
+            "min": -0.7213717707657663
+          },
+          "targets": {
+            "10": {
+              "CC/cycles": {
+                "count": 234,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    32,
+                    2
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    32,
+                    1
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    32,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 327,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    8,
+                    1
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 327,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    8,
+                    1
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "120": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "20": {
+              "CC/cycles": {
+                "count": 81,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    64,
+                    4
+                  ],
+                  [
+                    512,
+                    64,
+                    512,
+                    64,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 216,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    64,
+                    512,
+                    32,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    1
+                  ],
+                  [
+                    1024,
+                    256,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 216,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    64,
+                    512,
+                    32,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    1
+                  ],
+                  [
+                    1024,
+                    256,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "4.443": {
+              "CC/cycles": {
+                "count": 240,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    32,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "40": {
+              "CC/cycles": {
+                "count": 21,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    256,
+                    2
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 63,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    2
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 63,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    2
+                  ]
+                ]
+              }
+            },
+            "75.342": {
+              "CC/cycles": {
+                "count": 1,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    512,
+                    8
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 5,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    8,
+                    8
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 5,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    8,
+                    8
+                  ]
+                ]
+              }
+            },
+            "80": {
+              "CC/cycles": {
+                "count": 1,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    512,
+                    8
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 4,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    32,
+                    8
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 4,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    32,
+                    8
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        "4": {
+          "base_max": {
+            "CC": 8.876659219593414,
+            "NN": 8.86375184019244
+          },
+          "best": {
+            "CC/cycles": {
+              "rate": 76.12528394730913,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            },
+            "NN/cycles": {
+              "rate": 75.97159118319296,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            },
+            "NN/penalized": {
+              "rate": 75.7455654948045,
+              "v": [
+                2048,
+                512,
+                512,
+                512,
+                8,
+                4
+              ]
+            }
+          },
+          "matched_penalized_gain": {
+            "at_least_5": 234,
+            "count": 336,
+            "max": 95.75968006870077,
+            "median": 43.23001292360544,
+            "min": -0.698595302692695
+          },
+          "targets": {
+            "10": {
+              "CC/cycles": {
+                "count": 210,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    32,
+                    4
+                  ],
+                  [
+                    128,
+                    64,
+                    128,
+                    64,
+                    2
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    32,
+                    2
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    64,
+                    1
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    32,
+                    2
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    64,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 324,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    4
+                  ],
+                  [
+                    128,
+                    64,
+                    128,
+                    32,
+                    2
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    8,
+                    1
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 324,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    4
+                  ],
+                  [
+                    128,
+                    64,
+                    128,
+                    32,
+                    2
+                  ],
+                  [
+                    128,
+                    64,
+                    512,
+                    8,
+                    1
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "120": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            },
+            "20": {
+              "CC/cycles": {
+                "count": 72,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    64,
+                    4
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 187,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    8
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    32,
+                    4
+                  ],
+                  [
+                    512,
+                    64,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    256,
+                    128,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    32,
+                    1
+                  ],
+                  [
+                    1024,
+                    256,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 187,
+                "pareto": [
+                  [
+                    512,
+                    64,
+                    128,
+                    8,
+                    8
+                  ],
+                  [
+                    512,
+                    64,
+                    128,
+                    32,
+                    4
+                  ],
+                  [
+                    512,
+                    64,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    256,
+                    128,
+                    8,
+                    4
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    8,
+                    2
+                  ],
+                  [
+                    512,
+                    256,
+                    512,
+                    32,
+                    1
+                  ],
+                  [
+                    1024,
+                    256,
+                    128,
+                    8,
+                    2
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "4.443": {
+              "CC/cycles": {
+                "count": 240,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    32,
+                    1
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 336,
+                "pareto": [
+                  [
+                    128,
+                    64,
+                    128,
+                    8,
+                    1
+                  ]
+                ]
+              }
+            },
+            "40": {
+              "CC/cycles": {
+                "count": 16,
+                "pareto": [
+                  [
+                    512,
+                    256,
+                    512,
+                    256,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    256,
+                    4
+                  ],
+                  [
+                    2048,
+                    512,
+                    512,
+                    512,
+                    2
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 43,
+                "pareto": [
+                  [
+                    512,
+                    512,
+                    512,
+                    256,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    2048,
+                    512,
+                    512,
+                    8,
+                    2
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 42,
+                "pareto": [
+                  [
+                    512,
+                    512,
+                    512,
+                    512,
+                    8
+                  ],
+                  [
+                    1024,
+                    256,
+                    512,
+                    8,
+                    4
+                  ],
+                  [
+                    2048,
+                    512,
+                    512,
+                    8,
+                    2
+                  ]
+                ]
+              }
+            },
+            "75.342": {
+              "CC/cycles": {
+                "count": 1,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    512,
+                    8
+                  ]
+                ]
+              },
+              "NN/cycles": {
+                "count": 2,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    256,
+                    8
+                  ]
+                ]
+              },
+              "NN/penalized": {
+                "count": 2,
+                "pareto": [
+                  [
+                    2048,
+                    512,
+                    512,
+                    256,
+                    8
+                  ]
+                ]
+              }
+            },
+            "80": {
+              "CC/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/cycles": {
+                "count": 0,
+                "pareto": []
+              },
+              "NN/penalized": {
+                "count": 0,
+                "pareto": []
+              }
+            }
+          }
+        }
+      },
+      "resident": 2743531776
+    }
+  }
+}

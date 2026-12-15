@@ -55,3 +55,16 @@ Run `python -m benchmarks.replay_cuda_evidence` from the repository root to veri
 C-0079 uses simulations/control.py on controls.zip. The command python -m simulations.control ../controls replays saved forecasts and reports incomplete coverage.
 
 2026-12-15. C-0080 uses the original pair archives. Run python -m analysis.replay then python -m analysis.endpoint_audit to regenerate the endpoint ledger.
+
+## Single-session cost and scaled resource study (v0.8 draft)
+
+| Records | Receipt | Replay from repository root |
+| --- | --- | --- |
+| C-0154–C-0157 | experiments/cost/summary.json and study.json.gz | python -m simulations.cost_receipts --check |
+| C-0158–C-0159 | experiments/cost/blocked-summary.json and blocked.json.gz; blocked-native.json | python -m simulations.blocked_study --check; C++ probe in simulations/blocked_probe.cpp |
+| C-0160–C-0161 | experiments/cost/resource-summary.json and resource.json.gz | python -m simulations.resource_floor --check |
+| C-0162–C-0163 | experiments/cost/pipeline-summary.json and pipeline.json.gz | python -m simulations.projection_pipeline --check |
+
+See docs/COST.md and linked preregistrations. All commands are deterministic CPU-only shape/event replay; T-0008 remains binding. No new native model timing or GPU launch. Prior FP16-KV CPU/GPU timings are numeric targets, not matched performance observations of these FP32-KV simulations.
+
+C-0164: compile and execute packed_bypass_probe.cpp using the exact command in docs/PACKED-BYPASS.md, compare stdout with experiments/cost/bypass-native.json. This tests scalar synthetic accuracy, not performance or physical traffic.

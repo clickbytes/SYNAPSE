@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.7.0** · a research programme, not peer reviewed
+**Version 0.8.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 153: 12 assumed, 6 reported, 28 checked, 92 computed, 15 derived |
-| Questions | 3 open or proposed, of 48 |
-| Decisions | 2 in force, 0 superseded |
-| Iterations | 8: 8 closed |
+| Claims | 164: 15 assumed, 6 reported, 28 checked, 100 computed, 15 derived |
+| Questions | 5 open or proposed, of 50 |
+| Decisions | 3 in force, 0 superseded |
+| Iterations | 9: 1 running, 8 closed |
 | Sources | 41: 41 extract |
-| Open tasks | 2, of which 1 are blocked or need outside input |
-| Changes, by the way each cut | 2 against, 0 for, 53 neutral |
+| Open tasks | 3, of which 2 are blocked or need outside input |
+| Changes, by the way each cut | 3 against, 0 for, 56 neutral |
 
 ## What has been overturned
 
@@ -175,6 +175,17 @@ Nothing yet.
 - [C-0151](../claims/C-0151.md) · computation, computed · At 4096 retained positions the nearby 32-worker route fails the registered five percent speed criterion on all eight double-buffered comparisons. With a single buffer all eight pass.
 - [C-0152](../claims/C-0152.md) · computation, computed · On the two registered token arrays, online layer-zero attention gives identical FP32 output bits across placements at all eight positions per array, including count 4099.
 - [C-0153](../claims/C-0153.md) · computation, computed · Four distributed KV owners fail the five percent reduction gate in all twelve long matched-worker cases. With four times the workers they pass all twelve, but never reach fourfold speed.
+- [C-0154](../claims/C-0154.md) · assumption, assumed · Assume one Qwen3-4B P1 stream, exact traced work, FP32 KV, 4 MiB aggregate scratch, 8 GiB backing, 128 projection lanes, 32 online FP64 head workers, 64 B/cycle backing, 128 B/cycle local store and separately paid serial link packets. Model two-bank overlap,…
+- [C-0155](../claims/C-0155.md) · computation, computed · On 2026-12-15 72 held-out three-step analytical decode cases, CN vs CC has median gain −0.00634%, only 6/72 gain >=5%, and worst loss 0.0229%. The registered >=5% median condition fails. Matched one-buffer pairs gain median 5.951%.
+- [C-0156](../claims/C-0156.md) · computation, computed · At fixed narrow links NN median gain is 6.754% on 72 original decode pairs. Central bandwidth selected on training beats NN in 72/72 fresh pairs. In a separate 40-case fresh endpoint screen wider CC also beats NN in 40/40. For two extra copies at 64 B/cycle N…
+- [C-0157](../claims/C-0157.md) · computation, computed · In the conditional shared model 32 effective FP64 workers and 512-cycle crossings pass 105% latency in 72/72 cases for each placement, worst slowdown below 0.044%. With only 16 workers and 64 cycles/crossing just 14/72 central and 8/72 near pass.
+- [C-0158](../claims/C-0158.md) · computation, computed · For the 48 fixed causal prefill shapes, eight-query grouping retains 12.671–14.805% of serial KV backing reads. The 20-case CPU synthetic native probe has zero bit mismatches of 950272 output words versus serial online reduction, zero tolerance misses versus…
+- [C-0159](../claims/C-0159.md) · computation, computed · Of 48 grouped fixed pairs 0 achieve >=5% CN gain. On 96 separately train-tuned prefill cases (48 last-logit, 48 all-position logits), CN, NC and NN each have zero >=5% gains relative to CC. All schedules fit, unlike prior frozen last-only schedule reused for…
+- [C-0160](../claims/C-0160.md) · assumption, assumed · Assume 128–2048 projection lanes, 64–512 B/cycle backing, 128–512 aggregate local and externally bounded link, 1–8 attention owners with 32 head workers each. Backing/local rates split, root query/partial transfer serialized and charged; 4 MiB and 8 GiB aggre…
+- [C-0161](../claims/C-0161.md) · computation, computed · In 5376 matched analytical CC/NN rows at nominal 1 GHz, neither placement reaches historical numerical targets 118.309 and 106.270 tok/s at H320 and H512; at H832 75.342 is reached by 1/336 CC and 5/336 penalty-NN vectors for r1 (1 and 2 for r4). Maximum CC r…
+- [C-0162](../claims/C-0162.md) · assumption, assumed · Assume independent packed DMA, decoder and MAC stages with two packed and two conservatively charged decoded banks, separate read/write service S and independent unpack/commit ports, no cross-matrix overlap. In stream-port mode each decode/write and read/MAC…
+- [C-0163](../claims/C-0163.md) · computation, computed · Among 1764 rows and 7056 conditional schedules, joint historical rate target gate passes for one CC and two NN vectors only with stream-port mode and r1. Serial-port and r4 joint pass count zero. At fixed maximum other resources the minimum passing NN link is…
+- [C-0164](../claims/C-0164.md) · computation, computed · On 2026-12-15, a C++ synthetic direct Q4_K/Q6_K coefficient producer matches all 1,118,208 individually decoded coefficients, 672 FP64 ordered sums and 672 FP32 outputs bitwise over 96 registered cases; no nonfinite result. A logical expanded-row array is not…
 
 ## Open questions
 
@@ -182,15 +193,18 @@ Nothing yet.
 | --- | --- | --- | --- | --- |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
 | [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
-| [Q-0048](../questions/Q-0048.md) | Which shared execution resources justify their area and energy costs under matched latency constraints? | proposed | actionable · data | Freeze equal area or an explicit cost ratio, held-out service conditions and interval limits. Measure the minimum activity needed to pay for placement and replication, including the path between the store and arithmetic… |
+| [Q-0048](../questions/Q-0048.md) | Which shared execution resources justify their area and energy costs under matched latency constraints? | open | active · I-0009 | Freeze equal area or an explicit cost ratio, held-out service conditions and interval limits. Measure the minimum activity needed to pay for placement and replication, including the path between the store and arithmetic… |
+| [Q-0049](../questions/Q-0049.md) | Can packed-weight streaming bypass the full decoded SRAM without losing ordered projection accuracy or service? | proposed | actionable · data | Freeze bitwise reference (or explicit tolerances against original ordered P1) for synthetic Q4_K/Q6_K blocks, mixed tails and lane configurations; show no missing/reordered terms, no illegal bank reuse, and state actual… |
+| [Q-0050](../questions/Q-0050.md) | Can matched-rate central and memory-local designs be physically mapped and calibrated within a lower cost envelope? | proposed | blocked · laboratory, Q-0049 | After bypass investigation freeze target workload, resources, energy domains and matched output tolerance. Produce genuine synthesis/STA and memory/PHY cost evidence, disjoint power/activity calibration, uncertainty bou… |
 
 ## Iterations under way
 
-None.
+- [I-0009](../iterations/I-0009.md) · running · Which shared execution resources justify their area and energy costs under matched latency constraints? · on Q-0048
 
 ## Blocked tasks and tasks needing outside input
 
 - [T-0008](../tasks/T-0008.md) · blocked · needs blocked · Design a verifiably capped continuation for the interrupted control study
+- [T-0011](../tasks/T-0011.md) · decide · needs author · Choose hardware scope and authorize mapping after v0.8 review
 
 ## Latest released changes
 
