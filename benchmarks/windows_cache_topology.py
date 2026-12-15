@@ -5,6 +5,7 @@ import ctypes
 import json
 import os
 import platform
+import re
 import struct
 import sys
 
@@ -12,6 +13,45 @@ import sys
 RELATION_PROCESSOR_CORE = 0
 RELATION_CACHE = 2
 MAX_BUFFER = 16 * 1024 * 1024
+
+
+def describe_logical_cpu(document, group, cpu):
+    """Describe one logical CPU in a saved OS-reported topology snapshot."""
+    if type(group) is not int or not 0 <= group <= 65535 or type(cpu) is not int or not 0 <= cpu < 64:
+        raise ValueError("invalid processor group or logical CPU bit")
+    if not isinstance(document, dict) or document.get("schema") != "synapse-windows-topology/draft":
+        raise ValueError("unsupported topology snapshot")
+    cores, caches = document.get("processor_cores"), document.get("caches")
+    if not isinstance(cores, list) or not isinstance(caches, list):
+        raise ValueError("topology requires core and cache arrays")
+
+    def matching(record, relationship):
+        if not isinstance(record, dict) or record.get("relationship") != relationship:
+            raise ValueError("invalid topology relationship")
+        groups = record.get("groups")
+        if not isinstance(groups, list) or not groups:
+            raise ValueError("missing group masks")
+        seen, found = set(), False
+        for item in groups:
+            if not isinstance(item, dict) or type(item.get("group")) is not int or not 0 <= item["group"] <= 65535:
+                raise ValueError("invalid group")
+            name, mask = item["group"], item.get("mask_hex")
+            if name in seen or not isinstance(mask, str) or not re.fullmatch(r"0x[0-9a-fA-F]{1,16}", mask) or int(mask, 16) == 0:
+                raise ValueError("invalid or duplicate group mask")
+            seen.add(name)
+            if name == group and int(mask, 16) & (1 << cpu):
+                found = True
+        return found
+
+    selected = [record for record in cores if matching(record, "processor_core")]
+    selected_caches = [record for record in caches if matching(record, "cache")]
+    if len(selected) != 1:
+        raise ValueError("logical CPU must belong to exactly one core")
+    core = selected[0]
+    if type(core.get("flags")) is not int or type(core.get("efficiency_class")) is not int:
+        raise ValueError("core flags and efficiency class must be integers")
+    return {"group": group, "cpu": cpu, "core": core, "caches": selected_caches,
+            "scope": "OS-reported snapshot; execution placement and physical residency unverified"}
 
 
 def parse_records(data, expected_relationship):

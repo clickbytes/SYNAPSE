@@ -8,7 +8,8 @@ from collections import Counter
 from pathlib import Path
 
 from benchmarks.analyze_memory_trial import analyze_memory_trial
-from benchmarks.normalize_cpu_memory_capture import normalize_cpu_capture
+from benchmarks.normalize_cpu_memory_capture import declared_cpu_affinity, normalize_cpu_capture
+from benchmarks.run_cpu_memory import windows_topology_receipt
 from benchmarks.verify_captured_run import _decode_json, _direct_file
 
 
@@ -41,9 +42,11 @@ def review_runs(directories):
             configuration, invocation = item["configuration_id"], item["invocation_id"]
             entries = manifest.get("configurations")
             if (not isinstance(configuration, str) or not configuration.strip()
-                    or not isinstance(invocation, str) or not invocation.strip() or not isinstance(entries, list)
-                    or sum(isinstance(entry, dict) and entry.get("configuration_id") == configuration
-                           and entry.get("invocation_id") == invocation for entry in entries) != 1):
+                    or not isinstance(invocation, str) or not invocation.strip() or not isinstance(entries, list)):
+                raise ValueError("run identity does not match one manifest configuration")
+            matches = [entry for entry in entries if isinstance(entry, dict)
+                       and entry.get("configuration_id") == configuration and entry.get("invocation_id") == invocation]
+            if len(matches) != 1:
                 raise ValueError("run identity does not match one manifest configuration")
             if run.get("manifest_sha256") != digest:
                 raise ValueError("manifest hash mismatch")
@@ -52,6 +55,18 @@ def review_runs(directories):
                     or not isinstance(manifest.get("reference"), dict)
                     or collector_hash != manifest["reference"].get("collector_sha256")):
                 raise ValueError("collector hash declaration mismatch")
+            manifest_reference = manifest["reference"]
+            topology_path, topology_bytes = None, None
+            if "windows_topology" in manifest_reference:
+                topology_path = _direct_file(root, "windows-topology.json")
+                topology_bytes = topology_path.read_bytes()
+                topology = windows_topology_receipt(topology_bytes, manifest_reference["windows_topology"],
+                                                   declared_cpu_affinity(matches[0]))
+                if run.get("windows_topology") != topology:
+                    raise ValueError("Windows topology receipt differs from registered snapshot")
+                item["windows_topology"] = topology
+            elif "windows_topology" in run:
+                raise ValueError("Windows topology receipt is not registered")
             status, process_status, code = run.get("status"), run.get("process_status"), run.get("returncode")
             if status not in ("complete", "partial") or process_status not in ("complete", "failed", "timed_out", "spawn_failed"):
                 raise ValueError("invalid run or process status")
@@ -95,6 +110,8 @@ def review_runs(directories):
                     item["reason"] = "partial process output could not be normalized: %s" % exc
             if manifest_path.read_bytes() != manifest_bytes or run_path.read_bytes() != run_bytes:
                 raise ValueError("manifest or run changed during review")
+            if topology_path is not None and topology_path.read_bytes() != topology_bytes:
+                raise ValueError("Windows topology snapshot changed during review")
             for name, path in streams.items():
                 if hashlib.sha256(path.read_bytes()).hexdigest() != run[name]["sha256"]:
                     raise ValueError("%s changed during review" % name)

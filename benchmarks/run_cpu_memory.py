@@ -10,12 +10,37 @@ import re
 import subprocess
 import sys
 import time
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from benchmarks.normalize_cpu_memory_capture import declared_cpu_affinity, normalize_cpu_capture
 from benchmarks.run_frozen_matrix import ROOT, as_bytes, sha256_file, verify_manifest_committed, write_json
 from benchmarks.verify_captured_run import _decode_json
 from benchmarks.verify_memory_trial import verify_memory_trial
+from benchmarks.windows_cache_topology import describe_logical_cpu
+
+
+def windows_topology_source(reference):
+    if not isinstance(reference, dict) or set(reference) != {"path", "sha256"}:
+        raise ValueError("Windows topology reference requires path and sha256")
+    source = reference["path"]
+    if not isinstance(source, str) or not source or ":" in source or Path(source).anchor or PureWindowsPath(source).anchor:
+        raise ValueError("Windows topology snapshot requires a repository-relative path")
+    if ".." in PureWindowsPath(source).parts or ".." in Path(source).parts:
+        raise ValueError("Windows topology snapshot path cannot traverse parent directories")
+    return source
+
+
+def windows_topology_receipt(raw, reference, affinity):
+    """Check a registered inventory snapshot and extract the affinity target's description."""
+    windows_topology_source(reference)
+    if affinity is None or affinity["platform"] != "windows":
+        raise ValueError("Windows topology reference requires a Windows affinity declaration")
+    digest = hashlib.sha256(raw).hexdigest()
+    if reference["sha256"] != digest:
+        raise ValueError("Windows topology snapshot hash mismatch")
+    snapshot = _decode_json(raw, "Windows topology snapshot")
+    return {"sha256": digest, "path": "windows-topology.json",
+            "target": describe_logical_cpu(snapshot, affinity["group"], affinity["cpu"])}
 
 
 def run_cpu_memory(manifest_path, collector_path, configuration_id, invocation_id, output_root):
@@ -73,6 +98,15 @@ def run_cpu_memory(manifest_path, collector_path, configuration_id, invocation_i
     if affinity is not None and affinity["platform"] != {"win32": "windows", "linux": "linux"}.get(sys.platform):
         raise ValueError("registered affinity platform differs from the current host")
     verify_manifest_committed(manifest_path, manifest_raw)
+    topology, topology_raw = None, None
+    if "windows_topology" in reference:
+        topology_reference = reference["windows_topology"]
+        source = windows_topology_source(topology_reference)
+        topology_path = (ROOT / source).resolve(strict=True)
+        if ROOT.resolve() not in topology_path.parents:
+            raise ValueError("Windows topology snapshot must stay inside the repository")
+        topology_raw = topology_path.read_bytes()
+        topology = windows_topology_receipt(topology_raw, topology_reference, affinity)
     collector = Path(collector_path).resolve(strict=True)
     if not collector.is_file() or sha256_file(collector) != expected_hash:
         raise ValueError("collector hash mismatch")
@@ -92,6 +126,8 @@ def run_cpu_memory(manifest_path, collector_path, configuration_id, invocation_i
     run_dir = output_root / run_id
     run_dir.mkdir(parents=True, exist_ok=False)
     (run_dir / "manifest.json").write_bytes(manifest_raw)
+    if topology is not None:
+        (run_dir / topology["path"]).write_bytes(topology_raw)
     argv = [str(collector), "--elements", str(entry["read_bytes"] // 8), "--samples", str(entry["expected_samples"]),
             "--max-bytes", str(budget["max_allocation_bytes"]), "--max-read-bytes", str(budget["max_read_bytes"])]
     if affinity is not None:
@@ -103,6 +139,8 @@ def run_cpu_memory(manifest_path, collector_path, configuration_id, invocation_i
                "configuration_id": configuration_id, "invocation_id": invocation_id, "argv": argv,
                "limitations": ["Output is buffered in process memory until exit; output cap does not bound peak memory.",
                                "Capture does not prove placement or build provenance."]}
+    if topology is not None:
+        summary["windows_topology"] = topology
     write_json(run_dir / "run.json", summary)
     before = time.monotonic()
     try:

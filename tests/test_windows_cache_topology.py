@@ -1,7 +1,7 @@
 import struct
 import unittest
 
-from benchmarks.windows_cache_topology import parse_records
+from benchmarks.windows_cache_topology import describe_logical_cpu, parse_records
 
 
 def cache_record(group_count=1):
@@ -12,6 +12,31 @@ def cache_record(group_count=1):
 
 
 class TestWindowsCacheTopology(unittest.TestCase):
+    def test_describes_sparse_multigroup_snapshot(self):
+        def core(group, mask, efficiency):
+            return {"relationship": "processor_core", "flags": 0, "efficiency_class": efficiency,
+                    "groups": [{"group": group, "mask_hex": mask}]}
+        cache = {"relationship": "cache", "level": 2, "cache_size_bytes": 1024,
+                 "groups": [{"group": 0, "mask_hex": "0x8"}, {"group": 1, "mask_hex": "0x20"}]}
+        doc = {"schema": "synapse-windows-topology/draft", "processor_cores": [core(0, "0x8", 1), core(1, "0x20", 0)], "caches": [cache]}
+        result = describe_logical_cpu(doc, 1, 5)
+        self.assertEqual(result["core"]["efficiency_class"], 0)
+        self.assertEqual(result["caches"], [cache])
+        with self.assertRaises(ValueError):
+            describe_logical_cpu(doc, 1, 3)
+        doc["processor_cores"].append(core(1, "0x20", 1))
+        with self.assertRaises(ValueError):
+            describe_logical_cpu(doc, 1, 5)
+
+    def test_describes_legacy_parsed_cache_and_rejects_bad_inputs(self):
+        core = {"relationship": "processor_core", "flags": 0, "efficiency_class": 1,
+                "groups": [{"group": 0, "mask_hex": "0x1"}]}
+        doc = {"schema": "synapse-windows-topology/draft", "processor_cores": [core], "caches": parse_records(cache_record(0), 2)}
+        self.assertEqual(len(describe_logical_cpu(doc, 0, 0)["caches"]), 1)
+        for group, cpu in ((True, 0), (0, 64), (-1, 0)):
+            with self.subTest(group=group, cpu=cpu), self.assertRaises(ValueError):
+                describe_logical_cpu(doc, group, cpu)
+
     def test_decodes_current_and_legacy_cache_masks(self):
         decoded = parse_records(cache_record(), 2)
         self.assertEqual(len(decoded), 1)

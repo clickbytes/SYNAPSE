@@ -9,6 +9,7 @@ from subprocess import CompletedProcess, TimeoutExpired
 from unittest.mock import patch
 
 from benchmarks import run_cpu_memory as launcher
+from benchmarks.review_cpu_memory_run import review_runs
 
 
 def fixture(root):
@@ -106,6 +107,37 @@ class TestRunCpuMemory(unittest.TestCase):
                       patch.object(launcher.subprocess, "run", side_effect=responses) as process):
                     launcher.run_cpu_memory(manifest, executable, "small", "one", root / "dist" / "synapse")
                 self.assertEqual(process.call_args.args[0][-len(suffix):], suffix)
+
+    def test_registered_topology_is_retained_and_checked_before_launch(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            manifest, executable = fixture(root)
+            document = json.loads(manifest.read_bytes())
+            snapshot = (Path(__file__).resolve().parents[1] / "experiments" / "inventory" /
+                        "host-windows-topology-2026-12-15.json").read_bytes()
+            (root / "topology.json").write_bytes(snapshot)
+            document["reference"]["windows_topology"] = {
+                "path": "topology.json", "sha256": hashlib.sha256(snapshot).hexdigest()}
+            affinity = {"platform": "windows", "cpu": 0, "group": 0}
+            document["configurations"][0]["affinity"] = affinity
+            manifest.write_text(json.dumps(document), encoding="utf-8")
+            responses = [CompletedProcess([], 0, "synthetic-head\n"), CompletedProcess([], 0, ""),
+                         CompletedProcess([], 1, b"", b"synthetic failure")]
+            with (patch.object(launcher, "ROOT", root), patch.object(launcher.sys, "platform", "win32"),
+                  patch.object(launcher, "verify_manifest_committed"),
+                  patch.object(launcher.subprocess, "run", side_effect=responses) as process):
+                directory, summary = launcher.run_cpu_memory(manifest, executable, "small", "one",
+                                                              root / "dist" / "synapse")
+                self.assertEqual((directory / "windows-topology.json").read_bytes(), snapshot)
+                self.assertEqual(summary["windows_topology"]["target"]["cpu"], affinity["cpu"])
+                self.assertEqual(review_runs([directory])["counts"]["partial"], 1)
+                (directory / "windows-topology.json").write_bytes(snapshot + b" ")
+                self.assertEqual(review_runs([directory])["counts"]["invalid"], 1)
+                (root / "topology.json").write_bytes(snapshot + b" ")
+                process.reset_mock()
+                with self.assertRaisesRegex(ValueError, "snapshot hash mismatch"):
+                    launcher.run_cpu_memory(manifest, executable, "small", "one", root / "dist" / "synapse")
+                process.assert_not_called()
 
     def test_real_child_timeout_retains_flushed_output(self):
         with tempfile.TemporaryDirectory() as folder:

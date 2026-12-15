@@ -4,6 +4,8 @@ The first milestone is a real reference baseline, not a fabricated demonstration
 
 Run `python synapse.py doctor` to discover available executables and GPU telemetry capability. This is inventory only, not a throughput or power benchmark.
 
+For CPU memory, see the [draft memory protocol](../docs/SYNAPSE-M01-MEMORY.md). The collector has a timing-free `--self-test` and a separate timed path. The Python launcher consumes a committed preregistered manifest and records one invocation. The offline review reads those artifacts and recalculates the analysis from raw stdout.
+
 Use a pinned llama.cpp build with CPU and CUDA backends; verify supported options using that exact build's `llama-bench --help`. Example command shapes (not yet executed or guaranteed for every version):
 
 ```sh
