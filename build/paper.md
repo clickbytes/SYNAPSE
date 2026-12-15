@@ -19,6 +19,7 @@ clickbytes
 | Id | Decision | Date |
 | --- | --- | --- |
 | [D-0001](../decisions/D-0001.md) | The project is kept as a research compendium of records, with one validator and generated views | 2026-12-14 |
+| [D-0002](../decisions/D-0002.md) | Adopt H-SYNAPSE-001 and authorize the bounded reference campaign | 2026-12-15 |
 
 ## 2. Claims and their evidence
 
@@ -94,6 +95,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0066](../claims/C-0066.md) | Warm role reversals usually changed both timing classes by the first warmup cycle | observation | checked | unknown | not compared |
 | [C-0067](../claims/C-0067.md) | The strong route effect remained recurrence-specific in the matched CUDA runner | observation | checked | unknown | not compared |
 | [C-0068](../claims/C-0068.md) | The highest stream priority did not recover compute readiness on the adverse route | observation | checked | unknown | not compared |
+| [C-0069](../claims/C-0069.md) | Fixed token replay approximates the selected inference phases | assumption | assumed | unknown | not compared |
 
 ## 3. What is open
 
@@ -101,8 +103,7 @@ The questions this work has not settled, each with what would close it and what 
 
 | Id | Question | Status | Needs or iteration | What would close it |
 | --- | --- | --- | --- | --- |
-| [Q-0001](../questions/Q-0001.md) | What is the hypothesis, stated so that an observation could refute it? | proposed | blocked · author | A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by nami… |
-| [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
-| [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
-| [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
+| [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | active · I-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
+| [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | actionable · data | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
+| [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | actionable · data | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |

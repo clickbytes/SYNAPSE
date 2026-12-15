@@ -74,3 +74,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0066](../claims/C-0066.md) | Warm role reversals usually changed both timing classes by the first warmup cycle | observation | checked | unknown | not compared |
 | [C-0067](../claims/C-0067.md) | The strong route effect remained recurrence-specific in the matched CUDA runner | observation | checked | unknown | not compared |
 | [C-0068](../claims/C-0068.md) | The highest stream priority did not recover compute readiness on the adverse route | observation | checked | unknown | not compared |
+| [C-0069](../claims/C-0069.md) | Fixed token replay approximates the selected inference phases | assumption | assumed | unknown | not compared |

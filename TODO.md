@@ -6,16 +6,15 @@ Generated from the task records in `tasks/`. A task is made with `python researc
 
 ## Needs a decision
 
-- [T-0001](tasks/T-0001.md) · Write the first formulation of the hypothesis and choose the question of the first iteration · needs author · raised in 0.1.0
-- [T-0002](tasks/T-0002.md) · Choose M01 model, exact build and execution budget · needs author · raised in 0.1.0
+Nothing.
 
 ## Work the project can do unaided
 
-Nothing.
+- [T-0005](tasks/T-0005.md) · Verify captured M01 output against manifest build and workload before accepting results · needs data · raised in 0.1.0
 
 ## Work that needs someone or something outside
 
-- [T-0005](tasks/T-0005.md) · Verify captured M01 output against manifest build and workload before accepting results · needs author · raised in 0.1.0
+Nothing.
 
 ## Blocked
 
@@ -23,4 +22,4 @@ Nothing.
 
 ## Closed
 
-4 done.
+6 done.
