@@ -36,12 +36,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio rule. Use matched unprofiled runs to evaluate the ratio. An eligible contrast at or below the predeclared factor counts against the prediction within these conditions. Failure to establish the actual work, boundary or comparable conditions leaves the contrast inconclusive. Keep profiler diagnostics separate and retain replay, cache and clock settings. A latency contrast alone leaves cache residency, translation effects and DRAM traffic unresolved.
 
-## Q-0033 · Does the local timing regime follow stream roles when they change inside a warm process?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0033.md)
-
-**What would close it.** Compare both reversal paths with matched fixed-role controls across three epochs and four process blocks. Require fast and slow classifications to alternate with the requested roles in both directions.
-
 ## Q-0034 · Does a faster measured pair also preserve both operator completion times?
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0034.md)
@@ -78,3 +72,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0030](questions/Q-0030.md) · Does a compute-specific penalty predict the adverse stream regime on new workload shapes? · answered by C-0061
 - [Q-0031](questions/Q-0031.md) · Does the local overlap sensitivity transfer to a cuBLAS GEMM and streaming pair? · answered by C-0063
 - [Q-0032](questions/Q-0032.md) · Which observed kernel span explains the adverse paired trace envelope? · answered by C-0062
+- [Q-0033](questions/Q-0033.md) · Does the local timing regime follow stream roles when they change inside a warm process? · answered by C-0064

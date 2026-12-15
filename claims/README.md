@@ -69,3 +69,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0061](../claims/C-0061.md) | Compute-duration penalty predicted the local adverse stream envelope on six held-out shapes | observation | checked | unknown | not compared |
 | [C-0062](../claims/C-0062.md) | Longer traced compute spans accompanied the adverse local envelope | observation | checked | unknown | not compared |
 | [C-0063](../claims/C-0063.md) | The strong worker-route signature did not transfer to the tested cuBLAS pair | observation | checked | unknown | not compared |
+| [C-0064](../claims/C-0064.md) | Within-process stream role reversals switched the local recurrence timing regime | observation | checked | unknown | not compared |
