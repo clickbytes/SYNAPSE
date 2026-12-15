@@ -9,7 +9,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | | |
 | --- | --- |
 | Claims | 58: 10 assumed, 6 reported, 13 checked, 14 computed, 15 derived |
-| Questions | 5 open or proposed, of 28 |
+| Questions | 6 open or proposed, of 29 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 41: 41 extract |
@@ -90,6 +90,7 @@ Nothing yet.
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
 | [Q-0028](../questions/Q-0028.md) | Do simple calibrated timing envelopes generalize across held-out CUDA workload shapes? | proposed | actionable · data | Freeze candidate envelopes, training cell and the held-out grid before running. Evaluate by process, role configuration and order against fixed error criteria. |
+| [Q-0029](../questions/Q-0029.md) | Can desktop variation imitate a board-energy load step with no project workload? | proposed | actionable · data | Compare the 6 and 15 second no-worker placebo windows using the same trimmed counter slope as Q-0027. Score the preregistered preceding gate separately. |
 
 ## Iterations under way
 
