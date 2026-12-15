@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 18: 7 assumed, 5 computed, 6 derived |
-| Questions | 5 open or proposed, of 10 |
+| Claims | 23: 7 assumed, 3 reported, 6 computed, 7 derived |
+| Questions | 4 open or proposed, of 10 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
-| Sources | 34: 34 extract |
+| Sources | 36: 36 extract |
 | Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 5 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 6 neutral |
 
 ## What has been overturned
 
@@ -40,6 +40,11 @@ Nothing yet.
 - [C-0016](../claims/C-0016.md) · assumption, assumed · Retain C-0013 with the additional split-only memory work h per decode, where h is nonnegative. The split prefill compute and memory fractions differ in absolute value by at most delta, with delta between zero and one. The shared serial reference inherits C-00…
 - [C-0017](../claims/C-0017.md) · theorem, derived · Under C-0016, write Dm = dm + h for total decode memory service. The minimum feasible saturated split interval is max(pc + dc, pm + Dm, (pc + Dm)/(1 + delta), (pm + dc)/(1 + delta)). The split strictly improves on serial if all four terms are below its unchan…
 - [C-0018](../claims/C-0018.md) · computation, computed · In the 2026-12-15 Q-0009 grid, the split strictly beats serial in 141 of 2025 cases. None of the 405 cases with completely coupled shares improves on serial. For P=(4,1), D=(1,4) and h=2, the split interval is 25/3 at delta=1/5 and 50/7 at delta=2/5, versus 8…
+- [C-0019](../claims/C-0019.md) · theorem, derived · Let isolated phase time be t=max(c,m) with independent probes tc=max(r*c,m) and tm=max(c,r*m) for r>1. The sign of tc-tm equals the sign of c-m. If a probe changes the isolated time, its rate-perturbed demand is exactly the observed time divided by r. If no c…
+- [C-0020](../claims/C-0020.md) · computation, computed · In the 81-workload Q-0010 grid evaluated on 2026-12-15, isolated phase times yield 9 distinct signatures, 4 of which mix a strict gain and an equal or worse ideal split. Adding both r=2 probes gives 49 signatures. None mixes outcomes for strict ideal gain, wh…
+- [C-0021](../claims/C-0021.md) · observation, reported · In Figure 3(a) of DuetServe, the authors report that the H100 cudaMemcpy benchmark at approximately 20% active SMs reaches approximately 60% of peak bandwidth, whereas measured GEMM throughput rises roughly linearly with active SM count.
+- [C-0022](../claims/C-0022.md) · observation, reported · NVIDIA documents that Compute Instances subdivide the streaming multiprocessors of a parent GPU Instance while sharing its memory and engines. Documented GPU Instance profiles combine memory and compute slices.
+- [C-0023](../claims/C-0023.md) · observation, reported · NVIDIA documents default SM clock control, cache flushing between replay passes and launch serialization in Nsight Compute, with dedicated replay modes providing exceptions to serialization. It describes Range Replay for measuring ranges whose kernels must ru…
 
 ## Open questions
 
@@ -49,7 +54,6 @@ Nothing yet.
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0010](../questions/Q-0010.md) | Can phase timings identify the resource demands needed to predict a split gain? | proposed | actionable · data | Identify exact observational equivalence classes for ideal single-resource rate perturbations, preserve a counterexample for each insufficient class of probes, and independently verify the predictions of the frozen prot… |
 
 ## Iterations under way
 

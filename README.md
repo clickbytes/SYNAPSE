@@ -66,9 +66,8 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 ## What is happening now
 
 - No iteration has been closed yet.
-- Recommended next: [Q-0010](questions/Q-0010.md) Can phase timings identify the resource demands needed to predict a split gain?
-  - Needs: data
-  - To be worked on the branch `version/0.1`
+- No additional question is ready for the project to take up unaided.
+- Choose the first question for the branch `version/0.1` with the author.
 
 ## What has been overturned
 
@@ -76,7 +75,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-18 claims stand: 7 assumed, 5 computed, 6 derived.
+23 claims stand: 7 assumed, 3 reported, 6 computed, 7 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -96,12 +95,16 @@ Nothing has been refuted yet.
 - [C-0016](claims/C-0016.md) · assumption, assumed · Retain C-0013 with the additional split-only memory work h per decode, where h is nonnegative.
 - [C-0017](claims/C-0017.md) · theorem, derived · Under C-0016, write Dm = dm + h for total decode memory service.
 - [C-0018](claims/C-0018.md) · computation, computed · In the 2026-12-15 Q-0009 grid, the split strictly beats serial in 141 of 2025 cases.
+- [C-0019](claims/C-0019.md) · theorem, derived · Let isolated phase time be t=max(c,m) with independent probes tc=max(r*c,m) and tm=max(c,r*m) for r>1.
+- [C-0020](claims/C-0020.md) · computation, computed · In the 81-workload Q-0010 grid evaluated on 2026-12-15, isolated phase times yield 9 distinct signatures, 4 of which mix a strict gain and an equal or worse ideal split.
+- [C-0021](claims/C-0021.md) · observation, reported · In Figure 3(a) of DuetServe, the authors report that the H100 cudaMemcpy benchmark at approximately 20% active SMs reaches approximately 60% of peak bandwidth, whereas measured GEMM throughput rises roughly linearly with active SM count.
+- [C-0022](claims/C-0022.md) · observation, reported · NVIDIA documents that Compute Instances subdivide the streaming multiprocessors of a parent GPU Instance while sharing its memory and engines.
+- [C-0023](claims/C-0023.md) · observation, reported · NVIDIA documents default SM clock control, cache flushing between replay passes and launch serialization in Nsight Compute, with dedicated replay modes providing exceptions to serialization.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0010 Can phase timings identify the resource demands needed to predict a split gain? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 | author, Q-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?<br>Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU? |
 

@@ -24,3 +24,8 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0016](../claims/C-0016.md) | The constrained tandem charges transfer work to decode memory | assumption | assumed | known | not compared |
 | [C-0017](../claims/C-0017.md) | Coupled resource shares yield an exact minimum split interval | theorem | derived | unknown | not compared |
 | [C-0018](../claims/C-0018.md) | Coupling can reverse a throughput gain at fixed transfer work | computation | computed | unknown | not compared |
+| [C-0019](../claims/C-0019.md) | Two ideal orthogonal probes identify the dominant resource | theorem | derived | unknown | not compared |
+| [C-0020](../claims/C-0020.md) | Equal isolated phase timing can conceal distinct split outcomes | computation | computed | unknown | not compared |
+| [C-0021](../claims/C-0021.md) | H100 copy bandwidth and GEMM throughput scale differently in DuetServe | observation | reported | known | found |
+| [C-0022](../claims/C-0022.md) | Compute Instances share memory within a MIG GPU Instance | observation | reported | known | found |
+| [C-0023](../claims/C-0023.md) | Standard Nsight Compute measurements may serialize and replay work | observation | reported | known | found |
