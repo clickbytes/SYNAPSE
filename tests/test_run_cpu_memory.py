@@ -61,7 +61,7 @@ class TestRunCpuMemory(unittest.TestCase):
             with (patch.object(launcher, "ROOT", root), patch.object(launcher, "verify_manifest_committed"),
                   patch.object(launcher.subprocess, "run", side_effect=responses) as process):
                 directory, summary = launcher.run_cpu_memory(manifest, executable, "small", "one", root / "dist/synapse")
-            self.assertEqual(process.call_args.args[0], [str(executable), "--nodes", "4", "--hops", "5", "--samples", "2",
+            self.assertEqual(process.call_args.args[0], [str(executable.resolve(strict=True)), "--nodes", "4", "--hops", "5", "--samples", "2",
                 "--seed", "42", "--start", "0", "--max-payload-bytes", "128", "--max-total-hops", "10"])
             self.assertEqual(summary["status"], "complete")
             report = review_runs([directory])
@@ -149,7 +149,7 @@ class TestRunCpuMemory(unittest.TestCase):
                 "samples": [{"index": i, "elapsed_seconds": 1,
                              "checksum": checksum, "checksum_matches": True} for i in (1, 2)],
             }).encode()
-            argv = [str(executable), "--elements", "3", "--samples", "2",
+            argv = [str(executable.resolve(strict=True)), "--elements", "3", "--samples", "2",
                     "--max-bytes", "64", "--max-read-bytes", "128"]
             responses = [CompletedProcess([], 0, "synthetic-head\n"), CompletedProcess([], 0, ""),
                          TimeoutExpired(argv, 1, output=raw, stderr=b"prefix")]
