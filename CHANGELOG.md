@@ -6,6 +6,8 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+- [neutral] Q-0032 locates the adverse paired trace delta in the increased compute span. C-0062 establishes a timestamp relationship with no physical stall attribution.
+
 - [neutral] Q-0030 finds that the frozen compute-duration penalty predicts six held-out adverse cells while the memory and pooled penalties fail the registered gate. C-0061 limits the result to this CUDA workload family.
 
 - [neutral] Q-0005 separates first-token timing from completion in a conserved linear FIFO model. C-0004 and C-0005 bound the comparison and motivate a shared phase-aware control. The synthetic result does not adjudicate the hardware hypothesis.

@@ -1,0 +1,4159 @@
+{
+  "schema": "synapse-phase-trace-envelope/0.1",
+  "groups": {
+    "q0020-order-other": {
+      "pairs": 60,
+      "positive_envelope_delta": 7,
+      "positive_with_compute_growth_above_absolute_memory_change": 0,
+      "median_delta_ns": {
+        "compute": 4960.0,
+        "memory": 176.5,
+        "intersection": 194358.0,
+        "gap": -3423.5,
+        "envelope": -192886.0
+      }
+    },
+    "q0020-order-1": {
+      "pairs": 20,
+      "positive_envelope_delta": 20,
+      "positive_with_compute_growth_above_absolute_memory_change": 20,
+      "median_delta_ns": {
+        "compute": 665790.0,
+        "memory": -272.0,
+        "intersection": 7055.0,
+        "gap": -3504.0,
+        "envelope": 654670.0
+      }
+    },
+    "q0026-1-match": {
+      "pairs": 20,
+      "positive_envelope_delta": 7,
+      "positive_with_compute_growth_above_absolute_memory_change": 0,
+      "median_delta_ns": {
+        "compute": -32.0,
+        "memory": -2064.0,
+        "intersection": 0.0,
+        "gap": 303.5,
+        "envelope": -1504.0
+      }
+    },
+    "q0026-1-mismatch": {
+      "pairs": 20,
+      "positive_envelope_delta": 9,
+      "positive_with_compute_growth_above_absolute_memory_change": 0,
+      "median_delta_ns": {
+        "compute": 0.0,
+        "memory": -400.0,
+        "intersection": 0.0,
+        "gap": 320.0,
+        "envelope": -159.5
+      }
+    },
+    "q0026-8-match": {
+      "pairs": 20,
+      "positive_envelope_delta": 2,
+      "positive_with_compute_growth_above_absolute_memory_change": 1,
+      "median_delta_ns": {
+        "compute": 5135.5,
+        "memory": -143.5,
+        "intersection": 194502.0,
+        "gap": -3568.0,
+        "envelope": -193045.5
+      }
+    },
+    "q0026-8-mismatch": {
+      "pairs": 20,
+      "positive_envelope_delta": 19,
+      "positive_with_compute_growth_above_absolute_memory_change": 19,
+      "median_delta_ns": {
+        "compute": 607793.0,
+        "memory": 624.5,
+        "intersection": 5903.5,
+        "gap": -3247.5,
+        "envelope": 599217.5
+      }
+    }
+  },
+  "captures": {
+    "q0020/sweep-0-order-0-profiled.trace.jsonl": {
+      "sha256": "9418a9fcbabc6feeead24bc8d85434bad786403ac98e9ca1e9a5bf1ef55b144b",
+      "pairs": [
+        {
+          "iteration": 3,
+          "order": "cm",
+          "common": {
+            "compute": 197622,
+            "memory": 321648,
+            "intersection": 194742,
+            "gap": 0,
+            "envelope": 324528
+          },
+          "serial": {
+            "compute": 192662,
+            "memory": 315856,
+            "intersection": 0,
+            "gap": 3072,
+            "envelope": 511590
+          },
+          "delta": {
+            "compute": 4960,
+            "memory": 5792,
+            "intersection": 194742,
+            "gap": -3072,
+            "envelope": -187062
+          }
+        },
+        {
+          "iteration": 3,
+          "order": "mc",
+          "common": {
+            "compute": 197526,
+            "memory": 319952,
+            "intersection": 194486,
+            "gap": 0,
+            "envelope": 322992
+          },
+          "serial": {
+            "compute": 192246,
+            "memory": 319632,
+            "intersection": 0,
+            "gap": 2560,
+            "envelope": 514438
+          },
+          "delta": {
+            "compute": 5280,
+            "memory": 320,
+            "intersection": 194486,
+            "gap": -2560,
+            "envelope": -191446
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "cm",
+          "common": {
+            "compute": 197654,
+            "memory": 318896,
+            "intersection": 194934,
+            "gap": 0,
+            "envelope": 321616
+          },
+          "serial": {
+            "compute": 192502,
+            "memory": 321711,
+            "intersection": 0,
+            "gap": 3456,
+            "envelope": 517669
+          },
+          "delta": {
+            "compute": 5152,
+            "memory": -2815,
+            "intersection": 194934,
+            "gap": -3456,
+            "envelope": -196053
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "mc",
+          "common": {
+            "compute": 197526,
+            "memory": 551556,
+            "intersection": 194711,
+            "gap": 0,
+            "envelope": 554371
+          },
+          "serial": {
+            "compute": 192343,
+            "memory": 687357,
+            "intersection": 0,
+            "gap": 3455,
+            "envelope": 883155
+          },
+          "delta": {
+            "compute": 5183,
+            "memory": -135801,
+            "intersection": 194711,
+            "gap": -3455,
+            "envelope": -328784
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "cm",
+          "common": {
+            "compute": 197302,
+            "memory": 322896,
+            "intersection": 194486,
+            "gap": 0,
+            "envelope": 325712
+          },
+          "serial": {
+            "compute": 192566,
+            "memory": 319344,
+            "intersection": 0,
+            "gap": 3808,
+            "envelope": 515718
+          },
+          "delta": {
+            "compute": 4736,
+            "memory": 3552,
+            "intersection": 194486,
+            "gap": -3808,
+            "envelope": -190006
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "mc",
+          "common": {
+            "compute": 197462,
+            "memory": 323312,
+            "intersection": 194774,
+            "gap": 0,
+            "envelope": 326000
+          },
+          "serial": {
+            "compute": 463913,
+            "memory": 324528,
+            "intersection": 0,
+            "gap": 3167,
+            "envelope": 791608
+          },
+          "delta": {
+            "compute": -266451,
+            "memory": -1216,
+            "intersection": 194774,
+            "gap": -3167,
+            "envelope": -465608
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "cm",
+          "common": {
+            "compute": 197462,
+            "memory": 322832,
+            "intersection": 194742,
+            "gap": 0,
+            "envelope": 325552
+          },
+          "serial": {
+            "compute": 192502,
+            "memory": 321584,
+            "intersection": 0,
+            "gap": 2944,
+            "envelope": 517030
+          },
+          "delta": {
+            "compute": 4960,
+            "memory": 1248,
+            "intersection": 194742,
+            "gap": -2944,
+            "envelope": -191478
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "mc",
+          "common": {
+            "compute": 197430,
+            "memory": 323087,
+            "intersection": 194422,
+            "gap": 0,
+            "envelope": 326095
+          },
+          "serial": {
+            "compute": 192214,
+            "memory": 327791,
+            "intersection": 0,
+            "gap": 3648,
+            "envelope": 523653
+          },
+          "delta": {
+            "compute": 5216,
+            "memory": -4704,
+            "intersection": 194422,
+            "gap": -3648,
+            "envelope": -197558
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "cm",
+          "common": {
+            "compute": 197494,
+            "memory": 320591,
+            "intersection": 194710,
+            "gap": 0,
+            "envelope": 323375
+          },
+          "serial": {
+            "compute": 192567,
+            "memory": 322064,
+            "intersection": 0,
+            "gap": 3071,
+            "envelope": 517702
+          },
+          "delta": {
+            "compute": 4927,
+            "memory": -1473,
+            "intersection": 194710,
+            "gap": -3071,
+            "envelope": -194327
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "mc",
+          "common": {
+            "compute": 197526,
+            "memory": 575586,
+            "intersection": 194774,
+            "gap": 0,
+            "envelope": 578338
+          },
+          "serial": {
+            "compute": 192342,
+            "memory": 319919,
+            "intersection": 0,
+            "gap": 2880,
+            "envelope": 515141
+          },
+          "delta": {
+            "compute": 5184,
+            "memory": 255667,
+            "intersection": 194774,
+            "gap": -2880,
+            "envelope": 63197
+          }
+        }
+      ]
+    },
+    "q0020/sweep-0-order-1-profiled.trace.jsonl": {
+      "sha256": "47135eda02e45b1a336d5e1cb5cb70cb7d0f3a9b4711f3c053cedba0aa386a03",
+      "pairs": [
+        {
+          "iteration": 3,
+          "order": "cm",
+          "common": {
+            "compute": 857685,
+            "memory": 323631,
+            "intersection": 7840,
+            "gap": 0,
+            "envelope": 1173476
+          },
+          "serial": {
+            "compute": 192662,
+            "memory": 319536,
+            "intersection": 0,
+            "gap": 3040,
+            "envelope": 515238
+          },
+          "delta": {
+            "compute": 665023,
+            "memory": 4095,
+            "intersection": 7840,
+            "gap": -3040,
+            "envelope": 658238
+          }
+        },
+        {
+          "iteration": 3,
+          "order": "mc",
+          "common": {
+            "compute": 1071465,
+            "memory": 321872,
+            "intersection": 8832,
+            "gap": 0,
+            "envelope": 1384505
+          },
+          "serial": {
+            "compute": 192182,
+            "memory": 324143,
+            "intersection": 0,
+            "gap": 3072,
+            "envelope": 519397
+          },
+          "delta": {
+            "compute": 879283,
+            "memory": -2271,
+            "intersection": 8832,
+            "gap": -3072,
+            "envelope": 865108
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "cm",
+          "common": {
+            "compute": 437066,
+            "memory": 326127,
+            "intersection": 6592,
+            "gap": 0,
+            "envelope": 756601
+          },
+          "serial": {
+            "compute": 192566,
+            "memory": 322960,
+            "intersection": 0,
+            "gap": 3424,
+            "envelope": 518950
+          },
+          "delta": {
+            "compute": 244500,
+            "memory": 3167,
+            "intersection": 6592,
+            "gap": -3424,
+            "envelope": 237651
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "mc",
+          "common": {
+            "compute": 1270399,
+            "memory": 536196,
+            "intersection": 7423,
+            "gap": 0,
+            "envelope": 1799172
+          },
+          "serial": {
+            "compute": 192182,
+            "memory": 323599,
+            "intersection": 0,
+            "gap": 3456,
+            "envelope": 519237
+          },
+          "delta": {
+            "compute": 1078217,
+            "memory": 212597,
+            "intersection": 7423,
+            "gap": -3456,
+            "envelope": 1279935
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "cm",
+          "common": {
+            "compute": 859380,
+            "memory": 319247,
+            "intersection": 7519,
+            "gap": 0,
+            "envelope": 1171108
+          },
+          "serial": {
+            "compute": 192566,
+            "memory": 322031,
+            "intersection": 0,
+            "gap": 3456,
+            "envelope": 518053
+          },
+          "delta": {
+            "compute": 666814,
+            "memory": -2784,
+            "intersection": 7519,
+            "gap": -3456,
+            "envelope": 653055
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "mc",
+          "common": {
+            "compute": 858708,
+            "memory": 320463,
+            "intersection": 8383,
+            "gap": 0,
+            "envelope": 1170788
+          },
+          "serial": {
+            "compute": 192214,
+            "memory": 321104,
+            "intersection": 0,
+            "gap": 3744,
+            "envelope": 517062
+          },
+          "delta": {
+            "compute": 666494,
+            "memory": -641,
+            "intersection": 8383,
+            "gap": -3744,
+            "envelope": 653726
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "cm",
+          "common": {
+            "compute": 859156,
+            "memory": 320367,
+            "intersection": 8063,
+            "gap": 0,
+            "envelope": 1171460
+          },
+          "serial": {
+            "compute": 192470,
+            "memory": 323087,
+            "intersection": 0,
+            "gap": 4320,
+            "envelope": 519877
+          },
+          "delta": {
+            "compute": 666686,
+            "memory": -2720,
+            "intersection": 8063,
+            "gap": -4320,
+            "envelope": 651583
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "mc",
+          "common": {
+            "compute": 856181,
+            "memory": 322191,
+            "intersection": 6592,
+            "gap": 0,
+            "envelope": 1171780
+          },
+          "serial": {
+            "compute": 192182,
+            "memory": 322575,
+            "intersection": 0,
+            "gap": 3552,
+            "envelope": 518309
+          },
+          "delta": {
+            "compute": 663999,
+            "memory": -384,
+            "intersection": 6592,
+            "gap": -3552,
+            "envelope": 653471
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "cm",
+          "common": {
+            "compute": 859828,
+            "memory": 321967,
+            "intersection": 5151,
+            "gap": 0,
+            "envelope": 1176644
+          },
+          "serial": {
+            "compute": 192470,
+            "memory": 322160,
+            "intersection": 0,
+            "gap": 3424,
+            "envelope": 518054
+          },
+          "delta": {
+            "compute": 667358,
+            "memory": -193,
+            "intersection": 5151,
+            "gap": -3424,
+            "envelope": 658590
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "mc",
+          "common": {
+            "compute": 857588,
+            "memory": 319567,
+            "intersection": 9087,
+            "gap": 0,
+            "envelope": 1168068
+          },
+          "serial": {
+            "compute": 192182,
+            "memory": 322032,
+            "intersection": 0,
+            "gap": 3679,
+            "envelope": 517893
+          },
+          "delta": {
+            "compute": 665406,
+            "memory": -2465,
+            "intersection": 9087,
+            "gap": -3679,
+            "envelope": 650175
+          }
+        }
+      ]
+    },
+    "q0020/sweep-0-order-2-profiled.trace.jsonl": {
+      "sha256": "cece6216367bf7f74fe9163cad5455f6920329a654adb367a6981078eae9778d",
+      "pairs": [
+        {
+          "iteration": 3,
+          "order": "cm",
+          "common": {
+            "compute": 197398,
+            "memory": 323695,
+            "intersection": 194646,
+            "gap": 0,
+            "envelope": 326447
+          },
+          "serial": {
+            "compute": 192534,
+            "memory": 758777,
+            "intersection": 0,
+            "gap": 3936,
+            "envelope": 955247
+          },
+          "delta": {
+            "compute": 4864,
+            "memory": -435082,
+            "intersection": 194646,
+            "gap": -3936,
+            "envelope": -628800
+          }
+        },
+        {
+          "iteration": 3,
+          "order": "mc",
+          "common": {
+            "compute": 197398,
+            "memory": 598529,
+            "intersection": 194902,
+            "gap": 0,
+            "envelope": 601025
+          },
+          "serial": {
+            "compute": 192183,
+            "memory": 321744,
+            "intersection": 0,
+            "gap": 3231,
+            "envelope": 517158
+          },
+          "delta": {
+            "compute": 5215,
+            "memory": 276785,
+            "intersection": 194902,
+            "gap": -3231,
+            "envelope": 83867
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "cm",
+          "common": {
+            "compute": 197462,
+            "memory": 543140,
+            "intersection": 194934,
+            "gap": 0,
+            "envelope": 545668
+          },
+          "serial": {
+            "compute": 192406,
+            "memory": 323408,
+            "intersection": 0,
+            "gap": 4032,
+            "envelope": 519846
+          },
+          "delta": {
+            "compute": 5056,
+            "memory": 219732,
+            "intersection": 194934,
+            "gap": -4032,
+            "envelope": 25822
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "mc",
+          "common": {
+            "compute": 197494,
+            "memory": 532421,
+            "intersection": 194358,
+            "gap": 0,
+            "envelope": 535557
+          },
+          "serial": {
+            "compute": 417706,
+            "memory": 530917,
+            "intersection": 0,
+            "gap": 3648,
+            "envelope": 952271
+          },
+          "delta": {
+            "compute": -220212,
+            "memory": 1504,
+            "intersection": 194358,
+            "gap": -3648,
+            "envelope": -416714
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "cm",
+          "common": {
+            "compute": 197558,
+            "memory": 318864,
+            "intersection": 194774,
+            "gap": 0,
+            "envelope": 321648
+          },
+          "serial": {
+            "compute": 192567,
+            "memory": 322032,
+            "intersection": 0,
+            "gap": 4127,
+            "envelope": 518726
+          },
+          "delta": {
+            "compute": 4991,
+            "memory": -3168,
+            "intersection": 194774,
+            "gap": -4127,
+            "envelope": -197078
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "mc",
+          "common": {
+            "compute": 197398,
+            "memory": 542436,
+            "intersection": 194902,
+            "gap": 0,
+            "envelope": 544932
+          },
+          "serial": {
+            "compute": 192214,
+            "memory": 319280,
+            "intersection": 0,
+            "gap": 4096,
+            "envelope": 515590
+          },
+          "delta": {
+            "compute": 5184,
+            "memory": 223156,
+            "intersection": 194902,
+            "gap": -4096,
+            "envelope": 29342
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "cm",
+          "common": {
+            "compute": 197558,
+            "memory": 319823,
+            "intersection": 194774,
+            "gap": 0,
+            "envelope": 322607
+          },
+          "serial": {
+            "compute": 192534,
+            "memory": 323663,
+            "intersection": 0,
+            "gap": 4224,
+            "envelope": 520421
+          },
+          "delta": {
+            "compute": 5024,
+            "memory": -3840,
+            "intersection": 194774,
+            "gap": -4224,
+            "envelope": -197814
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "mc",
+          "common": {
+            "compute": 197462,
+            "memory": 317200,
+            "intersection": 194774,
+            "gap": 0,
+            "envelope": 319888
+          },
+          "serial": {
+            "compute": 192150,
+            "memory": 323023,
+            "intersection": 0,
+            "gap": 3072,
+            "envelope": 518245
+          },
+          "delta": {
+            "compute": 5312,
+            "memory": -5823,
+            "intersection": 194774,
+            "gap": -3072,
+            "envelope": -198357
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "cm",
+          "common": {
+            "compute": 197462,
+            "memory": 323279,
+            "intersection": 194774,
+            "gap": 0,
+            "envelope": 325967
+          },
+          "serial": {
+            "compute": 192695,
+            "memory": 321232,
+            "intersection": 0,
+            "gap": 3583,
+            "envelope": 517510
+          },
+          "delta": {
+            "compute": 4767,
+            "memory": 2047,
+            "intersection": 194774,
+            "gap": -3583,
+            "envelope": -191543
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "mc",
+          "common": {
+            "compute": 197430,
+            "memory": 321136,
+            "intersection": 194263,
+            "gap": 0,
+            "envelope": 324303
+          },
+          "serial": {
+            "compute": 192183,
+            "memory": 321744,
+            "intersection": 0,
+            "gap": 3231,
+            "envelope": 517158
+          },
+          "delta": {
+            "compute": 5247,
+            "memory": -608,
+            "intersection": 194263,
+            "gap": -3231,
+            "envelope": -192855
+          }
+        }
+      ]
+    },
+    "q0020/sweep-0-order-3-profiled.trace.jsonl": {
+      "sha256": "2329df59238c2d3503ed635df95bf95b85f198087b548d8f4a578a9e46990421",
+      "pairs": [
+        {
+          "iteration": 3,
+          "order": "cm",
+          "common": {
+            "compute": 196630,
+            "memory": 321200,
+            "intersection": 193846,
+            "gap": 0,
+            "envelope": 323984
+          },
+          "serial": {
+            "compute": 192054,
+            "memory": 323503,
+            "intersection": 0,
+            "gap": 3712,
+            "envelope": 519269
+          },
+          "delta": {
+            "compute": 4576,
+            "memory": -2303,
+            "intersection": 193846,
+            "gap": -3712,
+            "envelope": -195285
+          }
+        },
+        {
+          "iteration": 3,
+          "order": "mc",
+          "common": {
+            "compute": 196406,
+            "memory": 320335,
+            "intersection": 193654,
+            "gap": 0,
+            "envelope": 323087
+          },
+          "serial": {
+            "compute": 192054,
+            "memory": 323663,
+            "intersection": 0,
+            "gap": 3456,
+            "envelope": 519173
+          },
+          "delta": {
+            "compute": 4352,
+            "memory": -3328,
+            "intersection": 193654,
+            "gap": -3456,
+            "envelope": -196086
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "cm",
+          "common": {
+            "compute": 196406,
+            "memory": 588834,
+            "intersection": 193654,
+            "gap": 0,
+            "envelope": 591586
+          },
+          "serial": {
+            "compute": 192054,
+            "memory": 760473,
+            "intersection": 0,
+            "gap": 3776,
+            "envelope": 956303
+          },
+          "delta": {
+            "compute": 4352,
+            "memory": -171639,
+            "intersection": 193654,
+            "gap": -3776,
+            "envelope": -364717
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "mc",
+          "common": {
+            "compute": 196278,
+            "memory": 321776,
+            "intersection": 193495,
+            "gap": 0,
+            "envelope": 324559
+          },
+          "serial": {
+            "compute": 192054,
+            "memory": 321679,
+            "intersection": 0,
+            "gap": 3168,
+            "envelope": 516901
+          },
+          "delta": {
+            "compute": 4224,
+            "memory": 97,
+            "intersection": 193495,
+            "gap": -3168,
+            "envelope": -192342
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "cm",
+          "common": {
+            "compute": 196438,
+            "memory": 321295,
+            "intersection": 193430,
+            "gap": 0,
+            "envelope": 324303
+          },
+          "serial": {
+            "compute": 192022,
+            "memory": 322991,
+            "intersection": 0,
+            "gap": 3008,
+            "envelope": 518021
+          },
+          "delta": {
+            "compute": 4416,
+            "memory": -1696,
+            "intersection": 193430,
+            "gap": -3008,
+            "envelope": -193718
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "mc",
+          "common": {
+            "compute": 196534,
+            "memory": 529765,
+            "intersection": 194134,
+            "gap": 0,
+            "envelope": 532165
+          },
+          "serial": {
+            "compute": 192054,
+            "memory": 320688,
+            "intersection": 0,
+            "gap": 3520,
+            "envelope": 516262
+          },
+          "delta": {
+            "compute": 4480,
+            "memory": 209077,
+            "intersection": 194134,
+            "gap": -3520,
+            "envelope": 15903
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "cm",
+          "common": {
+            "compute": 196502,
+            "memory": 323087,
+            "intersection": 193622,
+            "gap": 0,
+            "envelope": 325967
+          },
+          "serial": {
+            "compute": 192054,
+            "memory": 320080,
+            "intersection": 0,
+            "gap": 3840,
+            "envelope": 515974
+          },
+          "delta": {
+            "compute": 4448,
+            "memory": 3007,
+            "intersection": 193622,
+            "gap": -3840,
+            "envelope": -190007
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "mc",
+          "common": {
+            "compute": 196150,
+            "memory": 322992,
+            "intersection": 193271,
+            "gap": 0,
+            "envelope": 325871
+          },
+          "serial": {
+            "compute": 192023,
+            "memory": 322736,
+            "intersection": 0,
+            "gap": 3519,
+            "envelope": 518278
+          },
+          "delta": {
+            "compute": 4127,
+            "memory": 256,
+            "intersection": 193271,
+            "gap": -3519,
+            "envelope": -192407
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "cm",
+          "common": {
+            "compute": 196470,
+            "memory": 321615,
+            "intersection": 193654,
+            "gap": 0,
+            "envelope": 324431
+          },
+          "serial": {
+            "compute": 192023,
+            "memory": 321808,
+            "intersection": 0,
+            "gap": 3551,
+            "envelope": 517382
+          },
+          "delta": {
+            "compute": 4447,
+            "memory": -193,
+            "intersection": 193654,
+            "gap": -3551,
+            "envelope": -192951
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "mc",
+          "common": {
+            "compute": 196470,
+            "memory": 533604,
+            "intersection": 194006,
+            "gap": 0,
+            "envelope": 536068
+          },
+          "serial": {
+            "compute": 192055,
+            "memory": 322352,
+            "intersection": 0,
+            "gap": 2623,
+            "envelope": 517030
+          },
+          "delta": {
+            "compute": 4415,
+            "memory": 211252,
+            "intersection": 194006,
+            "gap": -2623,
+            "envelope": 19038
+          }
+        }
+      ]
+    },
+    "q0020/sweep-1-order-0-profiled.trace.jsonl": {
+      "sha256": "5d2b4a871ee606abdb38d0e54277f28c8106c8324fd329e81403278e2db6f2a0",
+      "pairs": [
+        {
+          "iteration": 3,
+          "order": "cm",
+          "common": {
+            "compute": 197334,
+            "memory": 324463,
+            "intersection": 194006,
+            "gap": 0,
+            "envelope": 327791
+          },
+          "serial": {
+            "compute": 192534,
+            "memory": 322927,
+            "intersection": 0,
+            "gap": 3232,
+            "envelope": 518693
+          },
+          "delta": {
+            "compute": 4800,
+            "memory": 1536,
+            "intersection": 194006,
+            "gap": -3232,
+            "envelope": -190902
+          }
+        },
+        {
+          "iteration": 3,
+          "order": "mc",
+          "common": {
+            "compute": 197302,
+            "memory": 326511,
+            "intersection": 193974,
+            "gap": 0,
+            "envelope": 329839
+          },
+          "serial": {
+            "compute": 192150,
+            "memory": 322224,
+            "intersection": 0,
+            "gap": 3392,
+            "envelope": 517766
+          },
+          "delta": {
+            "compute": 5152,
+            "memory": 4287,
+            "intersection": 193974,
+            "gap": -3392,
+            "envelope": -187927
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "cm",
+          "common": {
+            "compute": 197430,
+            "memory": 319151,
+            "intersection": 194166,
+            "gap": 0,
+            "envelope": 322415
+          },
+          "serial": {
+            "compute": 192342,
+            "memory": 322351,
+            "intersection": 0,
+            "gap": 3520,
+            "envelope": 518213
+          },
+          "delta": {
+            "compute": 5088,
+            "memory": -3200,
+            "intersection": 194166,
+            "gap": -3520,
+            "envelope": -195798
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "mc",
+          "common": {
+            "compute": 197430,
+            "memory": 318608,
+            "intersection": 194198,
+            "gap": 0,
+            "envelope": 321840
+          },
+          "serial": {
+            "compute": 192214,
+            "memory": 320016,
+            "intersection": 0,
+            "gap": 3680,
+            "envelope": 515910
+          },
+          "delta": {
+            "compute": 5216,
+            "memory": -1408,
+            "intersection": 194198,
+            "gap": -3680,
+            "envelope": -194070
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "cm",
+          "common": {
+            "compute": 197269,
+            "memory": 323024,
+            "intersection": 194262,
+            "gap": 0,
+            "envelope": 326031
+          },
+          "serial": {
+            "compute": 192470,
+            "memory": 320208,
+            "intersection": 0,
+            "gap": 3296,
+            "envelope": 515974
+          },
+          "delta": {
+            "compute": 4799,
+            "memory": 2816,
+            "intersection": 194262,
+            "gap": -3296,
+            "envelope": -189943
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "mc",
+          "common": {
+            "compute": 197398,
+            "memory": 553475,
+            "intersection": 194070,
+            "gap": 0,
+            "envelope": 556803
+          },
+          "serial": {
+            "compute": 403083,
+            "memory": 326927,
+            "intersection": 0,
+            "gap": 3712,
+            "envelope": 733722
+          },
+          "delta": {
+            "compute": -205685,
+            "memory": 226548,
+            "intersection": 194070,
+            "gap": -3712,
+            "envelope": -176919
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "cm",
+          "common": {
+            "compute": 197462,
+            "memory": 322960,
+            "intersection": 194550,
+            "gap": 0,
+            "envelope": 325872
+          },
+          "serial": {
+            "compute": 192470,
+            "memory": 321295,
+            "intersection": 0,
+            "gap": 2688,
+            "envelope": 516453
+          },
+          "delta": {
+            "compute": 4992,
+            "memory": 1665,
+            "intersection": 194550,
+            "gap": -2688,
+            "envelope": -190581
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "mc",
+          "common": {
+            "compute": 197270,
+            "memory": 322767,
+            "intersection": 193558,
+            "gap": 0,
+            "envelope": 326479
+          },
+          "serial": {
+            "compute": 192118,
+            "memory": 320111,
+            "intersection": 0,
+            "gap": 3872,
+            "envelope": 516101
+          },
+          "delta": {
+            "compute": 5152,
+            "memory": 2656,
+            "intersection": 193558,
+            "gap": -3872,
+            "envelope": -189622
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "cm",
+          "common": {
+            "compute": 197430,
+            "memory": 320879,
+            "intersection": 194390,
+            "gap": 0,
+            "envelope": 323919
+          },
+          "serial": {
+            "compute": 192534,
+            "memory": 789591,
+            "intersection": 0,
+            "gap": 3264,
+            "envelope": 985389
+          },
+          "delta": {
+            "compute": 4896,
+            "memory": -468712,
+            "intersection": 194390,
+            "gap": -3264,
+            "envelope": -661470
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "mc",
+          "common": {
+            "compute": 197334,
+            "memory": 325360,
+            "intersection": 194486,
+            "gap": 0,
+            "envelope": 328208
+          },
+          "serial": {
+            "compute": 192086,
+            "memory": 323279,
+            "intersection": 0,
+            "gap": 3008,
+            "envelope": 518373
+          },
+          "delta": {
+            "compute": 5248,
+            "memory": 2081,
+            "intersection": 194486,
+            "gap": -3008,
+            "envelope": -190165
+          }
+        }
+      ]
+    },
+    "q0020/sweep-1-order-1-profiled.trace.jsonl": {
+      "sha256": "d27f366029ac91c89d0573d62ac92f214e52c629f348f75957cbf48e047b4df4",
+      "pairs": [
+        {
+          "iteration": 3,
+          "order": "cm",
+          "common": {
+            "compute": 1483860,
+            "memory": 322256,
+            "intersection": 5216,
+            "gap": 0,
+            "envelope": 1800900
+          },
+          "serial": {
+            "compute": 192534,
+            "memory": 321872,
+            "intersection": 0,
+            "gap": 6431,
+            "envelope": 520837
+          },
+          "delta": {
+            "compute": 1291326,
+            "memory": 384,
+            "intersection": 5216,
+            "gap": -6431,
+            "envelope": 1280063
+          }
+        },
+        {
+          "iteration": 3,
+          "order": "mc",
+          "common": {
+            "compute": 858196,
+            "memory": 537381,
+            "intersection": 9984,
+            "gap": 0,
+            "envelope": 1385593
+          },
+          "serial": {
+            "compute": 192182,
+            "memory": 321840,
+            "intersection": 0,
+            "gap": 3776,
+            "envelope": 517798
+          },
+          "delta": {
+            "compute": 666014,
+            "memory": 215541,
+            "intersection": 9984,
+            "gap": -3776,
+            "envelope": 867795
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "cm",
+          "common": {
+            "compute": 855924,
+            "memory": 322127,
+            "intersection": 6047,
+            "gap": 0,
+            "envelope": 1172004
+          },
+          "serial": {
+            "compute": 192439,
+            "memory": 320432,
+            "intersection": 0,
+            "gap": 3455,
+            "envelope": 516326
+          },
+          "delta": {
+            "compute": 663485,
+            "memory": 1695,
+            "intersection": 6047,
+            "gap": -3455,
+            "envelope": 655678
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "mc",
+          "common": {
+            "compute": 1549360,
+            "memory": 539428,
+            "intersection": 7679,
+            "gap": 0,
+            "envelope": 2081109
+          },
+          "serial": {
+            "compute": 192246,
+            "memory": 322767,
+            "intersection": 0,
+            "gap": 4256,
+            "envelope": 519269
+          },
+          "delta": {
+            "compute": 1357114,
+            "memory": 216661,
+            "intersection": 7679,
+            "gap": -4256,
+            "envelope": 1561840
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "cm",
+          "common": {
+            "compute": 858356,
+            "memory": 320943,
+            "intersection": 6687,
+            "gap": 0,
+            "envelope": 1172612
+          },
+          "serial": {
+            "compute": 192438,
+            "memory": 321200,
+            "intersection": 0,
+            "gap": 3360,
+            "envelope": 516998
+          },
+          "delta": {
+            "compute": 665918,
+            "memory": -257,
+            "intersection": 6687,
+            "gap": -3360,
+            "envelope": 655614
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "mc",
+          "common": {
+            "compute": 862451,
+            "memory": 319567,
+            "intersection": 10111,
+            "gap": 0,
+            "envelope": 1171907
+          },
+          "serial": {
+            "compute": 397579,
+            "memory": 548900,
+            "intersection": 0,
+            "gap": 4032,
+            "envelope": 950511
+          },
+          "delta": {
+            "compute": 464872,
+            "memory": -229333,
+            "intersection": 10111,
+            "gap": -4032,
+            "envelope": 221396
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "cm",
+          "common": {
+            "compute": 855636,
+            "memory": 322128,
+            "intersection": 6176,
+            "gap": 0,
+            "envelope": 1171588
+          },
+          "serial": {
+            "compute": 192406,
+            "memory": 322415,
+            "intersection": 0,
+            "gap": 3424,
+            "envelope": 518245
+          },
+          "delta": {
+            "compute": 663230,
+            "memory": -287,
+            "intersection": 6176,
+            "gap": -3424,
+            "envelope": 653343
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "mc",
+          "common": {
+            "compute": 857332,
+            "memory": 320368,
+            "intersection": 6240,
+            "gap": 0,
+            "envelope": 1171460
+          },
+          "serial": {
+            "compute": 192182,
+            "memory": 323567,
+            "intersection": 0,
+            "gap": 3680,
+            "envelope": 519429
+          },
+          "delta": {
+            "compute": 665150,
+            "memory": -3199,
+            "intersection": 6240,
+            "gap": -3680,
+            "envelope": 652031
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "cm",
+          "common": {
+            "compute": 856181,
+            "memory": 320559,
+            "intersection": 5952,
+            "gap": 0,
+            "envelope": 1170788
+          },
+          "serial": {
+            "compute": 192470,
+            "memory": 322256,
+            "intersection": 0,
+            "gap": 3552,
+            "envelope": 518278
+          },
+          "delta": {
+            "compute": 663711,
+            "memory": -1697,
+            "intersection": 5952,
+            "gap": -3552,
+            "envelope": 652510
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "mc",
+          "common": {
+            "compute": 857844,
+            "memory": 322576,
+            "intersection": 5184,
+            "gap": 0,
+            "envelope": 1175236
+          },
+          "serial": {
+            "compute": 192182,
+            "memory": 322223,
+            "intersection": 0,
+            "gap": 2976,
+            "envelope": 517381
+          },
+          "delta": {
+            "compute": 665662,
+            "memory": 353,
+            "intersection": 5184,
+            "gap": -2976,
+            "envelope": 657855
+          }
+        }
+      ]
+    },
+    "q0020/sweep-1-order-2-profiled.trace.jsonl": {
+      "sha256": "96eb8622196626fa0f0eb0009c3fe8c78fc8b6a59c2e1487693ea4c8884d5553",
+      "pairs": [
+        {
+          "iteration": 3,
+          "order": "cm",
+          "common": {
+            "compute": 197430,
+            "memory": 547140,
+            "intersection": 194838,
+            "gap": 0,
+            "envelope": 549732
+          },
+          "serial": {
+            "compute": 192406,
+            "memory": 846613,
+            "intersection": 0,
+            "gap": 3616,
+            "envelope": 1042635
+          },
+          "delta": {
+            "compute": 5024,
+            "memory": -299473,
+            "intersection": 194838,
+            "gap": -3616,
+            "envelope": -492903
+          }
+        },
+        {
+          "iteration": 3,
+          "order": "mc",
+          "common": {
+            "compute": 197366,
+            "memory": 324943,
+            "intersection": 194550,
+            "gap": 0,
+            "envelope": 327759
+          },
+          "serial": {
+            "compute": 382828,
+            "memory": 536356,
+            "intersection": 0,
+            "gap": 3744,
+            "envelope": 922928
+          },
+          "delta": {
+            "compute": -185462,
+            "memory": -211413,
+            "intersection": 194550,
+            "gap": -3744,
+            "envelope": -595169
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "cm",
+          "common": {
+            "compute": 197429,
+            "memory": 320688,
+            "intersection": 194742,
+            "gap": 0,
+            "envelope": 323375
+          },
+          "serial": {
+            "compute": 192438,
+            "memory": 761113,
+            "intersection": 0,
+            "gap": 3456,
+            "envelope": 957007
+          },
+          "delta": {
+            "compute": 4991,
+            "memory": -440425,
+            "intersection": 194742,
+            "gap": -3456,
+            "envelope": -633632
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "mc",
+          "common": {
+            "compute": 197462,
+            "memory": 321936,
+            "intersection": 194742,
+            "gap": 0,
+            "envelope": 324656
+          },
+          "serial": {
+            "compute": 423594,
+            "memory": 528453,
+            "intersection": 0,
+            "gap": 3744,
+            "envelope": 955791
+          },
+          "delta": {
+            "compute": -226132,
+            "memory": -206517,
+            "intersection": 194742,
+            "gap": -3744,
+            "envelope": -631135
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "cm",
+          "common": {
+            "compute": 197333,
+            "memory": 321072,
+            "intersection": 194166,
+            "gap": 0,
+            "envelope": 324239
+          },
+          "serial": {
+            "compute": 192566,
+            "memory": 321776,
+            "intersection": 0,
+            "gap": 2912,
+            "envelope": 517254
+          },
+          "delta": {
+            "compute": 4767,
+            "memory": -704,
+            "intersection": 194166,
+            "gap": -2912,
+            "envelope": -193015
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "mc",
+          "common": {
+            "compute": 197366,
+            "memory": 607521,
+            "intersection": 194358,
+            "gap": 0,
+            "envelope": 610529
+          },
+          "serial": {
+            "compute": 384140,
+            "memory": 539812,
+            "intersection": 0,
+            "gap": 3904,
+            "envelope": 927856
+          },
+          "delta": {
+            "compute": -186774,
+            "memory": 67709,
+            "intersection": 194358,
+            "gap": -3904,
+            "envelope": -317327
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "cm",
+          "common": {
+            "compute": 197493,
+            "memory": 535109,
+            "intersection": 194582,
+            "gap": 0,
+            "envelope": 538020
+          },
+          "serial": {
+            "compute": 192534,
+            "memory": 323695,
+            "intersection": 0,
+            "gap": 3360,
+            "envelope": 519589
+          },
+          "delta": {
+            "compute": 4959,
+            "memory": 211414,
+            "intersection": 194582,
+            "gap": -3360,
+            "envelope": 18431
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "mc",
+          "common": {
+            "compute": 197462,
+            "memory": 323088,
+            "intersection": 194422,
+            "gap": 0,
+            "envelope": 326128
+          },
+          "serial": {
+            "compute": 192150,
+            "memory": 323503,
+            "intersection": 0,
+            "gap": 3392,
+            "envelope": 519045
+          },
+          "delta": {
+            "compute": 5312,
+            "memory": -415,
+            "intersection": 194422,
+            "gap": -3392,
+            "envelope": -192917
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "cm",
+          "common": {
+            "compute": 197334,
+            "memory": 322640,
+            "intersection": 194294,
+            "gap": 0,
+            "envelope": 325680
+          },
+          "serial": {
+            "compute": 192503,
+            "memory": 777080,
+            "intersection": 0,
+            "gap": 3295,
+            "envelope": 972878
+          },
+          "delta": {
+            "compute": 4831,
+            "memory": -454440,
+            "intersection": 194294,
+            "gap": -3295,
+            "envelope": -647198
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "mc",
+          "common": {
+            "compute": 197398,
+            "memory": 322096,
+            "intersection": 194582,
+            "gap": 0,
+            "envelope": 324912
+          },
+          "serial": {
+            "compute": 192214,
+            "memory": 321199,
+            "intersection": 0,
+            "gap": 3392,
+            "envelope": 516805
+          },
+          "delta": {
+            "compute": 5184,
+            "memory": 897,
+            "intersection": 194582,
+            "gap": -3392,
+            "envelope": -191893
+          }
+        }
+      ]
+    },
+    "q0020/sweep-1-order-3-profiled.trace.jsonl": {
+      "sha256": "c4feafe00f1087da6373fdd22128f5e59d846a6f422dda77fbfc5442035131ce",
+      "pairs": [
+        {
+          "iteration": 3,
+          "order": "cm",
+          "common": {
+            "compute": 197365,
+            "memory": 555908,
+            "intersection": 194166,
+            "gap": 0,
+            "envelope": 559107
+          },
+          "serial": {
+            "compute": 192471,
+            "memory": 766745,
+            "intersection": 0,
+            "gap": 2719,
+            "envelope": 961935
+          },
+          "delta": {
+            "compute": 4894,
+            "memory": -210837,
+            "intersection": 194166,
+            "gap": -2719,
+            "envelope": -402828
+          }
+        },
+        {
+          "iteration": 3,
+          "order": "mc",
+          "common": {
+            "compute": 197174,
+            "memory": 323663,
+            "intersection": 194134,
+            "gap": 0,
+            "envelope": 326703
+          },
+          "serial": {
+            "compute": 192150,
+            "memory": 323023,
+            "intersection": 0,
+            "gap": 3520,
+            "envelope": 518693
+          },
+          "delta": {
+            "compute": 5024,
+            "memory": 640,
+            "intersection": 194134,
+            "gap": -3520,
+            "envelope": -191990
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "cm",
+          "common": {
+            "compute": 197462,
+            "memory": 318448,
+            "intersection": 194358,
+            "gap": 0,
+            "envelope": 321552
+          },
+          "serial": {
+            "compute": 192439,
+            "memory": 320240,
+            "intersection": 0,
+            "gap": 3039,
+            "envelope": 515718
+          },
+          "delta": {
+            "compute": 5023,
+            "memory": -1792,
+            "intersection": 194358,
+            "gap": -3039,
+            "envelope": -194166
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "mc",
+          "common": {
+            "compute": 197302,
+            "memory": 321872,
+            "intersection": 193975,
+            "gap": 0,
+            "envelope": 325199
+          },
+          "serial": {
+            "compute": 192150,
+            "memory": 322095,
+            "intersection": 0,
+            "gap": 3936,
+            "envelope": 518181
+          },
+          "delta": {
+            "compute": 5152,
+            "memory": -223,
+            "intersection": 193975,
+            "gap": -3936,
+            "envelope": -192982
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "cm",
+          "common": {
+            "compute": 197269,
+            "memory": 322800,
+            "intersection": 193942,
+            "gap": 0,
+            "envelope": 326127
+          },
+          "serial": {
+            "compute": 192566,
+            "memory": 321743,
+            "intersection": 0,
+            "gap": 3744,
+            "envelope": 518053
+          },
+          "delta": {
+            "compute": 4703,
+            "memory": 1057,
+            "intersection": 193942,
+            "gap": -3744,
+            "envelope": -191926
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "mc",
+          "common": {
+            "compute": 197270,
+            "memory": 325231,
+            "intersection": 193750,
+            "gap": 0,
+            "envelope": 328751
+          },
+          "serial": {
+            "compute": 192214,
+            "memory": 322671,
+            "intersection": 0,
+            "gap": 3008,
+            "envelope": 517893
+          },
+          "delta": {
+            "compute": 5056,
+            "memory": 2560,
+            "intersection": 193750,
+            "gap": -3008,
+            "envelope": -189142
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "cm",
+          "common": {
+            "compute": 197462,
+            "memory": 321935,
+            "intersection": 194358,
+            "gap": 0,
+            "envelope": 325039
+          },
+          "serial": {
+            "compute": 192470,
+            "memory": 321039,
+            "intersection": 0,
+            "gap": 2816,
+            "envelope": 516325
+          },
+          "delta": {
+            "compute": 4992,
+            "memory": 896,
+            "intersection": 194358,
+            "gap": -2816,
+            "envelope": -191286
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "mc",
+          "common": {
+            "compute": 197110,
+            "memory": 322831,
+            "intersection": 193846,
+            "gap": 0,
+            "envelope": 326095
+          },
+          "serial": {
+            "compute": 192150,
+            "memory": 320815,
+            "intersection": 0,
+            "gap": 3168,
+            "envelope": 516133
+          },
+          "delta": {
+            "compute": 4960,
+            "memory": 2016,
+            "intersection": 193846,
+            "gap": -3168,
+            "envelope": -190038
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "cm",
+          "common": {
+            "compute": 197238,
+            "memory": 324304,
+            "intersection": 194134,
+            "gap": 0,
+            "envelope": 327408
+          },
+          "serial": {
+            "compute": 192535,
+            "memory": 736699,
+            "intersection": 0,
+            "gap": 3391,
+            "envelope": 932625
+          },
+          "delta": {
+            "compute": 4703,
+            "memory": -412395,
+            "intersection": 194134,
+            "gap": -3391,
+            "envelope": -605217
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "mc",
+          "common": {
+            "compute": 197334,
+            "memory": 325807,
+            "intersection": 194390,
+            "gap": 0,
+            "envelope": 328751
+          },
+          "serial": {
+            "compute": 192118,
+            "memory": 322159,
+            "intersection": 0,
+            "gap": 3168,
+            "envelope": 517445
+          },
+          "delta": {
+            "compute": 5216,
+            "memory": 3648,
+            "intersection": 194390,
+            "gap": -3168,
+            "envelope": -188694
+          }
+        }
+      ]
+    },
+    "q0026/profiled-n1-p0-s0.trace.jsonl": {
+      "sha256": "14f084dff13bc4571867232386c3d7077e28fb49719ec5b2a35f9a4711bb2c0d",
+      "pairs": [
+        {
+          "iteration": 3,
+          "order": "cm",
+          "common": {
+            "compute": 192470,
+            "memory": 312624,
+            "intersection": 0,
+            "gap": 2496,
+            "envelope": 507590
+          },
+          "serial": {
+            "compute": 192502,
+            "memory": 315600,
+            "intersection": 0,
+            "gap": 2688,
+            "envelope": 510790
+          },
+          "delta": {
+            "compute": -32,
+            "memory": -2976,
+            "intersection": 0,
+            "gap": -192,
+            "envelope": -3200
+          }
+        },
+        {
+          "iteration": 3,
+          "order": "mc",
+          "common": {
+            "compute": 192214,
+            "memory": 311760,
+            "intersection": 0,
+            "gap": 3008,
+            "envelope": 506982
+          },
+          "serial": {
+            "compute": 192278,
+            "memory": 313936,
+            "intersection": 0,
+            "gap": 2976,
+            "envelope": 509190
+          },
+          "delta": {
+            "compute": -64,
+            "memory": -2176,
+            "intersection": 0,
+            "gap": 32,
+            "envelope": -2208
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "cm",
+          "common": {
+            "compute": 192502,
+            "memory": 313392,
+            "intersection": 0,
+            "gap": 2496,
+            "envelope": 508390
+          },
+          "serial": {
+            "compute": 192374,
+            "memory": 310352,
+            "intersection": 0,
+            "gap": 2592,
+            "envelope": 505318
+          },
+          "delta": {
+            "compute": 128,
+            "memory": 3040,
+            "intersection": 0,
+            "gap": -96,
+            "envelope": 3072
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "mc",
+          "common": {
+            "compute": 192214,
+            "memory": 312048,
+            "intersection": 0,
+            "gap": 3200,
+            "envelope": 507462
+          },
+          "serial": {
+            "compute": 192182,
+            "memory": 314192,
+            "intersection": 0,
+            "gap": 2688,
+            "envelope": 509062
+          },
+          "delta": {
+            "compute": 32,
+            "memory": -2144,
+            "intersection": 0,
+            "gap": 512,
+            "envelope": -1600
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "cm",
+          "common": {
+            "compute": 192406,
+            "memory": 310640,
+            "intersection": 0,
+            "gap": 2624,
+            "envelope": 505670
+          },
+          "serial": {
+            "compute": 192503,
+            "memory": 316368,
+            "intersection": 0,
+            "gap": 2495,
+            "envelope": 511366
+          },
+          "delta": {
+            "compute": -97,
+            "memory": -5728,
+            "intersection": 0,
+            "gap": 129,
+            "envelope": -5696
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "mc",
+          "common": {
+            "compute": 192214,
+            "memory": 311600,
+            "intersection": 0,
+            "gap": 3136,
+            "envelope": 506950
+          },
+          "serial": {
+            "compute": 192214,
+            "memory": 317776,
+            "intersection": 0,
+            "gap": 2752,
+            "envelope": 512742
+          },
+          "delta": {
+            "compute": 0,
+            "memory": -6176,
+            "intersection": 0,
+            "gap": 384,
+            "envelope": -5792
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "cm",
+          "common": {
+            "compute": 192470,
+            "memory": 313872,
+            "intersection": 0,
+            "gap": 2656,
+            "envelope": 508998
+          },
+          "serial": {
+            "compute": 192502,
+            "memory": 312272,
+            "intersection": 0,
+            "gap": 2752,
+            "envelope": 507526
+          },
+          "delta": {
+            "compute": -32,
+            "memory": 1600,
+            "intersection": 0,
+            "gap": -96,
+            "envelope": 1472
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "mc",
+          "common": {
+            "compute": 192150,
+            "memory": 311952,
+            "intersection": 0,
+            "gap": 3136,
+            "envelope": 507238
+          },
+          "serial": {
+            "compute": 192246,
+            "memory": 526468,
+            "intersection": 0,
+            "gap": 3520,
+            "envelope": 722234
+          },
+          "delta": {
+            "compute": -96,
+            "memory": -214516,
+            "intersection": 0,
+            "gap": -384,
+            "envelope": -214996
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "cm",
+          "common": {
+            "compute": 192471,
+            "memory": 315696,
+            "intersection": 0,
+            "gap": 2559,
+            "envelope": 510726
+          },
+          "serial": {
+            "compute": 192439,
+            "memory": 313392,
+            "intersection": 0,
+            "gap": 2783,
+            "envelope": 508614
+          },
+          "delta": {
+            "compute": 32,
+            "memory": 2304,
+            "intersection": 0,
+            "gap": -224,
+            "envelope": 2112
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "mc",
+          "common": {
+            "compute": 192150,
+            "memory": 312080,
+            "intersection": 0,
+            "gap": 3551,
+            "envelope": 507781
+          },
+          "serial": {
+            "compute": 192182,
+            "memory": 313200,
+            "intersection": 0,
+            "gap": 3200,
+            "envelope": 508582
+          },
+          "delta": {
+            "compute": -32,
+            "memory": -1120,
+            "intersection": 0,
+            "gap": 351,
+            "envelope": -801
+          }
+        }
+      ]
+    },
+    "q0026/profiled-n1-p0-s1.trace.jsonl": {
+      "sha256": "98cf3850a4fa576652c2c0f4abb8010c0531da4094adb71060bde8c7e0fe9a94",
+      "pairs": [
+        {
+          "iteration": 3,
+          "order": "cm",
+          "common": {
+            "compute": 192374,
+            "memory": 539492,
+            "intersection": 0,
+            "gap": 2688,
+            "envelope": 734554
+          },
+          "serial": {
+            "compute": 192470,
+            "memory": 312880,
+            "intersection": 0,
+            "gap": 2688,
+            "envelope": 508038
+          },
+          "delta": {
+            "compute": -96,
+            "memory": 226612,
+            "intersection": 0,
+            "gap": 0,
+            "envelope": 226516
+          }
+        },
+        {
+          "iteration": 3,
+          "order": "mc",
+          "common": {
+            "compute": 192151,
+            "memory": 311760,
+            "intersection": 0,
+            "gap": 2943,
+            "envelope": 506854
+          },
+          "serial": {
+            "compute": 192150,
+            "memory": 312496,
+            "intersection": 0,
+            "gap": 2592,
+            "envelope": 507238
+          },
+          "delta": {
+            "compute": 1,
+            "memory": -736,
+            "intersection": 0,
+            "gap": 351,
+            "envelope": -384
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "cm",
+          "common": {
+            "compute": 192438,
+            "memory": 527173,
+            "intersection": 0,
+            "gap": 3040,
+            "envelope": 722651
+          },
+          "serial": {
+            "compute": 192374,
+            "memory": 310448,
+            "intersection": 0,
+            "gap": 2656,
+            "envelope": 505478
+          },
+          "delta": {
+            "compute": 64,
+            "memory": 216725,
+            "intersection": 0,
+            "gap": 384,
+            "envelope": 217173
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "mc",
+          "common": {
+            "compute": 385164,
+            "memory": 531588,
+            "intersection": 0,
+            "gap": 3488,
+            "envelope": 920240
+          },
+          "serial": {
+            "compute": 192246,
+            "memory": 312560,
+            "intersection": 0,
+            "gap": 3104,
+            "envelope": 507910
+          },
+          "delta": {
+            "compute": 192918,
+            "memory": 219028,
+            "intersection": 0,
+            "gap": 384,
+            "envelope": 412330
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "cm",
+          "common": {
+            "compute": 192502,
+            "memory": 315632,
+            "intersection": 0,
+            "gap": 3360,
+            "envelope": 511494
+          },
+          "serial": {
+            "compute": 192438,
+            "memory": 311664,
+            "intersection": 0,
+            "gap": 3008,
+            "envelope": 507110
+          },
+          "delta": {
+            "compute": 64,
+            "memory": 3968,
+            "intersection": 0,
+            "gap": 352,
+            "envelope": 4384
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "mc",
+          "common": {
+            "compute": 192150,
+            "memory": 310576,
+            "intersection": 0,
+            "gap": 3328,
+            "envelope": 506054
+          },
+          "serial": {
+            "compute": 192182,
+            "memory": 311504,
+            "intersection": 0,
+            "gap": 2592,
+            "envelope": 506278
+          },
+          "delta": {
+            "compute": -32,
+            "memory": -928,
+            "intersection": 0,
+            "gap": 736,
+            "envelope": -224
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "cm",
+          "common": {
+            "compute": 192502,
+            "memory": 310256,
+            "intersection": 0,
+            "gap": 3328,
+            "envelope": 506086
+          },
+          "serial": {
+            "compute": 192406,
+            "memory": 312784,
+            "intersection": 0,
+            "gap": 3072,
+            "envelope": 508262
+          },
+          "delta": {
+            "compute": 96,
+            "memory": -2528,
+            "intersection": 0,
+            "gap": 256,
+            "envelope": -2176
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "mc",
+          "common": {
+            "compute": 192087,
+            "memory": 310960,
+            "intersection": 0,
+            "gap": 3071,
+            "envelope": 506118
+          },
+          "serial": {
+            "compute": 192150,
+            "memory": 311280,
+            "intersection": 0,
+            "gap": 2847,
+            "envelope": 506277
+          },
+          "delta": {
+            "compute": -63,
+            "memory": -320,
+            "intersection": 0,
+            "gap": 224,
+            "envelope": -159
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "cm",
+          "common": {
+            "compute": 192438,
+            "memory": 311728,
+            "intersection": 0,
+            "gap": 3392,
+            "envelope": 507558
+          },
+          "serial": {
+            "compute": 192438,
+            "memory": 312880,
+            "intersection": 0,
+            "gap": 2880,
+            "envelope": 508198
+          },
+          "delta": {
+            "compute": 0,
+            "memory": -1152,
+            "intersection": 0,
+            "gap": 512,
+            "envelope": -640
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "mc",
+          "common": {
+            "compute": 192214,
+            "memory": 313968,
+            "intersection": 0,
+            "gap": 3167,
+            "envelope": 509349
+          },
+          "serial": {
+            "compute": 192150,
+            "memory": 314192,
+            "intersection": 0,
+            "gap": 2592,
+            "envelope": 508934
+          },
+          "delta": {
+            "compute": 64,
+            "memory": -224,
+            "intersection": 0,
+            "gap": 575,
+            "envelope": 415
+          }
+        }
+      ]
+    },
+    "q0026/profiled-n1-p1-s0.trace.jsonl": {
+      "sha256": "19eab72e0d8c9be015fe3999cb288c8f6fc6933176d0e3782d0371318c7727c5",
+      "pairs": [
+        {
+          "iteration": 3,
+          "order": "cm",
+          "common": {
+            "compute": 192310,
+            "memory": 313680,
+            "intersection": 0,
+            "gap": 3072,
+            "envelope": 509062
+          },
+          "serial": {
+            "compute": 410218,
+            "memory": 517606,
+            "intersection": 0,
+            "gap": 3424,
+            "envelope": 931248
+          },
+          "delta": {
+            "compute": -217908,
+            "memory": -203926,
+            "intersection": 0,
+            "gap": -352,
+            "envelope": -422186
+          }
+        },
+        {
+          "iteration": 3,
+          "order": "mc",
+          "common": {
+            "compute": 192086,
+            "memory": 310576,
+            "intersection": 0,
+            "gap": 3040,
+            "envelope": 505702
+          },
+          "serial": {
+            "compute": 192247,
+            "memory": 314192,
+            "intersection": 0,
+            "gap": 2591,
+            "envelope": 509030
+          },
+          "delta": {
+            "compute": -161,
+            "memory": -3616,
+            "intersection": 0,
+            "gap": 449,
+            "envelope": -3328
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "cm",
+          "common": {
+            "compute": 192342,
+            "memory": 313072,
+            "intersection": 0,
+            "gap": 3072,
+            "envelope": 508486
+          },
+          "serial": {
+            "compute": 192406,
+            "memory": 313200,
+            "intersection": 0,
+            "gap": 2656,
+            "envelope": 508262
+          },
+          "delta": {
+            "compute": -64,
+            "memory": -128,
+            "intersection": 0,
+            "gap": 416,
+            "envelope": 224
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "mc",
+          "common": {
+            "compute": 192118,
+            "memory": 312720,
+            "intersection": 0,
+            "gap": 3104,
+            "envelope": 507942
+          },
+          "serial": {
+            "compute": 192214,
+            "memory": 313232,
+            "intersection": 0,
+            "gap": 3520,
+            "envelope": 508966
+          },
+          "delta": {
+            "compute": -96,
+            "memory": -512,
+            "intersection": 0,
+            "gap": -416,
+            "envelope": -1024
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "cm",
+          "common": {
+            "compute": 192342,
+            "memory": 314608,
+            "intersection": 0,
+            "gap": 3168,
+            "envelope": 510118
+          },
+          "serial": {
+            "compute": 192374,
+            "memory": 311472,
+            "intersection": 0,
+            "gap": 2944,
+            "envelope": 506790
+          },
+          "delta": {
+            "compute": -32,
+            "memory": 3136,
+            "intersection": 0,
+            "gap": 224,
+            "envelope": 3328
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "mc",
+          "common": {
+            "compute": 192086,
+            "memory": 313072,
+            "intersection": 0,
+            "gap": 3040,
+            "envelope": 508198
+          },
+          "serial": {
+            "compute": 192118,
+            "memory": 314223,
+            "intersection": 0,
+            "gap": 2880,
+            "envelope": 509221
+          },
+          "delta": {
+            "compute": -32,
+            "memory": -1151,
+            "intersection": 0,
+            "gap": 160,
+            "envelope": -1023
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "cm",
+          "common": {
+            "compute": 192406,
+            "memory": 311536,
+            "intersection": 0,
+            "gap": 3104,
+            "envelope": 507046
+          },
+          "serial": {
+            "compute": 192406,
+            "memory": 312624,
+            "intersection": 0,
+            "gap": 3520,
+            "envelope": 508550
+          },
+          "delta": {
+            "compute": 0,
+            "memory": -1088,
+            "intersection": 0,
+            "gap": -416,
+            "envelope": -1504
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "mc",
+          "common": {
+            "compute": 192150,
+            "memory": 313904,
+            "intersection": 0,
+            "gap": 3104,
+            "envelope": 509158
+          },
+          "serial": {
+            "compute": 192118,
+            "memory": 313680,
+            "intersection": 0,
+            "gap": 2816,
+            "envelope": 508614
+          },
+          "delta": {
+            "compute": 32,
+            "memory": 224,
+            "intersection": 0,
+            "gap": 288,
+            "envelope": 544
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "cm",
+          "common": {
+            "compute": 192342,
+            "memory": 313456,
+            "intersection": 0,
+            "gap": 3040,
+            "envelope": 508838
+          },
+          "serial": {
+            "compute": 192342,
+            "memory": 313040,
+            "intersection": 0,
+            "gap": 2720,
+            "envelope": 508102
+          },
+          "delta": {
+            "compute": 0,
+            "memory": 416,
+            "intersection": 0,
+            "gap": 320,
+            "envelope": 736
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "mc",
+          "common": {
+            "compute": 192118,
+            "memory": 311920,
+            "intersection": 0,
+            "gap": 3008,
+            "envelope": 507046
+          },
+          "serial": {
+            "compute": 192118,
+            "memory": 312400,
+            "intersection": 0,
+            "gap": 2688,
+            "envelope": 507206
+          },
+          "delta": {
+            "compute": 0,
+            "memory": -480,
+            "intersection": 0,
+            "gap": 320,
+            "envelope": -160
+          }
+        }
+      ]
+    },
+    "q0026/profiled-n1-p1-s1.trace.jsonl": {
+      "sha256": "9181a8ccdc1b0440869a9e28061cb1b4b47a577e441cd6ef5c463a5c6c61a8f7",
+      "pairs": [
+        {
+          "iteration": 3,
+          "order": "cm",
+          "common": {
+            "compute": 192311,
+            "memory": 314992,
+            "intersection": 0,
+            "gap": 3327,
+            "envelope": 510630
+          },
+          "serial": {
+            "compute": 192438,
+            "memory": 316976,
+            "intersection": 0,
+            "gap": 2624,
+            "envelope": 512038
+          },
+          "delta": {
+            "compute": -127,
+            "memory": -1984,
+            "intersection": 0,
+            "gap": 703,
+            "envelope": -1408
+          }
+        },
+        {
+          "iteration": 3,
+          "order": "mc",
+          "common": {
+            "compute": 192054,
+            "memory": 312304,
+            "intersection": 0,
+            "gap": 3264,
+            "envelope": 507622
+          },
+          "serial": {
+            "compute": 192150,
+            "memory": 314703,
+            "intersection": 0,
+            "gap": 3136,
+            "envelope": 509989
+          },
+          "delta": {
+            "compute": -96,
+            "memory": -2399,
+            "intersection": 0,
+            "gap": 128,
+            "envelope": -2367
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "cm",
+          "common": {
+            "compute": 192342,
+            "memory": 314128,
+            "intersection": 0,
+            "gap": 2976,
+            "envelope": 509446
+          },
+          "serial": {
+            "compute": 192470,
+            "memory": 757465,
+            "intersection": 0,
+            "gap": 2720,
+            "envelope": 952655
+          },
+          "delta": {
+            "compute": -128,
+            "memory": -443337,
+            "intersection": 0,
+            "gap": 256,
+            "envelope": -443209
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "mc",
+          "common": {
+            "compute": 192150,
+            "memory": 310640,
+            "intersection": 0,
+            "gap": 3136,
+            "envelope": 505926
+          },
+          "serial": {
+            "compute": 192182,
+            "memory": 314767,
+            "intersection": 0,
+            "gap": 2944,
+            "envelope": 509893
+          },
+          "delta": {
+            "compute": -32,
+            "memory": -4127,
+            "intersection": 0,
+            "gap": 192,
+            "envelope": -3967
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "cm",
+          "common": {
+            "compute": 192311,
+            "memory": 313200,
+            "intersection": 0,
+            "gap": 3455,
+            "envelope": 508966
+          },
+          "serial": {
+            "compute": 192502,
+            "memory": 311440,
+            "intersection": 0,
+            "gap": 3040,
+            "envelope": 506982
+          },
+          "delta": {
+            "compute": -191,
+            "memory": 1760,
+            "intersection": 0,
+            "gap": 415,
+            "envelope": 1984
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "mc",
+          "common": {
+            "compute": 192150,
+            "memory": 311952,
+            "intersection": 0,
+            "gap": 3072,
+            "envelope": 507174
+          },
+          "serial": {
+            "compute": 192214,
+            "memory": 316784,
+            "intersection": 0,
+            "gap": 2624,
+            "envelope": 511622
+          },
+          "delta": {
+            "compute": -64,
+            "memory": -4832,
+            "intersection": 0,
+            "gap": 448,
+            "envelope": -4448
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "cm",
+          "common": {
+            "compute": 192566,
+            "memory": 312400,
+            "intersection": 0,
+            "gap": 2976,
+            "envelope": 507942
+          },
+          "serial": {
+            "compute": 192438,
+            "memory": 313744,
+            "intersection": 0,
+            "gap": 2624,
+            "envelope": 508806
+          },
+          "delta": {
+            "compute": 128,
+            "memory": -1344,
+            "intersection": 0,
+            "gap": 352,
+            "envelope": -864
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "mc",
+          "common": {
+            "compute": 192086,
+            "memory": 312240,
+            "intersection": 0,
+            "gap": 3200,
+            "envelope": 507526
+          },
+          "serial": {
+            "compute": 192118,
+            "memory": 311728,
+            "intersection": 0,
+            "gap": 2624,
+            "envelope": 506470
+          },
+          "delta": {
+            "compute": -32,
+            "memory": 512,
+            "intersection": 0,
+            "gap": 576,
+            "envelope": 1056
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "cm",
+          "common": {
+            "compute": 192311,
+            "memory": 527909,
+            "intersection": 0,
+            "gap": 3167,
+            "envelope": 723387
+          },
+          "serial": {
+            "compute": 192374,
+            "memory": 312495,
+            "intersection": 0,
+            "gap": 2560,
+            "envelope": 507429
+          },
+          "delta": {
+            "compute": -63,
+            "memory": 215414,
+            "intersection": 0,
+            "gap": 607,
+            "envelope": 215958
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "mc",
+          "common": {
+            "compute": 192118,
+            "memory": 316880,
+            "intersection": 0,
+            "gap": 3328,
+            "envelope": 512326
+          },
+          "serial": {
+            "compute": 192150,
+            "memory": 315279,
+            "intersection": 0,
+            "gap": 2976,
+            "envelope": 510405
+          },
+          "delta": {
+            "compute": -32,
+            "memory": 1601,
+            "intersection": 0,
+            "gap": 352,
+            "envelope": 1921
+          }
+        }
+      ]
+    },
+    "q0026/profiled-n8-p0-s0.trace.jsonl": {
+      "sha256": "ee176a18a88d35a7d384a4b54ea83cb6a76e3208fe748ee60f441f1be7081a5b",
+      "pairs": [
+        {
+          "iteration": 3,
+          "order": "cm",
+          "common": {
+            "compute": 197365,
+            "memory": 310992,
+            "intersection": 194262,
+            "gap": 0,
+            "envelope": 314095
+          },
+          "serial": {
+            "compute": 192438,
+            "memory": 313232,
+            "intersection": 0,
+            "gap": 3711,
+            "envelope": 509381
+          },
+          "delta": {
+            "compute": 4927,
+            "memory": -2240,
+            "intersection": 194262,
+            "gap": -3711,
+            "envelope": -195286
+          }
+        },
+        {
+          "iteration": 3,
+          "order": "mc",
+          "common": {
+            "compute": 197334,
+            "memory": 310640,
+            "intersection": 194422,
+            "gap": 0,
+            "envelope": 313552
+          },
+          "serial": {
+            "compute": 192150,
+            "memory": 314768,
+            "intersection": 0,
+            "gap": 3584,
+            "envelope": 510502
+          },
+          "delta": {
+            "compute": 5184,
+            "memory": -4128,
+            "intersection": 194422,
+            "gap": -3584,
+            "envelope": -196950
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "cm",
+          "common": {
+            "compute": 197430,
+            "memory": 313136,
+            "intersection": 194486,
+            "gap": 0,
+            "envelope": 316080
+          },
+          "serial": {
+            "compute": 192310,
+            "memory": 312784,
+            "intersection": 0,
+            "gap": 4287,
+            "envelope": 509381
+          },
+          "delta": {
+            "compute": 5120,
+            "memory": 352,
+            "intersection": 194486,
+            "gap": -4287,
+            "envelope": -193301
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "mc",
+          "common": {
+            "compute": 438858,
+            "memory": 551012,
+            "intersection": 436202,
+            "gap": 0,
+            "envelope": 553668
+          },
+          "serial": {
+            "compute": 192151,
+            "memory": 315376,
+            "intersection": 0,
+            "gap": 3999,
+            "envelope": 511526
+          },
+          "delta": {
+            "compute": 246707,
+            "memory": 235636,
+            "intersection": 436202,
+            "gap": -3999,
+            "envelope": 42142
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "cm",
+          "common": {
+            "compute": 197334,
+            "memory": 316688,
+            "intersection": 194230,
+            "gap": 0,
+            "envelope": 319792
+          },
+          "serial": {
+            "compute": 192310,
+            "memory": 521605,
+            "intersection": 0,
+            "gap": 3488,
+            "envelope": 717403
+          },
+          "delta": {
+            "compute": 5024,
+            "memory": -204917,
+            "intersection": 194230,
+            "gap": -3488,
+            "envelope": -397611
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "mc",
+          "common": {
+            "compute": 197302,
+            "memory": 310993,
+            "intersection": 194135,
+            "gap": 0,
+            "envelope": 314160
+          },
+          "serial": {
+            "compute": 192086,
+            "memory": 311504,
+            "intersection": 0,
+            "gap": 3008,
+            "envelope": 506598
+          },
+          "delta": {
+            "compute": 5216,
+            "memory": -511,
+            "intersection": 194135,
+            "gap": -3008,
+            "envelope": -192438
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "cm",
+          "common": {
+            "compute": 197558,
+            "memory": 521829,
+            "intersection": 194678,
+            "gap": 0,
+            "envelope": 524709
+          },
+          "serial": {
+            "compute": 192374,
+            "memory": 313488,
+            "intersection": 0,
+            "gap": 3104,
+            "envelope": 508966
+          },
+          "delta": {
+            "compute": 5184,
+            "memory": 208341,
+            "intersection": 194678,
+            "gap": -3104,
+            "envelope": 15743
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "mc",
+          "common": {
+            "compute": 197238,
+            "memory": 316016,
+            "intersection": 194071,
+            "gap": 0,
+            "envelope": 319183
+          },
+          "serial": {
+            "compute": 192182,
+            "memory": 316239,
+            "intersection": 0,
+            "gap": 3552,
+            "envelope": 511973
+          },
+          "delta": {
+            "compute": 5056,
+            "memory": -223,
+            "intersection": 194071,
+            "gap": -3552,
+            "envelope": -192790
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "cm",
+          "common": {
+            "compute": 197462,
+            "memory": 314672,
+            "intersection": 194742,
+            "gap": 0,
+            "envelope": 317392
+          },
+          "serial": {
+            "compute": 192406,
+            "memory": 313136,
+            "intersection": 0,
+            "gap": 3360,
+            "envelope": 508902
+          },
+          "delta": {
+            "compute": 5056,
+            "memory": 1536,
+            "intersection": 194742,
+            "gap": -3360,
+            "envelope": -191510
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "mc",
+          "common": {
+            "compute": 197174,
+            "memory": 313360,
+            "intersection": 193430,
+            "gap": 0,
+            "envelope": 317104
+          },
+          "serial": {
+            "compute": 192118,
+            "memory": 320208,
+            "intersection": 0,
+            "gap": 3360,
+            "envelope": 515686
+          },
+          "delta": {
+            "compute": 5056,
+            "memory": -6848,
+            "intersection": 193430,
+            "gap": -3360,
+            "envelope": -198582
+          }
+        }
+      ]
+    },
+    "q0026/profiled-n8-p0-s1.trace.jsonl": {
+      "sha256": "7a54cd7ad6d5c9a50e1a3301c19a4534145fe2ab1ccb8d880aad09da120ae002",
+      "pairs": [
+        {
+          "iteration": 3,
+          "order": "cm",
+          "common": {
+            "compute": 784664,
+            "memory": 322831,
+            "intersection": 5791,
+            "gap": 0,
+            "envelope": 1101704
+          },
+          "serial": {
+            "compute": 175927,
+            "memory": 317231,
+            "intersection": 0,
+            "gap": 3392,
+            "envelope": 496550
+          },
+          "delta": {
+            "compute": 608737,
+            "memory": 5600,
+            "intersection": 5791,
+            "gap": -3392,
+            "envelope": 605154
+          }
+        },
+        {
+          "iteration": 3,
+          "order": "mc",
+          "common": {
+            "compute": 784887,
+            "memory": 319375,
+            "intersection": 5087,
+            "gap": 0,
+            "envelope": 1099175
+          },
+          "serial": {
+            "compute": 175671,
+            "memory": 318448,
+            "intersection": 0,
+            "gap": 3008,
+            "envelope": 497127
+          },
+          "delta": {
+            "compute": 609216,
+            "memory": 927,
+            "intersection": 5087,
+            "gap": -3008,
+            "envelope": 602048
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "cm",
+          "common": {
+            "compute": 785336,
+            "memory": 317424,
+            "intersection": 6912,
+            "gap": 0,
+            "envelope": 1095848
+          },
+          "serial": {
+            "compute": 175735,
+            "memory": 316080,
+            "intersection": 0,
+            "gap": 3840,
+            "envelope": 495655
+          },
+          "delta": {
+            "compute": 609601,
+            "memory": 1344,
+            "intersection": 6912,
+            "gap": -3840,
+            "envelope": 600193
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "mc",
+          "common": {
+            "compute": 784056,
+            "memory": 317871,
+            "intersection": 5631,
+            "gap": 0,
+            "envelope": 1096296
+          },
+          "serial": {
+            "compute": 175703,
+            "memory": 319344,
+            "intersection": 0,
+            "gap": 3136,
+            "envelope": 498183
+          },
+          "delta": {
+            "compute": 608353,
+            "memory": -1473,
+            "intersection": 5631,
+            "gap": -3136,
+            "envelope": 598113
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "cm",
+          "common": {
+            "compute": 781944,
+            "memory": 318736,
+            "intersection": 6016,
+            "gap": 0,
+            "envelope": 1094664
+          },
+          "serial": {
+            "compute": 175703,
+            "memory": 515430,
+            "intersection": 0,
+            "gap": 3840,
+            "envelope": 694973
+          },
+          "delta": {
+            "compute": 606241,
+            "memory": -196694,
+            "intersection": 6016,
+            "gap": -3840,
+            "envelope": 399691
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "mc",
+          "common": {
+            "compute": 781016,
+            "memory": 316656,
+            "intersection": 6656,
+            "gap": 0,
+            "envelope": 1091016
+          },
+          "serial": {
+            "compute": 175767,
+            "memory": 317968,
+            "intersection": 0,
+            "gap": 3008,
+            "envelope": 496743
+          },
+          "delta": {
+            "compute": 605249,
+            "memory": -1312,
+            "intersection": 6656,
+            "gap": -3008,
+            "envelope": 594273
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "cm",
+          "common": {
+            "compute": 781496,
+            "memory": 319343,
+            "intersection": 7551,
+            "gap": 0,
+            "envelope": 1093288
+          },
+          "serial": {
+            "compute": 175799,
+            "memory": 318575,
+            "intersection": 0,
+            "gap": 3456,
+            "envelope": 497830
+          },
+          "delta": {
+            "compute": 605697,
+            "memory": 768,
+            "intersection": 7551,
+            "gap": -3456,
+            "envelope": 595458
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "mc",
+          "common": {
+            "compute": 783192,
+            "memory": 317999,
+            "intersection": 10879,
+            "gap": 0,
+            "envelope": 1090312
+          },
+          "serial": {
+            "compute": 175703,
+            "memory": 318192,
+            "intersection": 0,
+            "gap": 3295,
+            "envelope": 497190
+          },
+          "delta": {
+            "compute": 607489,
+            "memory": -193,
+            "intersection": 10879,
+            "gap": -3295,
+            "envelope": 593122
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "cm",
+          "common": {
+            "compute": 786456,
+            "memory": 314992,
+            "intersection": 7168,
+            "gap": 0,
+            "envelope": 1094280
+          },
+          "serial": {
+            "compute": 175735,
+            "memory": 317679,
+            "intersection": 0,
+            "gap": 3520,
+            "envelope": 496934
+          },
+          "delta": {
+            "compute": 610721,
+            "memory": -2687,
+            "intersection": 7168,
+            "gap": -3520,
+            "envelope": 597346
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "mc",
+          "common": {
+            "compute": 781880,
+            "memory": 318736,
+            "intersection": 6240,
+            "gap": 0,
+            "envelope": 1094376
+          },
+          "serial": {
+            "compute": 175671,
+            "memory": 318576,
+            "intersection": 0,
+            "gap": 2976,
+            "envelope": 497223
+          },
+          "delta": {
+            "compute": 606209,
+            "memory": 160,
+            "intersection": 6240,
+            "gap": -2976,
+            "envelope": 597153
+          }
+        }
+      ]
+    },
+    "q0026/profiled-n8-p1-s0.trace.jsonl": {
+      "sha256": "04f6cf9e4ae1eeff8dd7039e2147d82b360b6f0bb54ce7ba2f35b32057ee7861",
+      "pairs": [
+        {
+          "iteration": 3,
+          "order": "cm",
+          "common": {
+            "compute": 783576,
+            "memory": 319344,
+            "intersection": 5088,
+            "gap": 0,
+            "envelope": 1097832
+          },
+          "serial": {
+            "compute": 175767,
+            "memory": 317008,
+            "intersection": 0,
+            "gap": 3200,
+            "envelope": 495975
+          },
+          "delta": {
+            "compute": 607809,
+            "memory": 2336,
+            "intersection": 5088,
+            "gap": -3200,
+            "envelope": 601857
+          }
+        },
+        {
+          "iteration": 3,
+          "order": "mc",
+          "common": {
+            "compute": 782232,
+            "memory": 320880,
+            "intersection": 5600,
+            "gap": 0,
+            "envelope": 1097512
+          },
+          "serial": {
+            "compute": 175703,
+            "memory": 317391,
+            "intersection": 0,
+            "gap": 2688,
+            "envelope": 495782
+          },
+          "delta": {
+            "compute": 606529,
+            "memory": 3489,
+            "intersection": 5600,
+            "gap": -2688,
+            "envelope": 601730
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "cm",
+          "common": {
+            "compute": 784888,
+            "memory": 319408,
+            "intersection": 4608,
+            "gap": 0,
+            "envelope": 1099688
+          },
+          "serial": {
+            "compute": 175735,
+            "memory": 314896,
+            "intersection": 0,
+            "gap": 3872,
+            "envelope": 494503
+          },
+          "delta": {
+            "compute": 609153,
+            "memory": 4512,
+            "intersection": 4608,
+            "gap": -3872,
+            "envelope": 605185
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "mc",
+          "common": {
+            "compute": 785304,
+            "memory": 319824,
+            "intersection": 4672,
+            "gap": 0,
+            "envelope": 1100456
+          },
+          "serial": {
+            "compute": 175671,
+            "memory": 313423,
+            "intersection": 0,
+            "gap": 2592,
+            "envelope": 491686
+          },
+          "delta": {
+            "compute": 609633,
+            "memory": 6401,
+            "intersection": 4672,
+            "gap": -2592,
+            "envelope": 608770
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "cm",
+          "common": {
+            "compute": 781240,
+            "memory": 318992,
+            "intersection": 3680,
+            "gap": 0,
+            "envelope": 1096552
+          },
+          "serial": {
+            "compute": 175735,
+            "memory": 518469,
+            "intersection": 0,
+            "gap": 4192,
+            "envelope": 698396
+          },
+          "delta": {
+            "compute": 605505,
+            "memory": -199477,
+            "intersection": 3680,
+            "gap": -4192,
+            "envelope": 398156
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "mc",
+          "common": {
+            "compute": 783480,
+            "memory": 318864,
+            "intersection": 5248,
+            "gap": 0,
+            "envelope": 1097096
+          },
+          "serial": {
+            "compute": 175703,
+            "memory": 319024,
+            "intersection": 0,
+            "gap": 3104,
+            "envelope": 497831
+          },
+          "delta": {
+            "compute": 607777,
+            "memory": -160,
+            "intersection": 5248,
+            "gap": -3104,
+            "envelope": 599265
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "cm",
+          "common": {
+            "compute": 786359,
+            "memory": 321071,
+            "intersection": 10207,
+            "gap": 0,
+            "envelope": 1097223
+          },
+          "serial": {
+            "compute": 175735,
+            "memory": 316784,
+            "intersection": 0,
+            "gap": 3775,
+            "envelope": 496294
+          },
+          "delta": {
+            "compute": 610624,
+            "memory": 4287,
+            "intersection": 10207,
+            "gap": -3775,
+            "envelope": 600929
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "mc",
+          "common": {
+            "compute": 780920,
+            "memory": 319760,
+            "intersection": 3392,
+            "gap": 0,
+            "envelope": 1097288
+          },
+          "serial": {
+            "compute": 175671,
+            "memory": 319279,
+            "intersection": 0,
+            "gap": 3168,
+            "envelope": 498118
+          },
+          "delta": {
+            "compute": 605249,
+            "memory": 481,
+            "intersection": 3392,
+            "gap": -3168,
+            "envelope": 599170
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "cm",
+          "common": {
+            "compute": 179543,
+            "memory": 319023,
+            "intersection": 174007,
+            "gap": 0,
+            "envelope": 324559
+          },
+          "serial": {
+            "compute": 175799,
+            "memory": 319056,
+            "intersection": 0,
+            "gap": 3488,
+            "envelope": 498343
+          },
+          "delta": {
+            "compute": 3744,
+            "memory": -33,
+            "intersection": 174007,
+            "gap": -3488,
+            "envelope": -173784
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "mc",
+          "common": {
+            "compute": 1118054,
+            "memory": 320207,
+            "intersection": 8191,
+            "gap": 0,
+            "envelope": 1430070
+          },
+          "serial": {
+            "compute": 175671,
+            "memory": 319311,
+            "intersection": 0,
+            "gap": 3040,
+            "envelope": 498022
+          },
+          "delta": {
+            "compute": 942383,
+            "memory": 896,
+            "intersection": 8191,
+            "gap": -3040,
+            "envelope": 932048
+          }
+        }
+      ]
+    },
+    "q0026/profiled-n8-p1-s1.trace.jsonl": {
+      "sha256": "55295e94e9ecb19147f2b9467b0e12ed1d0a1818abc89de52e9e2e236d6ca7b2",
+      "pairs": [
+        {
+          "iteration": 3,
+          "order": "cm",
+          "common": {
+            "compute": 197558,
+            "memory": 313168,
+            "intersection": 194678,
+            "gap": 0,
+            "envelope": 316048
+          },
+          "serial": {
+            "compute": 192342,
+            "memory": 313680,
+            "intersection": 0,
+            "gap": 4031,
+            "envelope": 510053
+          },
+          "delta": {
+            "compute": 5216,
+            "memory": -512,
+            "intersection": 194678,
+            "gap": -4031,
+            "envelope": -194005
+          }
+        },
+        {
+          "iteration": 3,
+          "order": "mc",
+          "common": {
+            "compute": 197462,
+            "memory": 316079,
+            "intersection": 194646,
+            "gap": 0,
+            "envelope": 318895
+          },
+          "serial": {
+            "compute": 192118,
+            "memory": 313424,
+            "intersection": 0,
+            "gap": 4000,
+            "envelope": 509542
+          },
+          "delta": {
+            "compute": 5344,
+            "memory": 2655,
+            "intersection": 194646,
+            "gap": -4000,
+            "envelope": -190647
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "cm",
+          "common": {
+            "compute": 197462,
+            "memory": 314512,
+            "intersection": 194294,
+            "gap": 0,
+            "envelope": 317680
+          },
+          "serial": {
+            "compute": 192566,
+            "memory": 312207,
+            "intersection": 0,
+            "gap": 3968,
+            "envelope": 508741
+          },
+          "delta": {
+            "compute": 4896,
+            "memory": 2305,
+            "intersection": 194294,
+            "gap": -3968,
+            "envelope": -191061
+          }
+        },
+        {
+          "iteration": 4,
+          "order": "mc",
+          "common": {
+            "compute": 197494,
+            "memory": 313199,
+            "intersection": 194422,
+            "gap": 0,
+            "envelope": 316271
+          },
+          "serial": {
+            "compute": 192182,
+            "memory": 312080,
+            "intersection": 0,
+            "gap": 2912,
+            "envelope": 507174
+          },
+          "delta": {
+            "compute": 5312,
+            "memory": 1119,
+            "intersection": 194422,
+            "gap": -2912,
+            "envelope": -190903
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "cm",
+          "common": {
+            "compute": 197558,
+            "memory": 310000,
+            "intersection": 194710,
+            "gap": 0,
+            "envelope": 312848
+          },
+          "serial": {
+            "compute": 192406,
+            "memory": 309968,
+            "intersection": 0,
+            "gap": 4351,
+            "envelope": 506725
+          },
+          "delta": {
+            "compute": 5152,
+            "memory": 32,
+            "intersection": 194710,
+            "gap": -4351,
+            "envelope": -193877
+          }
+        },
+        {
+          "iteration": 5,
+          "order": "mc",
+          "common": {
+            "compute": 197334,
+            "memory": 312656,
+            "intersection": 194582,
+            "gap": 0,
+            "envelope": 315408
+          },
+          "serial": {
+            "compute": 192118,
+            "memory": 311216,
+            "intersection": 0,
+            "gap": 3456,
+            "envelope": 506790
+          },
+          "delta": {
+            "compute": 5216,
+            "memory": 1440,
+            "intersection": 194582,
+            "gap": -3456,
+            "envelope": -191382
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "cm",
+          "common": {
+            "compute": 197494,
+            "memory": 314288,
+            "intersection": 194710,
+            "gap": 0,
+            "envelope": 317072
+          },
+          "serial": {
+            "compute": 192374,
+            "memory": 314543,
+            "intersection": 0,
+            "gap": 3936,
+            "envelope": 510853
+          },
+          "delta": {
+            "compute": 5120,
+            "memory": -255,
+            "intersection": 194710,
+            "gap": -3936,
+            "envelope": -193781
+          }
+        },
+        {
+          "iteration": 6,
+          "order": "mc",
+          "common": {
+            "compute": 197366,
+            "memory": 311888,
+            "intersection": 194518,
+            "gap": 0,
+            "envelope": 314736
+          },
+          "serial": {
+            "compute": 405291,
+            "memory": 523013,
+            "intersection": 0,
+            "gap": 3936,
+            "envelope": 932240
+          },
+          "delta": {
+            "compute": -207925,
+            "memory": -211125,
+            "intersection": 194518,
+            "gap": -3936,
+            "envelope": -617504
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "cm",
+          "common": {
+            "compute": 197653,
+            "memory": 312336,
+            "intersection": 194902,
+            "gap": 0,
+            "envelope": 315087
+          },
+          "serial": {
+            "compute": 192502,
+            "memory": 314512,
+            "intersection": 0,
+            "gap": 3424,
+            "envelope": 510438
+          },
+          "delta": {
+            "compute": 5151,
+            "memory": -2176,
+            "intersection": 194902,
+            "gap": -3424,
+            "envelope": -195351
+          }
+        },
+        {
+          "iteration": 7,
+          "order": "mc",
+          "common": {
+            "compute": 197270,
+            "memory": 313264,
+            "intersection": 194358,
+            "gap": 0,
+            "envelope": 316176
+          },
+          "serial": {
+            "compute": 192150,
+            "memory": 313328,
+            "intersection": 0,
+            "gap": 2656,
+            "envelope": 508134
+          },
+          "delta": {
+            "compute": 5120,
+            "memory": -64,
+            "intersection": 194358,
+            "gap": -2656,
+            "envelope": -191958
+          }
+        }
+      ]
+    }
+  }
+}

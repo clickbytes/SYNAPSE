@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 61: 10 assumed, 6 reported, 16 checked, 14 computed, 15 derived |
-| Questions | 6 open or proposed, of 32 |
+| Claims | 62: 10 assumed, 6 reported, 17 checked, 14 computed, 15 derived |
+| Questions | 5 open or proposed, of 32 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 41: 41 extract |
 | Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 26 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 27 neutral |
 
 ## What has been overturned
 
@@ -83,6 +83,7 @@ Nothing yet.
 - [C-0059](../claims/C-0059.md) · observation, checked · In Q-0028 on 2026-12-15, on the local CUDA reference, a calibrated maximum-of-solo envelope at matched requested eight connections and a calibrated sum at matched requested one each passed the 10% criterion on all eight held-out shapes. The pooled scaled-sum…
 - [C-0060](../claims/C-0060.md) · observation, checked · In Q-0029 on 2026-12-15, two of twelve eligible paired no-worker windows on the local GPU produced a later-minus-preceding NVML rate increase above 10 W. The fixed preceding-window gate admitted four pairs, none above 10 W. The two positive placebo cases occu…
 - [C-0061](../claims/C-0061.md) · observation, checked · On 2026-12-15 in Q-0030, the frozen compute-duration penalty predicted the CUDA event envelope within 10% in both orders on all six held-out shapes of the local adverse worker regime. The memory-duration and pooled penalties passed one and two shapes, respect…
+- [C-0062](../claims/C-0062.md) · observation, checked · In the retrospective Q-0032 calculation on 2026-12-15, the common-mode compute span lengthened by more than the absolute change in memory span in all 39 positive common-minus-serial kernel envelope pairs from the two previously identified adverse trace groups…
 
 ## Open questions
 
@@ -93,7 +94,6 @@ Nothing yet.
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
 | [Q-0031](../questions/Q-0031.md) | Does the local overlap sensitivity transfer to a cuBLAS GEMM and streaming pair? | proposed | actionable · data | Freeze a matched cuBLAS/streaming experiment with exact output checks and separate host and device envelopes. Compare own and other primer routes at each requested connection count. |
-| [Q-0032](../questions/Q-0032.md) | Which observed kernel span explains the adverse paired trace envelope? | proposed | actionable · data | Apply the interval identity to each same-order measured pair in the retained Q-0020 and Q-0026 profiles. Quantify the terms before aggregating and preserve the signed contribution of the overlap. Bound the interpretatio… |
 
 ## Iterations under way
 

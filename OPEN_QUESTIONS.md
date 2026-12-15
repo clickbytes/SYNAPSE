@@ -42,12 +42,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Freeze a matched cuBLAS/streaming experiment with exact output checks and separate host and device envelopes. Compare own and other primer routes at each requested connection count.
 
-## Q-0032 · Which observed kernel span explains the adverse paired trace envelope?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0032.md)
-
-**What would close it.** Apply the interval identity to each same-order measured pair in the retained Q-0020 and Q-0026 profiles. Quantify the terms before aggregating and preserve the signed contribution of the overlap. Bound the interpretation to observed timestamps.
-
 ## Settled
 
 - [Q-0005](questions/Q-0005.md) · Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget? · answered by C-0004, C-0005
@@ -76,3 +70,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0028](questions/Q-0028.md) · Do simple calibrated timing envelopes generalize across held-out CUDA workload shapes? · answered by C-0059
 - [Q-0029](questions/Q-0029.md) · Can desktop variation imitate a board-energy load step with no project workload? · answered by C-0060
 - [Q-0030](questions/Q-0030.md) · Does a compute-specific penalty predict the adverse stream regime on new workload shapes? · answered by C-0061
+- [Q-0032](questions/Q-0032.md) · Which observed kernel span explains the adverse paired trace envelope? · answered by C-0062

@@ -67,3 +67,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0059](../claims/C-0059.md) | Solo-envelope models generalized across held-out shapes only for two tested regimes | observation | checked | unknown | not compared |
 | [C-0060](../claims/C-0060.md) | No-worker NVML placebo windows could imitate the registered load-step signal | observation | checked | unknown | not compared |
 | [C-0061](../claims/C-0061.md) | Compute-duration penalty predicted the local adverse stream envelope on six held-out shapes | observation | checked | unknown | not compared |
+| [C-0062](../claims/C-0062.md) | Longer traced compute spans accompanied the adverse local envelope | observation | checked | unknown | not compared |
