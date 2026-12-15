@@ -11,7 +11,7 @@ import tempfile
 from simulations.cell_area import ROOT, library, mapped
 
 
-def tables(lib, names):
+def tables(lib, names, *, transitions=False):
     library(lib)
     parts = re.split(r"^\s*cell\s*\((\w+)\)\s*\{", lib.read_text(), flags=re.M)
     caps = {}
@@ -28,7 +28,9 @@ def tables(lib, names):
                 continue
             for arc in re.split(r"\btiming\s*\(\s*\)\s*\{", text)[1:]:
                 found = re.findall(
-                    r"cell_(rise|fall)\s*\(Timing_7_7\)\s*\{([^}]+)", arc
+                    (r"(rise|fall)_transition" if transitions else r"cell_(rise|fall)")
+                    + r"\s*\(Timing_7_7\)\s*\{([^}]+)",
+                    arc,
                 )
                 if not found:
                     continue

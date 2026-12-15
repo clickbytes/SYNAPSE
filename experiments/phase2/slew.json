@@ -1,0 +1,122 @@
+[
+  {
+    "r": 4,
+    "packed": false,
+    "buffers": 19949,
+    "max_fanout": 8,
+    "levels": 5,
+    "area": 183880.746,
+    "times": [
+      {
+        "load_ff": 2,
+        "d_pins": 23346,
+        "out_pins": 5782,
+        "d_ps": 820.4575891642186,
+        "out_ps": 458.81839397052823,
+        "port": "issue",
+        "ready_ps": 228.270746957336,
+        "clamped": {}
+      },
+      {
+        "load_ff": 10,
+        "d_pins": 23346,
+        "out_pins": 5782,
+        "d_ps": 820.4575891642186,
+        "out_ps": 480.67718791128215,
+        "port": "issue",
+        "ready_ps": 291.4329325427517,
+        "clamped": {}
+      }
+    ]
+  },
+  {
+    "r": 4,
+    "packed": true,
+    "buffers": 6150,
+    "max_fanout": 8,
+    "levels": 5,
+    "area": 172869.144,
+    "times": [
+      {
+        "load_ff": 2,
+        "d_pins": 23346,
+        "out_pins": 5782,
+        "d_ps": 833.5303353202581,
+        "out_ps": 451.0592915307415,
+        "port": "issue",
+        "ready_ps": 228.270746957336,
+        "clamped": {}
+      },
+      {
+        "load_ff": 10,
+        "d_pins": 23346,
+        "out_pins": 5782,
+        "d_ps": 833.5303353202581,
+        "out_ps": 472.91808547149543,
+        "port": "issue",
+        "ready_ps": 291.4329325427517,
+        "clamped": {}
+      }
+    ]
+  },
+  {
+    "r": 8,
+    "packed": false,
+    "buffers": 16542,
+    "max_fanout": 8,
+    "levels": 5,
+    "area": 181239.898,
+    "times": [
+      {
+        "load_ff": 2,
+        "d_pins": 23352,
+        "out_pins": 5782,
+        "d_ps": 1053.1894692078304,
+        "out_ps": 730.8318682843428,
+        "port": "collision",
+        "ready_ps": 640.2992036937488,
+        "clamped": {}
+      },
+      {
+        "load_ff": 10,
+        "d_pins": 23352,
+        "out_pins": 5782,
+        "d_ps": 1053.1894692078304,
+        "out_ps": 771.6917974776852,
+        "port": "collision",
+        "ready_ps": 654.0549268022473,
+        "clamped": {}
+      }
+    ]
+  },
+  {
+    "r": 8,
+    "packed": true,
+    "buffers": 6176,
+    "max_fanout": 8,
+    "levels": 5,
+    "area": 172967.83,
+    "times": [
+      {
+        "load_ff": 2,
+        "d_pins": 23352,
+        "out_pins": 5782,
+        "d_ps": 1069.3150558735783,
+        "out_ps": 727.4254982890708,
+        "port": "collision",
+        "ready_ps": 640.2992036937488,
+        "clamped": {}
+      },
+      {
+        "load_ff": 10,
+        "d_pins": 23352,
+        "out_pins": 5782,
+        "d_ps": 1069.3150558735783,
+        "out_ps": 768.3526974948187,
+        "port": "collision",
+        "ready_ps": 654.0549268022473,
+        "clamped": {}
+      }
+    ]
+  }
+]

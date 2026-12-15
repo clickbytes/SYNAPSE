@@ -27,7 +27,7 @@ def pins(net, caps):
     return sinks, drivers
 
 
-def insert(net, caps):
+def insert(net, caps, *, packed=False):
     sinks, drivers = pins(net, caps)
     out = deepcopy(net)
     cells = out["cells"]
@@ -41,12 +41,18 @@ def insert(net, caps):
         if len(group) <= 8:
             for name, pin in group:
                 cells[name]["connections"][pin] = [bit]
+            return (f"tree_{bit}", "A")
         else:
             for i in range(8):
                 tree(bit, group[i * len(group) // 8 : (i + 1) * len(group) // 8])
 
     for bit, group in sinks.items():
         if bit in drivers and len(group) > 8:
+            if packed:
+                while len(group) > 8:
+                    group = [
+                        tree(bit, group[i : i + 8]) for i in range(0, len(group), 8)
+                    ]
             tree(bit, group)
     return out
 
