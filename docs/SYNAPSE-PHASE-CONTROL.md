@@ -17,6 +17,8 @@ Preregister exact GPU and PCI identity, compiler/runtime versions and loaded bin
 
 Before calling a control compute- or traffic-dominated, inspect generated code and the observed response to a fixed-work sweep. Nominal operation counts and buffer bytes are distinct from executed instructions and off-chip traffic. If the graphics driver or background work prevents the needed repeatability, report that limitation. No clock changes, privilege upgrades, inference model or downloaded artifact are required for an initial diagnostic.
 
+C-0044 shows that an exact fit to nominal orthogonal probes can yield a false non-gain even with bottleneck order preserved. If later perturbations are used for work attribution, add a separate compute and memory control at each proposed setting. Check targeted and unintended rate changes, preserve plausible bounds on both, and keep inference unresolved when the matched controls cannot bound them. The initial stream experiment alone cannot establish those rate bounds.
+
 ## Closure criterion
 
 Before timing, freeze acceptable reference variability and a smallest decision-relevant difference for each observable. A successful pilot retains all valid paired observations and demonstrates at least a no-overlap negative control and a trace-confirmed overlapping pair with correct outputs. Report any slowdown and incremental launch cost over matched boundaries, with uncertainty. If a hardware admission boundary cannot be identified, the pilot can still report observed scheduling and overlap, but cannot estimate the C-0028 penalty for admitted yet unserved work. Neither a pass nor a failure measures an LLM architecture's performance, throughput, energy or cost.

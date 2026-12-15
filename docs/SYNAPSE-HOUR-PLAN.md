@@ -1,6 +1,6 @@
 # SYNAPSE: one-hour coordination plan
 
-**Status:** coordination record for a 60-minute working block. This is not a ResearchGraph iteration, prediction, preregistration, or finding. No new scientific IDs are allocated until the author chooses the formulation and first question.
+**Status:** historical engineering coordination record. For the later author-delegated synthetic studies and the current dependency plan, see the [December 15 research session](SYNAPSE-RESEARCH-SESSION-2026-12-15.md). T-0001 still governs adoption of the programme hypothesis and selection of the first formal iteration.
 
 ## Starting point of the working block
 
