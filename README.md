@@ -85,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-87 claims stand: 12 assumed, 6 reported, 28 checked, 26 computed, 15 derived.
+88 claims stand: 12 assumed, 6 reported, 28 checked, 27 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -174,6 +174,7 @@ Nothing has been refuted yet.
 - [C-0085](claims/C-0085.md) · computation, computed · For Qwen3-4B IDs 1000, 1001 and 1002 on 15 December 2026, sharing each packed matrix row across the three prompt positions reduced P1 model payload reads from 7,473,978,012 to 2,492,898,972 bytes.
 - [C-0086](claims/C-0086.md) · computation, computed · For the three prompt positions of C-0085 on 15 December 2026, grouped execution reduced modeled cycles from 258,772,890 to 146,372,982 with external KV and from 258,701,178 to 146,301,270 with resident KV.
 - [C-0087](claims/C-0087.md) · computation, computed · On 15 December 2026 two Qwen3-4B P1 requests starting at IDs 1000 and 1001 reduced aggregate model payload in their first feedback step from 4,982,652,008 bytes separately to 2,492,112,488 in lockstep.
+- [C-0088](claims/C-0088.md) · computation, computed · On 15 December 2026 with zero modeled dispatch overhead, bounded waiting reduced summed response relative to immediate pairing on two of ten registered two-request gaps, tied on two and increased it on six.
 
 ## What is open, and who has to move it
 

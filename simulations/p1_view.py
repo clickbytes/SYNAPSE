@@ -30,6 +30,11 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <h2>Two independent decode requests</h2>
 <p>Two private one-token histories with a simultaneous feedback step. The first result takes longer in lockstep. These service times exclude queueing.</p>
 <section id="pair"></section>
+<h2>When should a context wait?</h2>
+<p>Independent requests ready for one decode step. Each bar starts at dispatch and ends at completion. Vertical marks show arrivals. Values are simulated cycles.</p>
+<label>Arrivals <select id="pattern"></select></label>
+<label>Dispatch overhead <select id="fee"><option value="0">Zero</option><option value="1">5,391,101 cycles</option></select></label>
+<section id="queue"></section><div id="tracks"></div>
 <h2>Does a second buffer help?</h2>
 <p>Four positions combined. These controls charge an extra compute latch in every configuration. The shared port blocks DMA until the previous packed read completes.</p>
 <section id="controls"></section>
@@ -40,7 +45,7 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <label>Method and seed <select id="trial"></select></label>
 <section id="coverage"></section><main id="history"></main>
 <script>
-const [check,timing,events,names,ports,search,groups,pair]=DATA;
+const [check,timing,events,names,ports,search,groups,pair,dispatch]=DATA;
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
 check.tokens.forEach((id,i)=>$('pos').add(new Option(i+' / ID '+id,i)));
 names.forEach(n=>$('filter').add(new Option(n)));
@@ -72,7 +77,19 @@ function reuseView(){
 }
 const one=pair.serial_cycles_per_request,two=pair.lockstep_cycles_per_pair;
 $('pair').innerHTML=grid(['Schedule','First completion','Both complete','Model B'],[['Serial',one,2*one,pair.serial_feedback_bytes],['Lockstep',two,two,pair.lockstep_feedback_bytes]]);
-document.onchange=()=>{draw();historyView();reuseView()};document.onchange()
+const cases=dispatch.filter(r=>!r.overhead);
+cases.forEach((r,i)=>$('pattern').add(new Option(r.name,i)));
+$('pattern').value=cases.findIndex(r=>r.name==='staggered');
+function queueView(){
+ const r=dispatch[+$('pattern').value+cases.length*Number($('fee').value)];
+ const entries=Object.entries(r.runs),scale=Math.max(...entries.map(([,x])=>x.last));
+ $('queue').innerHTML=grid(['Policy','Sum response','Worst','Waiting','Last finish'],entries.map(([key,x])=>[key,x.response_sum,x.maximum,x.waiting,x.last]))+
+ '<p>Offline FIFO minima, optimized separately: '+fmt(r.bounds.response_sum)+' summed response and '+fmt(r.bounds.last)+' last finish.</p>';
+ $('tracks').innerHTML=entries.map(([key,x])=>'<p>'+key+'</p><div style="background:#1b3348;position:relative;height:28px">'+
+ x.events.map(([ids,a,b])=>'<span title="Requests '+ids.join(', ')+' / '+a+' to '+b+'" style="position:absolute;text-align:center;color:#102332;background:'+(ids.length===2?'#7ee9cc':'#ffbf78')+';left:'+100*a/scale+'%;width:'+100*(b-a)/scale+'%;height:100%;border-right:1px solid #102332">'+ids.join('+')+'</span>').join('')+
+ r.arrivals.map(t=>'<span title="Ready '+t+'" style="position:absolute;top:-6px;background:white;height:10px;width:2px;left:'+100*t/scale+'%"></span>').join('')+'</div>').join('');
+}
+document.onchange=()=>{draw();historyView();reuseView();queueView()};document.onchange()
 </script>"""
 
 
@@ -97,6 +114,7 @@ def render(folder):
             json.loads((folder / "search.json").read_text()),
             json.loads((folder.parent / "reuse/timing.json").read_text()),
             json.loads((folder.parent / "contexts/summary.json").read_text()),
+            json.loads((folder.parent / "contexts/dispatch.json").read_text()),
         ],
         separators=(",", ":"),
     ).replace("<", r"\u003c")
