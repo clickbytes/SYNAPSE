@@ -36,6 +36,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio rule. Use matched unprofiled runs to evaluate the ratio. An eligible contrast at or below the predeclared factor counts against the prediction within these conditions. Failure to establish the actual work, boundary or comparable conditions leaves the contrast inconclusive. Keep profiler diagnostics separate and retain replay, cache and clock settings. A latency contrast alone leaves cache residency, translation effects and DRAM traffic unresolved.
 
+## Q-0013 · When can contention justify static separation after accounting for transfer work?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0013.md)
+
+**What would close it.** Find the exact optimum of the shared two-request witness and compare it with the proportional static candidate. Independently verify the frozen contention and handoff grid.
+
 ## Settled
 
 - [Q-0005](questions/Q-0005.md) · Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget? · answered by C-0004, C-0005
