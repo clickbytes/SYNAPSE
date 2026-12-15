@@ -148,6 +148,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0113](../claims/C-0113.md) | P1 context count preference reverses with activation bandwidth | computation | computed | unknown | not compared |
 | [C-0114](../claims/C-0114.md) | P1 activation stores share payload size but differ in control and fanout | computation | computed | unknown | not compared |
 | [C-0115](../claims/C-0115.md) | Joined P1 bank and activation controls reproduce frontier service cycles | computation | computed | unknown | not compared |
+| [C-0116](../claims/C-0116.md) | Joint prefetch reduces isolated P1 tile handoff cycles | computation | computed | unknown | not compared |
 
 ## 3. What is open
 

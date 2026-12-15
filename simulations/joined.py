@@ -58,8 +58,22 @@ def step(store, state, reset, valid, activation, allow, sink):
 
 
 def tile(store, r, b, width, stalled):
+    return sequence(store, r, b, width, stalled, 1, "drain")["boundaries"][0]
+
+
+def sequence(store, r, b, width, stalled, tiles, policy, clock=step):
+    if (
+        policy not in ("drain", "activation", "both")
+        or tiles < 1
+        or width <= 0
+        or width % 256
+    ):
+        raise ValueError("invalid sequence")
     _, state = step(store, store.zero, 1, 0, 0, 0, 0)
-    count = width // 8
+    per_tile = width // 8
+    count = per_tile * tiles
+    boundaries = []
+    ahead_weights = ahead_chunks = 0
     n = 512 // b
     chunks = count // r * n
     weights = {}
@@ -69,10 +83,13 @@ def tile(store, r, b, width, stalled):
     offer = False
     forward = None
     for t in range(10 * count):
-        offer = offer or (sent < count and (not stalled or t % 7 not in (2, 3)))
+        limit = (len(boundaries) + 1) * per_tile
+        can_send = sent < (count if policy == "both" else limit)
+        act_valid = loaded < (chunks if policy != "drain" else limit // r * n)
+        offer = offer or (can_send and (not stalled or t % 7 not in (2, 3)))
         allow = not stalled or t % 11 not in (1, 2, 3)
         sink = t % 9 not in (2, 3, 4)
-        outputs, state = step(store, state, 0, offer, loaded < chunks, allow, sink)
+        outputs, state = clock(store, state, 0, offer, act_valid, allow, sink)
         (
             ready,
             ar,
@@ -106,6 +123,8 @@ def tile(store, r, b, width, stalled):
             if flight[-1] != retired:
                 raise ArithmeticError("order")
             retired += 1
+            if retired % per_tile == 0:
+                boundaries.append(t + 1)
         for i in reversed(range(12)):
             if move >> i & 1:
                 flight[i] = flight[i - 1] if i else (forward if issue else None)
@@ -137,14 +156,16 @@ def tile(store, r, b, width, stalled):
             ):
                 raise ArithmeticError("write")
             weights[wb, wl, part] = sent // (2 * r)
+            ahead_weights += int(sent >= limit)
             sent += 1
             offer = False
-        if loaded < chunks and ar:
+        if act_valid and ar:
             idx = loaded % (2 * n)
             key = divmod(idx, n)
             if writes != 1 << idx or key in vectors or (issue and key[0] == bank):
                 raise ArithmeticError("vector write")
             vectors[key] = divmod(loaded, n)
+            ahead_chunks += int(loaded >= limit // r * n)
             loaded += 1
         elif writes:
             raise ArithmeticError("unexpected write")
@@ -158,7 +179,12 @@ def tile(store, r, b, width, stalled):
                 and not weights
             ):
                 raise ArithmeticError("drain")
-            return t + 1
+            return dict(
+                boundaries=boundaries,
+                cycles=t + 2,
+                early_weight_beats=ahead_weights,
+                early_activation_chunks=ahead_chunks,
+            )
     raise TimeoutError("tile")
 
 

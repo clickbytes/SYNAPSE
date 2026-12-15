@@ -401,3 +401,9 @@ Service pairs list continuous then intermittent width maps. Totals list DMA 32, 
 ### P1 continuous tile registration
 
 At fd1fb96 retain C-0115 designs, tags and pauses. Replay four consecutive 16-row tiles per width and pattern, one initial reset charged one cycle. Continue wall-clock phase across boundaries starting at zero after reset. Compare (1) withhold both producers for the next tile until the cycle after prior final retirement, (2) allow continuous activation prefetch only, (3) allow both streams continuously. No inter-tile reset or extra queue. Count retirement cycles and prefetch across boundaries. Retain all ordering, bank exclusivity and conservation gates. Predict joint streaming saves over 1% at width 2560 for each continuous design and activation-only saves under 1% there for R4/128. Reject separately. This isolates control service with resident inputs and immediate result acceptance when sink permits. Exclude DMA and writeback. No end-to-end speed claim.
+
+### P1 continuous tile result (C-0116)
+
+Run python -m simulations.continuous with the C-0097 environment. The joined controller runs without inter-tile reset. Boundaries are elapsed service cycles after the initial reset. Total cycles add one reset cycle. Early transfers include those accepted on the previous final retirement edge. The simulator caches identical netlist transitions within a design. The uncached R4/128 regression runs with python -m unittest simulations.test_continuous.
+
+Joint prefetch reduced service cycles in all 18 comparisons. Activation-only tied withholding in both R4/128 and R8/64 across all widths and patterns. A shorter isolated handoff may disappear behind DMA. Next gate each producer on actual input residency and account for output commits before extending this conclusion to requests.
