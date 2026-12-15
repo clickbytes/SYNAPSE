@@ -1,0 +1,188 @@
+#include "blocks.hpp"
+#include <algorithm>
+#include <fstream>
+#include <iostream>
+#include <map>
+#include <numeric>
+#include <vector>
+using namespace std;
+using V = vector<float>;
+void check(bool ok) {
+  if (!ok)
+    throw runtime_error("invalid program, tensor or value");
+}
+struct Tensor {
+  long long offset;
+  int rows, width, bytes;
+};
+struct Cache {
+  vector<V> keys, values;
+};
+double dot(const float *a, const float *b, int n) {
+  double sum = 0;
+  for (int i = 0; i < n; i++)
+    sum += double(a[i]) * b[i];
+  return sum;
+}
+V project(ifstream &f, Tensor t, const V &x, int token) {
+  bool embed = token >= 0;
+  check(t.width > 0 && t.width <= 65536 && t.width % 256 == 0 && t.rows > 0 &&
+        t.rows <= 200000 && (t.bytes == 144 || t.bytes == 210));
+  check(embed ? token < t.rows : x.size() == size_t(t.width));
+  int stride = t.width / 256 * t.bytes;
+  f.seekg(t.offset + (embed ? token * 1LL * stride : 0));
+  V out(embed ? t.width : t.rows), w(t.width);
+  vector<unsigned char> data(stride);
+  for (int i = 0; i < (embed ? 1 : t.rows); i++) {
+    check(bool(f.read((char *)data.data(), stride)));
+    for (int j = 0; j < t.width; j += 256)
+      (t.bytes == 144 ? packed::q4 : packed::q6)(
+          data.data() + j / 256 * t.bytes, w.data() + j);
+    if (embed)
+      return w;
+    out[i] = dot(w.data(), x.data(), t.width);
+  }
+  return out;
+}
+V norm(ifstream &f, Tensor t, V x) {
+  check(t.bytes == 4 && t.width > 0 && t.width <= 65536 &&
+        x.size() % t.width == 0);
+  V gain(t.width);
+  f.seekg(t.offset);
+  check(bool(f.read((char *)gain.data(), 4 * t.width)));
+  for (size_t p = 0; p < x.size(); p += t.width) {
+    auto v = x.data() + p;
+    double div = sqrt(dot(v, v, t.width) / t.width + 1e-6);
+    for (int j = 0; j < t.width; j++)
+      v[j] = v[j] / div * gain[j];
+  }
+  return x;
+}
+V rotate_heads(V x, int pos) {
+  check(x.size() % 128 == 0);
+  for (size_t p = 0; p < x.size(); p += 128)
+    for (int j = 0; j < 64; j++) {
+      double a = pos * pow(1e6, -j / 64.);
+      float u = x[p + j], v = x[p + j + 64];
+      x[p + j] = u * cos(a) - v * sin(a);
+      x[p + j + 64] = u * sin(a) + v * cos(a);
+    }
+  return x;
+}
+V attend(const V &q, const Cache &c, int pos) {
+  check(q.size() == 4096 && c.keys.size() == size_t(pos + 1) &&
+        c.values.size() == c.keys.size());
+  V out(4096);
+  for (int h = 0; h < 32; h++) {
+    int base = (h / 4) * 128;
+    vector<double> scores;
+    for (auto &k : c.keys)
+      scores.push_back(dot(q.data() + 128 * h, k.data() + base, 128) /
+                       sqrt(128.));
+    double m = *max_element(scores.begin(), scores.end()), den = 0;
+    for (auto &s : scores)
+      den += s = exp(s - m);
+    for (int j = 0; j < 128; j++) {
+      double sum = 0;
+      for (int i = 0; i <= pos; i++)
+        sum += scores[i] * c.values[i][base + j];
+      out[128 * h + j] = sum / den;
+    }
+  }
+  return out;
+}
+// P1 descriptor stream. Registers reset per token, cache persists per layer.
+int main(int argc, char **argv) try {
+  check(argc == 4);
+  ifstream f(argv[1], ios::binary), program(argv[2], ios::binary);
+  ofstream trace(argv[3], ios::binary);
+  map<int, Tensor> tensors;
+  map<int, Cache> caches;
+  int count;
+  check(bool(cin >> count) && count > 0 && count <= 512);
+  for (int i = 0; i < count; i++) {
+    auto &t = tensors[i];
+    check(bool(cin >> t.offset >> t.rows >> t.width >> t.bytes) &&
+          t.offset >= 0);
+  }
+  int token, pos = 0, predicted = -1;
+  while (cin >> token) {
+    if (token == -1)
+      token = predicted;
+    predicted = -1;
+    check(token >= 0 && pos < 40960);
+    program.clear();
+    program.seekg(0);
+    check(program.get() == 'P' && program.get() == 1);
+    map<int, V> r;
+    while (true) {
+      unsigned char ins[6];
+      check(bool(program.read((char *)ins, 6)));
+      auto [op, d, a, b, l, h] = ins;
+      int id = l + 256 * h;
+      if (!op) {
+        check(program.peek() == EOF);
+        break;
+      }
+      V y;
+      if (op == 1)
+        y = project(f, tensors.at(id), {}, token);
+      else {
+        const V &x = r.at(a);
+        switch (op) {
+        case 2:
+          y = project(f, tensors.at(id), x, -1);
+          break;
+        case 3:
+          y = norm(f, tensors.at(id), x);
+          break;
+        case 4:
+          y = rotate_heads(x, pos);
+          break;
+        case 5: {
+          auto &c = caches[id];
+          check(x.size() == 1024 && r.at(b).size() == 1024 &&
+                c.keys.size() == size_t(pos));
+          c.keys.push_back(x);
+          c.values.push_back(r.at(b));
+          continue;
+        }
+        case 6:
+          y = attend(x, caches.at(id), pos);
+          break;
+        case 7:
+        case 8: {
+          auto &z = r.at(b);
+          check(x.size() == z.size());
+          y = x;
+          for (size_t j = 0; j < x.size(); j++)
+            y[j] = op == 7 ? x[j] + z[j] : x[j] * z[j];
+          break;
+        }
+        case 9:
+          y = x;
+          for (auto &v : y)
+            v = v / (1 + exp(-double(v)));
+          break;
+        case 10:
+          if (x.size() == 151936)
+            predicted = max_element(x.begin(), x.end()) - x.begin();
+          check(bool(trace.write((const char *)x.data(), 4 * x.size())));
+          continue;
+        default:
+          check(false);
+        }
+      }
+      for (float v : y)
+        check(isfinite(v));
+      r[d] = move(y);
+    }
+    pos++;
+  }
+  check(pos > 0 && cin.eof());
+  trace.close();
+  check(bool(trace));
+} catch (const exception &e) {
+  cerr << e.what();
+  return 1;
+}

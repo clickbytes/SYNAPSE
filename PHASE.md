@@ -44,3 +44,20 @@ C. Validate timing on disjoint traces before RL, compare legal placements and sc
 D. Establish sourced cost ranges and reproduce a component case before estimating area, thermal limits or cost. No A2 nomination, FPGA or RTL promotion.
 
 The lead integrated and tested the components. The endpoint worker independently checked baseline timing totals and rank reversals. The timing worker also wrote search, and the dashboard worker checked script syntax. Browser rendering and full scientific validation remain open.
+
+## T-0009 packed layer engineering packet
+Local dist/q.gguf matches benchmarks.paired.SHA. GGUFReader metadata (direct inspection) gives Qwen3 width 2560, FFN 9728, 32 query and 8 KV heads of width 128, RoPE base 1000000, RMS epsilon 1e-6, F32 scales and Q4_K/Q6_K matrices. Independent executor owns simulations/golden.py only. Implement reference(tensors, x, layer=0) using NumPy and gguf 0.19 dequantize in chunks. tensors maps full names to GGUFReader tensor objects, x is [tokens,2560]. Return dict of arrays q,k,v (post norm and split-half rope, flattened heads), attention (prior to projection), residual, gate (after SiLU), up, output. Use FP32 full causal attention without cache rounding. Only engineering conformance tests. Lead owns C++ processor, integration and tests. No record IDs needed.
+
+### P1 functional conformance checkpoint
+
+Correction to the previous handoff. The actual model was present under dist/q.gguf. No download is needed on this machine. Use gguf 0.19.0 with NumPy and g++ as above. The working installation used a temporary PYTHONPATH. Verify the SHA before loading. Run from the repository root.
+
+    python -m unittest simulations.test_packed simulations.test_processor simulations.test_events
+    python -m simulations.check_blocks
+    python -m simulations.packed --full --generate 1
+
+P1 is a separate descriptor-based experimental ISA for this model. Byte 0 is ASCII P, byte 1 is version 1. Each instruction encodes opcode (OPS index), destination, two sources and a little-endian uint16 tensor or cache index. Tensor descriptors follow GGUFReader order. The compiler emits 697 instructions per full token including eight layer-zero probes, final logits and HALT. EMBED reads one selected row. MATVEC decodes packed rows, uses double dot products and stores FP32. NORM applies learned gain. KV_WRITE appends FP32 keys and values. ATTENTION reads all positions through the current one. Cache lives across tokens in the same process. Feedback uses the previous first maximum, with no sampling or stop-token handling. This is a fixed Qwen3 lowering with variable vector sizes. It does not share the ISA 1 timing path or A1 precision assumptions.
+
+The saved engineering receipt experiments/phase2/packed-smoke.json covers input IDs 1000, 1001, 1002 followed by greedy ID 88. It compares all 151936 logits per position against an independently implemented vectorized causal FP32 NumPy prefill on the same weights and sequence. All four top IDs matched, including next ID 11. Apply the existing logit gates from benchmarks/paired.py plus argmax agreement. The eight intermediate probes use absolute and relative tolerances 2e-5, so the K absolute peak alone can exceed 2e-5. Independent decoder tests compare 64 blocks of each packed type bitwise. The oracle author reviewed the interpreter and identified the quadratic memory risk. Limit this validation CLI to 128 positions. No long-context, tokenizer, llama.cpp equivalence, hardware speed, energy or calibrated timing claim follows. The C++ interpreter and NumPy share GGUF metadata and the model assumptions.
+
+Next connect P1 to explicit tiled memory events with packed byte counts, SRAM admission checks and KV reads. Test these totals against the functional stream before any optimizer gets a reward.

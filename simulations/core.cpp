@@ -11,34 +11,18 @@ using Tile = array<float, 16>;
 #include <fcntl.h>
 #include <io.h>
 #endif
+#include "blocks.hpp"
 #include <string_view>
-// Standalone block conformance path, independent of ISA 1 timing.
-float half_value(const unsigned char *p) {
-  int bits = p[0] + 256 * p[1], e = (bits >> 10) & 31, m = bits & 1023;
-  if (e == 31)
-    throw domain_error("nonfinite scale");
-  return ldexp(float((bits & 32768 ? -1 : 1) * (e ? 1024 + m : m)),
-               e ? e - 25 : -24);
-}
 int decode_blocks() {
   unsigned char data[144];
   cout << setprecision(9);
   while (cin.peek() != EOF) {
     if (!cin.read((char *)data, 144))
       return 1;
-    auto s = data + 4;
-    float d = half_value(data), base = half_value(data + 2);
-    for (int group = 0; group < 8; group++) {
-      int j = group % 4;
-      int scale = group < 4 ? s[j] & 63 : ((s[j] >> 6) * 16 + (s[8 + j] & 15));
-      int offset =
-          group < 4 ? s[j + 4] & 63 : ((s[j + 4] >> 6) * 16 + (s[8 + j] >> 4));
-      for (int k = 0; k < 32; k++) {
-        int packed = data[16 + 32 * (group / 2) + k];
-        int q = group % 2 ? packed >> 4 : packed & 15;
-        cout << d * scale * q - base * offset << " ";
-      }
-    }
+    float y[256];
+    packed::q4(data, y);
+    for (float v : y)
+      cout << v << " ";
     cout << "\n";
   }
   return 0;
