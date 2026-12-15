@@ -1,0 +1,11 @@
+{
+  "canonical": "Python json.dumps(sort_keys=True,separators=(',',':')) encoded UTF-8",
+  "omitted": [
+    "prompts.*.logits.vocabulary",
+    "prompts.*.logits.unequal_words_between_orders",
+    "native.argmax_mismatches"
+  ],
+  "pilot": "f86e7bbbaca8ab93ae5c287cc5fda0ffdda14fd9617db92f43639680e9800e0e",
+  "full": "5f9fb4caf5f60b14dc5c127c11cf517448f390a320de601ec52bb1a3d2e97bad",
+  "shared_entries_equal": true
+}

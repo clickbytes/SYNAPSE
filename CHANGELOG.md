@@ -6,6 +6,11 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.5.0 (2026-12-15)
+
+- [neutral] C-0141 through C-0143 show conditional arithmetic rankings and a banked write advantage in isolated service and mapped stack cost.
+- [neutral] C-0144 rejects strictly fewer fresh logit misses despite fewer last hidden misses. Both orders pass the logit tolerance.
+
 ## 0.4.0 (2026-12-15)
 
 - [neutral] C-0137 shows a projection ranking reversal across bandwidth matches. C-0138 isolates conditional receiver charging.

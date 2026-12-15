@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYNAPSE / Stack writes and numerical fidelity</title>
+<style>
+:root{color-scheme:dark;--base:#0c1825;--card:#13293c;--line:#305066;--green:#81e7c6;--orange:#ffc086;--blue:#8ebeff}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1180px;padding:3vw;background:var(--base);color:#eff7ff;font:16px/1.5 system-ui}
+nav,.cards,.flex{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+a,summary,small{color:var(--green)}
+h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.05em;line-height:1.08;margin:26px 0 12px}
+h2{font-size:clamp(22px,3vw,27px);margin:4px 0;line-height:1.2}
+p,label{color:#bed1e1}
+section{padding:clamp(14px,2.4vw,26px);background:var(--card);border-radius:16px;margin:18px 0;scroll-margin:20px}
+select,button{background:#1b394f;color:white;font:inherit;border:1px solid #47708f;border-radius:7px;padding:8px;cursor:pointer}
+button:hover,select:hover{border-color:var(--green)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+select{display:block;width:100%;margin-top:5px}
+.cards{margin:18px 0;align-items:stretch}
+.cards div{background:#0d1e2d;border-radius:10px;padding:12px;flex:auto;color:#bed1e1}
+strong{display:block;color:white;font:600 clamp(17px,2vw,24px) monospace}
+.scroll{overflow:auto;max-height:392px}
+table{width:100%;border-spacing:0;text-align:right;font:14px monospace}
+th,td{padding:10px;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{color:#bed1e1;position:sticky;top:0;background:#19364c;z-index:2}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#19364c;z-index:1}
+th:first-child{z-index:3}
+tr.active td,tr:hover td{background:#21505b}
+.note{color:var(--orange)}
+.green{color:var(--green)}.blue{color:var(--blue)}
+.row{display:grid;grid-template-columns:125px 1fr 112px;align-items:center;gap:10px;font:15px monospace;padding:6px 0}
+.row span:last-child{text-align:right}
+.track{background:#28445a;height:13px;border-radius:4px}
+.track i{display:block;height:100%;background:var(--green);border-radius:4px}
+.row:nth-child(even) i{background:var(--blue)}
+.row:nth-child(even){margin-bottom:9px}
+summary{cursor:pointer;margin-top:12px}
+[hidden]{display:none}
+@media(max-width:600px){
+td,th{padding:8px}.cards{gap:7px}.cards div{font-size:14px;padding:9px}
+.controls{grid-template-columns:1fr 1fr;gap:9px;font-size:14px}
+.row{grid-template-columns:90px 1fr 83px;gap:5px;font-size:12px}
+}
+</style></head>
+<body>
+<nav><small>SYNAPSE / I-0006</small><a href="fanout.html">Fanout study</a><a href="layers.html">Layer search</a><a href="../../docs/ALL-POSITIONS-PROTOCOL.md">Protocol</a></nav>
+<h1>Does a shorter sum finish sooner?</h1>
+<p>Balanced addition shortens the chain of dependencies. It also keeps more partial sums alive. Explore how the result changes when those sums compete for space and write ports.</p>
+<nav><a href="#timing">Simulated cycles</a><a href="#area">Stack area</a><a href="#real">Real operands</a><a href="#numeric">All positions</a></nav>
+<section id="timing">
+<small>01 &nbsp; / &nbsp; SIMULATED SERVICE</small>
+<h2>Choose the stack and issue limits</h2>
+<p>One token, three feed-forward projections, 16 rows per tile. The simulator schedules separate FP32 multiplies and adds on decoded operands. It drains every wave before starting the next.</p>
+<div class="controls">
+<label>Stack words<select id="words"><option>48</option><option selected>224</option></select></label>
+<label>Issues per cycle<select id="issue"><option>1</option><option selected>2</option></select></label>
+<label>Add latency<select id="adder"><option value="1">1 cycle</option><option value="4" selected>4 cycles</option></select></label>
+<label>Inspect writes<select id="mode"><option value="single">Single</option><option value="parity" selected>Two banks</option><option value="dual">Dual</option></select></label>
+</div>
+<p><span class="green">■ Forward</span> &nbsp; <span class="blue">■ Balanced</span> &nbsp; · &nbsp; Best total cycles at each setting, shorter is faster.</p>
+<div id="bars"></div>
+<p id="lead" aria-live="polite" class="note"></p>
+<p>Single allows one write per cycle. Two banks each accept one write, with contexts assigned by parity. Dual permits two writes anywhere. More ports can change the order chosen by the greedy scheduler.</p>
+<div class="controls">
+<label>Sum order<select id="order"><option value="forward">Forward</option><option value="balanced" selected>Balanced</option></select></label>
+<label>Row length<select id="length"><option value="2560">2,560 · gate / up</option><option value="9728">9,728 · down</option></select></label>
+</div>
+<div class="scroll"><table><thead><tr><th>Contexts<th>Peak words / row<th>Tile cycles<th>Idle cycles<th>Two issued<th>Write refusals / wave</tr></thead><tbody id="waveRows"></tbody></table></div>
+<p id="best"></p>
+<small>Highlighted rows minimize tile cycles, with fewer contexts breaking ties. A refusal counts a blocked instruction attempt. Several attempts can fail in the same cycle. The estimates exclude memory delivery, activation functions and the rest of the model.</small>
+</section>
+<section id="area">
+<small>02 &nbsp; / &nbsp; PARTIAL PHYSICAL ESTIMATE</small>
+<h2>How much stack logic buys the extra writes?</h2>
+<p id="areaCase"></p>
+<div class="scroll"><table><thead><tr><th>Writes<th>Mapped area<th>Payload bits<th>Cycles<th>Cycles × area / single<th>Clock to tie</tr></thead><tbody id="areaRows"></tbody></table></div>
+<p id="areaLead" class="note"></p>
+<small>Clock to tie is the frequency needed to match single-port throughput per stack area, expressed as a percentage of its frequency. Area uses Nangate library units. The mapping excludes arithmetic, scheduling, routing and timing closure. No chip area, power or attainable frequency follows. <a href="../../docs/STACK-AREA-PROTOCOL.md">Mapping assumptions</a></small>
+</section>
+<section id="real">
+<small>03 &nbsp; / &nbsp; FUNCTIONAL EXECUTION</small>
+<h2>Does the native engine reproduce the reference?</h2>
+<p>First 16 rows of the first Qwen3-4B layer's gate, up and down projections at four positions. Each order has its own FP32 reference. The native engine uses 16 contexts, 224 words, two issue slots and four-cycle adds.</p>
+<div id="realCards" class="cards"></div>
+<p id="realResult"></p>
+<details><summary>Inspect the native waves</summary>
+<div class="scroll"><table><thead><tr><th>Projection<th>Position<th>Order<th>Writes<th>Wave cycles<th>Unequal rows<th>Trace matches fixture</tr></thead><tbody id="realRows"></tbody></table></div></details>
+</section>
+<section id="numeric">
+<small>04 &nbsp; / &nbsp; NUMERICAL REPLAY</small>
+<h2>Do output errors change across positions?</h2>
+<p id="status" class="note"></p>
+<div id="details" hidden>
+<p>Each schedule propagates its own state through 36 layers. The fresh set counts the first three shared positions of A and B once, then both endings and all four positions of repeated-token prompt C. R and O were previously observed.</p>
+<div class="controls">
+<label>Positions<select id="prompt"><option value="fresh">Fresh · combined</option></select></label>
+<label>Reference<select id="ref"><option value="fp64">FP64</option><option value="fp32">FP32</option></select></label>
+</div>
+<div id="totals" class="cards"></div>
+<div class="scroll"><table><thead><tr><th>Prompt · index<th>Token ID<th>Forward misses<th>Balanced misses<th>Forward max error<th>Balanced max error<th>Top token · ref / F / B<th>Unequal FP32 words F/B</tr></thead><tbody id="logits"></tbody></table></div>
+<p id="gate"></p>
+<details><summary>Inspect hidden tensors and regression checks</summary>
+<div class="controls">
+<label>Layer index<select id="layer"></select></label>
+<label>Tensor<select id="probe"></select></label>
+</div>
+<div class="scroll"><table><thead><tr><th>Prompt · index<th>Forward misses<th>Balanced misses<th>Forward max error<th>Balanced max error</tr></thead><tbody id="hiddenRows"></tbody></table></div>
+<p id="checks"></p>
+</details>
+<p>Each logit vector contains 151,936 values. A matching top token can coexist with errors in other scores. The replay covers short prompts only. Timing results above model isolated dot products separately from this numerical experiment.</p>
+</div></section>
+<script type="application/json" id="receipt">@DATA@</script>
+<script>
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('receipt').textContent);
+const labels={single:'Single',parity:'Two banks',dual:'Dual'};
+const modes=Object.keys(labels),orders=['forward','balanced'];
+const fmt=x=>x==null?'—':x.toLocaleString('en-US');
+const pct=x=>(100*x).toFixed(3)+'%';
+function add(parent,tag,text=''){
+ const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;
+}
+function row(id,values,active=false){
+ const tr=add($(id),'tr');
+ if(active)tr.className='active';
+ for(const v of values)add(tr,'td',fmt(v));
+}
+function cards(id,items){
+ $(id).replaceChildren();
+ for(const [name,value] of items)add(add($(id),'div',name),'strong',fmt(value));
+}
+function timing(){
+ const mode=$('mode').value,order=$('order').value,length=Number($('length').value);
+ const matches=p=>['words','issue','adder'].every(id=>p[id]===Number($(id).value));
+ const points=Object.fromEntries(modes.map(m=>[m,data.points[m].find(matches)]));
+ const maximum=Math.max(...modes.flatMap(m=>orders.map(o=>points[m][o].cycles)));
+ $('bars').replaceChildren();
+ for(const m of modes)for(const o of orders){
+  const c=points[m][o].cycles,r=add($('bars'),'div');r.className='row';
+  add(r,'span',labels[m]+' · '+(o==='balanced'?'B':'F'));
+  const track=add(r,'div');track.className='track';
+  add(track,'i').style.width=pct(c/maximum);
+  add(r,'span',fmt(c));
+ }
+ const p=points[mode],delta=p.balanced.cycles-p.forward.cycles;
+ $('lead').textContent=labels[mode]+' · '+(delta===0?'The orders tie.':(delta>0?'Forward':'Balanced')+' saves '+fmt(Math.abs(delta))+' cycles.')+
+  ' Balanced with dual writes uses '+fmt(Math.abs(points.dual.balanced.cycles-points.parity.balanced.cycles))+
+  (points.dual.balanced.cycles>points.parity.balanced.cycles?' more cycles than two banks.':points.dual.balanced.cycles===points.parity.balanced.cycles?' extra cycles versus two banks.':' fewer cycles than two banks.');
+ const chosen=p[order].best.find(x=>x.length===length);
+ $('waveRows').replaceChildren();
+ for(const r of data.waves[mode].filter(x=>matches(x)&&x.length===length&&x.balanced===(order==='balanced'))){
+  row('waveRows',[r.contexts,r.peak_words,r.legal?r.cycles:'Over capacity',r.idle,r.dual,r.conflicts],r.contexts===chosen.contexts);
+ }
+ $('best').textContent=labels[mode]+' · '+order+' · '+p[order].best.map(b=>fmt(b.tiles)+' tiles × '+fmt(b.cycles)+' cycles at '+b.contexts+' contexts').join(' + ')+' = '+fmt(p[order].cycles)+' cycles.';
+ const a=data.area.comparisons.find(x=>x.words===p.words&&x.order===order);
+ $('areaCase').textContent=p.words+' words · '+order+' order. This area comparison always uses two issue slots, two-cycle multiplies and four-cycle adds.';
+ $('areaRows').replaceChildren();
+ for(const m of modes){
+  const x=data.area.rows[m][p.words];
+  row('areaRows',[labels[m],x.area,x.bits,a.cycles[m],(a.cycle_area[m]/a.cycle_area.single).toFixed(4)+'×',pct(a.min_clock_ratio[m])],mode===m);
+ }
+ $('areaLead').textContent='At equal clock, the two-bank cycle–area product is '+pct(a.cycle_area.parity/a.cycle_area.single)+' of the single-port value.';
+}
+for(const id of ['words','issue','adder','mode','order','length'])$(id).onchange=timing;
+timing();
+const real=data.real;
+cards('realCards',[['Native waves',real.real_waves],['Expected words',real.expected_words],['Unequal words',real.unequal_words],['Trace mismatches',real.trace_mismatches]]);
+let changed=0,compared=0;
+for(const r of real.rows){
+ row('realRows',[r.projection,r.position,r.balanced?'Balanced':'Forward',labels[r.organization],r.cycles,r.unequal_rows.length,r.same_trace?'Yes':'No']);
+ if(r.organization==='single'&&r.balanced){
+  const f=real.rows.find(x=>x.projection===r.projection&&x.position===r.position&&!x.balanced&&x.organization===r.organization);
+  r.bits.forEach((v,i)=>{if(v!==f.bits[i])changed++;compared++});
+ }
+}
+$('realResult').textContent=(real.all_words_match?'Every native word matches its own order.':'The native word check failed.')+' Comparing orders directly, '+changed+' of '+compared+' outputs differ bitwise, counting each row once.';
+const n=data.numeric;
+function numeric(){
+ const selection=$('prompt').value,ref=$('ref').value;
+ const scope=selection==='fresh'?n.fresh_positions:{[selection]:[0,1,2,3]};
+ const report=selection==='fresh'?n.fresh:n.prompts[selection].summary;
+ const keys=['forward','balanced_balanced'];
+ const [f,b]=keys.map(k=>report.comparisons[k+'_vs_'+ref]);
+ cards('totals',[['Logits checked per order',report.values],['Forward misses',f.misses],['Balanced misses',b.misses],['Top-token mismatches F / B',f.argmax_mismatches+' / '+b.argmax_mismatches]]);
+ const layer=Number($('layer').value),probe=$('probe').selectedIndex;
+ $('logits').replaceChildren();$('hiddenRows').replaceChildren();
+ for(const [name,indices] of Object.entries(scope)){
+  const p=n.prompts[name],l=p.logits;
+  for(const i of indices){
+   function stats(v){
+    const pair=keys.map(k=>v[k+'_vs_'+ref]);
+    return [...pair.map(e=>e[0][i]),...pair.map(e=>e[1][i]?.toExponential(4)??'Unavailable')];
+   }
+   const label=name+' · '+i;
+   row('logits',[label,p.tokens[i],...stats(l.errors),[ref,...keys].map(k=>l.rankings[k][i].top1??'—').join(' / '),l.unequal_words_between_orders[i]]);
+   const hidden=Object.fromEntries(keys.map(k=>[k+'_vs_'+ref,p.layers[layer][k+'_vs_'+ref][probe]]));
+   row('hiddenRows',[label,...stats(hidden)]);
+  }
+ }
+ $('gate').textContent='Indices start at zero. F means forward and B means balanced. A miss exceeds '+n.atol+' plus '+n.rtol+' times the absolute reference value. Unequal words count all bitwise differences between orders.';
+}
+if(n){
+ $('details').hidden=false;
+ $('status').textContent='Fresh positions against FP64 · '+(n.fresh.strictly_fewer?'Balanced has strictly fewer misses.':'Balanced did not achieve strictly fewer misses.');
+ for(const key of Object.keys(n.prompts)) $('prompt').add(new Option(key+' · '+({R:'regression',O:'observed',A:'fresh',B:'shared prefix',C:'repeated token'})[key],key));
+ for(let i=0;i<36;i++)$('layer').add(new Option(i,i));
+ $('layer').value=35;
+ for(const k of n.probes)$('probe').add(new Option(k,k));
+ $('probe').value='output';
+ $('checks').textContent='Shared-prefix failures · '+n.causality.failures.length+' of '+n.causality.checks+' checks. Regression hash failures · '+n.regression.failures.length+'. Archived native logits vs FP32, misses by R position · '+n.native.logits_vs_fp32[0].join(', ')+'.';
+ for(const id of ['prompt','ref','layer','probe'])$(id).onchange=numeric;
+ numeric();
+}else $('status').textContent='The all-position numerical receipt was unavailable when this page was generated.';
+</script>
+</body></html>

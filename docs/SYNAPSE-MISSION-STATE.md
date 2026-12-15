@@ -1,6 +1,8 @@
 # Mission handoff • 15 December 2026
 
-**Current direction.** Read [fanout and arithmetic](FANOUT.md). Preserve T-0008. Compare routed fanout and physical accumulation cost before A2.
+**Current direction.** Read [all-position fidelity and stack service](POSITIONS.md). Keep T-0008 binding. Q-0045 asks whether sharing model reads can protect interactive latency. Preserve the C-0087 to C-0091 baselines.
+
+**Previous direction.** Read [fanout and arithmetic](FANOUT.md). Preserve T-0008. Compare routed fanout and physical accumulation cost before A2.
 
 **Previous direction.** Read [the routing and energy report](ROUTES.md). Audit multicast cost and precision before A2. T-0008 remains binding.
 

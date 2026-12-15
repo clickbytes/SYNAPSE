@@ -173,6 +173,10 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0138](../claims/C-0138.md) | Receiver pin charging depends on repeated grants at fixed physical connectivity | computation | computed | unknown | not compared |
 | [C-0139](../claims/C-0139.md) | Balanced FP32 block reduction passes the held-out local FP64 tolerance | computation | computed | unknown | not compared |
 | [C-0140](../claims/C-0140.md) | Propagating FFN reduction schedules through 36 layers changes final logits | computation | computed | unknown | not compared |
+| [C-0141](../claims/C-0141.md) | Finite stack and issue limits reverse isolated FFN order rankings | computation | computed | unknown | not compared |
+| [C-0142](../claims/C-0142.md) | Banked result writes change scheduling without changing matching arithmetic | computation | computed | unknown | not compared |
+| [C-0143](../claims/C-0143.md) | Banked stack wins the partial cycle-area comparison | computation | computed | unknown | not compared |
+| [C-0144](../claims/C-0144.md) | All-position FFN order comparison on the frozen Qwen3 prompts | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -182,4 +186,4 @@ The questions this work has not settled, each with what would close it and what 
 | --- | --- | --- | --- | --- |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
 | [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
-| [Q-0044](../questions/Q-0044.md) | Can a balanced FP32 accumulation pipeline improve all-position fidelity at a matched hardware budget? | proposed | active · I-0006 | Compare identical prompts and dot shapes, report numerical misses and matched cycle counts independently. Reject scope beyond those tested inputs. |
+| [Q-0045](../questions/Q-0045.md) | Can shared weight contexts improve service without harming interactive latency under bounded buffering? | proposed | actionable · data | Compare identical private KV streams under serialized, lockstep and arrival-aware scheduling with fixed execution resources. Verify independent outputs first. Include waiting time, finite state, traffic, completion time… |
