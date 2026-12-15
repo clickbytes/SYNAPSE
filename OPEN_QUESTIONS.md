@@ -20,6 +20,8 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0041.md)
 
+**Under way in:** I-0003
+
 **What would close it.** Compare identical layer outputs, resource limits and phase-specific schedules. Bound recoverable cycles with a free oracle, then charge policy, storage, synchronization and redistribution. Reserve new workloads. Reject promotion on a numerical failure or no held-out gain after costs.
 
 ## Settled

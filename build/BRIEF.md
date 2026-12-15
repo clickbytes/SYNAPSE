@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.1.0** · a research programme, not peer reviewed
+**Version 0.2.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 131: 12 assumed, 6 reported, 28 checked, 70 computed, 15 derived |
 | Questions | 3 open or proposed, of 41 |
 | Decisions | 2 in force, 0 superseded |
-| Iterations | 2: 2 closed |
+| Iterations | 3: 1 running, 2 closed |
 | Sources | 41: 41 extract |
 | Open tasks | 2, of which 1 are blocked or need outside input |
 | Changes, by the way each cut | 1 against, 0 for, 41 neutral |
@@ -160,11 +160,11 @@ Nothing yet.
 | --- | --- | --- | --- | --- |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
 | [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
-| [Q-0041](../questions/Q-0041.md) | Does costed adaptive placement beat fixed ownership on complete Qwen layers? | proposed | actionable · data | Compare identical layer outputs, resource limits and phase-specific schedules. Bound recoverable cycles with a free oracle, then charge policy, storage, synchronization and redistribution. Reserve new workloads. Reject… |
+| [Q-0041](../questions/Q-0041.md) | Does costed adaptive placement beat fixed ownership on complete Qwen layers? | proposed | active · I-0003 | Compare identical layer outputs, resource limits and phase-specific schedules. Bound recoverable cycles with a free oracle, then charge policy, storage, synchronization and redistribution. Reserve new workloads. Reject… |
 
 ## Iterations under way
 
-None.
+- [I-0003](../iterations/I-0003.md) · running · Does costed adaptive placement beat fixed ownership on complete Qwen layers? · on Q-0041
 
 ## Blocked tasks and tasks needing outside input
 
