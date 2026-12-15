@@ -1,0 +1,23 @@
+{
+  "designs": {
+    "0": {
+      "states": 736,
+      "transitions": 11776,
+      "registers": 13,
+      "logic": 70
+    },
+    "4": {
+      "states": 160,
+      "transitions": 2560,
+      "registers": 12,
+      "logic": 66
+    },
+    "8": {
+      "states": 576,
+      "transitions": 9216,
+      "registers": 12,
+      "logic": 68
+    }
+  },
+  "mutation_rejected": true
+}

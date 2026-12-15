@@ -85,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-104 claims stand: 12 assumed, 6 reported, 28 checked, 43 computed, 15 derived.
+105 claims stand: 12 assumed, 6 reported, 28 checked, 44 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -191,6 +191,7 @@ Nothing has been refuted yet.
 - [C-0102](claims/C-0102.md) · computation, computed · In P1 first-token replay with a four-cycle final add and independent packed ports, rotating four rows instead of one reduced simulated cycles by 73.14 percent at DMA 128 B/cycle and 36.00 percent at DMA 32.
 - [C-0103](claims/C-0103.md) · computation, computed · With two alternating single-port packed banks and 128 B/cycle DMA, the fastest tested P1 rotation with activation reuse used four rows at 128 B/cycle activation delivery and eight rows at 64 B/cycle.
 - [C-0104](claims/C-0104.md) · computation, computed · On fixed Qwen3-4B positions 1000, 1001, 1002 and 88, four-row and eight-row C++ P1 rotations each matched all 5031424 serial FP32 tree projection outputs bitwise and reproduced the C-0101 trace digest.
+- [C-0105](claims/C-0105.md) · computation, computed · The P1 selectable packed bank address controller matched the FIFO monitor on all 11776 reachable post-reset binary transitions.
 
 ## What is open, and who has to move it
 
