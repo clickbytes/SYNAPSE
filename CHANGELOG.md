@@ -6,6 +6,11 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+- [against] C-0078 rejects robust A1 dominance on the S2 test. C-0077 also rejects reference transfer.
+- [neutral] C-0075 and C-0076 separate numerical failure at 1152 from ten matched short pairs. C-0072 and C-0073 establish local footprint sensitivity.
+
+- [neutral] I-0001 replaces an untested CPU footprint prediction with two passing blocks (C-0070). No DRAM attribution.
+
 - [neutral] Q-0037 rejects the registered readiness recovery for the adverse recurrence route under the verified highest compute stream priority. C-0068 retains both priority directions and completion vectors.
 
 - [neutral] Q-0036 reproduces the strong recurrence and weak SGEMM route contrasts within the same runner at similar solo envelope scales. C-0067 leaves the operator-specific intervention mechanism open.

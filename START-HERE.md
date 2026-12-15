@@ -5,7 +5,13 @@ Independent AI Hardware Architecture Discovery Laboratory.
 
 This checkout is an initialized research project. Start with the [research brief](build/BRIEF.md), [claims and evidence](claims/README.md) and [open questions](OPEN_QUESTIONS.md). Run `python research.py handoff` for the live queue. The original ResearchGraph example is excluded from SYNAPSE evidence.
 
-## Research checkpoint through Q-0037 (2026-12-15)
+## First architecture comparison (2026-12-15)
+
+Read the [mission handoff](docs/SYNAPSE-MISSION-STATE.md) before any new measurements. The owner now caps CPU use at eight cores and 75 percent, and GPU utilization at 75 percent. Run offline verification with NumPy using python -m analysis.replay. T-0008 records the missing device limit.
+
+[Decision D-0002](decisions/D-0002.md) adopts the [working hypothesis](HYPOTHESIS.md). The [report](experiments/mission/report.md), [test tables](experiments/mission/comparison.md) and [offline dashboard](dashboard/index.html) distinguish physical measurements from the speculative A1 design. The adverse scenario rejects robust dominance.
+
+## Historical checkpoint through Q-0037 (2026-12-15)
 
 Can separating prefill and decode improve inference under a fixed resource budget? The [hypothesis](docs/SYNAPSE-HYPOTHESIS.md) remains a draft. The evidence so far explains why the answer depends on the comparison and measurement method.
 
@@ -34,7 +40,7 @@ Skip initialization on this branch. ResearchGraph provenance is pinned to upstre
 
 ## Research charter and synthetic checks
 
-Read [project research charter](docs/SYNAPSE-RESEARCH.md), [draft hypothesis](docs/SYNAPSE-HYPOTHESIS.md), [roadmap](docs/SYNAPSE-ROADMAP.md), [benchmark protocol](docs/SYNAPSE-BENCHMARKS.md), and [initial agent prompt](docs/SYNAPSE-AGENT-START.md). Resolve the initial author formulation question and record its decision using ResearchGraph. Commit each new preregistration before collecting its measurements. Use the native framework to generate README.md and other reader views; do not hand-edit them.
+Read [project research charter](docs/SYNAPSE-RESEARCH.md), [draft hypothesis](docs/SYNAPSE-HYPOTHESIS.md), [roadmap](docs/SYNAPSE-ROADMAP.md), [benchmark protocol](docs/SYNAPSE-BENCHMARKS.md), and [initial agent prompt](docs/SYNAPSE-AGENT-START.md). Q-0001 was resolved by D-0002. Commit each new preregistration before collecting its measurements. Use the native framework to generate README.md and other reader views; do not hand-edit them.
 
 A mathematical smoke test can also be run explicitly:
 ```sh

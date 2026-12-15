@@ -8,17 +8,24 @@ clickbytes
 
 ## Abstract
 
-*Not yet written.* State the question, what the records support and what they do not. An abstract says the results that run against the hypothesis in the same paragraph as those that run for it.
+Can a searched transformer specialist outperform both physical references under comparable constraints? Fixed-token CPU and CUDA measurements show footprint sensitivity and a numerical failure at a longer prompt. The selected fused dataflow candidate loses under adverse service assumptions. The reference model also misses its prediction targets. The records support a negative result for this screen, with no silicon or energy claim (C-0070 through C-0078).
 
 ## 1. The hypothesis
 
-*Not yet written.* The formulation is kept in `HYPOTHESIS.md`; this section argues for it. Prose here explains and connects. It never adds a claim: a claim is a record, and the tables below are rendered from the records.
+D-0002 adopts H-SYNAPSE-001. A specialist might improve locality, scheduling or execution enough to outweigh its storage and communication costs. This version tests only one bounded search. A useful counterexample is a single held-out phase on which the selected design loses at the registered adverse service rate.
+
+### Reference and design evidence
+
+I-0001 found a consistent direction but variable magnitude for the read-rate contrast. The companion GPU chain also slowed at the larger footprint. Neither measurement identifies physical traffic. Matched inference therefore uses its own timed boundary, with numerical gates checked before comparison. The short-prompt result concerns teacher forcing and leaves free generation unresolved.
+
+C-0074 separates optimizer performance from candidate validity. C-0075 and C-0076 distinguish an ineligible pair from the shorter comparisons. The failure of reference transfer (C-0077) limits how much a nominal design result can establish. The adverse-case failure (C-0078) independently rules out robust dominance for the frozen selection. A better experiment must separate device effects from concurrent workstation activity and validate the proposed arithmetic.
 
 ### 1.1 Decisions in force
 
 | Id | Decision | Date |
 | --- | --- | --- |
 | [D-0001](../decisions/D-0001.md) | The project is kept as a research compendium of records, with one validator and generated views | 2026-12-14 |
+| [D-0002](../decisions/D-0002.md) | Adopt H-SYNAPSE-001 and authorize the bounded reference campaign | 2026-12-15 |
 
 ## 2. Claims and their evidence
 
@@ -94,6 +101,17 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0066](../claims/C-0066.md) | Warm role reversals usually changed both timing classes by the first warmup cycle | observation | checked | unknown | not compared |
 | [C-0067](../claims/C-0067.md) | The strong route effect remained recurrence-specific in the matched CUDA runner | observation | checked | unknown | not compared |
 | [C-0068](../claims/C-0068.md) | The highest stream priority did not recover compute readiness on the adverse route | observation | checked | unknown | not compared |
+| [C-0069](../claims/C-0069.md) | Fixed token replay approximates the selected inference phases | assumption | assumed | unknown | not compared |
+| [C-0070](../claims/C-0070.md) | Both pilot blocks exceed the useful read-rate margin | observation | checked | unknown | not compared |
+| [C-0071](../claims/C-0071.md) | A phase roofline and proxy design costs can screen fixed-token inference | assumption | assumed | unknown | not compared |
+| [C-0072](../claims/C-0072.md) | Device dependent hop time more than doubles across the registered footprints | observation | checked | unknown | not compared |
+| [C-0073](../claims/C-0073.md) | Both affinity classes pass the local useful-read contrast despite unstable large-buffer rates | observation | checked | unknown | not compared |
+| [C-0074](../claims/C-0074.md) | Evolution narrowly lowers all three paired screening minima under assumed costs | computation | computed | unknown | not compared |
+| [C-0075](../claims/C-0075.md) | The paired numerical screen fails at 1152 despite matching top logits | observation | checked | unknown | not compared |
+| [C-0076](../claims/C-0076.md) | Ten short prompts pass endpoint tolerances but two change greedy token identity | observation | checked | unknown | not compared |
+| [C-0077](../claims/C-0077.md) | All four reference phase models miss the held-out tail target | computation | computed | unknown | not compared |
+| [C-0078](../claims/C-0078.md) | The frozen specialist fails to dominate under adverse service assumptions | computation | computed | unknown | not compared |
+| [C-0079](../claims/C-0079.md) | A current-rate correction has only two complete follow-up pairs | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -101,8 +119,5 @@ The questions this work has not settled, each with what would close it and what 
 
 | Id | Question | Status | Needs or iteration | What would close it |
 | --- | --- | --- | --- | --- |
-| [Q-0001](../questions/Q-0001.md) | What is the hypothesis, stated so that an observation could refute it? | proposed | blocked · author | A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by nami… |
-| [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
-| [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
-| [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
+| [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |

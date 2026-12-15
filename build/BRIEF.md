@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 68: 10 assumed, 6 reported, 23 checked, 14 computed, 15 derived |
-| Questions | 5 open or proposed, of 38 |
-| Decisions | 1 in force, 0 superseded |
-| Iterations | 0: none |
+| Claims | 79: 12 assumed, 6 reported, 28 checked, 18 computed, 15 derived |
+| Questions | 2 open or proposed, of 40 |
+| Decisions | 2 in force, 0 superseded |
+| Iterations | 1: 1 closed |
 | Sources | 41: 41 extract |
-| Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 33 neutral |
+| Open tasks | 1, of which 0 are blocked or need outside input |
+| Changes, by the way each cut | 1 against, 0 for, 35 neutral |
 
 ## What has been overturned
 
@@ -90,16 +90,24 @@ Nothing yet.
 - [C-0066](../claims/C-0066.md) · observation, checked · In the retrospective Q-0035 analysis on 2026-12-15, the first warmup cycle after a role reversal showed the eventual two-order class in all eight fast-to-slow transitions and seven of eight slow-to-fast transitions. All sixteen fixed-role epochs retained thei…
 - [C-0067](../claims/C-0067.md) · observation, checked · On 2026-12-15 in Q-0036, the shared CUDA runner reproduced the strong primer-route timing classes in the native recurrence but neither timing class in any of eight SGEMM processes. At requested eight connections, all four own-route recurrence processes were f…
 - [C-0068](../claims/C-0068.md) · observation, checked · On 2026-12-15 in Q-0037, raising the adverse-route compute stream to the highest available priority improved its completion by less than 10 microseconds in all eight matched block-by-order comparisons. Zero of four blocks in each order met the registered join…
+- [C-0069](../claims/C-0069.md) · assumption, assumed · Fixed teacher-forced tokens can stand in for dense inference phase timing at a matched shape on this model.
+- [C-0070](../claims/C-0070.md) · observation, checked · On 2026-12-15 logical CPU 2 gave DERIVED small/large useful read ratios 4.452 and 5.401 across two reversed blocks, nine MEASURED times per process.
+- [C-0071](../claims/C-0071.md) · assumption, assumed · For screening only, assume dense proxy work and effective phase efficiencies transfer between nearby lengths, and the explicit cost coefficients in simulations/search.py bound a hypothetical design domain.
+- [C-0072](../claims/C-0072.md) · observation, checked · On 2026-12-15 the RTX 3070 Ti gave a DERIVED 2.014 large/small ratio of median event time per dependent hop in one unprofiled process.
+- [C-0073](../claims/C-0073.md) · observation, checked · On 2026-12-15 logical CPUs 2 and 12 both exceeded the 1.20 small/large useful read margin for 256 KiB versus 64 MiB in the hierarchy sweep. DERIVED medians were 95.33 versus 11.84 and 42.89 versus 14.48 GB/s respectively.
+- [C-0074](../claims/C-0074.md) · computation, computed · On 2026-12-15, at 500 legal evaluations per run across three paired seeds, evolutionary search lowered the SPECULATIVE worst normalized time by less than 0.005 percent relative to random search in each pair.
+- [C-0075](../claims/C-0075.md) · observation, checked · On 2026-12-15 Qwen3-4B Q4_K_M at 1152 tokens failed Q-0003 endpoint agreement. DERIVED RMSE was 0.35704 after prefill and 0.19004 after continuation against a 0.15 limit. Top IDs agreed at both endpoints.
+- [C-0076](../claims/C-0076.md) · observation, checked · On 2026-12-15 ten of ten short prompts met both warm endpoint gates. Greedy IDs differed at two of twenty endpoints despite matched submitted IDs. At 128 tokens, DERIVED CPU rates were 78.19 and 9.93 tok/s versus CUDA 3258.18 and 115.03 for prefill and decode…
+- [C-0077](../claims/C-0077.md) · computation, computed · On 2026-12-15 the frozen reference model missed the 35 percent p90 absolute time error gate for all four phase and device groups in validation and again in test.
+- [C-0078](../claims/C-0078.md) · computation, computed · On 2026-12-15 the frozen A1 under 0.70 service lost three of six phase-rate comparisons with observed GPU medians on S2 test shapes. This rejects robust dominance for the selected design in this scenario.
+- [C-0079](../claims/C-0079.md) · computation, computed · On 2026-12-15 only two of the three S3 shapes completed. The DERIVED pooled median absolute time error over eight phase and backend observations changed from 13.37 to 12.86 percent. Neither registered decision is available.
 
 ## Open questions
 
 | Id | Question | Status | Needs or iteration | What would close it |
 | --- | --- | --- | --- | --- |
-| [Q-0001](../questions/Q-0001.md) | What is the hypothesis, stated so that an observation could refute it? | proposed | blocked · author | A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by nami… |
-| [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
-| [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
-| [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
+| [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
 
 ## Iterations under way
 
@@ -107,9 +115,7 @@ None.
 
 ## Blocked tasks and tasks needing outside input
 
-- [T-0001](../tasks/T-0001.md) · decide · needs author · Write the first formulation of the hypothesis and choose the question of the first iteration
-- [T-0002](../tasks/T-0002.md) · decide · needs author · Choose M01 model, exact build and execution budget
-- [T-0005](../tasks/T-0005.md) · work · needs author · Verify captured M01 output against manifest build and workload before accepting results
+Nothing.
 
 ## Latest released changes
 

@@ -1,0 +1,873 @@
+{
+  "builds": {
+    "identity": {
+      "model": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "size": 2497280256,
+      "revision": "9fcc40d3d4c42d8187e567243f840899985929e0",
+      "project": "aa040cadab741a74fd3fbcbf9fa866599d68b2a2",
+      "files": {
+        "matched.exe": "290b9369442fb25de795ae04cb156ef6a7a62ccc2f02ea1f2ca85059babf3079",
+        "ggml-base.dll": "2493db8417f32b3bd28126c7908777b4b89d562f81603bf74f801b59bd991510",
+        "ggml-cpu.dll": "d89929f856ab68fb13c6f16a5991ecea4d13623684b45129f46d5af649993def",
+        "ggml-cuda.dll": "046983d307d99e8a66fda801072526659bef19ee3fe087f9ac4ddaf7ed7750a8",
+        "ggml.dll": "9279a8890e792f904291f61a1bbe02f7b0f6f854b4ab2661324f58488552531e",
+        "llama.dll": "c57e9a5d1a457e7cea0f08afd25441642c7a39bec4e6a82adcac645744c0d8eb",
+        "matched.cpp": "7a0070687406818ee62c4861cfc4d8e738027dd87c26cffd045754cfd1122b26",
+        "protocol.md": "4607b1b1ec18c42709ef0289156841f79ce279f296aa18f3d46cd76e652bfffd",
+        "best.json": "ad3d7f7544d04c4e59767595c46d306de2f8d0a30880d676954baca24b75aa09"
+      }
+    },
+    "continuation": {
+      "model": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "size": 2497280256,
+      "revision": "9fcc40d3d4c42d8187e567243f840899985929e0",
+      "project": "c37fca56d5104edeebeb8ea9244aa26e2811dfb5",
+      "files": {
+        "matched.exe": "290b9369442fb25de795ae04cb156ef6a7a62ccc2f02ea1f2ca85059babf3079",
+        "ggml-base.dll": "2493db8417f32b3bd28126c7908777b4b89d562f81603bf74f801b59bd991510",
+        "ggml-cpu.dll": "d89929f856ab68fb13c6f16a5991ecea4d13623684b45129f46d5af649993def",
+        "ggml-cuda.dll": "046983d307d99e8a66fda801072526659bef19ee3fe087f9ac4ddaf7ed7750a8",
+        "ggml.dll": "9279a8890e792f904291f61a1bbe02f7b0f6f854b4ab2661324f58488552531e",
+        "llama.dll": "c57e9a5d1a457e7cea0f08afd25441642c7a39bec4e6a82adcac645744c0d8eb",
+        "matched.cpp": "7a0070687406818ee62c4861cfc4d8e738027dd87c26cffd045754cfd1122b26",
+        "protocol.md": "4607b1b1ec18c42709ef0289156841f79ce279f296aa18f3d46cd76e652bfffd",
+        "best.json": "ad3d7f7544d04c4e59767595c46d306de2f8d0a30880d676954baca24b75aa09"
+      },
+      "registration": "1ff913c78663a8c4d8c3ebfa16a66b903dc3ee0615683219a26edf13cbc33b61"
+    },
+    "corrected": {
+      "model": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "size": 2497280256,
+      "revision": "9fcc40d3d4c42d8187e567243f840899985929e0",
+      "project": "4ba2efaf7a2057ab81e4a858f81f8c4ee985d606",
+      "files": {
+        "matched.exe": "b24452ac5972704d12ce3d1931aeffc7ca1155451d630db9bbab911a99f85b6e",
+        "ggml-base.dll": "2493db8417f32b3bd28126c7908777b4b89d562f81603bf74f801b59bd991510",
+        "ggml-cpu.dll": "d89929f856ab68fb13c6f16a5991ecea4d13623684b45129f46d5af649993def",
+        "ggml-cuda.dll": "046983d307d99e8a66fda801072526659bef19ee3fe087f9ac4ddaf7ed7750a8",
+        "ggml.dll": "9279a8890e792f904291f61a1bbe02f7b0f6f854b4ab2661324f58488552531e",
+        "llama.dll": "c57e9a5d1a457e7cea0f08afd25441642c7a39bec4e6a82adcac645744c0d8eb",
+        "matched.cpp": "bd5acfe06b8ad509fcc6ed1f7fa687de06109036c09bcd368661cce8d712f378",
+        "protocol.md": "4607b1b1ec18c42709ef0289156841f79ce279f296aa18f3d46cd76e652bfffd",
+        "best.json": "ad3d7f7544d04c4e59767595c46d306de2f8d0a30880d676954baca24b75aa09"
+      },
+      "registration": "1ff913c78663a8c4d8c3ebfa16a66b903dc3ee0615683219a26edf13cbc33b61"
+    }
+  },
+  "pairs": [
+    {
+      "context": 128,
+      "identity": "identity",
+      "reps": 10,
+      "accepted": true,
+      "errors": [
+        {
+          "rmse": 0.06210776126520744,
+          "maximum": 0.2882709503173828,
+          "cosine": 0.9998978664641431,
+          "same_top": true
+        },
+        {
+          "rmse": 0.07090075161595928,
+          "maximum": 0.333101749420166,
+          "cosine": 0.9998871548200615,
+          "same_top": true
+        }
+      ],
+      "backends": {
+        "cpu": {
+          "build": "290b9369442fb25de795ae04cb156ef6a7a62ccc2f02ea1f2ca85059babf3079",
+          "hashes": {
+            "cpu.jsonl": "d125419b137bae6999b71354c90d304c1dfd6072bbaef0b85e988c55a77b2500",
+            "cpu.log": "e001c695da9712e5349a2700e937c624320b846e5f77870e8a89e428fa4f2f0f",
+            "cpu.f32": "6c58d0574dc002a262b23e5b34ed8cb1525a79764e0dcb328ea54adc2e24acd5"
+          },
+          "seconds": 62.84581860061735,
+          "init_ms": 1822.4283,
+          "top_two_low_to_high": [
+            [
+              11,
+              198
+            ],
+            [
+              11,
+              198
+            ]
+          ],
+          "margins": [
+            0.7172727584838867,
+            0.9083318710327148
+          ],
+          "placement": "CPU",
+          "kv_mib": 288
+        },
+        "gpu": {
+          "build": "290b9369442fb25de795ae04cb156ef6a7a62ccc2f02ea1f2ca85059babf3079",
+          "hashes": {
+            "gpu.jsonl": "6741b5ebd04397fca6f645a4ed778acfbe8ff0cbdd67b975d46f07cc8654de1e",
+            "gpu.log": "296309714c84d084568aad52b11b1a8b734df34e992229eda2ab108e839d5596",
+            "gpu.f32": "158c25bd82e747fff07d17cdb5f28568e2315931013508d760b3d365f0cdbbe7"
+          },
+          "seconds": 5.39280019979924,
+          "init_ms": 1592.4541,
+          "top_two_low_to_high": [
+            [
+              11,
+              198
+            ],
+            [
+              11,
+              198
+            ]
+          ],
+          "margins": [
+            0.7869873046875,
+            0.8965301513671875
+          ],
+          "placement": "CUDA0",
+          "kv_mib": 288
+        }
+      }
+    },
+    {
+      "context": 384,
+      "identity": "identity",
+      "reps": 10,
+      "accepted": true,
+      "errors": [
+        {
+          "rmse": 0.10597611940044088,
+          "maximum": 0.3542799949645996,
+          "cosine": 0.9996724355133393,
+          "same_top": true
+        },
+        {
+          "rmse": 0.06306397668479782,
+          "maximum": 0.2769632339477539,
+          "cosine": 0.9999031212485306,
+          "same_top": true
+        }
+      ],
+      "backends": {
+        "cpu": {
+          "build": "290b9369442fb25de795ae04cb156ef6a7a62ccc2f02ea1f2ca85059babf3079",
+          "hashes": {
+            "cpu.jsonl": "1ba18ee2bcec0d0d3baabd54d0f5e547a46be65ab0dfdf1ff9ca35b0e00611f7",
+            "cpu.log": "5a6ccbdb0954e6e0c83c0504dc75713a4776d87f16b89a4e6fb2fced87785172",
+            "cpu.f32": "fec114c792f1247079fd493519b7c739de676ce70b9ef524e2b213b1ddeb0364"
+          },
+          "seconds": 93.18094480037689,
+          "init_ms": 1675.2675,
+          "top_two_low_to_high": [
+            [
+              1022,
+              271
+            ],
+            [
+              11,
+              198
+            ]
+          ],
+          "margins": [
+            1.2727775573730469,
+            0.33144569396972656
+          ],
+          "placement": "CPU",
+          "kv_mib": 288
+        },
+        "gpu": {
+          "build": "290b9369442fb25de795ae04cb156ef6a7a62ccc2f02ea1f2ca85059babf3079",
+          "hashes": {
+            "gpu.jsonl": "c564f96ea1515f3415fb82709c7f9b6392c211bf63780e64cab78cbcbb0ebfc2",
+            "gpu.log": "4b73e65c414a01de96c15d859cc3ccd04c5fb4a43c45cd6da496557787452621",
+            "gpu.f32": "17c1cba1ee4b00e6adffdd4dfb900fc1a7a7e0f081d7994337af94c66e04c27a"
+          },
+          "seconds": 5.112741399556398,
+          "init_ms": 1382.7525,
+          "top_two_low_to_high": [
+            [
+              1022,
+              271
+            ],
+            [
+              11,
+              198
+            ]
+          ],
+          "margins": [
+            1.288492202758789,
+            0.4232053756713867
+          ],
+          "placement": "CUDA0",
+          "kv_mib": 288
+        }
+      }
+    },
+    {
+      "context": 640,
+      "identity": "identity",
+      "reps": 10,
+      "accepted": true,
+      "errors": [
+        {
+          "rmse": 0.08213169757637483,
+          "maximum": 0.31608009338378906,
+          "cosine": 0.9997635637713108,
+          "same_top": true
+        },
+        {
+          "rmse": 0.0607300768187876,
+          "maximum": 0.2707219123840332,
+          "cosine": 0.9998766545163791,
+          "same_top": true
+        }
+      ],
+      "backends": {
+        "cpu": {
+          "build": "290b9369442fb25de795ae04cb156ef6a7a62ccc2f02ea1f2ca85059babf3079",
+          "hashes": {
+            "cpu.jsonl": "7a8bfc8ca46e158d5063f4baa3c59e5bd8023ed421f5bb6ac78afbf1c24b12b3",
+            "cpu.log": "0682a93732524521099401df6bf04f8662d819c028440aa05631553e4dd09b7a",
+            "cpu.f32": "c8b82e0ab0a23dfc73b569850616fdcb92666e68d1a8ba01086d262545f5436a"
+          },
+          "seconds": 132.89068400021642,
+          "init_ms": 1711.7455,
+          "top_two_low_to_high": [
+            [
+              261,
+              275
+            ],
+            [
+              11,
+              198
+            ]
+          ],
+          "margins": [
+            0.3134794235229492,
+            0.43222618103027344
+          ],
+          "placement": "CPU",
+          "kv_mib": 288
+        },
+        "gpu": {
+          "build": "290b9369442fb25de795ae04cb156ef6a7a62ccc2f02ea1f2ca85059babf3079",
+          "hashes": {
+            "gpu.jsonl": "75cd85be435229a0de4791ecfe5db090af95e3d579c9ee73ec430d94396801c1",
+            "gpu.log": "f8db885b1789c9440460dbd232395aab0fe94cb4d8aae6a388d1cf6174d88338",
+            "gpu.f32": "e1bf230eca7a999b735cd3ad23164058bf80ea79ffaf4c249c9a33f02d8a5783"
+          },
+          "seconds": 6.065143899992108,
+          "init_ms": 1428.8982,
+          "top_two_low_to_high": [
+            [
+              261,
+              275
+            ],
+            [
+              11,
+              198
+            ]
+          ],
+          "margins": [
+            0.08436012268066406,
+            0.4241971969604492
+          ],
+          "placement": "CUDA0",
+          "kv_mib": 288
+        }
+      }
+    },
+    {
+      "context": 896,
+      "identity": "identity",
+      "reps": 10,
+      "accepted": true,
+      "errors": [
+        {
+          "rmse": 0.04774144648902268,
+          "maximum": 0.22647976875305176,
+          "cosine": 0.9999137908733902,
+          "same_top": true
+        },
+        {
+          "rmse": 0.057075436639050826,
+          "maximum": 0.2607443332672119,
+          "cosine": 0.99990898070492,
+          "same_top": true
+        }
+      ],
+      "backends": {
+        "cpu": {
+          "build": "290b9369442fb25de795ae04cb156ef6a7a62ccc2f02ea1f2ca85059babf3079",
+          "hashes": {
+            "cpu.jsonl": "73f44229a24dd19f3848143055ab80afcd88dfbf0c075044922f866a623392eb",
+            "cpu.log": "f9c71914da3eb307eda6ec3b4817cfa1bf8f329dc6b472560ee860481517e523",
+            "cpu.f32": "9a1340c2d921bbb866c550735e810b6d58dacafdd864f60e57e5c093e255a809"
+          },
+          "seconds": 195.0891813999042,
+          "init_ms": 2122.8733,
+          "top_two_low_to_high": [
+            [
+              271,
+              198
+            ],
+            [
+              11,
+              198
+            ]
+          ],
+          "margins": [
+            0.7997932434082031,
+            0.5388078689575195
+          ],
+          "placement": "CPU",
+          "kv_mib": 288
+        },
+        "gpu": {
+          "build": "290b9369442fb25de795ae04cb156ef6a7a62ccc2f02ea1f2ca85059babf3079",
+          "hashes": {
+            "gpu.jsonl": "bc48ed56ff7597f0d035245c2becc67194073cb8f8267ceb1bd26d927e71d427",
+            "gpu.log": "02bc8ff4b91823b016506064b62cb3d8e86b125aef459e622c91cf681ccf0a69",
+            "gpu.f32": "ba41a2082d59d9e840068f023b2f83115619a478c25105153395a50bf8dc0663"
+          },
+          "seconds": 6.471844799816608,
+          "init_ms": 1368.739,
+          "top_two_low_to_high": [
+            [
+              271,
+              198
+            ],
+            [
+              11,
+              198
+            ]
+          ],
+          "margins": [
+            0.847285270690918,
+            0.5450353622436523
+          ],
+          "placement": "CUDA0",
+          "kv_mib": 288
+        }
+      }
+    },
+    {
+      "context": 1152,
+      "identity": "identity",
+      "reps": 10,
+      "accepted": false,
+      "errors": [
+        {
+          "rmse": 0.35703937235133165,
+          "maximum": 1.0593490600585938,
+          "cosine": 0.995843233472191,
+          "same_top": true
+        },
+        {
+          "rmse": 0.19004003958576476,
+          "maximum": 0.9099369049072266,
+          "cosine": 0.9997450522150657,
+          "same_top": true
+        }
+      ],
+      "backends": {
+        "cpu": {
+          "build": "290b9369442fb25de795ae04cb156ef6a7a62ccc2f02ea1f2ca85059babf3079",
+          "hashes": {
+            "cpu.jsonl": "47832d69b958522c9975668aa2388a6379eb6163012edc209979e763d8967124",
+            "cpu.log": "63a7d43914818e9b83ab4e379c9cae7f0c0aaa68ad2cf909a95338c9921f870c",
+            "cpu.f32": "d45408c0c38374597d837e2639c3dbbaf5acd06b7b7e5a805a729ec6e0592184"
+          },
+          "seconds": 402.7858052002266,
+          "init_ms": 1615.7644,
+          "top_two_low_to_high": [
+            [
+              7,
+              1155
+            ],
+            [
+              4929,
+              1187
+            ]
+          ],
+          "margins": [
+            1.140645980834961,
+            19.874027252197266
+          ],
+          "placement": "CPU",
+          "kv_mib": 288
+        },
+        "gpu": {
+          "build": "290b9369442fb25de795ae04cb156ef6a7a62ccc2f02ea1f2ca85059babf3079",
+          "hashes": {
+            "gpu.jsonl": "6ffe3a42ed93d528a5dcc75ee499119c18e1650cdb924e15f4939851045853de",
+            "gpu.log": "cfd644a029ee338d11f6c962bf2912fdc418a2c22d1b9a4ae0c2ca938c202784",
+            "gpu.f32": "60efa3e1340e4d8b0146e1ef2a996fefb54e84593ade043a7582c1a376246eb3"
+          },
+          "seconds": 7.736100300215185,
+          "init_ms": 1957.3532,
+          "top_two_low_to_high": [
+            [
+              7,
+              1155
+            ],
+            [
+              4929,
+              1187
+            ]
+          ],
+          "margins": [
+            1.45440673828125,
+            19.86887550354004
+          ],
+          "placement": "CUDA0",
+          "kv_mib": 288
+        }
+      }
+    },
+    {
+      "context": 256,
+      "identity": "continuation",
+      "reps": 5,
+      "accepted": true,
+      "errors": [
+        {
+          "rmse": 0.06400771761129015,
+          "maximum": 0.294663667678833,
+          "cosine": 0.9998610017360103,
+          "same_top": true
+        },
+        {
+          "rmse": 0.060701648535220566,
+          "maximum": 0.3541344404220581,
+          "cosine": 0.9998500153059171,
+          "same_top": false
+        }
+      ],
+      "backends": {
+        "cpu": {
+          "build": "290b9369442fb25de795ae04cb156ef6a7a62ccc2f02ea1f2ca85059babf3079",
+          "hashes": {
+            "cpu.jsonl": "910b925c4829a22007ddb7afda3c351e270b7e1679418b38afc40f59873464c7",
+            "cpu.log": "3c600f106cc2e30bb5a59c19abe315047a8db7e4c99fc32fdb85076d42689913",
+            "cpu.f32": "64778fa85d79ee8528b60531c131ddf1f6647bed08fcc4a3d4bd26f30b4cde51"
+          },
+          "seconds": 89.89627319946885,
+          "init_ms": 1564.0268,
+          "top_two_low_to_high": [
+            [
+              198,
+              352
+            ],
+            [
+              82,
+              198
+            ]
+          ],
+          "margins": [
+            0.37376880645751953,
+            0.06657791137695312
+          ],
+          "placement": "CPU",
+          "kv_mib": 288
+        },
+        "gpu": {
+          "build": "290b9369442fb25de795ae04cb156ef6a7a62ccc2f02ea1f2ca85059babf3079",
+          "hashes": {
+            "gpu.jsonl": "8ee8cef5b1c7e81ddd1d0f9c924774f02d462f7c2eb0b6759cc27424674eb553",
+            "gpu.log": "387efecfbc9a244f6462a891d5e6afedfe5bbd3ca853afd06232d13ac7e8f5a3",
+            "gpu.f32": "77bf3dc87f95bd90c52c2fb8b920906f515576d5bb7cb4b224b21df7b8ba5cd8"
+          },
+          "seconds": 3.533933099359274,
+          "init_ms": 1447.5687,
+          "top_two_low_to_high": [
+            [
+              198,
+              352
+            ],
+            [
+              198,
+              82
+            ]
+          ],
+          "margins": [
+            0.3751363754272461,
+            0.017824172973632812
+          ],
+          "placement": "CUDA0",
+          "kv_mib": 288
+        }
+      }
+    },
+    {
+      "context": 576,
+      "identity": "corrected",
+      "reps": 5,
+      "accepted": true,
+      "errors": [
+        {
+          "rmse": 0.06317903085184197,
+          "maximum": 0.2548372745513916,
+          "cosine": 0.9999138661290585,
+          "same_top": true
+        },
+        {
+          "rmse": 0.08553512788579579,
+          "maximum": 0.30471038818359375,
+          "cosine": 0.9998612563756869,
+          "same_top": true
+        }
+      ],
+      "backends": {
+        "cpu": {
+          "build": "b24452ac5972704d12ce3d1931aeffc7ca1155451d630db9bbab911a99f85b6e",
+          "hashes": {
+            "cpu.jsonl": "07823efdfb8d088d7124fd75b8f181533f1c4c58cdb9e806bb0fd932bd54bb89",
+            "cpu.log": "07be2407f7ebb4e1cd7d29519e81660dda7a16be9ad08c4a118f6dff577ad515",
+            "cpu.f32": "1e7f72bcfad6021747392f052cad42d62d924b354e5fce66185d53dbee47d024"
+          },
+          "seconds": 88.57207390014082,
+          "init_ms": 2657.9408,
+          "top_two_low_to_high": [
+            [
+              271,
+              198
+            ],
+            [
+              11,
+              198
+            ]
+          ],
+          "margins": [
+            0.7542886734008789,
+            0.7512521743774414
+          ],
+          "placement": "CPU",
+          "kv_mib": 288
+        },
+        "gpu": {
+          "build": "b24452ac5972704d12ce3d1931aeffc7ca1155451d630db9bbab911a99f85b6e",
+          "hashes": {
+            "gpu.jsonl": "1d70b5408203d7afaf6e51de0e15af5631655715fa7048569b4d88d1b3f1ea81",
+            "gpu.log": "c9580c8e26fe7a373cac52e5ffdbb081f8190fab2ed35ba015b0d18a41196019",
+            "gpu.f32": "1fc6a5d6d544f10b289d6e17e4eb30fc543445135da5ad197145ecbc1527354a"
+          },
+          "seconds": 4.110931400209665,
+          "init_ms": 1574.8555,
+          "top_two_low_to_high": [
+            [
+              271,
+              198
+            ],
+            [
+              11,
+              198
+            ]
+          ],
+          "margins": [
+            0.755396842956543,
+            0.731358528137207
+          ],
+          "placement": "CUDA0",
+          "kv_mib": 288
+        }
+      }
+    },
+    {
+      "context": 768,
+      "identity": "corrected",
+      "reps": 5,
+      "accepted": true,
+      "errors": [
+        {
+          "rmse": 0.057714647218859834,
+          "maximum": 0.2528500556945801,
+          "cosine": 0.9999049589763414,
+          "same_top": true
+        },
+        {
+          "rmse": 0.059153661114784414,
+          "maximum": 0.26836860179901123,
+          "cosine": 0.9998378182736586,
+          "same_top": true
+        }
+      ],
+      "backends": {
+        "cpu": {
+          "build": "b24452ac5972704d12ce3d1931aeffc7ca1155451d630db9bbab911a99f85b6e",
+          "hashes": {
+            "cpu.jsonl": "55c026411a9b46888e462ec11bf95e2725ae1a4e6e4825c009a58e8eb11b267e",
+            "cpu.log": "25997091e56b0b49e15bcc57fb80852088b0b433ef369736aebd7c3e3ae14b6e",
+            "cpu.f32": "4bd5f32dadf524370db6348c126eb7974b545255e253c849244a6b198f828b3f"
+          },
+          "seconds": 136.53106429986656,
+          "init_ms": 3153.0789,
+          "top_two_low_to_high": [
+            [
+              87,
+              198
+            ],
+            [
+              44,
+              198
+            ]
+          ],
+          "margins": [
+            0.2863941192626953,
+            0.9054946899414062
+          ],
+          "placement": "CPU",
+          "kv_mib": 288
+        },
+        "gpu": {
+          "build": "b24452ac5972704d12ce3d1931aeffc7ca1155451d630db9bbab911a99f85b6e",
+          "hashes": {
+            "gpu.jsonl": "4f08b4280afd4379171230d14926cd579af3a0ce6dd21f34b07dcd2000ac8f38",
+            "gpu.log": "add99bd632826f2da89997910a9d5492d5d51e692a840319a88353b727b40eaa",
+            "gpu.f32": "cf4f2bf8513925066bc04e4c817bb7be83460f1d431803e655a7f52f2a6604dc"
+          },
+          "seconds": 15.237417499534786,
+          "init_ms": 3426.6594,
+          "top_two_low_to_high": [
+            [
+              87,
+              198
+            ],
+            [
+              44,
+              198
+            ]
+          ],
+          "margins": [
+            0.22231388092041016,
+            0.86370849609375
+          ],
+          "placement": "CUDA0",
+          "kv_mib": 288
+        }
+      }
+    },
+    {
+      "context": 320,
+      "identity": "corrected",
+      "reps": 5,
+      "accepted": true,
+      "errors": [
+        {
+          "rmse": 0.06387803774493837,
+          "maximum": 0.2960348129272461,
+          "cosine": 0.999843697112288,
+          "same_top": true
+        },
+        {
+          "rmse": 0.07553089395221184,
+          "maximum": 0.3302583694458008,
+          "cosine": 0.9998508130378306,
+          "same_top": true
+        }
+      ],
+      "backends": {
+        "cpu": {
+          "build": "b24452ac5972704d12ce3d1931aeffc7ca1155451d630db9bbab911a99f85b6e",
+          "hashes": {
+            "cpu.jsonl": "753538c941c95d764f85451756ac34dda56c119d1d12b282f98a64dc22c6b5b7",
+            "cpu.log": "e205e390ba3092baa4c226642ff99c2905e0f1304dd511084d9e9689c2952ebc",
+            "cpu.f32": "6dfbed9a876be2e72045cbe6204cb7779db81811b6a7717dcb20b00195ea1b10"
+          },
+          "seconds": 119.66565610002726,
+          "init_ms": 4088.0631,
+          "top_two_low_to_high": [
+            [
+              602,
+              417
+            ],
+            [
+              198,
+              64
+            ]
+          ],
+          "margins": [
+            0.47459983825683594,
+            1.4068632125854492
+          ],
+          "placement": "CPU",
+          "kv_mib": 288
+        },
+        "gpu": {
+          "build": "b24452ac5972704d12ce3d1931aeffc7ca1155451d630db9bbab911a99f85b6e",
+          "hashes": {
+            "gpu.jsonl": "eaae16a3325e2fa2d73e68bdcf3383dc536a9c56d41a5d0d420d71cac530ec4e",
+            "gpu.log": "b32e783ea34baf334337d4d73908ee83b91dff6e605eaac5caeb4c529b0c868b",
+            "gpu.f32": "839838d4ede8bc8f8c693b8af339406d4e44c5f66bf554a8a5a3f3e23714df79"
+          },
+          "seconds": 6.975024700164795,
+          "init_ms": 2532.5797,
+          "top_two_low_to_high": [
+            [
+              602,
+              417
+            ],
+            [
+              198,
+              64
+            ]
+          ],
+          "margins": [
+            0.5277910232543945,
+            1.4755611419677734
+          ],
+          "placement": "CUDA0",
+          "kv_mib": 288
+        }
+      }
+    },
+    {
+      "context": 512,
+      "identity": "corrected",
+      "reps": 5,
+      "accepted": true,
+      "errors": [
+        {
+          "rmse": 0.060982675940936946,
+          "maximum": 0.29888916015625,
+          "cosine": 0.9997927414356871,
+          "same_top": false
+        },
+        {
+          "rmse": 0.05194305452774005,
+          "maximum": 0.25042009353637695,
+          "cosine": 0.9998876978733053,
+          "same_top": true
+        }
+      ],
+      "backends": {
+        "cpu": {
+          "build": "b24452ac5972704d12ce3d1931aeffc7ca1155451d630db9bbab911a99f85b6e",
+          "hashes": {
+            "cpu.jsonl": "768484af086ea5ccaaf43515a592f5831e433894036d4118e71178caffa519ce",
+            "cpu.log": "75782747235ef26d90c04232447ba7a674209d55bed12c72cc50b7c43cba6689",
+            "cpu.f32": "aeafecaa69e3fc06f08a135c354d064542eea6bf014de6215a67aa42bb6846b8"
+          },
+          "seconds": 113.99200960062444,
+          "init_ms": 4143.0056,
+          "top_two_low_to_high": [
+            [
+              271,
+              198
+            ],
+            [
+              198,
+              271
+            ]
+          ],
+          "margins": [
+            0.0019292831420898438,
+            0.19925689697265625
+          ],
+          "placement": "CPU",
+          "kv_mib": 288
+        },
+        "gpu": {
+          "build": "b24452ac5972704d12ce3d1931aeffc7ca1155451d630db9bbab911a99f85b6e",
+          "hashes": {
+            "gpu.jsonl": "1398552a8b81848ee38ecfb62c785261ab6741c0be05b046c3e869db2daa56dc",
+            "gpu.log": "762a28d66424aeb9b162d4889988afe147a0adab6d1b7e53658d9a2466a6291e",
+            "gpu.f32": "56f8bce575d0a3d0b4b1e60a85f6372b9d288dce53e2271619132533234f6989"
+          },
+          "seconds": 5.388647199608386,
+          "init_ms": 2082.6081,
+          "top_two_low_to_high": [
+            [
+              50,
+              271
+            ],
+            [
+              198,
+              271
+            ]
+          ],
+          "margins": [
+            0.03949546813964844,
+            0.20402240753173828
+          ],
+          "placement": "CUDA0",
+          "kv_mib": 288
+        }
+      }
+    },
+    {
+      "context": 832,
+      "identity": "corrected",
+      "reps": 5,
+      "accepted": true,
+      "errors": [
+        {
+          "rmse": 0.05784233946245671,
+          "maximum": 0.274688720703125,
+          "cosine": 0.9998516202175571,
+          "same_top": true
+        },
+        {
+          "rmse": 0.07025333636097635,
+          "maximum": 0.29828715324401855,
+          "cosine": 0.9998625970454589,
+          "same_top": true
+        }
+      ],
+      "backends": {
+        "cpu": {
+          "build": "b24452ac5972704d12ce3d1931aeffc7ca1155451d630db9bbab911a99f85b6e",
+          "hashes": {
+            "cpu.jsonl": "387d716c707ed49c75f1772db7284708968d0a54812ca84301f78c0aab8dd8c8",
+            "cpu.log": "af7aca0f4b786ef828e6f2c166ed6310d1511eda69d92d5ad60e5cf057655a14",
+            "cpu.f32": "e15ef7124b79b0edef95120bdfeb71b112be2b4070bb735c6248e3343bbda4e7"
+          },
+          "seconds": 132.49228559993207,
+          "init_ms": 1670.2317,
+          "top_two_low_to_high": [
+            [
+              908,
+              291
+            ],
+            [
+              271,
+              198
+            ]
+          ],
+          "margins": [
+            0.5200185775756836,
+            0.7093915939331055
+          ],
+          "placement": "CPU",
+          "kv_mib": 288
+        },
+        "gpu": {
+          "build": "b24452ac5972704d12ce3d1931aeffc7ca1155451d630db9bbab911a99f85b6e",
+          "hashes": {
+            "gpu.jsonl": "82150669fb91f925c4488a3a7c93ce9352db49cba59bb0df0448417187f48291",
+            "gpu.log": "7c46d303912f75f9b0eabfe2eff052fdbc40b41986af0acea3e505dac90ab693",
+            "gpu.f32": "472c2873496950148550acf4c4eb039d8802549f7688a05782e0d634f2aa24c3"
+          },
+          "seconds": 6.292342700064182,
+          "init_ms": 1598.3613,
+          "top_two_low_to_high": [
+            [
+              198,
+              291
+            ],
+            [
+              271,
+              198
+            ]
+          ],
+          "margins": [
+            0.6936559677124023,
+            0.780609130859375
+          ],
+          "placement": "CUDA0",
+          "kv_mib": 288
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="610" viewBox="0 0 1040 610" role="img" aria-labelledby="title">
+<title id="title">SYNAPSE-A1 speculative memory and execution flow</title>
+<defs>
+ <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#123640;font-size:17px}.label{font-size:14px;letter-spacing:1.6px;font-weight:bold;fill:#17675e}.big{font-size:29px;font-weight:bold}.num{font-size:23px;font-weight:bold}.line{stroke:#337d73;stroke-width:2;fill:none}.small{font-size:15px}</style>
+ <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path fill="#337d73" d="M0 0L6 3L0 6Z"/></marker>
+ <g id="row"><path class="line" d="M0 0H264"/><g fill="#177266" stroke="#fff" stroke-width="2"><rect x="-24" y="-19" width="48" height="38" rx="6"/><rect x="64" y="-19" width="48" height="38" rx="6"/><rect x="152" y="-19" width="48" height="38" rx="6"/><rect x="240" y="-19" width="48" height="38" rx="6"/></g></g>
+</defs>
+<rect width="1040" height="610" fill="#f3f6f4" rx="15"/>
+<text x="34" y="40" class="label">Q-0039 / SPECULATIVE ARCHITECTURE</text>
+<text x="34" y="83" class="big">SYNAPSE-A1 · Fused dataflow</text>
+<text x="1000" y="79" text-anchor="end">1.4 GHz assumed</text>
+<rect x="34" y="118" width="228" height="238" fill="#dbe9ef" rx="12"/>
+<text x="52" y="151" class="label">EXTERNAL MEMORY</text>
+<text x="52" y="192" class="num">8 GiB GDDR</text>
+<text x="52" y="222">8 × 64 GB/s</text>
+<text x="52" y="254">Q4_K_M weights</text><text x="52" y="280">FP16 KV cache</text>
+<text x="52" y="323" class="small">512 GB/s installed</text>
+<path class="line" d="M270 236H305" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="323" y="151" class="label">12 CLUSTERS / MESH</text>
+<path class="line" d="M350 191V305 M438 191V305 M526 191V305 M614 191V305"/>
+<use href="#row" x="350" y="191"/><use href="#row" x="350" y="248"/><use href="#row" x="350" y="305"/>
+<text x="323" y="351" class="small">Illustrative placement · 6 MiB total SRAM</text>
+<path class="line" stroke-dasharray="5 5" d="M642 191L690 130 M642 212L690 345"/>
+<rect x="690" y="118" width="315" height="238" fill="white" rx="12"/>
+<text x="708" y="151" class="label">ONE CLUSTER</text>
+<rect x="708" y="168" width="279" height="43" fill="#d1eee4" rx="5"/><text x="721" y="196">2 × 128 KiB streaming slots</text>
+<rect x="708" y="218" width="279" height="43" fill="#e1e9fa" rx="5"/><text x="721" y="246">256 KiB scratch and query tile</text>
+<text x="708" y="294">12 engines × 128 MAC lanes</text><text x="708" y="327">256 B/cycle injection</text>
+<path stroke="#b3c9c4" d="M34 384H1005"/>
+<text x="34" y="418" class="label">SERIAL STEPS / TWO OVERLAPPING SLOTS WITHIN EACH BLOCK</text>
+<g fill="white"><rect x="34" y="442" width="196" height="79" rx="8"/><rect x="273" y="442" width="217" height="79" rx="8"/><rect x="534" y="442" width="205" height="79" rx="8"/><rect x="782" y="442" width="223" height="79" rx="8"/></g>
+<g class="line" marker-end="url(#arrow)"><path d="M234 482H267"/><path d="M494 482H528"/><path d="M743 482H776"/></g>
+<text x="50" y="474">Prefill</text><text x="50" y="499" class="small">Up to 512 per chunk</text>
+<text x="288" y="474">36 transformer blocks</text><text x="288" y="499" class="small">Stream · route · execute</text>
+<text x="550" y="474">Output projection</text><text x="550" y="499" class="small">Final prompt position</text>
+<text x="797" y="474">32 forced steps</text><text x="797" y="499" class="small">Repeat blocks and output</text>
+<text x="34" y="569">Timing abstraction only. Arithmetic equivalence, physical routing and thermal limits remain unverified.</text>
+</svg>
