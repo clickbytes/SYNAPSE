@@ -42,6 +42,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Compare both directions of priority against equal priorities at verified settings and identical inputs. Score compute readiness and pair completion jointly.
 
+## Q-0038 · Does the CUDA route effect follow the primer operator or the scored operator?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0038.md)
+
+**What would close it.** Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes.
+
 ## Settled
 
 - [Q-0005](questions/Q-0005.md) · Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget? · answered by C-0004, C-0005

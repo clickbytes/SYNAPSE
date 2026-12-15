@@ -143,7 +143,10 @@ void trial(Resources & r, const Mode & mode, int n, int block, unsigned iteratio
 } // namespace
 
 int main(int argc, char ** argv) {
-    int n = 0, block = -1; const char * route = nullptr; const char * compute_kernel = nullptr;
+    int n = 0, block = -1;
+    const char * route = nullptr;
+    const char * compute_kernel = nullptr;
+    const char * primer_kernel = nullptr;
     for (int i = 1; i < argc; ++i) {
         if (std::strcmp(argv[i], "--n") == 0 && i + 1 < argc &&
             (std::strcmp(argv[i+1],"512") == 0 || std::strcmp(argv[i+1],"1024") == 0))
@@ -155,9 +158,19 @@ int main(int argc, char ** argv) {
         else if (std::strcmp(argv[i],"--compute-kernel") == 0 && !compute_kernel && i + 1 < argc &&
                  (std::strcmp(argv[i+1],"gemm") == 0 || std::strcmp(argv[i+1],"recurrence") == 0))
             compute_kernel = argv[++i];
-        else { std::fprintf(stderr,"usage: phase_gemm_probe --n 512|1024 --prime-route own|other --block 0|1|2|3 [--compute-kernel gemm|recurrence]\n"); return 2; }
+        else if (std::strcmp(argv[i],"--primer-kernel") == 0 && !primer_kernel && i + 1 < argc &&
+                 (std::strcmp(argv[i+1],"gemm") == 0 || std::strcmp(argv[i+1],"recurrence") == 0))
+            primer_kernel = argv[++i];
+        else {
+            std::fprintf(stderr,"usage: phase_gemm_probe --n 512|1024 --prime-route own|other --block 0|1|2|3"
+                                " [--compute-kernel gemm|recurrence [--primer-kernel gemm|recurrence]]\n");
+            return 2;
+        }
     }
-    if (!n || !route || block < 0) { std::fprintf(stderr,"missing required options\n"); return 2; }
+    if (!n || !route || block < 0 || (primer_kernel && !compute_kernel)) {
+        std::fprintf(stderr,"missing required options\n");
+        return 2;
+    }
     try {
         Resources r; check(cudaSetDevice(0), "select device");
         cudaDeviceProp prop{}; char pci[32]{}; int runtime=0, driver=0; CUmoduleLoadingMode policy{};
@@ -188,7 +201,9 @@ int main(int argc, char ** argv) {
         check(cudaMemcpyAsync(r.b,b.data(),bytes,cudaMemcpyHostToDevice,r.control),"upload B");
         check(cudaMemcpyAsync(r.input,input.data(),kWords*4,cudaMemcpyHostToDevice,r.control),"upload stream input");
         check(cudaStreamSynchronize(r.control),"complete uploads");
-        trial(r,modes[0],n,block,0,0,true,std::strcmp(route,"other")==0,route,pci,prop,runtime,driver,loading,input,output,result,recurrence_result,compute_kernel);
+        trial(r, modes[0], n, block, 0, 0, true, std::strcmp(route,"other")==0, route, pci, prop,
+              runtime, driver, loading, input, output, result, recurrence_result,
+              primer_kernel ? primer_kernel : compute_kernel);
         for (unsigned round=0; round<7; ++round) for (unsigned j=0; j<6; ++j) {
             unsigned rotated=(j+(block>=2?3:0))%6; unsigned index=block%2==0?rotated:5-rotated;
             trial(r,modes[index],n,block,round+1,j+1,round<2,false,route,pci,prop,runtime,driver,loading,input,output,result,recurrence_result,compute_kernel);
