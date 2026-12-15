@@ -76,7 +76,11 @@ def compile_program(tensors, layers):
     ), instructions
 
 
-def execute(model, tensors, tokens, layers, folder, receipt=None, *, group=1):
+def execute(
+    model, tensors, tokens, layers, folder, receipt=None, *, group=1, contexts=1
+):
+    if contexts not in (1, group) or not 1 <= group <= 128 or len(tokens) % contexts:
+        raise ValueError("invalid batch")
     if group != 1 and receipt is None:
         raise ValueError("grouped execution requires a receipt")
     code, ops = compile_program(tensors, layers)
@@ -103,7 +107,8 @@ def execute(model, tensors, tokens, layers, folder, receipt=None, *, group=1):
         )
     trace = folder / "trace.f32"
     subprocess.run(
-        [exe, model, program, trace] + ([receipt, str(group)] if receipt else []),
+        [exe, model, program, trace]
+        + ([receipt, str(group), str(contexts)] if receipt else []),
         input=("\n".join(lines + list(map(str, tokens))) + "\n").encode(),
         check=True,
     )
@@ -161,7 +166,9 @@ def main():
         )
         digest = sha(Path(tmp) / "trace.f32")
         if args.receipt:
-            (args.receipt / "trace.f32").write_bytes((Path(tmp) / "trace.f32").read_bytes())
+            (args.receipt / "trace.f32").write_bytes(
+                (Path(tmp) / "trace.f32").read_bytes()
+            )
     emb = tensors["token_embd.weight"]
     if args.generate:
         sequence[len(args.tokens) :] = (

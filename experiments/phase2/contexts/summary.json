@@ -1,0 +1,26 @@
+{
+  "model": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "requests": [
+    {
+      "token": 1000,
+      "top": [
+        6237,
+        11
+      ],
+      "sha256": "5be22b38997f133558b9449c3318af9e9aa95e39660e1e955eea9aa7cf5a0754"
+    },
+    {
+      "token": 1001,
+      "top": [
+        87,
+        369
+      ],
+      "sha256": "0bd6403583c47b3aef7dcc184bb15737bcdb42612003fe47b5199e6e9d819785"
+    }
+  ],
+  "serial_feedback_bytes": 4982652008,
+  "lockstep_feedback_bytes": 2492112488,
+  "local_capacity_used": 2045024,
+  "serial_cycles_per_request": 86257630,
+  "lockstep_cycles_per_pair": 114619206
+}

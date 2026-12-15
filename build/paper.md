@@ -119,6 +119,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0084](../claims/C-0084.md) | All six budgeted P1 searches miss at least two exhaustive frontier triples | computation | computed | unknown | not compared |
 | [C-0085](../claims/C-0085.md) | Sharing Qwen matrix rows cuts three-position prompt payload with identical P1 probes and logits | computation | computed | unknown | not compared |
 | [C-0086](../claims/C-0086.md) | Prompt sharing reduces modeled cycles while four-position KV residency saves little feedback traffic | computation | computed | unknown | not compared |
+| [C-0087](../claims/C-0087.md) | Two private P1 contexts share feedback weights at a first-completion cost | computation | computed | unknown | not compared |
 
 ## 3. What is open
 

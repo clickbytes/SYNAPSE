@@ -107,10 +107,10 @@ class Packed(unittest.TestCase):
             blocks[:, :4] = [0, 16, 0, 20]
             model.write_bytes(blocks.tobytes())
 
-            def run(group, tokens):
+            def run(group, tokens, contexts=1):
                 text = f"2\n0 3 4096 144\n6912 3 1024 144\n{tokens}\n"
                 subprocess.run(
-                    [exe, model, program, trace, log, str(group)],
+                    [exe, model, program, trace, log, str(group), str(contexts)],
                     input=text.encode(),
                     check=True,
                 )
@@ -119,3 +119,11 @@ class Packed(unittest.TestCase):
             serial = run(1, "0 1 2")
             self.assertEqual(serial, run(3, "0 1 2"))
             self.assertEqual(serial[: 2 * 4096 * 4], run(3, "0 1 0")[: 2 * 4096 * 4])
+
+            def lanes(ids):
+                return np.frombuffer(run(2, ids, 2), dtype="u4").reshape(3, 2, 4096)
+
+            paired = lanes("0 2 1 1 2 0")
+            self.assertEqual(paired[:, 0].tobytes(), serial)
+            self.assertEqual(paired[:, 1].tobytes(), run(1, "2 1 0"))
+            np.testing.assert_array_equal(paired[:, 0], lanes("0 0 1 0 2 0")[:, 0])

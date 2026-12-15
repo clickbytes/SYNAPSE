@@ -23,6 +23,13 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <section id="summary"></section>
 <main><table><thead><tr><th>PC<th>Instruction<th>Start<th>Cycles<th>Weights B<th>KV B<th>Local B</thead><tbody id="rows"></tbody></table></main>
 <p>Cycles restart at each position. The second buffer overlaps DMA and compute within a matrix. Traffic is logical payload. Probe copies, host I/O, cache lines, control wiring and silicon costs are excluded.</p>
+<h2>Reuse across prompt positions</h2>
+<p>Same three input IDs, then one feedback step. Select where the key and value history is stored.</p>
+<label>KV <select id="kv"><option value="0">External</option><option value="1">Local</option></select></label>
+<section id="reuse"></section>
+<h2>Two independent decode requests</h2>
+<p>Two private one-token histories with a simultaneous feedback step. The first result takes longer in lockstep. These service times exclude queueing.</p>
+<section id="pair"></section>
 <h2>Does a second buffer help?</h2>
 <p>Four positions combined. These controls charge an extra compute latch in every configuration. The shared port blocks DMA until the previous packed read completes.</p>
 <section id="controls"></section>
@@ -33,7 +40,7 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <label>Method and seed <select id="trial"></select></label>
 <section id="coverage"></section><main id="history"></main>
 <script>
-const [check,timing,events,names,ports,search]=DATA;
+const [check,timing,events,names,ports,search,groups,pair]=DATA;
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
 check.tokens.forEach((id,i)=>$('pos').add(new Option(i+' / ID '+id,i)));
 names.forEach(n=>$('filter').add(new Option(n)));
@@ -59,7 +66,13 @@ function historyView(){
  $('coverage').textContent=r.covered+' / '+search.verified.length+' frontier points · '+r.invalid+' invalid · '+r.duplicates+' repeated · '+r.seconds.toFixed(3)+' host seconds';
  $('history').innerHTML=grid(['Step',...labels],r.history.map(([g,v],i)=>[i+1,...describe(g),...(v||['Overflow','—','—'])]));
 }
-document.onchange=()=>{draw();historyView()};draw();historyView()
+function reuseView(){
+ const i=2*Number($('kv').value);
+ $('reuse').innerHTML=grid(['Schedule','Prompt cycles','Feedback cycles','External B (prompt)','SRAM B'],groups.slice(i,i+2).map(r=>[r.grouped?'Shared rows':'Serial',r.prompt.cycles,r.feedback.cycles,r.prompt.external,Object.values(r.allocation).reduce((a,b)=>a+b,0)]));
+}
+const one=pair.serial_cycles_per_request,two=pair.lockstep_cycles_per_pair;
+$('pair').innerHTML=grid(['Schedule','First completion','Both complete','Model B'],[['Serial',one,2*one,pair.serial_feedback_bytes],['Lockstep',two,two,pair.lockstep_feedback_bytes]]);
+document.onchange=()=>{draw();historyView();reuseView()};document.onchange()
 </script>"""
 
 
@@ -82,6 +95,8 @@ def render(folder):
             names,
             json.loads((folder / "ports.json").read_text()),
             json.loads((folder / "search.json").read_text()),
+            json.loads((folder.parent / "reuse/timing.json").read_text()),
+            json.loads((folder.parent / "contexts/summary.json").read_text()),
         ],
         separators=(",", ":"),
     ).replace("<", r"\u003c")

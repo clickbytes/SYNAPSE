@@ -105,14 +105,14 @@ V attend(const V &q, const Cache &c, int pos) {
 }
 // P1 descriptor stream. Registers reset per token, cache persists per layer.
 int main(int argc, char **argv) try {
-  check(argc >= 4 && argc <= 6);
+  check(argc >= 4 && argc <= 7);
   ofstream log;
   if (argc >= 5)
     log.open(argv[4]);
   ifstream f(argv[1], ios::binary), program(argv[2], ios::binary);
   ofstream trace(argv[3], ios::binary);
   map<int, Tensor> tensors;
-  map<int, Cache> caches;
+
   int count;
   check(bool(cin >> count) && count > 0 && count <= 512);
   for (int i = 0; i < count; i++) {
@@ -120,27 +120,36 @@ int main(int argc, char **argv) try {
     check(bool(cin >> t.offset >> t.rows >> t.width >> t.bytes) &&
           t.offset >= 0);
   }
-  int predicted = -1;
-  int group = argc == 6 ? stoi(argv[5]) : 1;
+
+  int group = argc >= 6 ? stoi(argv[5]) : 1;
   check(group >= 1 && group <= 128);
+  int contexts = argc == 7 ? stoi(argv[6]) : 1;
+  check(contexts == 1 || contexts == group);
+  vector<int> predictions(contexts, -1);
+  vector<map<int, Cache>> histories(contexts);
   vector<int> tokens;
   int input;
   while (cin >> input) {
     check(tokens.size() < 40960 && input >= -1);
     tokens.push_back(input);
   }
-  check(!tokens.empty() && cin.eof());
+  check(!tokens.empty() && cin.eof() && tokens.size() % contexts == 0);
   for (size_t base = 0; base < tokens.size();) {
     size_t batch = 1;
-    if (tokens[base] == -1) {
-      check(predicted >= 0);
-      tokens[base] = predicted;
-    } else {
+    if (contexts > 1)
+      batch = contexts;
+    else if (tokens[base] >= 0) {
       while (batch < size_t(group) && base + batch < tokens.size() &&
              tokens[base + batch] >= 0)
         batch++;
     }
-    predicted = -1;
+    for (int j = 0; j < contexts; j++) {
+      if (tokens[base + j] == -1) {
+        check(predictions[j] >= 0);
+        tokens[base + j] = predictions[j];
+      }
+      predictions[j] = -1;
+    }
     vector<map<int, V>> registers(batch);
     vector<V> probes(batch);
     program.clear();
@@ -155,15 +164,18 @@ int main(int argc, char **argv) try {
       int id = l + 256 * h;
       vector<V> remaining;
       for (size_t lane = 0; lane < batch; lane++) {
-        int pos = int(base + lane), token = tokens[pos];
+        int index = int(base + lane), pos = index / contexts,
+            token = tokens[index];
+        auto &caches = histories[index % contexts];
+        int &predicted = predictions[index % contexts];
         auto &r = registers[lane];
         weight_bytes = 0;
         auto record = [&](size_t size, size_t kv = 0) {
           if (argc >= 5)
-            check(bool(log << pos << " " << token << " " << pc << " " << int(op)
-                           << " " << int(d) << " " << int(a) << " " << int(b)
-                           << " " << id << " " << weight_bytes << " " << size
-                           << " " << kv << "\n"));
+            check(bool(log << index << " " << token << " " << pc << " "
+                           << int(op) << " " << int(d) << " " << int(a) << " "
+                           << int(b) << " " << id << " " << weight_bytes << " "
+                           << size << " " << kv << "\n"));
         };
         if (!op) {
           record(0);
