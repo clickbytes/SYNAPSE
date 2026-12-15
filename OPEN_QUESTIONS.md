@@ -42,6 +42,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Freeze a timed load and verification handshake, sample cumulative energy over both windows, and preserve failures and timing uncertainty. Evaluate counter rate and poll repetition separately from the reported averaged power.
 
+## Q-0028 · Do simple calibrated timing envelopes generalize across held-out CUDA workload shapes?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0028.md)
+
+**What would close it.** Freeze candidate envelopes, training cell and the held-out grid before running. Evaluate by process, role configuration and order against fixed error criteria.
+
 ## Settled
 
 - [Q-0005](questions/Q-0005.md) · Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget? · answered by C-0004, C-0005
