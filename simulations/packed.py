@@ -90,6 +90,7 @@ def execute(
     streaming=False,
     half=False,
     placement=None,
+    tree=False,
 ):
     if contexts not in (1, group) or not 1 <= group <= 128 or len(tokens) % contexts:
         raise ValueError("invalid batch")
@@ -118,6 +119,7 @@ def execute(
             "-std=c++20",
             "-O3",
             "-ffp-contract=off",
+            *(["-DP1_TREE"] if tree else []),
             str(Path(__file__).with_suffix(".cpp")),
             "-o",
             exe,
@@ -158,6 +160,7 @@ def execute(
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, default=Path("dist/q.gguf"))
+    parser.add_argument("--tree", action="store_true")
     parser.add_argument("--full", action="store_true")
     parser.add_argument("--tokens", type=int, nargs="+", default=[1000, 1001, 1002])
     parser.add_argument(
@@ -215,6 +218,7 @@ def main():
             streaming=args.online,
             half=args.fp16_kv,
             placement=args.placement,
+            tree=args.tree,
         )
         digest = sha(Path(tmp) / "trace.f32")
         if args.receipt:
@@ -235,11 +239,21 @@ def main():
         instructions_per_token=len(ops),
         max_abs={},
     )
-    if args.fp16_kv:
-        result.update(kv="FP16", strict_failures=[], failed_positions=[])
+    if args.tree or args.fp16_kv:
+        result.update(
+            kv="FP16" if args.fp16_kv else "FP32",
+            strict_failures=[],
+            failed_positions=[],
+        )
+    if args.tree:
+        result["matvec"] = "tree128"
+        result["misses"] = {}
     for key, y in ref.items():
         result["max_abs"][key] = float(np.max(np.abs(actual[key] - y)))
-        if args.fp16_kv:
+        if args.tree:
+            bad = ~np.isclose(actual[key], y, atol=2e-5, rtol=2e-5)
+            result["misses"][key] = bad.reshape(len(sequence), -1).sum(axis=1).tolist()
+        if args.tree or args.fp16_kv:
             if not np.allclose(actual[key], y, atol=2e-5, rtol=2e-5):
                 result["strict_failures"].append(key)
         else:
@@ -279,7 +293,7 @@ def main():
                 and metrics["cosine"] >= 0.999
                 and a.argmax() == b.argmax()
             ):
-                if args.fp16_kv:
+                if args.tree or args.fp16_kv:
                     result["failed_positions"].append(len(result["endpoints"]) - 1)
                 else:
                     raise ValueError(metrics)
@@ -294,6 +308,8 @@ def main():
     print(json.dumps(result, indent=2))
     if result.get("failed_positions"):
         raise ValueError("logit gate failed")
+    if args.tree and result["strict_failures"]:
+        raise ValueError("tree intermediate gate failed")
 
 
 if __name__ == "__main__":

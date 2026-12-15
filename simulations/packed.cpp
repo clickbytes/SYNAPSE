@@ -62,6 +62,26 @@ double dot(const float *a, const float *b, int n) {
     sum += double(a[i]) * b[i];
   return sum;
 }
+// Only MATVEC uses the experimental reduction. Keep norms and attention intact.
+double projection_dot(const float *a, const float *b, int n) {
+#ifdef P1_TREE
+  check(n % 128 == 0);
+  float total = 0;
+  for (int i = 0; i < n; i += 128) {
+    float beat[128];
+    for (int j = 0; j < 128; ++j)
+      beat[j] = a[i+j] * b[i+j];
+    for (int k = 64; k; k /= 2)
+      for (int j = 0; j < k; ++j)
+        beat[j] = beat[2*j] + beat[2*j+1];
+    total += beat[0];
+  }
+  return total;
+#else
+  return dot(a, b, n);
+#endif
+}
+
 V project(ifstream &f, Tensor t, const V &x, int token,
           const vector<const V *> &other = {}, vector<V> *results = nullptr) {
   bool embed = token >= 0;
@@ -86,9 +106,9 @@ V project(ifstream &f, Tensor t, const V &x, int token,
           data.data() + j / 256 * t.bytes, w.data() + j);
     if (embed)
       return w;
-    out[i] = dot(w.data(), x.data(), t.width);
+    out[i] = projection_dot(w.data(), x.data(), t.width);
     for (size_t j = 0; j < other.size(); j++)
-      (*results)[j][i] = dot(w.data(), other[j]->data(), t.width);
+      (*results)[j][i] = projection_dot(w.data(), other[j]->data(), t.width);
   }
   return out;
 }

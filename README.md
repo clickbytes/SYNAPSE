@@ -85,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-100 claims stand: 12 assumed, 6 reported, 28 checked, 39 computed, 15 derived.
+101 claims stand: 12 assumed, 6 reported, 28 checked, 40 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -187,6 +187,7 @@ Nothing has been refuted yet.
 - [C-0098](claims/C-0098.md) · computation, computed · In the first P1 token replay with dedicated tile banks and 32 B/cycle MATVEC DMA, adding a second packed block slot reduced modeled step cycles by 18.2759 percent with serial arithmetic and 0.1509 percent at the fused bound.
 - [C-0099](claims/C-0099.md) · computation, computed · In all six registered P1 operating points with one decoded block latch, releasing a single packed slot after decode matched two packed slots held through MAC, saving 210 bytes.
 - [C-0100](claims/C-0100.md) · computation, computed · At a nominal aggregate interface width of 512 B/cycle, direct registered forwarding reduced simulated first-token cycles relative to separate 256 B/cycle decoded read and write paths by 0.1525 percent at DMA 32 and 49.6910 percent at DMA 1…
+- [C-0101](claims/C-0101.md) · computation, computed · P1 FP32 tree projections passed the registered four-position Qwen3-4B numerical checks.
 
 ## What is open, and who has to move it
 
