@@ -87,10 +87,11 @@ def execute(
     group=1,
     contexts=1,
     split=0,
+    streaming=False,
 ):
     if contexts not in (1, group) or not 1 <= group <= 128 or len(tokens) % contexts:
         raise ValueError("invalid batch")
-    if group != 1 and receipt is None:
+    if (streaming or group != 1) and receipt is None:
         raise ValueError("grouped execution requires a receipt")
     code, ops = compile_program(tensors, layers)
     if split:
@@ -126,7 +127,8 @@ def execute(
     trace = folder / "trace.f32"
     subprocess.run(
         [exe, model, program, trace]
-        + ([receipt, str(group), str(contexts), str(split)] if receipt else []),
+        + ([receipt, str(group), str(contexts), str(split)] if receipt else [])
+        + (["online"] if streaming else []),
         input=("\n".join(lines + list(map(str, tokens))) + "\n").encode(),
         check=True,
     )
@@ -152,6 +154,11 @@ def main():
     )
     parser.add_argument(
         "--group", type=int, default=1, help="prompt positions sharing a packed row"
+    )
+    parser.add_argument(
+        "--online",
+        action="store_true",
+        help="bounded scratch attention, requires --receipt",
     )
     args = parser.parse_args()
     if not 1 <= args.group <= 128 or (args.group > 1 and not args.receipt):
@@ -181,6 +188,7 @@ def main():
             Path(tmp),
             args.receipt / "stream.txt" if args.receipt else None,
             group=args.group,
+            streaming=args.online,
         )
         digest = sha(Path(tmp) / "trace.f32")
         if args.receipt:

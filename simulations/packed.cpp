@@ -1,4 +1,5 @@
 #include "blocks.hpp"
+#include "online.hpp"
 #include <algorithm>
 #include <fstream>
 #include <iostream>
@@ -103,9 +104,13 @@ V attend(const V &q, const Cache &c, int pos) {
   }
   return out;
 }
+#ifndef P1_KERNEL_TEST
 // P1 descriptor stream. Registers reset per token, cache persists per layer.
 int main(int argc, char **argv) try {
-  check(argc >= 4 && argc <= 8);
+  check(argc >= 4 && argc <= 9);
+  bool streaming = argc == 9;
+  if (streaming)
+    check(string(argv[8]) == "online");
   ofstream log;
   if (argc >= 5)
     log.open(argv[4]);
@@ -125,7 +130,7 @@ int main(int argc, char **argv) try {
   check(group >= 1 && group <= 128);
   int contexts = argc >= 7 ? stoi(argv[6]) : 1;
   check(contexts == 1 || contexts == group);
-  int split = argc == 8 ? stoi(argv[7]) : 0;
+  int split = argc >= 8 ? stoi(argv[7]) : 0;
   check(split >= 0 && (!split || contexts == 2));
   vector<int> predictions(contexts, -1);
   vector<map<int, Cache>> histories(contexts);
@@ -219,7 +224,8 @@ int main(int argc, char **argv) try {
               continue;
             }
             case 6:
-              y = attend(x, caches.at(id), pos);
+              y = streaming ? online::attend(x, caches.at(id), pos)
+                            : attend(x, caches.at(id), pos);
               break;
             case 7:
             case 8: {
@@ -280,3 +286,4 @@ int main(int argc, char **argv) try {
   cerr << e.what();
   return 1;
 }
+#endif
