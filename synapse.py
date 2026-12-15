@@ -7,6 +7,7 @@ import platform
 import shutil
 import subprocess
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -15,14 +16,23 @@ ROOT = Path(__file__).resolve().parent
 def estimate(parameters_b, bits, bandwidth_gbs, utilization):
     """Memory-only upper bound for dense batch-1 decode under full weight reads."""
     values = (parameters_b, bits, bandwidth_gbs, utilization)
-    if not all(math.isfinite(x) and x > 0 for x in values) or utilization > 1:
+    if not all((type(x) is int or (type(x) is float and math.isfinite(x))) and x > 0 for x in values) or utilization > 1:
         raise ValueError("positive finite inputs required; utilization must be <= 1")
-    weight_gb = parameters_b * bits / 8
+    # Keep intermediate products in range until both reported values are known.
+    weight = Fraction(parameters_b) * Fraction(bits) / 8
+    effective_bandwidth = Fraction(bandwidth_gbs) * Fraction(utilization)
+    try:
+        weight_gb = float(weight)
+        rate = float(effective_bandwidth / weight)
+    except OverflowError as exc:
+        raise ValueError("weight size and rate must be representable as positive finite numbers") from exc
+    if not all(math.isfinite(value) and value > 0 for value in (weight_gb, rate)):
+        raise ValueError("weight size and rate must be representable as positive finite numbers")
     return {
         "evidence_class": "derived",
         "model": "dense-batch1-full-packed-weight-read",
         "weight_gb_decimal": weight_gb,
-        "memory_only_tokens_per_second_upper_bound": bandwidth_gbs * utilization / weight_gb,
+        "memory_only_tokens_per_second_upper_bound": rate,
         "omits": ["KV cache", "quantization metadata", "compute", "communication", "host overhead"],
         "not_a_hardware_measurement": True,
     }
