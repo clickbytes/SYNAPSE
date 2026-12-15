@@ -56,15 +56,17 @@ def network(style):
     return dict(cells=len(gates), depth=max(d for _, d in outputs)), table
 
 
-def cycles(r, table, stalled, src, issue, sink):
+def cycles(r, table, stalled, src, issue, sink, *, beats=320):
+    if beats <= 0 or beats % (2 * r):
+        raise ValueError("partial group")
     length = 2 * r
     sent = captured = pipe = retired = 0
     offer = beat = False
-    for t in range(3000):
+    for t in range(10 * beats + 100):
         available = (t + sink) % 9 not in (2, 3, 4)
         move = table[pipe + 4096 * available]
         retired += int(available and bool(pipe & 2048))
-        if retired == 320:
+        if retired == beats:
             return t + 1
         take = (
             beat
@@ -72,7 +74,7 @@ def cycles(r, table, stalled, src, issue, sink):
             and (not stalled or (t + issue) % 11 not in (1, 2, 3))
         )
         pipe = (pipe & ~move) | (((pipe << 1) | int(take)) & move)
-        offer = offer or (sent < 320 and (not stalled or (t + src) % 7 not in (2, 3)))
+        offer = offer or (sent < beats and (not stalled or (t + src) % 7 not in (2, 3)))
         # Bank ownership is checked at cycle start, before either cursor advances.
         push = offer and sent // length < captured // length + 2
         pop = (not beat or take) and captured // length < sent // length

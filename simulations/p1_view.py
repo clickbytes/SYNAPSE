@@ -48,6 +48,17 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <p>Only enable logic is counted. Gate depth excludes fanout and routing. The clock loss is hypothetical. Both local networks produce identical enables.</p>
 <p>The remaining tiles are V with 8 rows. Each tile covers 16 output rows of one projection. Intermittent tiles have source and issue pauses. Both conditions have periodic retirement stalls. Each condition weights its tested phases equally. Times use serial mean cycles with no overlap and fixed cycle-relative pauses. These controls are independent of the instruction replay above.</p>
 </details></section>
+<section id="requestRun">
+<small>SIMULATED REQUEST &nbsp; / &nbsp; C-0112</small>
+<h2>How much survives DMA overlap?</h2>
+<p>Three prompt positions and one feedback position, four row contexts throughout. Compare the same two policies at equal clock. These controls are independent of the tile calculator.</p>
+<label>Projection DMA (B/cycle) <select id="requestBus"><option>32</option><option>64</option><option>128</option></select></label>
+<label>Input and issue <select id="requestPattern"><option value="1">Intermittent</option><option value="0">Continuous</option></select></label>
+<h3 id="requestSavings" aria-live="polite"></h3>
+<div id="requestTable" style="overflow:auto"></div>
+<p id="requestBytes"></p>
+<small>Injected pauses repeat from each tile boundary. Non-projection service stays fixed. Activation delivery is assumed available. The clock margin assumes pauses fixed in cycles.</small>
+</section>
 <h2>KV capacity and numerical quality</h2>
 <p>Designs 137 and 167, 4 MiB SRAM. The long sequences test one synthetic attention layer. Only four positions were checked on the full Qwen model.</p>
 <label>Positions <select id="length"></select></label>
@@ -92,7 +103,7 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <label>Method and seed <select id="trial"></select></label>
 <section id="coverage"></section><main id="history"></main>
 <script>
-const [check,timing,events,names,ports,search,groups,pair,dispatch,composition,profiles,residency,precision,half,traffic,service,budget,mix]=DATA;
+const [check,timing,events,names,ports,search,groups,pair,dispatch,composition,profiles,residency,precision,half,traffic,service,budget,mix,requestRun]=DATA;
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
 check.tokens.forEach((id,i)=>$('pos').add(new Option(i+' / ID '+id,i)));
 names.forEach(n=>$('filter').add(new Option(n)));
@@ -180,6 +191,14 @@ function costsView(){
  r.central_lanes+' + '+r.remote_lanes,r.cycles,(100*r.saved/base).toFixed(2)+'%',(100*r.area_headroom_ratio).toFixed(2)+'%',r.storage.additional]))+
  '<p>Net link payload saved per offloaded step: '+fmt(rows[1].energy_headroom_link_bytes)+' B. Extra non-link energy must stay below this saving times energy per link byte.</p>';
 }
+function requestView(){
+ const r=requestRun.rows.find(x=>x.bus===+$('requestBus').value && Number(x.stalled)===+$('requestPattern').value);
+ $('requestSavings').textContent=r.margin===0?'Equal request cycles':(100*r.margin).toFixed(3)+'% fewer request cycles with local control';
+ $('requestTable').innerHTML=grid(['Phase','Global cycles','Local cycles','Saved'],['prefill','decode','total'].map(k=>[k,...r[k],r[k][0]-r[k][1]]));
+ $('requestBytes').textContent=fmt(requestRun.external.reduce((a,b)=>a+b))+' external bytes in either case. Break-even local clock loss '+(100*r.margin).toFixed(3)+'%.';
+}
+for(const id of ['requestBus','requestPattern'])$(id).onchange=requestView;
+requestView();
 function mixView(){
  const q=+$('qShare').value,s=+$('stallShare').value,loss=+$('clockLoss').value;
  for(const [id,v] of [['q',q],['stall',s],['loss',loss]])$(id+'Label').textContent=v+'%';
@@ -238,6 +257,7 @@ def render(folder):
             json.loads((folder.parent / "service.json").read_text()),
             json.loads((folder.parent / "step-budget.json").read_text()),
             json.loads((folder.parent / "mix.json").read_text()),
+            json.loads((folder.parent / "request-enable.json").read_text()),
         ],
         separators=(",", ":"),
     ).replace("<", r"\u003c")
