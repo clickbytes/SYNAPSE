@@ -1,0 +1,9 @@
+# Exact FIFO interval for periodic work
+
+Let a_i and b_i be the fixed-share prefill and decode durations of request i. For n requests released from empty, prefill i finishes at the prefix sum of a_i. Decode i starts when both its prefill and the previous decode have finished. Unrolling this recursion shows that final completion is the maximum over j in [1,n] of the sum of prefill times through j plus the sum of decode times from j through n.
+
+Let the period length be q and the period totals A and B be the prefill and decode duration sums. For n=m*q, write each prefix difference `u_j=sum(a_i, i<=j)-sum(b_i, i<j)`. Shifting j by one period adds A-B. Thus final completion equals `m*B+max(u_1,...,u_q)+(m-1)*max(0,A-B)`. Dividing by m*q gives limiting interval `max(A,B)/q`. Changing order inside the period leaves the totals unchanged and may change its finite offset. At half shares the C,D stage durations are (2,8),(8,2). For C,D the within-period maximum is 2. For D,C it is 8. Both have A=B=10, yielding `10*m+2` and `10*m+8`.
+
+At any fixed shares each phase duration is the maximum of two scaled work coordinates. The mean of the per-request maxima is at least the maximum of the two means because each maximum dominates each scaled coordinate. This proves the interval inequality for the mean-vector model.
+
+For A,B, let x and y be the prefill compute and memory fractions. Their prefill durations average at least `2/x+2/y`, by retaining the distinct 4-unit dominant coordinate of each request. Decode averages at least `2/(1-x)+2/(1-y)` by the analogous argument. Their maximum is at least their average, which is at least 8 since `1/z+1/(1-z)>=4` for z in (0,1). At half shares each phase really takes 8 and the bound is attained. Actual serial elapsed time is 8 per request. In contrast, the mean phase works are (7/2,5/2) and (5/2,7/2). C-0014 gives proportional interval 6 for the surrogate and full-capacity serial interval 7.

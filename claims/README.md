@@ -46,3 +46,5 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0038](../claims/C-0038.md) | The energy ordering depends on separate timing and cost terms | theorem | derived | unknown | not compared |
 | [C-0039](../claims/C-0039.md) | Equal-work timing and energy winners can disagree in either direction | computation | computed | unknown | not compared |
 | [C-0040](../claims/C-0040.md) | MLCommons power setup instruments the system under test power path | observation | reported | known | found |
+| [C-0041](../claims/C-0041.md) | Periodic fixed-share throughput depends on mean service after phase maxima | theorem | derived | unknown | not compared |
+| [C-0042](../claims/C-0042.md) | Mean vectors can hide a false split win and burst order sensitivity | computation | computed | unknown | not compared |

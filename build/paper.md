@@ -66,6 +66,8 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0038](../claims/C-0038.md) | The energy ordering depends on separate timing and cost terms | theorem | derived | unknown | not compared |
 | [C-0039](../claims/C-0039.md) | Equal-work timing and energy winners can disagree in either direction | computation | computed | unknown | not compared |
 | [C-0040](../claims/C-0040.md) | MLCommons power setup instruments the system under test power path | observation | reported | known | found |
+| [C-0041](../claims/C-0041.md) | Periodic fixed-share throughput depends on mean service after phase maxima | theorem | derived | unknown | not compared |
+| [C-0042](../claims/C-0042.md) | Mean vectors can hide a false split win and burst order sensitivity | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -78,4 +80,3 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
 | [Q-0015](../questions/Q-0015.md) | Can the local CUDA reference separate realized overlap from scheduling and transfer cost? | proposed | actionable · data | Freeze matched solo, ordered, dependency-separated and concurrent kernel controls with identical inputs and checked outputs. Register a separate local copy control and an independent trace review. Draft method |
-| [Q-0018](../questions/Q-0018.md) | Does mean resource demand preserve phase rankings for heterogeneous workloads? | proposed | actionable · data | Derive exact long-burst behavior, exhibit the predicted false gain and order sensitivity, and verify all scheduled burst cells in the frozen protocol. |

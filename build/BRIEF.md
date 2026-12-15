@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 40: 9 assumed, 6 reported, 12 computed, 13 derived |
-| Questions | 6 open or proposed, of 18 |
+| Claims | 42: 9 assumed, 6 reported, 13 computed, 14 derived |
+| Questions | 5 open or proposed, of 18 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 37: 37 extract |
 | Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 12 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 13 neutral |
 
 ## What has been overturned
 
@@ -62,6 +62,8 @@ Nothing yet.
 - [C-0038](../claims/C-0038.md) · theorem, derived · Under Q-0017, the proportional static candidate beats both shared policies on energy exactly when (1+r)*(15+3*h)+2*h < min(61/4,13+s+2*e). When e is zero, a strict static energy win implies a strict static makespan win.
 - [C-0039](../claims/C-0039.md) · computation, computed · In the 320 deterministic Q-0017 cases checked on 2026-12-15, the tested static policy strictly wins makespan and loses energy in 40 cases, and strictly loses makespan and wins energy in 6 cases. Each metric chooses the best available shared comparison for tha…
 - [C-0040](../claims/C-0040.md) · observation, reported · MLCommons documents measuring power on the supply path of the system under test. MLPerf Inference Edge reports its full-system AC power boundary at the wall for the accompanying benchmark interval.
+- [C-0041](../claims/C-0041.md) · theorem, derived · For a periodic FIFO tandem at fixed shares under Q-0018, limiting burst makespan per request is the larger of the mean individual phase durations. Averaging the resource work vectors before taking the phase maxima cannot increase this interval. In the A,B con…
+- [C-0042](../claims/C-0042.md) · computation, computed · In the 480 Q-0018 deterministic cases evaluated 2026-12-15, the mean-vector interval underestimates the actual interval in 102 cases. For the balanced C,D and D,C workloads, the asymptotic interval is 5, while two-request makespans are 12 and 18 abstract time…
 
 ## Open questions
 
@@ -72,7 +74,6 @@ Nothing yet.
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
 | [Q-0015](../questions/Q-0015.md) | Can the local CUDA reference separate realized overlap from scheduling and transfer cost? | proposed | actionable · data | Freeze matched solo, ordered, dependency-separated and concurrent kernel controls with identical inputs and checked outputs. Register a separate local copy control and an independent trace review. Draft method |
-| [Q-0018](../questions/Q-0018.md) | Does mean resource demand preserve phase rankings for heterogeneous workloads? | proposed | actionable · data | Derive exact long-burst behavior, exhibit the predicted false gain and order sensitivity, and verify all scheduled burst cells in the frozen protocol. |
 
 ## Iterations under way
 

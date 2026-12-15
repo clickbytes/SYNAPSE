@@ -76,7 +76,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-40 claims stand: 9 assumed, 6 reported, 12 computed, 13 derived.
+42 claims stand: 9 assumed, 6 reported, 13 computed, 14 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -118,12 +118,14 @@ Nothing has been refuted yet.
 - [C-0038](claims/C-0038.md) · theorem, derived · Under Q-0017, the proportional static candidate beats both shared policies on energy exactly when (1+r)*(15+3*h)+2*h < min(61/4,13+s+2*e).
 - [C-0039](claims/C-0039.md) · computation, computed · In the 320 deterministic Q-0017 cases checked on 2026-12-15, the tested static policy strictly wins makespan and loses energy in 40 cases, and strictly loses makespan and wins energy in 6 cases.
 - [C-0040](claims/C-0040.md) · observation, reported · MLCommons documents measuring power on the supply path of the system under test.
+- [C-0041](claims/C-0041.md) · theorem, derived · For a periodic FIFO tandem at fixed shares under Q-0018, limiting burst makespan per request is the larger of the mean individual phase durations.
+- [C-0042](claims/C-0042.md) · computation, computed · In the 480 Q-0018 deterministic cases evaluated 2026-12-15, the mean-vector interval underestimates the actual interval in 102 cases.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0015 Can the local CUDA reference separate realized overlap from scheduling and transfer cost?<br>Q-0018 Does mean resource demand preserve phase rankings for heterogeneous workloads? |
+| data (the project can do these unaided) | Q-0015 Can the local CUDA reference separate realized overlap from scheduling and transfer cost? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 | author, Q-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?<br>Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU? |
 

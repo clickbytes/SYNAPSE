@@ -732,6 +732,65 @@
       },
       "outputs": [],
       "output_sha256": {}
+    },
+    {
+      "name": "phase-heterogeneity: run",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-heterogeneity/run.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-heterogeneity/run.py"
+      ],
+      "input_sha256": {
+        "simulations/phase-heterogeneity/run.py": "e0dcc3edde3b9ad7df270134a586d9eff55260a41d53bb0d66a249a7d25b3051"
+      },
+      "outputs": [
+        "simulations/phase-heterogeneity/results.csv"
+      ],
+      "output_sha256": {
+        "simulations/phase-heterogeneity/results.csv": "c860637f524a78331641662f1880fed32246196750afc2bc95c5070dd9991fe8"
+      }
+    },
+    {
+      "name": "phase-heterogeneity: check_events",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-heterogeneity/check_events.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-heterogeneity/check_events.py",
+        "simulations/phase-heterogeneity/results.csv"
+      ],
+      "input_sha256": {
+        "simulations/phase-heterogeneity/check_events.py": "6f28ba47e9eecd64abdbe5142337ef7c01f47a6ceeeb401f1419ccd2b0ee8afd",
+        "simulations/phase-heterogeneity/results.csv": "c860637f524a78331641662f1880fed32246196750afc2bc95c5070dd9991fe8"
+      },
+      "outputs": [],
+      "output_sha256": {}
+    },
+    {
+      "name": "phase-heterogeneity: summarize",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-heterogeneity/summarize.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-heterogeneity/summarize.py",
+        "simulations/phase-heterogeneity/results.csv"
+      ],
+      "input_sha256": {
+        "simulations/phase-heterogeneity/summarize.py": "62b935abb1a4571910bb5f8521b7cb13f9f4ecbe3a548d8e71ecdae78540f217",
+        "simulations/phase-heterogeneity/results.csv": "c860637f524a78331641662f1880fed32246196750afc2bc95c5070dd9991fe8"
+      },
+      "outputs": [],
+      "output_sha256": {}
     }
   ]
 }

@@ -18,3 +18,4 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 - [neutral] Q-0014 adds local resource arbitration to the shared comparator. C-0031 and C-0032 show that some static wins disappear when the shared runtime can avoid part of the modeled loss.
 - [neutral] Q-0016 establishes that makespan alone can eliminate a candidate that remains competitive when both first-token times are included. C-0033 and C-0034 give the exact tradeoff in one declared witness.
 - [neutral] Q-0017 shows that a makespan win can disappear when energy costs enter the same-work comparison, and that switching costs can also reverse the ordering in the other direction under the specified model.
+- [neutral] Q-0018 shows that replacing heterogeneous requests with their mean can predict a false static gain and can erase burst order effects even when asymptotic intervals agree.
