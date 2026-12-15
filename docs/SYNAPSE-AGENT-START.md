@@ -1,6 +1,8 @@
 # Initial prompt for a local research agent
 
-**Current direction.** Read [Architecture Discovery II](DISCOVERY-II.md) and [the Phase II close](PHASE-II-CLOSE.md). P1 is frozen at d8638ba. T-0010 supersedes earlier optimization priorities. T-0008 still governs hardware work. Earlier instructions below retain historical context.
+**Current direction.** Read [Discovery III](DISCOVERY-III.md). I-0003 rejected paid adaptation. Isolate the last-layer FP32 misses before promotion. Preserve T-0008.
+
+**Previous direction.** Read [Architecture Discovery II](DISCOVERY-II.md) and [the Phase II close](PHASE-II-CLOSE.md). P1 is frozen at d8638ba. T-0010 supersedes earlier optimization priorities. T-0008 still governs hardware work. Earlier instructions below retain historical context.
 
 Read AGENTS.md first. This repository is SYNAPSE, an independent research programme using ResearchGraph. Read START-HERE.md and docs/SYNAPSE-{RESEARCH,HYPOTHESIS,ROADMAP,BENCHMARKS,FRAMEWORK}.md. Do not load unrelated repositories or assume active memory or reinforcement learning must win.
 

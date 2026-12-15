@@ -6,6 +6,11 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.2.0 (2026-12-15)
+
+- [against] C-0133 rejects paid adaptive layout selection on the locked 36-layer sequence. Even the free oracle ties fixed rows.
+- [neutral] C-0132 verifies row and column agreement on four positions but records 16 last-layer misses per comparison against FP32.
+
 ## 0.1.0 (2026-12-15)
 
 - [neutral] C-0131 rejects a single fastest shortlisted layout across the held-out service grid. Both native Q4_K projections passed the numerical gate. No A2 is selected.

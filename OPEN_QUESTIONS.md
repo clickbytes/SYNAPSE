@@ -16,14 +16,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position.
 
-## Q-0041 · Does costed adaptive placement beat fixed ownership on complete Qwen layers?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0041.md)
-
-**Under way in:** I-0003
-
-**What would close it.** Compare identical layer outputs, resource limits and phase-specific schedules. Bound recoverable cycles with a free oracle, then charge policy, storage, synchronization and redistribution. Reserve new workloads. Reject promotion on a numerical failure or no held-out gain after costs.
-
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
@@ -64,3 +56,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0036](questions/Q-0036.md) · Does the recurrence route effect survive inside the matched SGEMM benchmark runner? · answered by C-0067
 - [Q-0037](questions/Q-0037.md) · Can the CUDA stream priority hint recover operator readiness without slowing the pair? · answered by C-0068
 - [Q-0039](questions/Q-0039.md) · Can a bounded design beat both matched references on unseen shapes? · answered by C-0077, C-0078
+- [Q-0041](questions/Q-0041.md) · Does costed adaptive placement beat fixed ownership on complete Qwen layers? · answered by C-0132, C-0133

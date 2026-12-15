@@ -5,7 +5,11 @@ Independent AI Hardware Architecture Discovery Laboratory.
 
 This checkout is an initialized research project. Start with the [research brief](build/BRIEF.md), [claims and evidence](claims/README.md) and [open questions](OPEN_QUESTIONS.md). Run `python research.py handoff` for the live queue. The original ResearchGraph example is excluded from SYNAPSE evidence.
 
-## Current work | Architecture Discovery II
+## Current work | Architecture Discovery III
+
+Open the [36-layer explorer](dashboard/processor/layers.html) offline and read the [results and replay instructions](docs/DISCOVERY-III.md). Fixed rows tied the free oracle. FP32 verification failed at the last layer. No A2 was selected.
+
+## Previous work | Architecture Discovery II
 
 Open the [evidence and replay guide](docs/DISCOVERY-EVIDENCE.md) for the latest results, the [architecture explorer](dashboard/processor/discovery.html) for interactive comparisons, or the [Phase II close](docs/PHASE-II-CLOSE.md) for the frozen executable P1 reference. Open the HTML locally from a checkout.
 

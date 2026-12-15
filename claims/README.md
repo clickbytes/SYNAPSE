@@ -137,3 +137,5 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0129](../claims/C-0129.md) | Registered R8 ingress improves the timing screen but loses area efficiency to R4 | computation | computed | unknown | not compared |
 | [C-0130](../claims/C-0130.md) | Layer-zero placement and context sharing change traffic and cycle rankings across seven proxies | computation | computed | unknown | not compared |
 | [C-0131](../claims/C-0131.md) | Held-out service reverses projection order and leaves A2 unselected | computation | computed | unknown | not compared |
+| [C-0132](../claims/C-0132.md) | Complete layer replay agrees across ownership modes but misses FP32 at depth 36 | computation | computed | unknown | not compared |
+| [C-0133](../claims/C-0133.md) | Fixed rows match the free layout oracle on the locked complete-layer screen | computation | computed | unknown | not compared |
