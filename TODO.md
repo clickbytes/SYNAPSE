@@ -11,6 +11,7 @@ Nothing.
 ## Work the project can do unaided
 
 - [T-0008](tasks/T-0008.md) · Design a verifiably capped continuation for the interrupted control study · needs data · raised in 0.1.0
+- [T-0009](tasks/T-0009.md) · Validate the experimental neural processor beyond synthetic layers · needs data · raised in 0.1.0
 
 ## Work that needs someone or something outside
 

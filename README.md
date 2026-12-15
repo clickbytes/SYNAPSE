@@ -172,7 +172,7 @@ Nothing has been refuted yet.
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>T-0008 Design a verifiably capped continuation for the interrupted control study |
+| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>T-0008 Design a verifiably capped continuation for the interrupted control study<br>T-0009 Validate the experimental neural processor beyond synthetic layers |
 
 ## Recent versions
 
