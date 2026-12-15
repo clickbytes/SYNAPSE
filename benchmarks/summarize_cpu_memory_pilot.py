@@ -24,7 +24,7 @@ def summarize_cpu_memory_pilot(review):
               "project_git_commit": review.get("project_git_commit"),
               "identical_stdout": review.get("identical_stdout"),
               "statistic": "median effective read GB/s across all samples within each process",
-              "comparisons": [], "reason": None,
+              "comparisons": [], "same_footprint_ratios": None, "process_samples": None, "reason": None,
               "limitations": ["Descriptive only; no pooled samples, threshold, or scientific acceptance.",
                               "Algorithmic read rates do not establish DRAM traffic or cache residency.",
                               "The supplied review and its local journal are declarations, not proof of execution."]}
@@ -35,7 +35,7 @@ def summarize_cpu_memory_pilot(review):
     if (review.get("order_status") != "journal_consistent" or review.get("unmatched_captures") != []
             or not isinstance(slots, list) or len(slots) != 4):
         raise ValueError("inconsistent eligible pilot review")
-    rates, sizes = [], []
+    rates, sizes, process_samples = [], [], []
     for i, slot in enumerate(slots, 1):
         if (not isinstance(slot, dict) or type(slot.get("slot")) is not int or slot["slot"] != i
                 or slot.get("status") != "complete" or slot.get("journal_status") != "returned"
@@ -80,8 +80,18 @@ def summarize_cpu_memory_pilot(review):
             raise ValueError("summary differs from samples")
         rates.append(median)
         sizes.append(slot["read_bytes_per_sample"])
+        process_samples.append({"slot": i, "samples": [
+            {"index": index, "read_gb_per_second": value} for index, value in enumerate(values, 1)]})
     if not (sizes[0] == sizes[3] < sizes[1] == sizes[2]):
         raise ValueError("invalid small-large-large-small footprints")
+    result["process_samples"] = process_samples
+    result["same_footprint_ratios"] = []
+    for label, numerator, denominator in (("small", 0, 3), ("large", 1, 2)):
+        ratio = rates[numerator] / rates[denominator]
+        result["same_footprint_ratios"].append({
+            "footprint": label, "numerator_slot": numerator + 1, "denominator_slot": denominator + 1,
+            "median_rate_ratio": ratio if _positive(ratio) else None,
+        })
     for small, large in ((0, 1), (3, 2)):
         ratio = rates[small] / rates[large]
         if not _positive(ratio):
