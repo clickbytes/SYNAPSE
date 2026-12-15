@@ -791,6 +791,67 @@
       },
       "outputs": [],
       "output_sha256": {}
+    },
+    {
+      "name": "phase-cross-probe: run",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-cross-probe/run.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-cross-probe/run.py",
+        "simulations/phase-coupling/run.py"
+      ],
+      "input_sha256": {
+        "simulations/phase-cross-probe/run.py": "3bfc23ffcdcafacabca7b96c2c5a586d31bc895596dfa7bc7ed75043124316f2",
+        "simulations/phase-coupling/run.py": "c5433ee32661da1af81bbbd904ac3a4b724e7379fd868a9e4d5ad8bf47dd4026"
+      },
+      "outputs": [
+        "simulations/phase-cross-probe/results.csv"
+      ],
+      "output_sha256": {
+        "simulations/phase-cross-probe/results.csv": "5681fa8926113d37526f3d353876518edf9c5eb79ea170a1348afd0772d3a401"
+      }
+    },
+    {
+      "name": "phase-cross-probe: check_events",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-cross-probe/check_events.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-cross-probe/check_events.py",
+        "simulations/phase-cross-probe/results.csv"
+      ],
+      "input_sha256": {
+        "simulations/phase-cross-probe/check_events.py": "0b44b73d021010752deac6cf215e193643d6d86109bc6e5acbafb730dedd1b55",
+        "simulations/phase-cross-probe/results.csv": "5681fa8926113d37526f3d353876518edf9c5eb79ea170a1348afd0772d3a401"
+      },
+      "outputs": [],
+      "output_sha256": {}
+    },
+    {
+      "name": "phase-cross-probe: summarize",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-cross-probe/summarize.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-cross-probe/summarize.py",
+        "simulations/phase-cross-probe/results.csv"
+      ],
+      "input_sha256": {
+        "simulations/phase-cross-probe/summarize.py": "2603d7d463f8b0e46cc4772d497f34f9f72adf9594cacf2e948f23e30dfaede8",
+        "simulations/phase-cross-probe/results.csv": "5681fa8926113d37526f3d353876518edf9c5eb79ea170a1348afd0772d3a401"
+      },
+      "outputs": [],
+      "output_sha256": {}
     }
   ]
 }

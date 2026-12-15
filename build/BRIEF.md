@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 42: 9 assumed, 6 reported, 13 computed, 14 derived |
-| Questions | 6 open or proposed, of 19 |
+| Claims | 45: 10 assumed, 6 reported, 14 computed, 15 derived |
+| Questions | 5 open or proposed, of 19 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 37: 37 extract |
 | Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 13 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 14 neutral |
 
 ## What has been overturned
 
@@ -64,6 +64,9 @@ Nothing yet.
 - [C-0040](../claims/C-0040.md) · observation, reported · MLCommons documents measuring power on the supply path of the system under test. MLPerf Inference Edge reports its full-system AC power boundary at the wall for the accompanying benchmark interval.
 - [C-0041](../claims/C-0041.md) · theorem, derived · For a periodic FIFO tandem at fixed shares under Q-0018, limiting burst makespan per request is the larger of the mean individual phase durations. Averaging the resource work vectors before taking the phase maxima cannot increase this interval. In the A,B con…
 - [C-0042](../claims/C-0042.md) · computation, computed · In the 480 Q-0018 deterministic cases evaluated 2026-12-15, the mean-vector interval underestimates the actual interval in 102 cases. For the balanced C,D and D,C workloads, the asymptotic interval is 5, while two-request makespans are 12 and 18 abstract time…
+- [C-0043](../claims/C-0043.md) · assumption, assumed · Under Q-0019 the baseline phase timing is exact. Each ideal-target probe increases the targeted resource's service time by the exact known factor r. The other resource can slow by an independent multiplier in [1,k]. Work and both nominal base rates are fixed…
+- [C-0044](../claims/C-0044.md) · theorem, derived · Under Q-0019, a consistent orthogonal inverse cannot certify a nonexistent gain under the monotone C-0017 comparison, because its feasible set contains a work vector coordinatewise at least as large as true work. It can certify a nonexistent non-gain. If k<r,…
+- [C-0045](../claims/C-0045.md) · computation, computed · Among 2025 exact Q-0019 cases computed on 2026-12-15, the orthogonal inverse certifies 27 false non-gains. With the known cross-effect caps instead, 326 cases are unresolved and no decisive label contradicts the generating work. None of these counts describes…
 
 ## Open questions
 
@@ -74,7 +77,6 @@ Nothing yet.
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
 | [Q-0015](../questions/Q-0015.md) | Can the local CUDA reference separate realized overlap from scheduling and transfer cost? | proposed | actionable · data | Freeze matched solo, ordered, dependency-separated and concurrent kernel controls with identical inputs and checked outputs. Register a separate local copy control and an independent trace review. Draft method |
-| [Q-0019](../questions/Q-0019.md) | Can cross-coupled rate probes reverse a scheduling decision without revealing a bad fit? | proposed | actionable · data | Derive exact identification and classification under bounded non-target slowdown, record a false-decisive control, and test the frozen probe grid. |
 
 ## Iterations under way
 

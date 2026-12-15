@@ -42,12 +42,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Freeze matched solo, ordered, dependency-separated and concurrent kernel controls with identical inputs and checked outputs. Register a separate local copy control and an independent trace review. Draft method
 
-## Q-0019 · Can cross-coupled rate probes reverse a scheduling decision without revealing a bad fit?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0019.md)
-
-**What would close it.** Derive exact identification and classification under bounded non-target slowdown, record a false-decisive control, and test the frozen probe grid.
-
 ## Settled
 
 - [Q-0005](questions/Q-0005.md) · Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget? · answered by C-0004, C-0005
@@ -63,3 +57,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0016](questions/Q-0016.md) · Can a split that loses makespan remain Pareto competitive on first-token timing? · answered by C-0033, C-0034
 - [Q-0017](questions/Q-0017.md) · Can the energy optimum disagree with the fastest phase policy at identical work? · answered by C-0038, C-0039
 - [Q-0018](questions/Q-0018.md) · Does mean resource demand preserve phase rankings for heterogeneous workloads? · answered by C-0041, C-0042
+- [Q-0019](questions/Q-0019.md) · Can cross-coupled rate probes reverse a scheduling decision without revealing a bad fit? · answered by C-0044, C-0045

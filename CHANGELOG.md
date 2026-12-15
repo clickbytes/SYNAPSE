@@ -19,3 +19,4 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 - [neutral] Q-0016 establishes that makespan alone can eliminate a candidate that remains competitive when both first-token times are included. C-0033 and C-0034 give the exact tradeoff in one declared witness.
 - [neutral] Q-0017 shows that a makespan win can disappear when energy costs enter the same-work comparison, and that switching costs can also reverse the ordering in the other direction under the specified model.
 - [neutral] Q-0018 shows that replacing heterogeneous requests with their mean can predict a false static gain and can erase burst order effects even when asymptotic intervals agree.
+- [neutral] Q-0019 shows that a probe satisfying the nominal timing equations can still falsely reject a modeled gain. C-0044 and C-0045 give a one-sided certificate implication and exact limits under declared cross-effect bounds.

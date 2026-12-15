@@ -68,6 +68,9 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0040](../claims/C-0040.md) | MLCommons power setup instruments the system under test power path | observation | reported | known | found |
 | [C-0041](../claims/C-0041.md) | Periodic fixed-share throughput depends on mean service after phase maxima | theorem | derived | unknown | not compared |
 | [C-0042](../claims/C-0042.md) | Mean vectors can hide a false split win and burst order sensitivity | computation | computed | unknown | not compared |
+| [C-0043](../claims/C-0043.md) | Rate probes have exact target effects and bounded one-sided cross-effects | assumption | assumed | known | not compared |
+| [C-0044](../claims/C-0044.md) | Consistent orthogonal probes can falsely reject a gain under cross-effects | theorem | derived | unknown | not compared |
+| [C-0045](../claims/C-0045.md) | Bounded cross-effect inversion preserves uncertainty in false rejections | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -80,4 +83,3 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
 | [Q-0015](../questions/Q-0015.md) | Can the local CUDA reference separate realized overlap from scheduling and transfer cost? | proposed | actionable · data | Freeze matched solo, ordered, dependency-separated and concurrent kernel controls with identical inputs and checked outputs. Register a separate local copy control and an independent trace review. Draft method |
-| [Q-0019](../questions/Q-0019.md) | Can cross-coupled rate probes reverse a scheduling decision without revealing a bad fit? | proposed | actionable · data | Derive exact identification and classification under bounded non-target slowdown, record a false-decisive control, and test the frozen probe grid. |

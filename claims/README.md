@@ -48,3 +48,6 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0040](../claims/C-0040.md) | MLCommons power setup instruments the system under test power path | observation | reported | known | found |
 | [C-0041](../claims/C-0041.md) | Periodic fixed-share throughput depends on mean service after phase maxima | theorem | derived | unknown | not compared |
 | [C-0042](../claims/C-0042.md) | Mean vectors can hide a false split win and burst order sensitivity | computation | computed | unknown | not compared |
+| [C-0043](../claims/C-0043.md) | Rate probes have exact target effects and bounded one-sided cross-effects | assumption | assumed | known | not compared |
+| [C-0044](../claims/C-0044.md) | Consistent orthogonal probes can falsely reject a gain under cross-effects | theorem | derived | unknown | not compared |
+| [C-0045](../claims/C-0045.md) | Bounded cross-effect inversion preserves uncertainty in false rejections | computation | computed | unknown | not compared |
