@@ -13,6 +13,12 @@ Begin with a small legal GGUF dense decoder model that fits in both CPU RAM and 
 - Idle and loaded power at the same system boundary; wall-meter energy is preferred, driver telemetry is component power only. Integrate samples over the measured interval, disclose sampling rate, idle subtraction policy, and uncertainty. Missing power is null, never zero.
 - Exact host CPU model and topology, RAM channels/speed, GPU/VRAM/driver, OS, compiler/backend, power limits, clock settings, ambient/temperature and throttling. Close unrelated workloads; do not change clock or voltage automatically.
 - Correctness: deterministic operator reference tolerances, model quality/perplexity or fixed task evaluation, same model and tokenizer. Numerical/quantization differences must be disclosed.
+
+## Telemetry boundary
+
+On the local GPU, a one-shot `nvidia-smi` query returned both board power fields, GPU temperature and clock event states. The GPU reported nonzero utilization, and the memory-temperature field returned `N/A`. The query is a capability check. A momentary clock event state also cannot establish the absence of throttling during a later workload. [Raw local observation](../experiments/inventory/host-gpu-telemetry-2026-12-15.json)
+
+NVIDIA documents a trailing one-second window for average board power and a last measured value for instantaneous board power. Freeze the sensor field, device identity, host clock alignment, sampling and gap policy before collection. If the averaging window overlaps warm-up, idle or another workload, the affected interval cannot establish the isolated energy of a short phase. Use a matched wall-meter interval for whole-system energy comparisons and keep board telemetry as a separate diagnostic series. [NVIDIA power fields](https://docs.nvidia.com/deploy/nvidia-smi/index.html#gpu-power-readings)
 - Separate model-load/initialization from warm inference; report both if relevant. Distinguish benchmark synthetic token sequences from interactive application experience.
 
 ## Calibration

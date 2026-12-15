@@ -1,0 +1,19 @@
+{
+  "schema": "synapse-gpu-telemetry-inventory/0.1",
+  "evidence_class": "inventory",
+  "capture_scope": "one uncontrolled observation of field availability",
+  "device_pci_bus_id": "00000000:01:00.0",
+  "driver_package_version": "595.71",
+  "argv": [
+    "nvidia-smi",
+    "--query-gpu=timestamp,pci.bus_id,power.draw.average,power.draw.instant,temperature.gpu,temperature.memory,utilization.gpu,clocks.current.sm,clocks.current.memory,clocks_event_reasons.sw_thermal_slowdown,clocks_event_reasons.hw_thermal_slowdown,clocks_event_reasons.sw_power_cap",
+    "--format=csv,noheader,nounits"
+  ],
+  "returncode": 0,
+  "stdout": "2026/12/15 01:09:05.753, 00000000:01:00.0, 22.57, 20.51, 55, N/A, 31, 300, 405, Not Active, Not Active, Not Active\r\n",
+  "limits": [
+    "GPU utilization was nonzero. The activity causing that utilization was not identified.",
+    "The observation does not establish an idle or loaded benchmark interval, GPU-board energy, whole-system energy, thermal stability, or later workload throttling.",
+    "Memory temperature was unavailable in this query. Preserve the missing value."
+  ]
+}
