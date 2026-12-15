@@ -156,7 +156,7 @@ int main(int argc, char ** argv) {
     const char * selected_mode = nullptr;
     const char * primer_name = nullptr;
     bool swap_primer_stream = false;
-    bool reverse_worker_creation = false, reverse_primer_waits = false;
+    bool reverse_worker_creation = false, reverse_primer_waits = false, swap_scored_workers = false;
     for (int i = 1; i < argc; ++i) {
         if (std::strcmp(argv[i], "--trace-only") == 0) trace = true;
         else if (std::strcmp(argv[i], "--block") == 0 && i + 1 < argc &&
@@ -166,6 +166,7 @@ int main(int argc, char ** argv) {
         else if (std::strcmp(argv[i], "--swap-prime-stream") == 0) swap_primer_stream = true;
         else if (std::strcmp(argv[i], "--reverse-worker-creation") == 0) reverse_worker_creation = true;
         else if (std::strcmp(argv[i], "--reverse-primer-waits") == 0) reverse_primer_waits = true;
+        else if (std::strcmp(argv[i], "--swap-scored-streams") == 0) swap_scored_workers = true;
         else { std::fprintf(stderr, "invalid option; pass --block 0|1|2|3 with a primer or trace selection\n"); return 2; }
     }
     const Mode * selected = nullptr;
@@ -212,7 +213,8 @@ int main(int argc, char ** argv) {
         checked(cudaMemcpy(r.input, input.data(), kWords * sizeof(std::uint32_t), cudaMemcpyHostToDevice), "upload input");
         checked(cudaStreamSynchronize(nullptr), "complete input upload before worker submissions");
         if (trace) {
-            trial(r, *selected, 1, 1, block, false, true, prop, bus, runtime, driver, input, output);
+            trial(r, *selected, 1, 1, block, false, true, prop, bus, runtime, driver, input, output,
+                  swap_scored_workers);
             return 0;
         }
         if (primer) {
@@ -225,7 +227,8 @@ int main(int argc, char ** argv) {
                 const unsigned count = static_cast<unsigned>(sizeof(modes) / sizeof(modes[0]));
                 const unsigned rotated = (j + (block >= 2 ? count / 2 : 0)) % count;
                 unsigned index = block % 2 == 0 ? rotated : count - 1 - rotated;
-                trial(r, modes[index], iteration + 1, j + 1, block, iteration < kWarmup, false, prop, bus, runtime, driver, input, output);
+                trial(r, modes[index], iteration + 1, j + 1, block, iteration < kWarmup, false,
+                      prop, bus, runtime, driver, input, output, swap_scored_workers);
             }
         }
     } catch (const std::exception & exc) {
