@@ -8,7 +8,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 123: 12 assumed, 6 reported, 28 checked, 62 computed, 15 derived |
+| Claims | 124: 12 assumed, 6 reported, 28 checked, 63 computed, 15 derived |
 | Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 2: 2 closed |
@@ -145,6 +145,7 @@ Nothing yet.
 - [C-0121](../claims/C-0121.md) · computation, computed · In zero-offset intermittent DMA 128 replay, rolling R8 with nine slots used 190033904 cycles versus 192394860 for R4. Ten through sixteen tied at 189917856. R4 retained the lowest cycle count in all three continuous producer and issue conditions.
 - [C-0122](../claims/C-0122.md) · computation, computed · At zero offsets with intermittent DMA 128, accepting a first write on the last read edge reduced simulated R8/64 cycles from 193843912 to 190738732 with eight packed slots. Against R4/128 at 192394860 cycles, equal-clock throughput per mapped subset area impr…
 - [C-0123](../claims/C-0123.md) · computation, computed · In all 693 projection-reset periodic phase combinations at intermittent DMA 128, eight-slot R8 turnover exceeded R4 throughput per mapped subset area at equal frequency and after a modeled 0.5 percent frequency loss at fixed cycles.
+- [C-0124](../claims/C-0124.md) · computation, computed · In the registered 32-block stream both generic synthesized tops issued the expected packed block, half and activation on all 64 issues. R8 handled five same-address refills. With integrated mapped areas and C-0123 simulated cycles, all 693 equal-clock periodi…
 
 ## Open questions
 

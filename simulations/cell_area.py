@@ -27,6 +27,22 @@ def library(path):
     return result
 
 
+def forward_source(r, b):
+    if (r, b) not in ((4, 128), (8, 64)):
+        raise ValueError("forward geometry")
+    names = (
+        "vector_store",
+        "compact" if r == 8 else "row_control",
+        "stage_enable",
+        "joined",
+        "packed_store",
+        "forward",
+    )
+    return ("`define TURNOVER\n" if r == 8 else "") + "\n".join(
+        (LOGIC / (name + ".v")).read_text() for name in names
+    )
+
+
 def mapped(lib, areas, top, r=0, b=0, *, compact=False, turnover=False):
     if turnover and not compact:
         raise ValueError("turnover geometry")
@@ -47,6 +63,8 @@ def mapped(lib, areas, top, r=0, b=0, *, compact=False, turnover=False):
             else ("packed_store",)
         )
         source = "\n".join((LOGIC / (name + ".v")).read_text() for name in names)
+        if top == "forward":
+            source = forward_source(r, b)
         if turnover:
             source = "`define TURNOVER\n" + source
         params = f"chparam -set R {r} " + (f"-set B {b} " if b else "") + top + ";"
