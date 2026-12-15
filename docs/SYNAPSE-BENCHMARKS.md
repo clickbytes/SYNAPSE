@@ -53,6 +53,12 @@ Separate the forward attention operator from the Q/K/V projections and cache all
 
 A dense score and value contraction with head widths `Dk` and `Dv` counts `2*(Dk+Dv)` operations per eligible pair per query head, with two operations per multiply-add and with softmax excluded. This count describes the semantic work even if a kernel pads tiles or computes masked entries. Separately record populated cache storage and traffic over the selected interface. Grouped-query attention can reuse KV data while keeping arithmetic per query head. A fused algorithm can keep tiles of scores and probabilities on chip and avoid materializing full matrices in device memory. FlashAttention's published IO theorem treats a particular square forward-pass model. Use separate evidence for the selected decode shape and GPU path. [Grouped-query reference](../sources/S-0017.md) [Forward-pass IO model](../sources/S-0021.md)
 
+## Time attribution candidate
+
+Keep matched unprofiled phase timing and separately retained diagnostic traces. Explicitly map every trace interval to one clock and define which spans the trace actually covers before comparing operation durations. CUDA event elapsed time alone supplies a duration. Aligning it with CPU events needs clock mapping evidence. Record profiler configuration, capture overhead and timestamp accuracy.
+
+`benchmarks.time_attribution.summarize_phase_intervals` accounts for half-open integer-nanosecond intervals inside a declared phase. Concurrent intervals of the same category count once for that category. It reports per-category coverage, time exclusive to each category, cross-category overlap, supported time with no named event, and time outside the declared observation support. These exclusive, overlap, unattributed and unknown durations partition the phase. Summing per-category coverage counts overlapping time more than once. A gap can contain unobserved work. Event occupancy cannot by itself establish the cause of delay or which operation lies on the critical path.
+
 ## Calibration
 
 Split measured workloads into calibration and frozen holdout by shape/context or family. Fit only calibration data. Record residuals and prediction intervals; compare with analytical lower/upper bounds. Establish an independent reference for novel memory/interconnect parameters. Do not claim validation of novel silicon from a GPU fit.
