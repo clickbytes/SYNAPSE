@@ -27,6 +27,13 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <p>Designs 137 and 167, 4 MiB SRAM. The long sequences test one synthetic attention layer. Only four positions were checked on the full Qwen model.</p>
 <label>Positions <select id="length"></select></label>
 <section id="cache"></section>
+<h2>Where should attention execute?</h2>
+<p>FP32, one synthetic layer and one step. Select positions above. Payload includes the new KV append. Full backing reads still take place behind the link.</p>
+<label>Link B/cycle <select id="wire"><option>16</option><option selected>32</option><option>64</option></select></label>
+<label>Backing B/cycle <select id="back"><option>32</option><option selected>128</option></select></label>
+<label>Remote lanes <select id="lanes"><option>32</option><option selected>64</option><option>96</option><option>128</option></select></label>
+<label>Service <select id="pipe"><option value="0">Blocking</option><option value="1">Two slots</option></select></label>
+<section id="transport"></section>
 <h2>Installed resources and active schedules</h2>
 <p>Choose a legal allocation. Each row optimizes a separate invocation. The first and last finish targets use two simultaneous requests. The single request includes three prompt positions and one feedback step.</p>
 <label>Design <select id="design"></select></label>
@@ -54,7 +61,7 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <label>Method and seed <select id="trial"></select></label>
 <section id="coverage"></section><main id="history"></main>
 <script>
-const [check,timing,events,names,ports,search,groups,pair,dispatch,composition,profiles,residency,precision,half]=DATA;
+const [check,timing,events,names,ports,search,groups,pair,dispatch,composition,profiles,residency,precision,half,traffic,service]=DATA;
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
 check.tokens.forEach((id,i)=>$('pos').add(new Option(i+' / ID '+id,i)));
 names.forEach(n=>$('filter').add(new Option(n)));
@@ -125,7 +132,15 @@ function cacheView(){
  ['FP16',Math.min(n,capacity),halfBytes,precision.checks[i].max_abs.toExponential(3)]])+
  '<p>Modeled prefix retention. Both modes use '+fmt(residency.scratch)+' B scratch. FP16 passed all four logit checks. Strict FP32 comparisons failed for '+half.strict_failures.join(', ')+'.</p>';
 }
-document.onchange=()=>{cacheView();draw();historyView();reuseView();queueView();allocationView()};document.onchange()
+function transportView(){
+ const n=residency.ledger[+$('length').value].length;
+ const t=service.find(x=>x.n===n&&x.link===+$('wire').value&&x.backing===+$('back').value&&Number(x.pipeline)===+$('pipe').value);
+ const remote=t.nearby[+$('lanes').value/32-1];
+ const costs={central:t.central,nearby:remote,pinned:'Unavailable'};
+ $('transport').innerHTML=grid(['Route','Link B','Backing read B','Simulated cycles'],traffic.filter(x=>!x.real&&x.positions===n).map(x=>[x.route,x.link,x.backing_read,costs[x.route]]))+
+ '<p>Central engine: 128 lanes. Both engines assume eight exponentials per cycle. Staging and command overhead included. Weight reads, clock conversion, energy and board costs excluded.</p>';
+}
+document.onchange=()=>{transportView();cacheView();draw();historyView();reuseView();queueView();allocationView()};document.onchange()
 </script>"""
 
 
@@ -156,6 +171,8 @@ def render(folder):
             json.loads((folder.parent / "residency.json").read_text()),
             json.loads((folder.parent / "precision.json").read_text()),
             json.loads((folder.parent / "half/check.json").read_text()),
+            json.loads((folder.parent / "memory-side.json").read_text()),
+            json.loads((folder.parent / "service.json").read_text()),
         ],
         separators=(",", ":"),
     ).replace("<", r"\u003c")

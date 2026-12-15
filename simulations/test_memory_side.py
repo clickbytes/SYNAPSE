@@ -18,3 +18,26 @@ class Placement(unittest.TestCase):
             self.assertEqual(a["backing_read"], b["backing_read"])
             self.assertEqual(b["link"] < a["link"], a["positions"] > 4)
             self.assertEqual(b["link"] < p["link"], a["positions"] > 8)
+
+    def test_timing(self):
+        from simulations.memory_service import run, simulate
+
+        rows = list(run())
+        self.assertEqual(len(rows), 204)
+        self.assertEqual(rows, json.loads((ROOT / "service.json").read_text()))
+        for n in (1, 4, 5, 16, 1152, 4096):
+            for pipelined in (False, True):
+                for lanes in (0, 32, 64, 96, 128):
+                    events = []
+                    duration = simulate(n, 32, 128, lanes, pipelined, events)
+                    slots = [0, 0]
+                    servers = [0] * 4
+                    for slot, size, *times in events:
+                        self.assertGreaterEqual(times[0], slots[slot])
+                        self.assertEqual(times, sorted(times))
+                        for i in range(4):
+                            self.assertGreaterEqual(times[2 * i], servers[i])
+                            servers[i] = times[2 * i + 1]
+                        slots[slot] = times[-1]
+                    self.assertGreater(duration, max(slots))
+                    self.assertEqual(sum(r[1] for r in events), 8192 * n)
