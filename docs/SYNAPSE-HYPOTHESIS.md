@@ -32,6 +32,12 @@ For adoption review, distinguish two propositions. A budgeted discovery claim ca
 
 Evaluate the provisional energy and throughput targets separately from Pareto dominance. For instance, a candidate at exactly 0.9 times reference throughput could satisfy the throughput floor and still trade throughput for energy. A Pareto comparison requires checking each declared objective against its comparable reference and uncertainty rule.
 
+## Candidate comparison rules for author review
+
+Freeze the workload, quality conditions, reference, objective units and directions, measurement boundaries and uncertainty policy. For each hard constraint, record pass, fail or unresolved under the frozen rule. A candidate with an unresolved gate remains unresolved. Compare complete objective vectors only within the registered scope, and retain every failed and incomplete evaluation with its provenance.
+
+Shared calibration and reference measurements can correlate the compared objectives. For example, costs of `s` and `1.1s` under the same positive calibration factor preserve their ordering for every allowed factor. Separate marginal ranges can overlap even when that paired ordering is fixed. Conversely, assuming a common factor without evidence can create false certainty. State the joint uncertainty assumptions or apply conservative simultaneous bounds. Retain the evaluated domain and unresolved comparisons when reporting a nondominated set.
+
 ## Non-goals
 
 No claim that GPUs are obsolete, no general physical theory, no assumption of a proprietary ecosystem, no game rendering in MVP, no fixed-model ASIC requirement, no claim of commercial viability from simulation alone, no predetermined win for RL, no dependency on another internal project.
