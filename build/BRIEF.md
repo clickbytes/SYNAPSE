@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 36: 8 assumed, 5 reported, 11 computed, 12 derived |
-| Questions | 6 open or proposed, of 17 |
+| Claims | 40: 9 assumed, 6 reported, 12 computed, 13 derived |
+| Questions | 5 open or proposed, of 17 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
-| Sources | 36: 36 extract |
+| Sources | 37: 37 extract |
 | Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 11 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 12 neutral |
 
 ## What has been overturned
 
@@ -58,6 +58,10 @@ Nothing yet.
 - [C-0034](../claims/C-0034.md) · computation, computed · In the 2026-12-15 Q-0016 witness at h=7/80, the static candidate finishes in 1221/80 abstract time units versus the optimal shared makespan 61/4. The static second prefill finishes at 407/40 units. Any shared schedule completing by the static makespan takes a…
 - [C-0035](../claims/C-0035.md) · observation, reported · In both traces of the Sarathi-Serve Table 4 ablation on Yi-34B, the combined policy lowers P99 time between tokens and increases median TTFT relative to hybrid batching alone.
 - [C-0036](../claims/C-0036.md) · observation, reported · For the reported OPT-175B ShareGPT case, DistServe attributes less than 0.1% of total latency to KV transmission and reports over 95% of requests below 30 ms transmission delay under the evaluated NVLink placement.
+- [C-0037](../claims/C-0037.md) · assumption, assumed · Under Q-0017, all policies pay unit energy per base work unit and unit baseline power during the full burst. Two resource-owner switches cost e each under the fastest arbitration schedule. The static candidate pays unit energy per extra memory work h per requ…
+- [C-0038](../claims/C-0038.md) · theorem, derived · Under Q-0017, the proportional static candidate beats both shared policies on energy exactly when (1+r)*(15+3*h)+2*h < min(61/4,13+s+2*e). When e is zero, a strict static energy win implies a strict static makespan win.
+- [C-0039](../claims/C-0039.md) · computation, computed · In the 320 deterministic Q-0017 cases checked on 2026-12-15, the tested static policy strictly wins makespan and loses energy in 40 cases, and strictly loses makespan and wins energy in 6 cases. Each metric chooses the best available shared comparison for tha…
+- [C-0040](../claims/C-0040.md) · observation, reported · MLCommons documents measuring power on the supply path of the system under test. MLPerf Inference Edge reports its full-system AC power boundary at the wall for the accompanying benchmark interval.
 
 ## Open questions
 
@@ -68,7 +72,6 @@ Nothing yet.
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
 | [Q-0015](../questions/Q-0015.md) | Can the local CUDA reference separate realized overlap from scheduling and transfer cost? | proposed | actionable · data | Freeze matched solo, ordered, dependency-separated and concurrent kernel controls with identical inputs and checked outputs. Register a separate local copy control and an independent trace review. Draft method |
-| [Q-0017](../questions/Q-0017.md) | Can the energy optimum disagree with the fastest phase policy at identical work? | proposed | actionable · data | Derive exact modeled energy comparisons with common baseline power, per-work energy and explicit incremental costs. Independently audit the frozen sensitivity grid. |
 
 ## Iterations under way
 

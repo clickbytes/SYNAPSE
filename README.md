@@ -76,7 +76,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-36 claims stand: 8 assumed, 5 reported, 11 computed, 12 derived.
+40 claims stand: 9 assumed, 6 reported, 12 computed, 13 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -114,12 +114,16 @@ Nothing has been refuted yet.
 - [C-0034](claims/C-0034.md) · computation, computed · In the 2026-12-15 Q-0016 witness at h=7/80, the static candidate finishes in 1221/80 abstract time units versus the optimal shared makespan 61/4.
 - [C-0035](claims/C-0035.md) · observation, reported · In both traces of the Sarathi-Serve Table 4 ablation on Yi-34B, the combined policy lowers P99 time between tokens and increases median TTFT relative to hybrid batching alone.
 - [C-0036](claims/C-0036.md) · observation, reported · For the reported OPT-175B ShareGPT case, DistServe attributes less than 0.1% of total latency to KV transmission and reports over 95% of requests below 30 ms transmission delay under the evaluated NVLink placement.
+- [C-0037](claims/C-0037.md) · assumption, assumed · Under Q-0017, all policies pay unit energy per base work unit and unit baseline power during the full burst.
+- [C-0038](claims/C-0038.md) · theorem, derived · Under Q-0017, the proportional static candidate beats both shared policies on energy exactly when (1+r)*(15+3*h)+2*h < min(61/4,13+s+2*e).
+- [C-0039](claims/C-0039.md) · computation, computed · In the 320 deterministic Q-0017 cases checked on 2026-12-15, the tested static policy strictly wins makespan and loses energy in 40 cases, and strictly loses makespan and wins energy in 6 cases.
+- [C-0040](claims/C-0040.md) · observation, reported · MLCommons documents measuring power on the supply path of the system under test.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0015 Can the local CUDA reference separate realized overlap from scheduling and transfer cost?<br>Q-0017 Can the energy optimum disagree with the fastest phase policy at identical work? |
+| data (the project can do these unaided) | Q-0015 Can the local CUDA reference separate realized overlap from scheduling and transfer cost? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 | author, Q-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?<br>Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU? |
 

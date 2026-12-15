@@ -42,3 +42,7 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0034](../claims/C-0034.md) | The static witness can lose makespan and remain nondominated | computation | computed | unknown | not compared |
 | [C-0035](../claims/C-0035.md) | Sarathi-Serve ablations trade first-token and inter-token latency | observation | reported | known | found |
 | [C-0036](../claims/C-0036.md) | DistServe reports low KV transfer time under its selected NVLink placement | observation | reported | known | found |
+| [C-0037](../claims/C-0037.md) | The equal-work model charges baseline power and incremental phase costs | assumption | assumed | known | not compared |
+| [C-0038](../claims/C-0038.md) | The energy ordering depends on separate timing and cost terms | theorem | derived | unknown | not compared |
+| [C-0039](../claims/C-0039.md) | Equal-work timing and energy winners can disagree in either direction | computation | computed | unknown | not compared |
+| [C-0040](../claims/C-0040.md) | MLCommons power setup instruments the system under test power path | observation | reported | known | found |

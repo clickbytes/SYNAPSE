@@ -671,6 +671,67 @@
       },
       "outputs": [],
       "output_sha256": {}
+    },
+    {
+      "name": "phase-energy: run",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-energy/run.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-energy/run.py"
+      ],
+      "input_sha256": {
+        "simulations/phase-energy/run.py": "c9dad5ce12ee44e9ce1c1597ac5b81795449043fa5cadda98107db512d33dd05"
+      },
+      "outputs": [
+        "simulations/phase-energy/results.csv"
+      ],
+      "output_sha256": {
+        "simulations/phase-energy/results.csv": "ff79159cf31dfb73c06074991acba1117e520f9db832c96f6558742ec719c6a7"
+      }
+    },
+    {
+      "name": "phase-energy: check_events",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-energy/check_events.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-energy/check_events.py",
+        "simulations/phase-energy/results.csv",
+        "simulations/phase-arbitration/check_events.py"
+      ],
+      "input_sha256": {
+        "simulations/phase-energy/check_events.py": "50d97b23ae2faec9807ca04c3eb40eff717aa678445d1856a305ae5e5443c752",
+        "simulations/phase-energy/results.csv": "ff79159cf31dfb73c06074991acba1117e520f9db832c96f6558742ec719c6a7",
+        "simulations/phase-arbitration/check_events.py": "da7ded6c0aa0aeb03375d2085f5b3211f960886d565be7ce3358908b2d237a36"
+      },
+      "outputs": [],
+      "output_sha256": {}
+    },
+    {
+      "name": "phase-energy: summarize",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-energy/summarize.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-energy/summarize.py",
+        "simulations/phase-energy/results.csv"
+      ],
+      "input_sha256": {
+        "simulations/phase-energy/summarize.py": "5a10b17c68fc93704246b52270507165dc434aaa759a1ff5272c47f39a7e5d40",
+        "simulations/phase-energy/results.csv": "ff79159cf31dfb73c06074991acba1117e520f9db832c96f6558742ec719c6a7"
+      },
+      "outputs": [],
+      "output_sha256": {}
     }
   ]
 }
