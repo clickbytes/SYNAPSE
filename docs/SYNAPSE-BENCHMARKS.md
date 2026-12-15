@@ -39,6 +39,12 @@ Report CPU resident call time and GPU device-event time with explicit synchroniz
 
 Local metadata checks found NumPy 2.5.4 with wheel-bundled OpenBLAS configured as `0.3.34.106.0 USE64BITINT DYNAMIC_ARCH` and exports `scipy_cblas_sgemv64_` and `scipy_cblas_sgemm64_`. Treat these exports as properties of this artifact and verify the integer ABI before any native integration. The toolkit's x64 `cublas64_13.dll` loaded by absolute path in a metadata-only check, and `cublasGetVersion` returned `130700` with a null handle. The observed OpenBLAS and cuBLAS DLL hashes were `ed4f167a5330424524f45258e7ca2c8d7f03c0cba1f30ee4985553ac1f88ecf8` and `1119dbca0a808e0c8850bb4221e330daf0b5ddb348d62d37b6ac533854723df9`, respectively. A selected benchmark still needs actual loaded-module identity, exact dependency closure and confirmed numerical mode. No BLAS operation was run in these checks.
 
+## Quantization candidate
+
+`benchmarks.q4_0_fixture.q4_0_fixture()` supplies one synthetic FP32 input, its expected little-endian Q4_0 block and the separately expected FP32 decode. The tied extrema select a scale of `+1`. The half steps distinguish the reference rounding rule and one value exercises the upper-code cap. Compare decoded values against their reconstructed outputs because the format is lossy. The compact stored block is 18 bytes for 32 values, and the standalone decoded output occupies 128 bytes. These counts describe the fixture's logical payload. [S-0020](../sources/S-0020.md)
+
+A future measurement must bind the input bytes, layout, encoded type, output precision, backend call and synchronization to the selected build. Testing the standalone decode can catch block ordering and precision mistakes. A fused quantized dot product or model layer has a different work and traffic boundary and needs its own reference check.
+
 ## Calibration
 
 Split measured workloads into calibration and frozen holdout by shape/context or family. Fit only calibration data. Record residuals and prediction intervals; compare with analytical lower/upper bounds. Establish an independent reference for novel memory/interconnect parameters. Do not claim validation of novel silicon from a GPU fit.
