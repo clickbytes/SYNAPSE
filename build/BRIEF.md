@@ -8,7 +8,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 88: 12 assumed, 6 reported, 28 checked, 27 computed, 15 derived |
+| Claims | 89: 12 assumed, 6 reported, 28 checked, 28 computed, 15 derived |
 | Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 2: 2 closed |
@@ -110,6 +110,7 @@ Nothing yet.
 - [C-0086](../claims/C-0086.md) · computation, computed · For the three prompt positions of C-0085 on 15 December 2026, grouped execution reduced modeled cycles from 258,772,890 to 146,372,982 with external KV and from 258,701,178 to 146,301,270 with resident KV. Residency saved 1,474,560 of 2,492,800,564 external p…
 - [C-0087](../claims/C-0087.md) · computation, computed · On 15 December 2026 two Qwen3-4B P1 requests starting at IDs 1000 and 1001 reduced aggregate model payload in their first feedback step from 4,982,652,008 bytes separately to 2,492,112,488 in lockstep. With simultaneous readiness, simulated first completion r…
 - [C-0088](../claims/C-0088.md) · computation, computed · On 15 December 2026 with zero modeled dispatch overhead, bounded waiting reduced summed response relative to immediate pairing on two of ten registered two-request gaps, tied on two and increased it on six. On the three eight-request traces it tied once and i…
+- [C-0089](../claims/C-0089.md) · computation, computed · For two simulated decode requests on 15 December 2026, joining at the first available layer boundary reduced summed response relative to immediate dispatch on four of ten registered gaps and improved first completion on none. Both counts held at zero and 862,…
 
 ## Open questions
 

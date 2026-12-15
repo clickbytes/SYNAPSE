@@ -94,3 +94,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0086](../claims/C-0086.md) | Prompt sharing reduces modeled cycles while four-position KV residency saves little feedback traffic | computation | computed | unknown | not compared |
 | [C-0087](../claims/C-0087.md) | Two private P1 contexts share feedback weights at a first-completion cost | computation | computed | unknown | not compared |
 | [C-0088](../claims/C-0088.md) | Fixed waiting helps close pairs but does not reduce summed response on three eight-request fixtures | computation | computed | unknown | not compared |
+| [C-0089](../claims/C-0089.md) | Layer rendezvous trades first completion for summed response at four registered gaps | computation | computed | unknown | not compared |
