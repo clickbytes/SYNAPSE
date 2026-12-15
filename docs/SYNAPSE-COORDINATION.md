@@ -162,3 +162,15 @@ flowchart TD
 ```
 
 CPU memory evidence can constrain only the corresponding L0 memory inputs. It leaves phase-level inference and energy parameters unresolved. Later experiments can add those inputs without widening the scope of the initial pilot.
+
+### Midpoint review
+
+Terra audited the pinned CUDA/BLAS and nvbandwidth interfaces and implemented bounded offline checks and small fixtures. Luna independently checked the CPU chase and replay, dense projection and Q4_0 arithmetic, attention offset and head mapping, the transfer JSON gate, time attribution and the native question links. The coordinator verified edge cases, made the reviews reproducible through the local tests and registered research sources with their reading limits.
+
+- **GREEN** The CPU pilot draft is rejected by the launcher in draft status. The topology binding and declared work caps agree in synthetic validation. SciPy's tiny, timing-free projection check matched the expected result bytes.
+- **GREEN** Offline transfer review distinguishes case success from process exit. Point-power and interval-coverage tools preserve missing data in synthetic checks. These results validate arithmetic or capture handling within the tested conditions.
+- **YELLOW** The CPU conditions can support a bounded first experiment after the author selects the question and registers the timing and ratio rules. The candidate clock import path and listed Windows LLC events still need selected-run evidence. Reversing launch order does not remove all drift.
+- **YELLOW** The stock nvbandwidth implementation can serve the proposed directional pinned-copy boundary. Its pointer-chase tests on one GPU leave local-device footprint sensitivity open. A custom CUDA host runner remains a conditional engineering choice.
+- **GRAY** Physical inference and energy evidence, calibrated L0 comparisons and architecture ranking remain ahead. The candidate reference-system inventory records specifications for future controls.
+
+For the next block, prioritize reproducible preparation and review of the concrete first-experiment paths. Keep threshold evaluation optional until the author registers the comparison rule. Use exact output limits for the selected safe collectors. The current caps bound retained artifacts; subprocess capture can still buffer more in memory. An incremental capture design would also need a contract for incomplete streams when a timed-out child or descendant leaves a pipe open. Review this if the selected external tooling can produce high output volume.
