@@ -31,6 +31,15 @@ def _finite(value):
         return False
 
 
+def _validate_identifiers(identifiers, key):
+    if not isinstance(identifiers, list) or not identifiers:
+        raise ValueError("%s must be a non-empty array" % key)
+    if not all(type(item) in (str, int) and str(item).strip() for item in identifiers):
+        raise ValueError("%s must contain non-empty string or integer identifiers" % key)
+    if len(set(identifiers)) != len(identifiers):
+        raise ValueError("%s identifiers must be unique" % key)
+
+
 def _validate(document, backend):
     if not isinstance(document, dict) or document.get("schema") != "m01-fixed-token-output/draft":
         raise ValueError("unsupported normalized output schema")
@@ -46,19 +55,44 @@ def _validate(document, backend):
     if document.get("axes") != ["position", "component"]:
         raise ValueError("axes must be position, component")
     for key in ("positions", "components"):
-        identifiers = document.get(key)
-        if not isinstance(identifiers, list) or not identifiers:
-            raise ValueError("%s must be a non-empty array" % key)
-        if not all(isinstance(item, (str, int)) and not isinstance(item, bool) and str(item).strip() for item in identifiers):
-            raise ValueError("%s must contain non-empty string or integer identifiers" % key)
-        if len(set(identifiers)) != len(identifiers):
-            raise ValueError("%s identifiers must be unique" % key)
+        _validate_identifiers(document.get(key), key)
     values = document.get("values")
     if not isinstance(values, list) or len(values) != len(document["positions"]):
         raise ValueError("values must match the position axis")
     for row in values:
         if not isinstance(row, list) or len(row) != len(document["components"]) or not all(_finite(value) for value in row):
             raise ValueError("values must be rectangular finite numeric data")
+
+
+def _validate_scopes(scopes, cpu, cuda):
+    keys = ("configuration_id", "quantity", "dtype", "positions", "components")
+    if not isinstance(scopes, list) or not scopes:
+        raise ValueError("fixed_token_scopes must be a non-empty list")
+    ids = set()
+    for scope in scopes:
+        if not isinstance(scope, dict) or set(scope) != set(keys):
+            raise ValueError("each fixed token scope must contain exactly the registered scope fields")
+        for key in keys[:3]:
+            if not isinstance(scope[key], str) or not scope[key].strip():
+                raise ValueError("fixed token scope %s must be a non-empty string" % key)
+        for key in keys[3:]:
+            _validate_identifiers(scope[key], "fixed token scope " + key)
+        if scope["configuration_id"] in ids:
+            raise ValueError("fixed_token_scopes configuration IDs must be unique")
+        ids.add(scope["configuration_id"])
+    if not isinstance(cpu, dict) or not isinstance(cuda, dict) or cpu.get("configuration_id") != cuda.get("configuration_id"):
+        raise ValueError("CPU and CUDA configuration IDs must match")
+    matches = [scope for scope in scopes if scope["configuration_id"] == cpu.get("configuration_id")]
+    if len(matches) != 1:
+        raise ValueError("no registered scope for configuration")
+    for document, backend in ((cpu, "cpu"), (cuda, "cuda")):
+        if document.get("axes") != ["position", "component"]:
+            raise ValueError("%s artifact axes must be position, component" % backend)
+        for key in keys[3:]:
+            _validate_identifiers(document.get(key), key)
+        for key in keys:
+            if document.get(key) != matches[0][key]:
+                raise ValueError("%s artifact differs from registered fixed token scope %s" % (backend, key))
 
 
 def compare_outputs(cpu, cuda, *, atol, rtol, max_violations=20):
@@ -114,6 +148,7 @@ def main(argv=None):
     if not args.manifest and (args.atol is None or args.rtol is None):
         parser.error("provide --manifest or both --atol and --rtol")
     tolerance_source = "manifest" if args.manifest else "explicit"
+    scope_status = "undeclared"
     try:
         raw_cpu = Path(args.cpu).read_bytes()
         raw_cuda = Path(args.cuda).read_bytes()
@@ -140,6 +175,10 @@ def main(argv=None):
             if not isinstance(tolerances, dict) or "atol" not in tolerances or "rtol" not in tolerances:
                 raise ValueError("manifest needs protocol.fixed_token_tolerances with atol and rtol")
             atol, rtol = tolerances["atol"], tolerances["rtol"]
+            if "fixed_token_scopes" in protocol:
+                scope_status = "unverified"
+                _validate_scopes(protocol["fixed_token_scopes"], cpu, cuda)
+                scope_status = "matched"
         else:
             atol, rtol = args.atol, args.rtol
         report = compare_outputs(cpu, cuda, atol=atol, rtol=rtol)
@@ -150,6 +189,9 @@ def main(argv=None):
     except (OSError, UnicodeError, ValueError) as exc:
         report = {"status": "inconclusive", "scientific_acceptance": "unverified", "errors": [str(exc)]}
     report["tolerance_source"] = tolerance_source
+    if args.manifest:
+        report["scope_status"] = scope_status
+        report["scope_limit"] = "Declared configuration and output descriptors only. Execution provenance is unverified."
     print(json.dumps(report, indent=2, allow_nan=False))
     return {"pass": 0, "fail": 1, "inconclusive": 2}[report["status"]]
 

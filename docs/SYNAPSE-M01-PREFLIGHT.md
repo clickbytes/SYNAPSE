@@ -40,6 +40,10 @@ The model loader reports offloaded layers. The retrieved source SHA-256 is `dfc0
 
 Compare two retained artifacts with `python -m benchmarks.compare_fixed_token_outputs CPU.json CUDA.json --manifest MANIFEST.json`. Store numeric `atol` and `rtol` under `protocol.fixed_token_tolerances` and the output-producing helper's hash under `protocol.fixed_token_executable_sha256`. Both artifacts must identify the exact manifest bytes, its model and its preflight helper. Record the benchmark binary separately. Explicit tolerance arguments remain available for standalone checks. The JSON report exits with 0 for pass, 1 for fail and 2 for inconclusive. Keep the report, manifest and both input files with the preflight evidence.
 
+Declare `protocol.fixed_token_scopes` as a list with one object per required `configuration_id`, plus `quantity`, `dtype` and the ordered `positions` and `components` for that configuration. The normalizer uses the schema's fixed position/component axis order. The comparator checks that both artifacts match the same registered scope. This catches a case where CPU and CUDA report identical data for the wrong quantity or positions. For a registered preflight, require `scope_status: matched` as well as comparison success. A legacy manifest without scopes may still yield a descriptive comparison with `scope_status: undeclared`.
+
+A scope ID names a preflight configuration. The protocol must state which benchmark cells it covers and why the numerical gate transfers to them. A matching scope alone does not link a preflight run to a performance cell.
+
 This is a proposed interchange shape, not an implemented parser or a claim that the selected build exposes these quantities. Freeze the concrete extraction and serialization rules before running. Retain raw outputs separately; normalization must be reproducible from them. Each artifact identifies one backend, configuration and independent subprocess invocation:
 
 ```json
