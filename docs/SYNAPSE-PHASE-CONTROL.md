@@ -20,3 +20,7 @@ Before calling a control compute- or traffic-dominated, inspect generated code a
 ## Closure criterion
 
 Before timing, freeze acceptable reference variability and a smallest decision-relevant difference for each observable. A successful pilot retains all valid paired observations and demonstrates at least a no-overlap negative control and a trace-confirmed overlapping pair with correct outputs. Report any slowdown and incremental launch cost over matched boundaries, with uncertainty. If a hardware admission boundary cannot be identified, the pilot can still report observed scheduling and overlap, but cannot estimate the C-0028 penalty for admitted yet unserved work. Neither a pass nor a failure measures an LLM architecture's performance, throughput, energy or cost.
+
+## Timing-free engineering check
+
+The [fixture](../tests/cuda_phase_control_correctness_test.cu) verifies 64 elementwise values per output for a register recurrence and an independent memory buffer update. It uses a closed affine recurrence oracle modulo 2^32, verifies the default-stream case and repeats the same work in two non-blocking streams. Compilation and local execution succeeded on 2026-12-15. The [build and run receipt](../experiments/inventory/cuda-phase-control-correctness-2026-12-15.json) preserves identity, hashes, compiler warnings and exact scope. The small buffers and launches establish numerical correctness for the chosen inputs. Their placement and overlap require the empirical diagnostic.

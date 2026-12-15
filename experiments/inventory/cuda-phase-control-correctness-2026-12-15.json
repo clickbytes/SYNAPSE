@@ -1,0 +1,35 @@
+{
+  "schema": "synapse-cuda-phase-control-correctness/0.1",
+  "captured_date": "2026-12-15",
+  "evidence_class": "correctness",
+  "device": {
+    "selected_ordinal": 0,
+    "corroborating_inventory": "NVIDIA GeForce RTX 3070 Ti, 00000000:01:00.0, driver 595.71",
+    "corroborating_query": "nvidia-smi --query-gpu=index,name,pci.bus_id,driver_version --format=csv,noheader,nounits"
+  },
+  "build": {
+    "activation": "Visual Studio 2026 x64 Developer PowerShell",
+    "nvcc": "13.4.59",
+    "msvc": "19.51.36260",
+    "argv": [
+      "nvcc", "-std=c++17", "-arch=sm_86", "-Xcompiler=/W4",
+      "tests/cuda_phase_control_correctness_test.cu",
+      "-o", "dist/synapse/cuda-phase-control-correctness-sm86.exe"
+    ],
+    "source_sha256": "c6203fcbdb43c2c98b6b98d7e73dc756c31258a87812229f0c100b570a1cd49f",
+    "executable_sha256": "a8ca7b56c16a2ef70a1078e000e86a59c60b6e343751b9c103a80fbbe6b164b1",
+    "warnings": ["MSVC C4211 in the CUDA-generated host stubs"]
+  },
+  "capture": {
+    "argv": ["dist/synapse/cuda-phase-control-correctness-sm86.exe"],
+    "returncode": 0,
+    "stdout": "pass",
+    "elements_per_output": 64,
+    "modes": ["one default stream", "two non-blocking streams"]
+  },
+  "limits": [
+    "Each launch is one 64-thread block. The test does not establish hardware concurrency or resource saturation.",
+    "No elapsed time, power, energy or counters were collected.",
+    "Device identity is corroborated by the separate query. The fixture itself reports only pass or fail."
+  ]
+}
