@@ -29,3 +29,5 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0021](../claims/C-0021.md) | H100 copy bandwidth and GEMM throughput scale differently in DuetServe | observation | reported | known | found |
 | [C-0022](../claims/C-0022.md) | Compute Instances share memory within a MIG GPU Instance | observation | reported | known | found |
 | [C-0023](../claims/C-0023.md) | Standard Nsight Compute measurements may serialize and replay work | observation | reported | known | found |
+| [C-0024](../claims/C-0024.md) | Exact baseline and bounded probes determine phase faces | theorem | derived | unknown | not compared |
+| [C-0025](../claims/C-0025.md) | Wider timing bounds can erase every certified split win in the frozen grid | computation | computed | unknown | not compared |

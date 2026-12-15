@@ -66,9 +66,8 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 ## What is happening now
 
 - No iteration has been closed yet.
-- Recommended next: [Q-0011](questions/Q-0011.md) When are resource-based scheduling decisions robust to bounded probe error?
-  - Needs: data
-  - To be worked on the branch `version/0.1`
+- No additional question is ready for the project to take up unaided.
+- Choose the first question for the branch `version/0.1` with the author.
 
 ## What has been overturned
 
@@ -76,7 +75,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-23 claims stand: 7 assumed, 3 reported, 6 computed, 7 derived.
+25 claims stand: 7 assumed, 3 reported, 7 computed, 8 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -101,12 +100,13 @@ Nothing has been refuted yet.
 - [C-0021](claims/C-0021.md) · observation, reported · In Figure 3(a) of DuetServe, the authors report that the H100 cudaMemcpy benchmark at approximately 20% active SMs reaches approximately 60% of peak bandwidth, whereas measured GEMM throughput rises roughly linearly with active SM count.
 - [C-0022](claims/C-0022.md) · observation, reported · NVIDIA documents that Compute Instances subdivide the streaming multiprocessors of a parent GPU Instance while sharing its memory and engines.
 - [C-0023](claims/C-0023.md) · observation, reported · NVIDIA documents default SM clock control, cache flushing between replay passes and launch serialization in Nsight Compute, with dedicated replay modes providing exceptions to serialization.
+- [C-0024](claims/C-0024.md) · theorem, derived · Under Q-0011, each phase's feasible work is the union of at most two closed axis-aligned line segments.
+- [C-0025](claims/C-0025.md) · computation, computed · In the 2026-12-15 Q-0011 grid of 81 synthetic workloads per cell, exact r=4 probes certify 6 gains and 75 non-gains.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0011 When are resource-based scheduling decisions robust to bounded probe error? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 | author, Q-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?<br>Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU? |
 

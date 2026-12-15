@@ -370,6 +370,69 @@
       },
       "outputs": [],
       "output_sha256": {}
+    },
+    {
+      "name": "phase-robustness: run",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-robustness/run.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-robustness/run.py",
+        "simulations/phase-coupling/run.py",
+        "simulations/phase-identification/run.py"
+      ],
+      "input_sha256": {
+        "simulations/phase-robustness/run.py": "2667bbd1930fc246be732f7ec7fafafbe3c51d4f1c6f503cd9ccb86758990b06",
+        "simulations/phase-coupling/run.py": "c5433ee32661da1af81bbbd904ac3a4b724e7379fd868a9e4d5ad8bf47dd4026",
+        "simulations/phase-identification/run.py": "d17f68caa83cef14c646f699417f0d78228918a354fc87d789a0851150a7fb29"
+      },
+      "outputs": [
+        "simulations/phase-robustness/results.csv"
+      ],
+      "output_sha256": {
+        "simulations/phase-robustness/results.csv": "0615d0a3750e0be8a1db39d2a09dfb8e4f4d63e51dee646bcc22d73ee1691ade"
+      }
+    },
+    {
+      "name": "phase-robustness: check_events",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-robustness/check_events.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-robustness/check_events.py",
+        "simulations/phase-robustness/results.csv"
+      ],
+      "input_sha256": {
+        "simulations/phase-robustness/check_events.py": "42e768e97a2ee37f60ca7113b73f12b750ed9aa0d901687ddcc9c4e6e8c84c10",
+        "simulations/phase-robustness/results.csv": "0615d0a3750e0be8a1db39d2a09dfb8e4f4d63e51dee646bcc22d73ee1691ade"
+      },
+      "outputs": [],
+      "output_sha256": {}
+    },
+    {
+      "name": "phase-robustness: summarize",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-robustness/summarize.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-robustness/summarize.py",
+        "simulations/phase-robustness/results.csv"
+      ],
+      "input_sha256": {
+        "simulations/phase-robustness/summarize.py": "935f00a82b4eebf8df638e5b80beb8bef09e865b674bbbee817bca0a2bfafb22",
+        "simulations/phase-robustness/results.csv": "0615d0a3750e0be8a1db39d2a09dfb8e4f4d63e51dee646bcc22d73ee1691ade"
+      },
+      "outputs": [],
+      "output_sha256": {}
     }
   ]
 }
