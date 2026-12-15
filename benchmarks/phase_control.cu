@@ -169,10 +169,13 @@ int main(int argc, char ** argv) {
         else if (std::strcmp(argv[i], "--reverse-primer-waits") == 0) reverse_primer_waits = true;
         else if (std::strcmp(argv[i], "--swap-scored-streams") == 0) swap_scored_workers = true;
         else if (std::strcmp(argv[i], "--compute-rounds") == 0 && i + 1 < argc &&
-                 (std::strcmp(argv[i + 1], "50000") == 0 || std::strcmp(argv[i + 1], "200000") == 0 ||
-                  std::strcmp(argv[i + 1], "400000") == 0)) rounds = static_cast<std::uint32_t>(std::strtoul(argv[++i], nullptr, 10));
+                 (std::strcmp(argv[i + 1], "50000") == 0 || std::strcmp(argv[i + 1], "75000") == 0 ||
+                  std::strcmp(argv[i + 1], "125000") == 0 || std::strcmp(argv[i + 1], "200000") == 0 ||
+                  std::strcmp(argv[i + 1], "300000") == 0 || std::strcmp(argv[i + 1], "400000") == 0))
+            rounds = static_cast<std::uint32_t>(std::strtoul(argv[++i], nullptr, 10));
         else if (std::strcmp(argv[i], "--memory-mib") == 0 && i + 1 < argc &&
-                 (std::strcmp(argv[i + 1], "16") == 0 || std::strcmp(argv[i + 1], "32") == 0 ||
+                 (std::strcmp(argv[i + 1], "16") == 0 || std::strcmp(argv[i + 1], "24") == 0 ||
+                  std::strcmp(argv[i + 1], "32") == 0 || std::strcmp(argv[i + 1], "48") == 0 ||
                   std::strcmp(argv[i + 1], "64") == 0))
             words = static_cast<std::size_t>(std::strtoul(argv[++i], nullptr, 10)) * 1024u * 1024u / sizeof(std::uint32_t);
         else { std::fprintf(stderr, "invalid option; pass --block 0|1|2|3 with a primer or trace selection\n"); return 2; }

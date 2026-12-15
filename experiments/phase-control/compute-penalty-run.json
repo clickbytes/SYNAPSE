@@ -1,0 +1,19 @@
+{
+  "coefficients_by_order": {
+    "cm": {
+      "compute": 4.275189214267236,
+      "memory": 4.96796857221603,
+      "pooled": 2.785682798592956
+    },
+    "mc": {
+      "compute": 4.262200319093251,
+      "memory": 4.984406994080115,
+      "pooled": 2.8021422162949516
+    }
+  },
+  "training_commit": "beb1e60",
+  "training_source": "experiments/phase-control/q0028/raw-timing.zip",
+  "executable_sha256": "5ccd495847936db16a4134f9551be0567ce875633b6e115bd2fab28e34684d93",
+  "source_sha256": "fd1ca770d7130ab4242fd03ef76a3e802ffa258164d0ae3aeb013fe651d07c1b",
+  "compiler": "nvcc 13.4.59 and MSVC 19.51.36260"
+}
