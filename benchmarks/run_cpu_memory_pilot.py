@@ -56,11 +56,11 @@ def run_cpu_memory_pilot(manifest_path, collector_path, output_dir):
                "project_git_commit": head, "events": []}
     _write_journal(journal_path, journal)
     attempted, error, last = 0, None, -1
-    origin = time.monotonic_ns()
+    origin = time.perf_counter_ns()
 
     def event_time():
         nonlocal last
-        current = time.monotonic_ns() - origin
+        current = time.perf_counter_ns() - origin
         if current <= last:
             raise ValueError("monotonic journal clock did not advance")
         last = current

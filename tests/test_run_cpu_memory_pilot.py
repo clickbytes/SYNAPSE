@@ -10,6 +10,25 @@ from tests.test_plan_cpu_memory_pilot import manifest
 
 
 class TestRunCpuMemoryPilot(unittest.TestCase):
+    def test_journal_preserves_open_start_if_clock_does_not_advance(self):
+        for finish in (101, 100):
+            with self.subTest(finish=finish), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                path = root / "manifest.json"
+                path.write_text(json.dumps(manifest()))
+                output = root / "dist/synapse/clock"
+                with (patch("benchmarks.run_cpu_memory_pilot.ROOT", root),
+                      patch("benchmarks.run_cpu_memory_pilot.verify_manifest_committed"),
+                      patch("benchmarks.run_cpu_memory_pilot._project_head", return_value="a" * 40),
+                      patch("benchmarks.run_cpu_memory_pilot.time.perf_counter_ns", side_effect=[100, 101, finish]),
+                      patch("benchmarks.run_cpu_memory_pilot.run_cpu_memory",
+                            side_effect=OSError("synthetic launch failure"))):
+                    result = run_cpu_memory_pilot(path, "collector", output)
+                self.assertFalse(result["complete"])
+                self.assertIn("clock did not advance", result["reason"])
+                journal = json.loads((output / "journal.json").read_bytes())
+                self.assertEqual(journal["events"], [{"slot": 1, "event": "start", "elapsed_ns": 1}])
+
     def test_interruption_preserves_open_start(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -44,6 +63,8 @@ class TestRunCpuMemoryPilot(unittest.TestCase):
             with patch("benchmarks.run_cpu_memory_pilot.ROOT", root), \
                  patch("benchmarks.run_cpu_memory_pilot._project_head", return_value="a" * 40), \
                  patch("benchmarks.run_cpu_memory_pilot.verify_manifest_committed"), \
+                 patch("benchmarks.run_cpu_memory_pilot.time.monotonic_ns", return_value=0), \
+                 patch("benchmarks.run_cpu_memory_pilot.time.perf_counter_ns", side_effect=range(9)), \
                  patch("benchmarks.run_cpu_memory_pilot.run_cpu_memory", side_effect=launch):
                 result = run_cpu_memory_pilot(path, "collector", root / "dist/synapse/pilot")
                 self.assertTrue(result["complete"])
@@ -51,6 +72,7 @@ class TestRunCpuMemoryPilot(unittest.TestCase):
                 journal = json.loads(Path(result["journal_path"]).read_bytes())
                 self.assertEqual(len(journal["events"]), 8)
                 self.assertEqual([x["slot"] for x in journal["events"]], [1, 1, 2, 2, 3, 3, 4, 4])
+                self.assertEqual([x["elapsed_ns"] for x in journal["events"]], list(range(1, 9)))
                 self.assertEqual(len(journal["events"][1]["receipt_sha256"]), 64)
                 with self.assertRaises(FileExistsError):
                     run_cpu_memory_pilot(path, "collector", root / "dist/synapse/pilot")
