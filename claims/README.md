@@ -108,3 +108,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0100](../claims/C-0100.md) | P1 direct forwarding gains depend on DMA bandwidth | computation | computed | unknown | not compared |
 | [C-0101](../claims/C-0101.md) | P1 row dependencies amplify reduction latency at high bandwidth | computation | computed | unknown | not compared |
 | [C-0102](../claims/C-0102.md) | Four P1 row contexts hide most ordered accumulation stalls with independent ports | computation | computed | unknown | not compared |
+| [C-0103](../claims/C-0103.md) | P1 activation reuse shifts the preferred context count with delivery width | computation | computed | unknown | not compared |
