@@ -55,10 +55,8 @@ def collector_argv(collector, entry, budget):
     return argv
 
 
-def run_cpu_memory(manifest_path, collector_path, configuration_id, invocation_id, output_root):
-    manifest_path = Path(manifest_path).resolve()
-    manifest_raw = manifest_path.read_bytes()
-    manifest = _decode_json(manifest_raw, "memory manifest")
+def validate_cpu_memory_manifest(manifest):
+    """Validate the launcher's host-independent manifest requirements."""
     if not isinstance(manifest, dict) or manifest.get("schema") != "synapse-memory-manifest/0.1" or manifest.get("status") != "preregistered":
         raise ValueError("preregistered memory manifest required")
     for key, pattern in (("iteration_id", r"I-[0-9]{4}"), ("question_id", r"Q-[0-9]{4}")):
@@ -104,6 +102,15 @@ def run_cpu_memory(manifest_path, collector_path, configuration_id, invocation_i
         declared_cpu_affinity(entry)
         if type(entry.get("position_checks", False)) is not bool:
             raise ValueError("position_checks declaration must be boolean")
+    return reference, budget, entries
+
+
+def run_cpu_memory(manifest_path, collector_path, configuration_id, invocation_id, output_root):
+    manifest_path = Path(manifest_path).resolve()
+    manifest_raw = manifest_path.read_bytes()
+    manifest = _decode_json(manifest_raw, "memory manifest")
+    reference, budget, entries = validate_cpu_memory_manifest(manifest)
+    expected_hash, seconds = reference["collector_sha256"], budget["max_seconds"]
     selected = [entry for entry in entries if entry["configuration_id"] == configuration_id and entry["invocation_id"] == invocation_id]
     if len(selected) != 1:
         raise ValueError("selected configuration/invocation not found")
