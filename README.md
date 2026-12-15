@@ -86,7 +86,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-148 claims stand: 12 assumed, 6 reported, 28 checked, 87 computed, 15 derived.
+152 claims stand: 12 assumed, 6 reported, 28 checked, 91 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -236,12 +236,16 @@ Nothing has been refuted yet.
 - [C-0146](claims/C-0146.md) · computation, computed · Guarded admission reduces makespan and keeps all interactive delays within five percent of isolated priority in 11 of 16 simultaneous scenarios.
 - [C-0147](claims/C-0147.md) · computation, computed · With four-layer polling and nominal switch cost, interruption improves first response with at most five percent makespan growth in 24 of 32 original and 23 of 32 transfer cases.
 - [C-0148](claims/C-0148.md) · computation, computed · Two scheduled Qwen3-4B plans reproduce private probes, logits and greedy choices with mixed token positions or a suspended background group.
+- [C-0149](claims/C-0149.md) · computation, computed · Joining a shared suffix passes the primary mechanism gate in 67 of 96 final cases.
+- [C-0150](claims/C-0150.md) · computation, computed · Under the registered final widths full suspension qualifies 74 of 96 cases versus 68 for a static per-provision policy and 60 for the supervised state table.
+- [C-0151](claims/C-0151.md) · computation, computed · At 4096 retained positions the nearby 32-worker route fails the registered five percent speed criterion on all eight double-buffered comparisons.
+- [C-0152](claims/C-0152.md) · computation, computed · On the two registered token arrays, online layer-zero attention gives identical FP32 output bits across placements at all eight positions per array, including count 4099.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>T-0010 Compare computational organizations in Architecture Discovery II |
+| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>Q-0047 Can an alternative attention datapath recover service when arithmetic hides KV transfers?<br>T-0010 Compare computational organizations in Architecture Discovery II |
 | active I-0008 | Q-0046 Can an adaptive interruption policy avoid repeat weight reads without sacrificing interactive service? |
 | blocked | T-0008 Design a verifiably capped continuation for the interrupted control study |
 

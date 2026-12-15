@@ -154,3 +154,7 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0146](../claims/C-0146.md) | Guarded grouping protects simultaneous intervals at a cost and misses late arrivals | computation | computed | unknown | not compared |
 | [C-0147](../claims/C-0147.md) | Layer interruption reduces blocking but can consume two extra matrix passes | computation | computed | unknown | not compared |
 | [C-0148](../claims/C-0148.md) | Mixed and suspended fragment schedules preserve private P1 traces | computation | computed | unknown | not compared |
+| [C-0149](../claims/C-0149.md) | A common suffix recovers weight traffic but delays the first interactive token | computation | computed | unknown | not compared |
+| [C-0150](../claims/C-0150.md) | The bounded bandit does not beat full suspension on unseen service widths | computation | computed | unknown | not compared |
+| [C-0151](../claims/C-0151.md) | Moving online attention near KV fails the double-buffer throughput gate | computation | computed | unknown | not compared |
+| [C-0152](../claims/C-0152.md) | Long real-weight Qwen3 attention agrees across placements at selected positions | computation | computed | unknown | not compared |

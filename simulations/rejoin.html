@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SYNAPSE · Resuming inference</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f4f4ef;color:#142938;font:16px/1.53 system-ui,sans-serif;max-width:1180px;padding:3vw}
+h1{font-size:clamp(2rem,4.7vw,3.8rem);letter-spacing:-.055em;line-height:1.04;margin:20px 0}
+h2{font-size:1.55rem;letter-spacing:-.035em;margin:.2em 0}section,header{padding:clamp(14px,3vw,32px);border:1px solid #d5dad6;background:white;border-radius:12px;margin:12px 0 24px}
+header{background:#102e3b;color:white}header p{color:#d6e7ea}header a{color:#a8e7d0}
+a{color:#005a51}p{max-width:85ch}nav{display:flex;flex-wrap:wrap;gap:14px}
+label{font-weight:550}select{font:inherit;color:inherit;width:100%;padding:8px;background:#f4f5f2;border-radius:5px;border:1px solid #9faea9}
+small{font:600 .79rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#356964}
+header small{color:#a8e7d0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:18px 0}
+#cards div{padding:14px;border:1px solid #43616c;border-radius:8px;color:#d6e7ea}strong{font-variant-numeric:tabular-nums}#cards strong{display:block;font:600 clamp(1.6rem,3vw,2.4rem) ui-monospace,monospace;color:#fce5a4}
+.scroll{overflow:auto}table{width:100%;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #dde4e2;padding:8px}td:first-child,th:first-child{text-align:left}th{font-size:.85rem;color:#35565b}
+tr.active{background:#e2f5ec}details{margin-top:16px}summary{cursor:pointer;font-weight:600}
+.bar{background:#ebefee;position:relative;height:22px;margin:4px 0 10px}.bar i{position:absolute;height:100%;background:#28609a;border-right:1px solid white}.bar i.shared{background:#08775f}.bar i.solo{background:#ab541d}
+.line{display:grid;grid-template-columns:1.2em minmax(0,1fr);gap:10px;font-weight:600}
+#heat{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}button{border:none;cursor:pointer;background:#e8e8e5;font:inherit;min-height:32px;border-radius:3px;color:#18323a}button.pass{background:#106c58;color:white}button.partial{background:#ffe3a2}button[aria-pressed=true]{outline:2px solid #142938;outline-offset:1px}
+.note{padding:12px;background:#f0f5f2;border-left:4px solid #08775f}.row{display:grid;grid-template-columns:minmax(100px,1fr) 2fr 48px;gap:12px;margin:8px 0;align-items:center}.row span{background:#dce7e6}.row i{display:block;height:16px;background:#08775f}
+footer{padding:12px 0}
+</style>
+<header><small>SYNAPSE / 0.7 · Architecture discovery · CPU-only</small>
+<h1>Should a new request join the others?</h1>
+<p>Three requests are already running. A fourth person is waiting for a reply. Stopping the others can deliver the first token sooner. Sharing their remaining layers can reduce model reads.</p>
+<div id="cards" class="grid"></div>
+<nav><a href="#scripts">Execution</a><a href="#learning">Policy comparison</a><a href="#memory">KV placement</a><a href="#numerical">Numerical checks</a></nav></header>
+<section id="scripts">
+<small>01 / Simulated · 96 final cases</small><h2>First reply and the two tokens that follow</h2>
+<p>Each row of eight buttons represents one hardware provision, with progressively later arrivals. Green means join meets both the mechanism and interval tests. Amber means only the mechanism passes. Gray means it fails. Select a case to inspect its resource costs.</p>
+<div id="heat"></div>
+<div class="grid">
+<label>External B/cycle<select id="bus"></select></label>
+<label>Weight sharing<select id="store"></select></label>
+<label>Arrival fraction<select id="time"></select></label>
+<label>Inspect strategy<select id="action"><option value="J">J · Join</option><option value="S">S · Suspend</option><option value="R">R · Return</option><option value="F">F · Finish</option></select></label></div>
+<p id="case" class="note"></p>
+<div class="scroll"><table><thead><tr><th>Plan<th>First token<th>Interval 2<th>Interval 3<th>Group cycles<th>Model bytes<th>Qualified<th>Pareto</tr></thead><tbody id="plans"></tbody></table></div>
+<p>Qualification requires an earlier first token than guarded execution, at most 5% longer group time than guarded, and all three delays within 105% of isolated priority. The separate mechanism test requires the first two conditions and fewer model bytes than suspension.</p>
+<div id="timeline"></div><p>Blue shows background execution, orange the interactive stream alone and green shared execution. White gaps include control and output scans. Hover over a segment to inspect its instruction range.</p>
+<details><summary>Energy limits and movement</summary>
+<div class="grid"><label>Hypothetical envelope<select id="power"></select></label></div>
+<p id="energy" class="note"></p><div class="scroll"><table><thead><tr><th>Counter<th>Selected plan<th>Saved by J vs S</tr></thead><tbody id="movement"></tbody></table></div>
+<p>Backing, link, local and decoded counters are bytes at distinct interfaces. Negative savings mean extra work. No energy coefficients have been fitted.</p></details>
+</section>
+<section id="learning"><small>02 / Frozen policy comparison</small><h2>Does a learned decision improve service?</h2>
+<div class="grid"><label>Split<select id="split"><option value="test">Final</option><option value="validation">Validation</option><option value="train">Training</option></select></label>
+<label>Bandit seed<select id="seed"></select></label></div>
+<div id="chart"></div><p id="median"></p>
+<p>The hindsight bound can see every outcome. The static rule selects a script per provision. The supervised table sees all training actions. The three bandits observe one chosen action per training decision. Final scores use frozen 512-decision snapshots.</p>
+<details><summary>Training feedback by budget</summary><div class="scroll"><table><thead><tr><th>Sampler<th>Decisions<th>Distinct queries<th>Cache hits<th>States<th>Qualifying decisions</tr></thead><tbody id="history"></tbody></table></div></details>
+</section>
+<section id="memory"><small>03 / Synthetic retained histories · simulated</small><h2>Moving attention toward the KV cache</h2>
+<div class="grid">
+<label>Prior positions<select id="age"></select></label><label>Link B/cycle<select id="link"></select></label>
+<label>Buffers<select id="buffers"></select></label><label>Add recurrence<select id="rec"></select></label>
+<label>Weight store<select id="kvstore"></select></label><label>Arrival fraction<select id="gap"></select></label>
+<label>Script<select id="kvscript"><option>J</option><option>S</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Placement<th>KV backing B<th>KV link B<th>Model B<th>Attention cycles<th>Group cycles</tr></thead><tbody id="routes"></tbody></table></div>
+<p id="gain" class="note"></p>
+<p>The 32-worker routes move the same arithmetic to different endpoints. The 16-worker route tests lower provisioning. Only three additional tokens per request are timed. History creation is excluded. Four histories of 8,192 positions exceed the 8 GiB allowance.</p></section>
+<section id="numerical"><small>04 / Functionally checked</small><h2>What ran on the host</h2>
+<p id="proof"></p><p id="long"></p>
+<p>No physical timing, board power, manufacturing cost or GPU comparison is established. No A2 candidate is selected.</p></section>
+<footer><a href="sharing.html">Four private streams</a> · <a href="positions.html">Numerical probes</a> · <a href="discovery.html">Architecture explorer</a></footer>
+<script>
+const d=@DATA@, $=id=>document.getElementById(id), num=x=>x.toLocaleString('en-US'), v=id=>+$(id).value;
+const add=(id,arr,active=false)=>{const tr=$(id).insertRow();if(active)tr.className='active';for(const x of arr)tr.insertCell().textContent=typeof x==='number'?num(x):x};
+const menu=(id,opts,pick,display=String)=>{for(const n of opts)$(id).add(new Option(display(n),n));$(id).value=pick};
+const store=x=>x?'Decoded '+x:'Packed';
+const s=d.report.splits.test;
+for(const [x,y] of [[s.mechanism,'Join passes the mechanism test'],[s.also_qualified,'Also meets the interval limit'],[d.summary.test.S.qualified,'Qualified with full suspension']]){
+ const box=document.createElement('div'),b=document.createElement('strong');b.textContent=x+' / '+s.cases;box.append(b,y);$('cards').append(box)}
+menu('bus',[12,24,48],12);menu('store',[0,128,512,2048],0,store);menu('time',[5,15,29,47,55,75,91,109],5,x=>x+'/64');
+menu('power',d.report.watts,25,x=>x+' W');menu('seed',[17,41,79,131,211],17);
+menu('age',[0,128,1024,4096],4096);menu('link',[8,32,64],32);menu('buffers',[1,2],2);menu('rec',[1,4],4);menu('kvstore',[0,2048],0,store);menu('gap',[3,19],3,x=>x+'/16');
+const label={J:'Join suffix',S:'Suspend all',F:'Finish pass',R:'Return after one',base:'Guarded',isolated:'Isolated'};
+for(const [i,r] of d.rows.entries()){
+ const b=document.createElement('button');b.textContent=i+1;b.title=r.case[0]+' B/cycle · '+store(r.case[1])+' · '+r.case[2]+'/64';
+ b.className=r.mechanism?(r.fixed.J.qualified?'pass':'partial'):'';
+ b.onclick=()=>{['bus','store','time'].forEach((id,j)=>$(id).value=r.case[j]);draw()};$('heat').append(b)}
+function draw(){
+ const i=d.rows.findIndex(x=>x.case[0]===v('bus')&&x.case[1]===v('store')&&x.case[2]===v('time')),r=d.rows[i],a=$('action').value;
+ Array.from($('heat').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ for(const id of ['plans','movement','timeline'])$(id).replaceChildren();
+ $('case').textContent='Case '+(i+1)+' · '+(r.state?'Arrival observed after layer '+4*r.state[3]+' at background step '+(r.state[2]+1):'No eligible interruption')+'. '+(r.mechanism?'Join passes':'Join fails')+' the mechanism test.';
+ for(const [k,x] of Object.entries({isolated:r.isolated,base:r.base,...r.fixed}))add('plans',[label[k],...x.intervals,x.end,x.model,x.qualified===undefined?'—':x.qualified?'Yes':'No',k.length===1?(r.front.includes(k)?'Yes':'No'):'—'],k===a);
+ const plan=r.fixed[a];
+ for(const c of 'IBCD'){
+  const line=document.createElement('div'),track=document.createElement('div');track.className='bar';line.className='line';line.append(c,track);
+  for(const [start,count,ids,first,last] of plan.events)if(ids.includes(c)){
+   let bar=document.createElement('i');bar.className=ids==='I'?'solo':ids.includes('I')?'shared':'';
+   bar.style.left=100*start/plan.end+'%';bar.style.width=100*count/plan.end+'%';bar.title=ids+' · PC '+first+'–'+(last-1)+' · '+num(count)+' cycles';track.append(bar)}
+  $('timeline').append(line)}
+ const cost=d.report.costs[i];$('energy').textContent='At exactly 1 GHz, allocating every watt to backing transfers alone allows at most '+cost.backing_ceiling[a][$('power').selectedIndex].toFixed(3)+' pJ per byte. This is a ceiling, not a power estimate.';
+ for(const [k,val] of Object.entries(cost.counters[a]))add('movement',[k,val,cost.saved_by_join[k]]);
+}
+function learn(){
+ const split=$('split').value,seed=v('seed'),m=d.summary[split],rep=d.report.splits[split];$('chart').replaceChildren();$('history').replaceChildren();
+ for(const [name,k] of [['Hindsight','oracle'],['Global','global'],['Static','static'],['Supervised','supervised'],['Uniform','random-'+seed],['Unseen first','unseen-'+seed],['ε-greedy','epsilon-'+seed]]){
+  const line=document.createElement('div'),t=document.createElement('span'),b=document.createElement('i');line.className='row';let y=m[k].qualified;b.style.width=100*y/rep.cases+'%';t.append(b);line.append(name,t,String(y));$('chart').append(line)}
+ $('median').textContent='Qualified out of '+rep.cases+' cases. Five-seed medians · '+Object.entries(rep.learners).map(([k,x])=>k+' '+x.median).join(' / ')+'.';
+ for(const x of d.history.filter(x=>x.seed===seed))for(const y of x.history)add('history',[x.method,y.queries,y.distinct,y.cache_hits,y.states,y.qualifications]);
+}
+function placement(){
+ const r=d.kv.find(x=>x.history===v('age')&&x.bus===v('link')&&x.buffers===v('buffers')&&x.recurrence===v('rec')&&x.store===v('kvstore')&&x.num===v('gap')),k=$('kvscript').value;
+ $('routes').replaceChildren();
+ for(const [key,name] of [['central','Central · 32'],['near','Near · 32'],['small','Near · 16']]){const x=r[key][k];add('routes',[name,x.kv_backing,x.kv_link,x.model,x.attention,x.end])}
+ const diff=100*(r.near[k].end/r.central[k].end-1);
+ $('gain').textContent='Nearby with 32 workers takes '+Math.abs(diff).toFixed(4)+'% '+(diff>0?'more':'fewer')+' cycles than central. Local reservation · '+num(r.local_capacity_used)+' bytes.';
+}
+for(const x of document.querySelectorAll('select'))x.onchange=()=>{draw();learn();placement()};
+$('proof').textContent=Object.entries(d.native.results).map(([a,r])=>label[a]+' · '+num(r.words)+' FP32 values compared via per-lane hashes, '+r.failures.length+' failed hashes, greedy agreement '+r.greedy_match).join('. ')+'. These two plans used the same training case.';
+const n=d.report.numerical;$('long').textContent='Layer-zero attention through 4,099 positions on two synthetic ID sequences with Qwen3 weights · '+num(n.values)+' values across both routes, '+n.misses+' tolerance misses, peak absolute difference '+n.peak.toExponential(3)+' against FP64. This is a separate operator check.';
+draw();learn();placement();
+</script></html>

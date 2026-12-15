@@ -24,6 +24,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Compare against C-0147 under identical traffic, control and private-history constraints. Include an explicit cost for the policy, fresh arrival patterns and a bounded offline reference. Report regressions independently from first-response improvements.
 
+## Q-0047 · Can an alternative attention datapath recover service when arithmetic hides KV transfers?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0047.md)
+
+**What would close it.** Compare the same numerical inputs, head-worker counts, backing service and total memory across alternative organizations. Include partial reductions and their transport. Require numerical verification and report time and energy limits separately.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
