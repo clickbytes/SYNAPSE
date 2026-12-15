@@ -12,10 +12,15 @@ module row_control #(parameter ROWS=8)(
     assign rd_bank = 0;
     assign {wr_lane,wr_part} = w;
     assign {rd_half,rd_lane} = r;
+    wire pop = out_valid && out_ready;
+`ifdef TURNOVER
+    assign in_ready = !reset && (!valid[wr_lane] ||
+        (pop && rd_half && !wr_part && wr_lane==rd_lane));
+`else
     assign in_ready = !reset && !valid[wr_lane];
+`endif
     assign out_valid = !reset && valid[rd_lane];
     wire push = in_ready && in_valid;
-    wire pop = out_valid && out_ready;
     integer i;
     always @(posedge clk) begin
         if(reset) begin

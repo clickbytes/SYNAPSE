@@ -154,6 +154,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0119](../claims/C-0119.md) | P1 register-mapped weight banks outweigh the R8 cycle gain in the compared subset | computation | computed | unknown | not compared |
 | [C-0120](../claims/C-0120.md) | Rolling R8 slots cut mapped storage but lose the intermittent cycle advantage | computation | computed | unknown | not compared |
 | [C-0121](../claims/C-0121.md) | Nine rolling slots restore the intermittent R8 cycle advantage in zero-offset replay | computation | computed | unknown | not compared |
+| [C-0122](../claims/C-0122.md) | Read-before-write turnover recovers intermittent R8 efficiency with eight slots | computation | computed | unknown | not compared |
 
 ## 3. What is open
 

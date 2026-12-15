@@ -22,11 +22,16 @@ def synthesize(
     hold=False,
     drop=False,
     compact=False,
+    turnover=False,
 ):
     tool = shutil.which("yowasp-yosys") or shutil.which("yosys")
     if not tool:
         raise RuntimeError("missing Yosys")
     source = (SOURCE.with_name("compact.v") if compact else SOURCE).read_text()
+    if turnover:
+        if not compact or rows != 8:
+            raise ValueError("turnover geometry")
+        source = "`define TURNOVER\n" + source
     if hold:
         issue = True
         source = "`define HOLD\n" + source

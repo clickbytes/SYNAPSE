@@ -27,7 +27,9 @@ def library(path):
     return result
 
 
-def mapped(lib, areas, top, r=0, b=0, *, compact=False):
+def mapped(lib, areas, top, r=0, b=0, *, compact=False, turnover=False):
+    if turnover and not compact:
+        raise ValueError("turnover geometry")
     if compact and (top, r, b) != ("joined", 8, 64):
         raise ValueError("compact geometry")
     tool = shutil.which("yowasp-yosys") or shutil.which("yosys")
@@ -45,6 +47,8 @@ def mapped(lib, areas, top, r=0, b=0, *, compact=False):
             else ("packed_store",)
         )
         source = "\n".join((LOGIC / (name + ".v")).read_text() for name in names)
+        if turnover:
+            source = "`define TURNOVER\n" + source
         params = f"chparam -set R {r} " + (f"-set B {b} " if b else "") + top + ";"
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)

@@ -10,7 +10,7 @@ from simulations.row_control import Machine, synthesize
 from simulations.resident import workload, evaluate
 
 
-def verify(net):
+def verify(net, *, turnover=False):
     machine = Machine(net)
     initial = (0,) * len(machine.regs)
     queue = deque([(initial, 0, 0)])
@@ -26,6 +26,8 @@ def verify(net):
             # Absolute block indices relative to the oldest read group.
             free = w // 2 < 8 + max(0, r - 8)
             valid = w // 2 > r % 8
+            if turnover and ready and valid and r >= 8:
+                free = free or w == 2 * r
             if outputs != (
                 free and not reset,
                 valid and not reset,
@@ -43,7 +45,8 @@ def verify(net):
                 continue
             push, pop = free and offer, valid and ready
             if push and pop and w // 2 % 8 == r % 8:
-                raise ArithmeticError("overwrite")
+                if not turnover or r < 8 or w != 2 * r:
+                    raise ArithmeticError("overwrite")
             shift = 16 if r + pop == 16 else 0
             queue.append((after, w + push - shift, r + pop - shift))
     return len(seen)

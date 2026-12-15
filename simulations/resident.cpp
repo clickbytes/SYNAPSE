@@ -19,13 +19,15 @@ int main() {
     istringstream input(line);
     if (!(input >> tiles >> width >> bytes >> r >> path >> bus >> stalled >> joint))
       throw runtime_error("invalid case");
-    int release=0, src=0, issue=0, out=0, compact=0, extra=0;
+    int release=0, src=0, issue=0, out=0, compact=0, extra=0, turnover=0;
     if (input >> release) {
       require(bool(input >> src >> issue >> out));
       input >> ws;
       if (!input.eof()) require(bool(input >> compact) && compact==1 && r==8 && path==64);
       input >> ws;
       if (!input.eof()) require(bool(input >> extra) && extra>=0 && extra<=8);
+      input >> ws;
+      if (!input.eof()) require(bool(input >> turnover) && turnover==1 && extra==0);
       require((release==0 || release==1) && src>=0 && src<7 &&
               issue>=0 && issue<11 && out>=0 && out<9);
     }
@@ -97,14 +99,16 @@ int main() {
                       (!stalled || ((t+src)%7!=2 && (t+src)%7!=3)));
       const int group=captured/length*r;
       const int released=group+max(0,captured%length-r);
-      const bool push=offer && (compact ? sent/2<released+depth : sent/length<captured/length+2);
       const bool pop=(!beat || take) && (compact ? sent/2>group+captured%r :
                                          captured/length<sent/length);
+      const bool reuse=turnover && pop && captured%length>=r && sent==2*(released+depth);
+      const bool push=offer && (compact ? sent/2<released+depth || reuse :
+                                sent/length<captured/length+2);
       denied+=offer && !push;
       if (compact) {
         const int read=group+captured%r;
         require(sent/2>=released && (sent+1)/2<=released+depth);
-        if (push && pop) require(sent/2%depth!=read%depth);
+        if (push && pop) require((sent/2%depth==read%depth)==reuse);
       }
       if (push) {
         require(sent/size<available && (!bus || sent/size<committed+2));
