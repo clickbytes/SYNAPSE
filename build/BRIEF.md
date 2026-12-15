@@ -8,7 +8,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 97: 12 assumed, 6 reported, 28 checked, 36 computed, 15 derived |
+| Claims | 98: 12 assumed, 6 reported, 28 checked, 37 computed, 15 derived |
 | Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 2: 2 closed |
@@ -119,6 +119,7 @@ Nothing yet.
 - [C-0095](../claims/C-0095.md) · computation, computed · At 4,096 positions on 15 December 2026, the registered blocking model with a 32 B/cycle link and 128 B/cycle backing required 2,286,200 central attention cycles versus 2,406,032, 1,619,600 and 1,226,384 memory-side cycles with 32, 64 and 128 lanes respectivel…
 - [C-0096](../claims/C-0096.md) · computation, computed · At 4,096 positions in the 15 December 2026 P1 step model, adding 64 memory-side lanes to 128 central lanes reduced simulated cycles in both service modes. Moving 64 of the original lanes instead increased cycles in both.
 - [C-0097](../claims/C-0097.md) · computation, computed · For the registered P1 packed operand circuits, sixteen aligned outputs use fewer generic combinational cells per output than one arbitrarily indexed output in both formats.
+- [C-0098](../claims/C-0098.md) · computation, computed · In the first P1 token replay with dedicated tile banks and 32 B/cycle MATVEC DMA, adding a second packed block slot reduced modeled step cycles by 18.2759 percent with serial arithmetic and 0.1509 percent at the fused bound. The registered sub-one-percent pre…
 
 ## Open questions
 
