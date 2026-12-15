@@ -1,6 +1,29 @@
-"""Offline integration of instantaneous power points under a linear model."""
+"""Offline arithmetic for instantaneous power and cumulative energy readings."""
 
 import math
+
+
+def difference_cumulative_energy_mj(before, after, *, same_counter_epoch):
+    """Subtract two unsigned 64-bit counter readings when comparability is declared.
+
+    The caller must establish the same device, electrical boundary and counter
+    epoch. This helper cannot detect a hidden reset or verify workload alignment.
+    """
+    result = {"status": "invalid", "counter_delta_millijoules": None, "reason": None}
+    if same_counter_epoch is not None and type(same_counter_epoch) is not bool:
+        result["reason"] = "counter epoch check must be boolean or null"
+    elif any(value is not None and (type(value) is not int or not 0 <= value < 2**64)
+             for value in (before, after)):
+        result["reason"] = "counter readings must be unsigned 64-bit integers or null"
+    elif same_counter_epoch is False:
+        result["reason"] = "counter readings do not share the required identity and epoch"
+    elif before is None or after is None or same_counter_epoch is None:
+        result.update(status="incomplete", reason="missing counter reading or epoch evidence")
+    elif after < before:
+        result["reason"] = "counter decreased"
+    else:
+        result.update(status="complete", counter_delta_millijoules=after - before)
+    return result
 
 
 def _finite_number(value):

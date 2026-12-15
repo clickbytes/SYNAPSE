@@ -1,0 +1,20 @@
+{
+  "schema": "synapse-host-gpu-energy-counter-inventory/0.1",
+  "evidence_class": "inventory",
+  "captured_date": "2026-12-15",
+  "device": "NVIDIA GeForce RTX 3070 Ti",
+  "pci_bus_id": "00000000:01:00.0",
+  "driver_version": "595.71",
+  "library": "C:\\Windows\\System32\\nvml.dll",
+  "library_sha256": "555b8de503fde5e2125739f0c706b90a6616fbebc9c623f88df4576018bbbc01",
+  "calls": [
+    {"name": "nvmlInit_v2", "returncode": 0, "description": "Success"},
+    {"name": "nvmlDeviceGetHandleByPciBusId_v2", "returncode": 0, "description": "Success"},
+    {"name": "nvmlDeviceGetTotalEnergyConsumption", "returncode": 0, "description": "Success"},
+    {"name": "nvmlShutdown", "returncode": 0, "description": "Success"}
+  ],
+  "limits": [
+    "The ctypes probe used an unsigned 64-bit storage location for the query output and retained only API return statuses.",
+    "No counter value was retained and no workload, interval difference, update cadence or calibration was measured."
+  ]
+}

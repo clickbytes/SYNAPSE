@@ -1,9 +1,28 @@
 import unittest
 
-from benchmarks.energy_reference_analysis import integrate_instantaneous_power
+from benchmarks.energy_reference_analysis import difference_cumulative_energy_mj, integrate_instantaneous_power
 
 
 class TestEnergyReferenceAnalysis(unittest.TestCase):
+    def test_exact_cumulative_difference_and_zero_observed_difference(self):
+        maximum = 2**64 - 1
+        self.assertEqual(difference_cumulative_energy_mj(maximum - 7, maximum, same_counter_epoch=True),
+                         {"status": "complete", "counter_delta_millijoules": 7, "reason": None})
+        self.assertEqual(difference_cumulative_energy_mj(maximum, maximum, same_counter_epoch=True)
+                         ["counter_delta_millijoules"], 0)
+
+    def test_missing_or_changed_epoch_and_invalid_counter(self):
+        for before, after, shared_epoch, expected_status in (
+            (None, 1, True, "incomplete"), (1, None, True, "incomplete"),
+            (1, 2, None, "incomplete"), (1, 2, False, "invalid"), (2, 1, True, "invalid"),
+            (0, 2**64, True, "invalid"), (-1, 1, True, "invalid"), (0, True, True, "invalid"),
+            (0, 1, 1, "invalid"),
+        ):
+            with self.subTest(before=before, after=after, shared_epoch=shared_epoch):
+                result = difference_cumulative_energy_mj(before, after, same_counter_epoch=shared_epoch)
+                self.assertEqual(result["status"], expected_status)
+                self.assertIsNone(result["counter_delta_millijoules"])
+
     def test_interpolates_both_bracketed_boundaries(self):
         result = integrate_instantaneous_power(-0.5, 0.5, [(-1, 10), (1, 30)], 2)
         self.assertEqual(result["status"], "complete")
