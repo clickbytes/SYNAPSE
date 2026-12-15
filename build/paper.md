@@ -113,6 +113,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0078](../claims/C-0078.md) | The frozen specialist fails to dominate under adverse service assumptions | computation | computed | unknown | not compared |
 | [C-0079](../claims/C-0079.md) | A current-rate correction has only two complete follow-up pairs | computation | computed | unknown | not compared |
 | [C-0080](../claims/C-0080.md) | The 1152-token endpoint error exceeds the short-context envelope most after prefill | computation | computed | unknown | not compared |
+| [C-0081](../claims/C-0081.md) | Equal matrix utilization reverses 22 of 45 prefill pairs in the fixed-size A1 diagnostic | computation | computed | unknown | not compared |
 
 ## 3. What is open
 

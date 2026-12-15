@@ -85,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-80 claims stand: 12 assumed, 6 reported, 28 checked, 19 computed, 15 derived.
+81 claims stand: 12 assumed, 6 reported, 28 checked, 20 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -167,6 +167,7 @@ Nothing has been refuted yet.
 - [C-0078](claims/C-0078.md) · computation, computed · On 2026-12-15 the frozen A1 under 0.70 service lost three of six phase-rate comparisons with observed GPU medians on S2 test shapes.
 - [C-0079](claims/C-0079.md) · computation, computed · On 2026-12-15 only two of the three S3 shapes completed.
 - [C-0080](claims/C-0080.md) · computation, computed · For the 15 December 2026 fixed-token captures, 1152-token endpoint RMSE exceeded the largest of ten eligible shorter contexts by 0.25106 logit after prefill and by 0.10450 after decode.
+- [C-0081](claims/C-0081.md) · computation, computed · On 15 December 2026, replacing all ten family matrix utilization inputs by 0.65 at the A1 dimensions reversed 22 of 45 strict pairwise orders for a 512-token prefill and zero for the subsequent 32-step decode in the original predictor.
 
 ## What is open, and who has to move it
 
