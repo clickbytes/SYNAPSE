@@ -36,6 +36,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio rule. Use matched unprofiled runs to evaluate the ratio. An eligible contrast at or below the predeclared factor counts against the prediction within these conditions. Failure to establish the actual work, boundary or comparable conditions leaves the contrast inconclusive. Keep profiler diagnostics separate and retain replay, cache and clock settings. A latency contrast alone leaves cache residency, translation effects and DRAM traffic unresolved.
 
+## Q-0005 · Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0005.md)
+
+**What would close it.** Derive the completion ordering under the stated model, then evaluate the frozen synthetic grid and verify its event arithmetic independently. See the preregistered protocol.
+
 ## Settled
 
 None yet.
