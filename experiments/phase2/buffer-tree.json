@@ -1,0 +1,67 @@
+{
+  "rows": [
+    {
+      "r": 4,
+      "buffers": 19949,
+      "max_fanout": 8,
+      "levels": 5,
+      "area": 183880.746,
+      "loads": [
+        {
+          "load_ff": 2,
+          "drivers": 79314,
+          "over": {},
+          "worst_cell": "NOR2_X1",
+          "worst_ff": 13.226187999999997,
+          "limit_ff": 26.7029,
+          "ready_ps": 144.33825149620262,
+          "first_overloaded_ready_driver": null
+        },
+        {
+          "load_ff": 10,
+          "drivers": 79314,
+          "over": {},
+          "worst_cell": "AOI211_X1",
+          "worst_ff": 12.638829,
+          "limit_ff": 14.4959,
+          "ready_ps": 207.40657107567733,
+          "first_overloaded_ready_driver": null
+        }
+      ]
+    },
+    {
+      "r": 8,
+      "buffers": 16542,
+      "max_fanout": 8,
+      "levels": 5,
+      "area": 181239.898,
+      "loads": [
+        {
+          "load_ff": 2,
+          "drivers": 75958,
+          "over": {},
+          "worst_cell": "NOR4_X1",
+          "worst_ff": 5.915254,
+          "limit_ff": 10.4713,
+          "ready_ps": 596.7763530195864,
+          "first_overloaded_ready_driver": null
+        },
+        {
+          "load_ff": 10,
+          "drivers": 75958,
+          "over": {},
+          "worst_cell": "AOI211_X1",
+          "worst_ff": 12.638829,
+          "limit_ff": 14.4959,
+          "ready_ps": 610.5158284772247,
+          "first_overloaded_ready_driver": null
+        }
+      ]
+    }
+  ],
+  "wins": 693,
+  "relative": [
+    1.023338226995219,
+    1.0234083414275554
+  ]
+}

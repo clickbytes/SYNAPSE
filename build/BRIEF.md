@@ -8,7 +8,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 125: 12 assumed, 6 reported, 28 checked, 64 computed, 15 derived |
+| Claims | 126: 12 assumed, 6 reported, 28 checked, 65 computed, 15 derived |
 | Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 2: 2 closed |
@@ -147,6 +147,7 @@ Nothing yet.
 - [C-0123](../claims/C-0123.md) · computation, computed · In all 693 projection-reset periodic phase combinations at intermittent DMA 128, eight-slot R8 turnover exceeded R4 throughput per mapped subset area at equal frequency and after a modeled 0.5 percent frequency loss at fixed cycles.
 - [C-0124](../claims/C-0124.md) · computation, computed · In the registered 32-block stream both generic synthesized tops issued the expected packed block, half and activation on all 64 issues. R8 handled five same-address refills. With integrated mapped areas and C-0123 simulated cycles, all 693 equal-clock periodi…
 - [C-0125](../claims/C-0125.md) · computation, computed · At both 2 and 10 fF output loads, 34 driven outputs in the R4 mapping and 42 in R8 exceeded the upper capacitance bound of at least one library delay table. The R8 input readiness cone includes an overloaded register output. The unbuffered mappings cannot est…
+- [C-0126](../claims/C-0126.md) · computation, computed · Eight-way buffer trees removed every upper load violation in the C-0125 screen at both output loads. At fixed slew, estimated R8 readiness delays were 596.78 and 610.52 ps versus 144.34 and 207.41 ps for R4. At equal frequency R8 led by 2.3338 to 2.3408 perce…
 
 ## Open questions
 
