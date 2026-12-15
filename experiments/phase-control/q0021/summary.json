@@ -1,0 +1,696 @@
+{
+  "schema": "synapse-phase-primer-summary/0.1",
+  "status": "complete",
+  "identity": {
+    "device_ordinal": 0,
+    "pci": "0000:01:00.0",
+    "sm": "8.6",
+    "runtime_version": 13020,
+    "driver_version": 13020,
+    "compute_blocks": 24,
+    "compute_threads": 128,
+    "rounds": 200000,
+    "memory_blocks": 96,
+    "memory_threads": 256,
+    "memory_words": 16777216
+  },
+  "checksums": {
+    "compute": "6593691321856",
+    "memory": "25005873763975168"
+  },
+  "processes": [
+    {
+      "sweep": 0,
+      "primer": "none",
+      "block": 1,
+      "ratios": {
+        "cm": 2.251739692743687,
+        "mc": 2.2326948139805913
+      },
+      "classification": "slower",
+      "stdout_sha256": "0ec4aa8facf64715d71921a7d93c61ea8aafd01618db86c63dc54141cc83a052",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 0,
+      "primer": "none",
+      "block": 3,
+      "ratios": {
+        "cm": 0.6272189235138538,
+        "mc": 0.6237623946181745
+      },
+      "classification": "faster",
+      "stdout_sha256": "1c6534ce66293ae76f3279ad2c491a583b6da1e2142e88331a1f5555b195d0b6",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 0,
+      "primer": "compute",
+      "block": 1,
+      "ratios": {
+        "cm": 0.6237623946181745,
+        "mc": 0.6263982129148613
+      },
+      "classification": "faster",
+      "stdout_sha256": "efac2aeff59a93d64ee326a35940783d6eb89e4a847a255e396df4d4d8e76a07",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 0,
+      "primer": "compute",
+      "block": 3,
+      "ratios": {
+        "cm": 0.6256707614144987,
+        "mc": 0.6233637588542493
+      },
+      "classification": "faster",
+      "stdout_sha256": "cb4167126747b4d3b9e108fab419f75df8ae0bc06c54a948c9dcadebf18494f2",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 0,
+      "primer": "memory",
+      "block": 1,
+      "ratios": {
+        "cm": 2.66242528982169,
+        "mc": 2.757936509935644
+      },
+      "classification": "slower",
+      "stdout_sha256": "87694326a07c1f6340cd0037125391fc59c7cd9bcddc05a20b6f0714382ab3f3",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 0,
+      "primer": "memory",
+      "block": 3,
+      "ratios": {
+        "cm": 2.244185231983911,
+        "mc": 2.259549650287536
+      },
+      "classification": "slower",
+      "stdout_sha256": "ce1a419992043a8b821f4ce5d8ded6206269f0d628c514e132287a5a7a153628",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 0,
+      "primer": "serial_cm",
+      "block": 1,
+      "ratios": {
+        "cm": 0.6244096336398448,
+        "mc": 0.6298073717112112
+      },
+      "classification": "faster",
+      "stdout_sha256": "e99ab51f67d75174bd6f8d7396e807b1da5e61ed5071bec95529f6d91ba818a8",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 0,
+      "primer": "serial_cm",
+      "block": 3,
+      "ratios": {
+        "cm": 0.6303958539617404,
+        "mc": 0.6336633459648565
+      },
+      "classification": "faster",
+      "stdout_sha256": "e378f5aa8d060adca294ade781b62ccafd869c22870ad1488d94064bec5580d2",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 0,
+      "primer": "dependency_cm",
+      "block": 1,
+      "ratios": {
+        "cm": 0.6300012439600278,
+        "mc": 0.6253113007077667
+      },
+      "classification": "faster",
+      "stdout_sha256": "0f16c442f5848d02a6faf22c6e6fa2eef029677a82bf0e93d9b2636311b9fef2",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 0,
+      "primer": "dependency_cm",
+      "block": 3,
+      "ratios": {
+        "cm": 0.6240662710122896,
+        "mc": 0.633453305897365
+      },
+      "classification": "faster",
+      "stdout_sha256": "ad627e302040d430e35bb4525dde7ca48f0dd66ba5ecadc749d288338e618148",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 0,
+      "primer": "common_cm",
+      "block": 1,
+      "ratios": {
+        "cm": 0.6307385366570384,
+        "mc": 0.6253490072951294
+      },
+      "classification": "faster",
+      "stdout_sha256": "f27ef1eee881007f5b3110b2c32c628a435e4d59bef4641bdfb674a2afa1b6d7",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 0,
+      "primer": "common_cm",
+      "block": 3,
+      "ratios": {
+        "cm": 0.6256480988562109,
+        "mc": 0.6230158875326752
+      },
+      "classification": "faster",
+      "stdout_sha256": "db70ecb9467f48e3c013c960363cdbb91767892c2ee2f2c79f880cd6761cd0bb",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 0,
+      "primer": "common_mc",
+      "block": 1,
+      "ratios": {
+        "cm": 2.2509960840620367,
+        "mc": 2.253633440507449
+      },
+      "classification": "slower",
+      "stdout_sha256": "7c11303a46a60c218c054f1a7ba1a018bc126efe52e884fb629e1928886fd585",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 0,
+      "primer": "common_mc",
+      "block": 3,
+      "ratios": {
+        "cm": 2.248294781559285,
+        "mc": 2.2520715653465353
+      },
+      "classification": "slower",
+      "stdout_sha256": "87fc46cf177577522ef6c50ff0c8814524bb12f41af47039bbb58156b3360eb0",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 1,
+      "primer": "none",
+      "block": 1,
+      "ratios": {
+        "cm": 2.2439810388601686,
+        "mc": 2.2433655346553008
+      },
+      "classification": "slower",
+      "stdout_sha256": "49ea52403298ac8f0dff7d66e70b46aa5db7b7352740186ef4c4f0ca0c397712",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 1,
+      "primer": "none",
+      "block": 3,
+      "ratios": {
+        "cm": 0.628374952966799,
+        "mc": 1.093253986415349
+      },
+      "classification": "mixed",
+      "stdout_sha256": "6554e2bc7aef87df17faf5436c275f8242b5d35c81da6d9390d2764fa35e335f",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 1,
+      "primer": "compute",
+      "block": 1,
+      "ratios": {
+        "cm": 0.628044243400012,
+        "mc": 0.6268601335942161
+      },
+      "classification": "faster",
+      "stdout_sha256": "f8614939de1c9f7051f6024f03f980d3b5c4794ae45f19f09d72fb93e558d834",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 1,
+      "primer": "compute",
+      "block": 3,
+      "ratios": {
+        "cm": 0.6351174975248917,
+        "mc": 0.623274119664139
+      },
+      "classification": "faster",
+      "stdout_sha256": "cff94c0f100a2be9bd1610eba0d22d866fa6b9fafdcdae71de393f9e1bbdc9b2",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 1,
+      "primer": "memory",
+      "block": 1,
+      "ratios": {
+        "cm": 1.7825356313647407,
+        "mc": 2.7072628655742585
+      },
+      "classification": "slower",
+      "stdout_sha256": "af075d2463f70a29fc8a9260262f1aad32796bd23e211d309446f752f919d0c4",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 1,
+      "primer": "memory",
+      "block": 3,
+      "ratios": {
+        "cm": 2.2469623445093925,
+        "mc": 2.2479537895891752
+      },
+      "classification": "slower",
+      "stdout_sha256": "4b01a1b3bdccf91bfa5f81026d754ec8f613452677dff4c5d36e6b43ff796d59",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 1,
+      "primer": "serial_cm",
+      "block": 1,
+      "ratios": {
+        "cm": 0.6222029204819604,
+        "mc": 1.119942707969802
+      },
+      "classification": "mixed",
+      "stdout_sha256": "2dabb31dde838966cadf244ca4631fd06423cfc8ea78ce2316d9e44f7bbdf688",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 1,
+      "primer": "serial_cm",
+      "block": 3,
+      "ratios": {
+        "cm": 0.6266086233058783,
+        "mc": 0.6274900875984378
+      },
+      "classification": "faster",
+      "stdout_sha256": "831f71182a0667e01e6c8aa59fd8a8963f3d33464fb2673f8d83c6e33b1cf5f4",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 1,
+      "primer": "dependency_cm",
+      "block": 1,
+      "ratios": {
+        "cm": 0.6220471925841339,
+        "mc": 0.581243168495355
+      },
+      "classification": "faster",
+      "stdout_sha256": "72b71a851e8da988021ff911408cd48e850997102783ed6589c1ce1a68eaa11f",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 1,
+      "primer": "dependency_cm",
+      "block": 3,
+      "ratios": {
+        "cm": 0.6296963460506859,
+        "mc": 0.6261070274753733
+      },
+      "classification": "faster",
+      "stdout_sha256": "ce671d41c12ce3d2628bdc7d4beb725f12354549c3a27769b7892c4eaa85c3e9",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 1,
+      "primer": "common_cm",
+      "block": 1,
+      "ratios": {
+        "cm": 0.6275681661506893,
+        "mc": 0.629970187778878
+      },
+      "classification": "faster",
+      "stdout_sha256": "4b0e50f02024a552f38761b24017f6c34b9a6b7d63e8bab155e2f33105dd0f7a",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 1,
+      "primer": "common_cm",
+      "block": 3,
+      "ratios": {
+        "cm": 0.6254007492282063,
+        "mc": 0.6220471925841339
+      },
+      "classification": "faster",
+      "stdout_sha256": "b0b16b61dc6d31af402fa6c0e93b20eb9ef8e1f32c455883e76b454daaaa5943",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 1,
+      "primer": "common_mc",
+      "block": 1,
+      "ratios": {
+        "cm": 2.2353667892433466,
+        "mc": 2.2569722188189516
+      },
+      "classification": "slower",
+      "stdout_sha256": "bbdd834bd77afb03dd6e64c4dfcef56c90afd9184c6bf2806f99317398c8e29f",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 1,
+      "primer": "common_mc",
+      "block": 3,
+      "ratios": {
+        "cm": 2.252241162391106,
+        "mc": 2.2604375060675985
+      },
+      "classification": "slower",
+      "stdout_sha256": "1ec11883c2dcaa99a96fe1085da957f994f43ac6501891bad91f76d7423bef6c",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 2,
+      "primer": "none",
+      "block": 1,
+      "ratios": {
+        "cm": 2.259792994118035,
+        "mc": 2.2572355892616343
+      },
+      "classification": "slower",
+      "stdout_sha256": "94bb37173e3e21f4a95301359597bc6376a4cffc3f32631fc1fb14e0e22b8714",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 2,
+      "primer": "none",
+      "block": 3,
+      "ratios": {
+        "cm": 0.6294820767508901,
+        "mc": 0.621178472474438
+      },
+      "classification": "faster",
+      "stdout_sha256": "3138188bcd1630bfa606f83d19c04e3d914eb0a7333511566801f9f428d11434",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 2,
+      "primer": "compute",
+      "block": 1,
+      "ratios": {
+        "cm": 0.5509586631432632,
+        "mc": 0.6285554008603804
+      },
+      "classification": "faster",
+      "stdout_sha256": "48a41c657ec1997284ce5c3c223374d333b5a1ec56ae26b17326c4628e02199a",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 2,
+      "primer": "compute",
+      "block": 3,
+      "ratios": {
+        "cm": 0.6268879412201808,
+        "mc": 0.6278116164232665
+      },
+      "classification": "faster",
+      "stdout_sha256": "38298146fda6cbe6d968113e223305fcac29007a129da1ab63622f514c3533a5",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 2,
+      "primer": "memory",
+      "block": 1,
+      "ratios": {
+        "cm": 2.245899712954299,
+        "mc": 1.960338256535224
+      },
+      "classification": "slower",
+      "stdout_sha256": "dd7df85e73178754cabe7439d1769fe287c0e55d85767d347b14f396cf51d17d",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 2,
+      "primer": "memory",
+      "block": 3,
+      "ratios": {
+        "cm": 2.5953307272642756,
+        "mc": 2.255017677764708
+      },
+      "classification": "slower",
+      "stdout_sha256": "37a5f2140e4674b0e127165c16d2c71257814dfe2d844823cc90148ac8b02dd0",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 2,
+      "primer": "serial_cm",
+      "block": 1,
+      "ratios": {
+        "cm": 0.6198546845740383,
+        "mc": 0.6279200161046227
+      },
+      "classification": "faster",
+      "stdout_sha256": "c02f5eba16daf20a32395e8df4b458014d70af62efbb86a2bc04e552b0fe1570",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 2,
+      "primer": "serial_cm",
+      "block": 3,
+      "ratios": {
+        "cm": 0.6349993877608139,
+        "mc": 0.623172354525467
+      },
+      "classification": "faster",
+      "stdout_sha256": "23607891cb535ee62a52f92b010db6b2de03080ec7153e03cf3970cba1900f34",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 2,
+      "primer": "dependency_cm",
+      "block": 1,
+      "ratios": {
+        "cm": 0.6282306115237624,
+        "mc": 0.6301497336696403
+      },
+      "classification": "faster",
+      "stdout_sha256": "a953b46e69943ca847d9c91bcbd5b9638ef1e3318ccea9b2521ae556cb55a476",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 2,
+      "primer": "dependency_cm",
+      "block": 3,
+      "ratios": {
+        "cm": 0.6275573890189338,
+        "mc": 0.6229386200939151
+      },
+      "classification": "faster",
+      "stdout_sha256": "c9dfbf920d8e09e5114a2d1a0f9592b528aa07f251b86b1b3c2d903462d48d90",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 2,
+      "primer": "common_cm",
+      "block": 1,
+      "ratios": {
+        "cm": 0.6260912516186062,
+        "mc": 0.6384976470445997
+      },
+      "classification": "faster",
+      "stdout_sha256": "714569b92384914e61e33613e9e8e25122df513a26d3a0b0772bc57bd42e8d71",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 2,
+      "primer": "common_cm",
+      "block": 3,
+      "ratios": {
+        "cm": 0.6302939825191277,
+        "mc": 0.6274900875984378
+      },
+      "classification": "faster",
+      "stdout_sha256": "9511fd38c503e6ca6fadc22dc68e8357e1478ba0b6deeaf7cff72131b7b79144",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 2,
+      "primer": "common_mc",
+      "block": 1,
+      "ratios": {
+        "cm": 2.034916311182904,
+        "mc": 2.0107166420339206
+      },
+      "classification": "slower",
+      "stdout_sha256": "de13df98975bdbdf476b82831072ae714d32b96048f533a933de3cfcb123c4fa",
+      "exit_status": "reported_zero"
+    },
+    {
+      "sweep": 2,
+      "primer": "common_mc",
+      "block": 3,
+      "ratios": {
+        "cm": 3.2077703471684207,
+        "mc": 2.255263471810536
+      },
+      "classification": "slower",
+      "stdout_sha256": "11f6a2745f53ad5e4deb52a6e331e51468f97c8eaad1e0f69b597c6a9bfad046",
+      "exit_status": "reported_zero"
+    }
+  ],
+  "cells": [
+    {
+      "primer": "none",
+      "block": 1,
+      "counts": {
+        "faster": 0,
+        "slower": 3,
+        "mixed": 0
+      },
+      "faster_at_least_two": false,
+      "slower_at_least_two": true
+    },
+    {
+      "primer": "none",
+      "block": 3,
+      "counts": {
+        "faster": 2,
+        "slower": 0,
+        "mixed": 1
+      },
+      "faster_at_least_two": true,
+      "slower_at_least_two": false
+    },
+    {
+      "primer": "compute",
+      "block": 1,
+      "counts": {
+        "faster": 3,
+        "slower": 0,
+        "mixed": 0
+      },
+      "faster_at_least_two": true,
+      "slower_at_least_two": false
+    },
+    {
+      "primer": "compute",
+      "block": 3,
+      "counts": {
+        "faster": 3,
+        "slower": 0,
+        "mixed": 0
+      },
+      "faster_at_least_two": true,
+      "slower_at_least_two": false
+    },
+    {
+      "primer": "memory",
+      "block": 1,
+      "counts": {
+        "faster": 0,
+        "slower": 3,
+        "mixed": 0
+      },
+      "faster_at_least_two": false,
+      "slower_at_least_two": true
+    },
+    {
+      "primer": "memory",
+      "block": 3,
+      "counts": {
+        "faster": 0,
+        "slower": 3,
+        "mixed": 0
+      },
+      "faster_at_least_two": false,
+      "slower_at_least_two": true
+    },
+    {
+      "primer": "serial_cm",
+      "block": 1,
+      "counts": {
+        "faster": 2,
+        "slower": 0,
+        "mixed": 1
+      },
+      "faster_at_least_two": true,
+      "slower_at_least_two": false
+    },
+    {
+      "primer": "serial_cm",
+      "block": 3,
+      "counts": {
+        "faster": 3,
+        "slower": 0,
+        "mixed": 0
+      },
+      "faster_at_least_two": true,
+      "slower_at_least_two": false
+    },
+    {
+      "primer": "dependency_cm",
+      "block": 1,
+      "counts": {
+        "faster": 3,
+        "slower": 0,
+        "mixed": 0
+      },
+      "faster_at_least_two": true,
+      "slower_at_least_two": false
+    },
+    {
+      "primer": "dependency_cm",
+      "block": 3,
+      "counts": {
+        "faster": 3,
+        "slower": 0,
+        "mixed": 0
+      },
+      "faster_at_least_two": true,
+      "slower_at_least_two": false
+    },
+    {
+      "primer": "common_cm",
+      "block": 1,
+      "counts": {
+        "faster": 3,
+        "slower": 0,
+        "mixed": 0
+      },
+      "faster_at_least_two": true,
+      "slower_at_least_two": false
+    },
+    {
+      "primer": "common_cm",
+      "block": 3,
+      "counts": {
+        "faster": 3,
+        "slower": 0,
+        "mixed": 0
+      },
+      "faster_at_least_two": true,
+      "slower_at_least_two": false
+    },
+    {
+      "primer": "common_mc",
+      "block": 1,
+      "counts": {
+        "faster": 0,
+        "slower": 3,
+        "mixed": 0
+      },
+      "faster_at_least_two": false,
+      "slower_at_least_two": true
+    },
+    {
+      "primer": "common_mc",
+      "block": 3,
+      "counts": {
+        "faster": 0,
+        "slower": 3,
+        "mixed": 0
+      },
+      "faster_at_least_two": false,
+      "slower_at_least_two": true
+    }
+  ],
+  "predictions": {
+    "none_order_1_slower": true,
+    "none_order_3_faster": true,
+    "compute_order_1_faster": true,
+    "serial_cm_order_1_faster": true,
+    "common_cm_order_3_slower": false,
+    "common_mc_order_3_slower": true
+  },
+  "limitations": [
+    "Median of five within-round common/serial device-envelope ratios; primer excluded.",
+    "Missing process receipts leave exit status unverified; correctness is reported by the collector.",
+    "This summary does not establish a driver or hardware mechanism."
+  ]
+}

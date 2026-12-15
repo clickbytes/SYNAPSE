@@ -76,7 +76,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-49 claims stand: 10 assumed, 6 reported, 4 checked, 14 computed, 15 derived.
+51 claims stand: 10 assumed, 6 reported, 6 checked, 14 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -127,12 +127,14 @@ Nothing has been refuted yet.
 - [C-0047](claims/C-0047.md) · observation, checked · In six successful one-pair Nsight Systems captures on the local RTX 3070 Ti on 2026-12-15, the recorded kernel interval intersection was 0 ns in both serial controls, both cross-stream dependency controls and both common-event variants.
 - [C-0048](claims/C-0048.md) · observation, checked · In the eight fresh unprofiled Q-0020 processes on the local RTX 3070 Ti on 2026-12-15, both block-order-1 processes had median common-event-to-serial device time ratios above 2.24 in both submission orders.
 - [C-0049](claims/C-0049.md) · observation, checked · All 80 common-event measured pairs in eight matched full process profiles on 2026-12-15 had positive kernel envelope intersection.
+- [C-0050](claims/C-0050.md) · observation, checked · In Q-0021 on 2026-12-15, compute-only and common-event compute-first primers made later common-event execution faster in both submission orders in all six processes per primer across the two scored block orders.
+- [C-0051](claims/C-0051.md) · observation, checked · On 2026-12-15 the local 64 MiB one-copy trace showed the complete 250963 ns D2D interval within the source upload interval, on a distinct stream.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0015 Can the local CUDA reference separate realized overlap from scheduling and transfer cost?<br>Q-0021 Does the first submitted CUDA schedule predict later common-event performance within one process? |
+| data (the project can do these unaided) | Q-0015 Can the local CUDA reference separate realized overlap from scheduling and transfer cost?<br>Q-0022 Does the first-kernel effect depend on stream role or CUDA module-loading mode?<br>Q-0023 Does an explicit upload-completion barrier restore correctness in the local D2D control? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 | author, Q-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?<br>Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU? |
 

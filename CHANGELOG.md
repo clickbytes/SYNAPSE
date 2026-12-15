@@ -22,3 +22,4 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 - [neutral] Q-0019 shows that a probe satisfying the nominal timing equations can still falsely reject a modeled gain. C-0044 and C-0045 give a one-sided certificate implication and exact limits under declared cross-effect bounds.
 - [neutral] Q-0015 found opposite unprofiled timing outcomes across process blocks and no overlap in six single-pair traces. A common-event submission is insufficient to identify the execution policy in warmed runs.
 - [neutral] Q-0020 shows that both slow and fast warmed CUDA process orders exhibit positive observed overlap, but its duration differs sharply. Repeat observations motivate a controlled first-schedule test.
+- [neutral] Q-0021 changes the leading interpretation from whole-block order to the first submitted operation. The local copy control also revealed an unsynchronized upload boundary that the next control corrects.

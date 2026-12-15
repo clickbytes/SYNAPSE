@@ -42,11 +42,17 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Freeze matched solo, ordered, dependency-separated and concurrent kernel controls with identical inputs and checked outputs. Register a separate local copy control and an independent trace review. Draft method
 
-## Q-0021 · Does the first submitted CUDA schedule predict later common-event performance within one process?
+## Q-0022 · Does the first-kernel effect depend on stream role or CUDA module-loading mode?
 
-**Status:** proposed · **Needs:** data · [record](questions/Q-0021.md)
+**Status:** proposed · **Needs:** data · [record](questions/Q-0022.md)
 
-**What would close it.** Cross a single checked primer schedule with two fixed later block orders. Compare matched device envelopes and warmed traces under a frozen decision rule.
+**What would close it.** Freeze a crossed control varying first kernel, primer stream and effective loading mode. Preserve the same scored work and independent process groups.
+
+## Q-0023 · Does an explicit upload-completion barrier restore correctness in the local D2D control?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0023.md)
+
+**What would close it.** Repeat the two payload sizes and matched empty controls after the barrier, retaining trace-confirmed copy kind, placement, byte count and upload completion.
 
 ## Settled
 
@@ -65,3 +71,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0018](questions/Q-0018.md) · Does mean resource demand preserve phase rankings for heterogeneous workloads? · answered by C-0041, C-0042
 - [Q-0019](questions/Q-0019.md) · Can cross-coupled rate probes reverse a scheduling decision without revealing a bad fit? · answered by C-0044, C-0045
 - [Q-0020](questions/Q-0020.md) · Does the local CUDA overlap outcome persist across orders and matched process profiles? · answered by C-0048, C-0049
+- [Q-0021](questions/Q-0021.md) · Does the first submitted CUDA schedule predict later common-event performance within one process? · answered by C-0050

@@ -55,3 +55,5 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0047](../claims/C-0047.md) | Single-pair CUDA profile captures showed zero overlap in all six observed schedules | observation | checked | unknown | not compared |
 | [C-0048](../claims/C-0048.md) | The slow common-event block order replicated in two independent sweeps | observation | checked | unknown | not compared |
 | [C-0049](../claims/C-0049.md) | Positive matched-profile overlap occurred in both fast and slow CUDA pairs | observation | checked | unknown | not compared |
+| [C-0050](../claims/C-0050.md) | Compute-first and memory-first primers produced opposite subsequent overlap timing regimes | observation | checked | unknown | not compared |
+| [C-0051](../claims/C-0051.md) | A local D2D copy read while the source upload was still active and failed validation | observation | checked | unknown | found in part |

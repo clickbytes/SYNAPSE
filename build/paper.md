@@ -75,6 +75,8 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0047](../claims/C-0047.md) | Single-pair CUDA profile captures showed zero overlap in all six observed schedules | observation | checked | unknown | not compared |
 | [C-0048](../claims/C-0048.md) | The slow common-event block order replicated in two independent sweeps | observation | checked | unknown | not compared |
 | [C-0049](../claims/C-0049.md) | Positive matched-profile overlap occurred in both fast and slow CUDA pairs | observation | checked | unknown | not compared |
+| [C-0050](../claims/C-0050.md) | Compute-first and memory-first primers produced opposite subsequent overlap timing regimes | observation | checked | unknown | not compared |
+| [C-0051](../claims/C-0051.md) | A local D2D copy read while the source upload was still active and failed validation | observation | checked | unknown | found in part |
 
 ## 3. What is open
 
@@ -87,4 +89,5 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
 | [Q-0015](../questions/Q-0015.md) | Can the local CUDA reference separate realized overlap from scheduling and transfer cost? | proposed | actionable · data | Freeze matched solo, ordered, dependency-separated and concurrent kernel controls with identical inputs and checked outputs. Register a separate local copy control and an independent trace review. Draft method |
-| [Q-0021](../questions/Q-0021.md) | Does the first submitted CUDA schedule predict later common-event performance within one process? | proposed | actionable · data | Cross a single checked primer schedule with two fixed later block orders. Compare matched device envelopes and warmed traces under a frozen decision rule. |
+| [Q-0022](../questions/Q-0022.md) | Does the first-kernel effect depend on stream role or CUDA module-loading mode? | proposed | actionable · data | Freeze a crossed control varying first kernel, primer stream and effective loading mode. Preserve the same scored work and independent process groups. |
+| [Q-0023](../questions/Q-0023.md) | Does an explicit upload-completion barrier restore correctness in the local D2D control? | proposed | actionable · data | Repeat the two payload sizes and matched empty controls after the barrier, retaining trace-confirmed copy kind, placement, byte count and upload completion. |

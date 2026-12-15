@@ -1,0 +1,126 @@
+{
+  "block-0": {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_copy_control.exe",
+      "--block",
+      "0"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "raw_sha256": {
+      "block-0.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "block-0.out": "c59bf27c593cf1c8963928a36ce3352b811d8faa6f403e4fa3b3a60c1e9c7c15"
+    }
+  },
+  "block-1": {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_copy_control.exe",
+      "--block",
+      "1"
+    ],
+    "returncode": 1,
+    "timeout_limit_s": 60,
+    "raw_sha256": {
+      "block-1.err": "c96e6e3855f7c857bb7486e85ab4656cfeb68abfe3d586496a0aa4b7c901bcfd",
+      "block-1.out": "6458430002bb579c0af3537b54a9f2e5eb3f3731f2aff0866e36797083eec23d"
+    }
+  },
+  "block-2": {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_copy_control.exe",
+      "--block",
+      "2"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "raw_sha256": {
+      "block-2.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "block-2.out": "3a2182911cb6b8daa1da3f60f7d1f0c71d25722e5034249384af7bda049debc2"
+    }
+  },
+  "block-3": {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_copy_control.exe",
+      "--block",
+      "3"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "raw_sha256": {
+      "block-3.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "block-3.out": "c4d60d304e5b613ac4761cbc624699b2d83d90a153ce15b387430063556fb371"
+    }
+  },
+  "copy-4-profiled": {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-copy-9ebcea0\\copy-4-profiled",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_copy_control.exe",
+      "--block",
+      "0",
+      "--trace-size-mib",
+      "4"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 90,
+    "raw_sha256": {
+      "copy-4-profiled.err": "10f0dddd23c3d804f3dd52bb77d3b2eb010bfe6f1fcc2dee9739e922faa4554b",
+      "copy-4-profiled.nsys-rep": "0a4928df71e2b21d7288c9bf934cd34917d8c3b5ecadf0bcd7de448c7467163c",
+      "copy-4-profiled.out": "097b6270586f1b831b162b51a91def926e28034447277b523c48a25345b43cc2",
+      "copy-4-profiled.sqlite": "5a3bd7106965096204ac9f3bfbda2966fcfa6322b3ecf3050196f009998ec78a"
+    }
+  },
+  "copy-64-profiled": {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-copy-9ebcea0\\copy-64-profiled",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_copy_control.exe",
+      "--block",
+      "0",
+      "--trace-size-mib",
+      "64"
+    ],
+    "returncode": 1,
+    "timeout_limit_s": 90,
+    "raw_sha256": {
+      "copy-64-profiled.err": "10f0dddd23c3d804f3dd52bb77d3b2eb010bfe6f1fcc2dee9739e922faa4554b",
+      "copy-64-profiled.nsys-rep": "817d4d507d6ab778c1baa065a0be64f57febd3e53d61d29e05db3ef054f3c832",
+      "copy-64-profiled.out": "544dc4f3c6f3efdb3a97cad3cc897767c69528ba5f7f2ba39a3f153711a46403",
+      "copy-64-profiled.sqlite": "9bd27dc26aef3db19269f77b1797cd67f5f5e574809af77a1019dde9c80f6567"
+    }
+  },
+  "post": {
+    "argv": [
+      "nvidia-smi",
+      "--query-gpu=index,name,pci.bus_id,driver_version,temperature.gpu,clocks.gr,clocks.mem,utilization.gpu",
+      "--format=csv,noheader,nounits"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 10,
+    "raw_sha256": {
+      "post.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "post.out": "9e1a92db0e7f822b14ff17526d2542ea62389e12dbbdc8b6be98f29839817fb3"
+    }
+  },
+  "pre": {
+    "argv": [
+      "nvidia-smi",
+      "--query-gpu=index,name,pci.bus_id,driver_version,temperature.gpu,clocks.gr,clocks.mem,utilization.gpu",
+      "--format=csv,noheader,nounits"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 10,
+    "raw_sha256": {
+      "pre.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pre.out": "341f97aa0efee741bfb2c1861b041092e4d3c8a2f9425603f8a018bf8b31b9c4"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "trace_sha256": "5a3bd7106965096204ac9f3bfbda2966fcfa6322b3ecf3050196f009998ec78a",
+  "application": {
+    "schema": "synapse-phase-copy-control/0.1",
+    "mode": "copy",
+    "block": 0,
+    "round": 1,
+    "order_index": 1,
+    "warmup": false,
+    "trace_only": true,
+    "size_mib": 4,
+    "bytes": 4194304,
+    "device_ordinal": 0,
+    "pci": "0000:01:00.0",
+    "sm": "8.6",
+    "runtime_version": 13020,
+    "driver_version": 13020,
+    "device_envelope_ms": 0.0197759997,
+    "host_ns": 79300,
+    "checksum": "17042421317632",
+    "correct": true
+  },
+  "overlap_upload_copy_ns": 16703,
+  "upload": {
+    "start_ns": 1055015635,
+    "end_ns": 1066774298,
+    "bytes": 67108864,
+    "copy_kind": 1,
+    "pid": 283387243790336,
+    "context": 1,
+    "device": 0,
+    "stream": 7,
+    "correlation": 129
+  },
+  "copy": {
+    "start_ns": 1066575940,
+    "end_ns": 1066592643,
+    "bytes": 4194304,
+    "copy_kind": 8,
+    "pid": 283387243790336,
+    "context": 1,
+    "device": 0,
+    "stream": 13,
+    "correlation": 133
+  },
+  "download": {
+    "start_ns": 1066808184,
+    "end_ns": 1067296543,
+    "bytes": 4194304,
+    "copy_kind": 2,
+    "pid": 283387243790336,
+    "context": 1,
+    "device": 0,
+    "stream": 7,
+    "correlation": 137
+  },
+  "copy_runtime_call": {
+    "start_ns": 1066531149,
+    "end_ns": 1066549345,
+    "api": "cudaMemcpyAsync_v3020"
+  }
+}
