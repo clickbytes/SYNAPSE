@@ -66,7 +66,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 ## What is happening now
 
 - No iteration has been closed yet.
-- Recommended next: [Q-0028](questions/Q-0028.md) Do simple calibrated timing envelopes generalize across held-out CUDA workload shapes?
+- Recommended next: [Q-0029](questions/Q-0029.md) Can desktop variation imitate a board-energy load step with no project workload?
   - Needs: data
   - To be worked on the branch `version/0.1`
 
@@ -76,7 +76,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-58 claims stand: 10 assumed, 6 reported, 13 checked, 14 computed, 15 derived.
+59 claims stand: 10 assumed, 6 reported, 14 checked, 14 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -136,12 +136,13 @@ Nothing has been refuted yet.
 - [C-0056](claims/C-0056.md) · observation, checked · In Q-0025 on 2026-12-15 all four matched creation/wait settings had at least three of four faster processes when the compute-only primer used the later compute stream and all four slower processes when it used the other worker.
 - [C-0057](claims/C-0057.md) · observation, checked · In Q-0026 on 2026-12-15, at requested connection count 8 all eight matching-primer processes were faster in both submission orders and all eight other-primer processes were slower.
 - [C-0058](claims/C-0058.md) · observation, checked · In Q-0027 on 2026-12-15 ten of twelve local GPU counter steps met the registered process and sample checks.
+- [C-0059](claims/C-0059.md) · observation, checked · In Q-0028 on 2026-12-15, on the local CUDA reference, a calibrated maximum-of-solo envelope at matched requested eight connections and a calibrated sum at matched requested one each passed the 10% criterion on all eight held-out shapes.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0028 Do simple calibrated timing envelopes generalize across held-out CUDA workload shapes?<br>Q-0029 Can desktop variation imitate a board-energy load step with no project workload? |
+| data (the project can do these unaided) | Q-0029 Can desktop variation imitate a board-energy load step with no project workload?<br>Q-0030 Does a compute-specific penalty predict the adverse stream regime on new workload shapes? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 | author, Q-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?<br>Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU? |
 

@@ -64,3 +64,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0056](../claims/C-0056.md) | The first-work effect survived changes in worker creation and primer wait order | observation | checked | unknown | not compared |
 | [C-0057](../claims/C-0057.md) | Relative stream identity and requested queue count selected distinct timing regimes | observation | checked | unknown | not compared |
 | [C-0058](../claims/C-0058.md) | The board counter was readable but the bounded load did not consistently exceed the preceding desktop interval | observation | checked | unknown | found in part |
+| [C-0059](../claims/C-0059.md) | Solo-envelope models generalized across held-out shapes only for two tested regimes | observation | checked | unknown | not compared |

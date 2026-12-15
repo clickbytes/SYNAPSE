@@ -29,3 +29,4 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 - [neutral] Q-0025 finds that the first-worker timing regime follows logical role across the tested creation and wait orders, weakening those two alternatives.
 - [neutral] Q-0026 confirms that the relation between the primer and later compute stream determines the observed fast/slow regime at requested eight connections, and that requesting one suppresses the recorded intersections.
 - [neutral] Q-0027 establishes observed NVML counter movement during bounded CUDA loads but rejects the registered consistency premise under variable desktop load.
+- [neutral] Q-0028 checks held-out CUDA operator shapes. The maximum and serialized sum models transfer in their matched configurations, while the adverse scaled sum fails on most shapes.
