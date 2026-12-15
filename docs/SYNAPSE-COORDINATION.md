@@ -168,7 +168,7 @@ flowchart TD
   V -->|accepted| MI
   A -->|inconclusive| U
   V -->|inconclusive| U
-  H -.->|possible later selection| Q4
+  H -. possible later selection .-> Q4
 ```
 
 CPU memory evidence can constrain only the corresponding L0 memory inputs. It leaves phase-level inference and energy parameters unresolved. Later experiments can add those inputs without widening the scope of the initial pilot.
@@ -205,6 +205,8 @@ The final hour prioritizes validation of the smallest remaining operator fixture
 
 The CPU streaming candidate has linked-kernel inspection and a deterministic build receipt. It awaits selection in a registered manifest. One additional synthetic integration check exercised the Windows topology copy and replay, required position probes, exact per-slot byte cap, journal, receipt review and summary through their normal Python functions. It mocked the Git and collector process boundaries. Altering the retained topology bytes invalidated paired eligibility. This check created no physical capture.
 
-Terra implemented the native fixed FP32 cuBLAS projection and the GGML CPU attention fixture. Luna reviewed their layout, expected values, output checks and retained source identities. The coordinator added an output overwrite control to the cuBLAS review, checked the fixture literals against the prior Python inputs and reran the identified builds. Both are now complete as engineering checks. The NVML counter status probe confirmed availability on the local GPU; update cadence and the workload's energy are still unknown. Review of the exact nvbandwidth source and executable catalog is also complete. [Operator and telemetry checks](SYNAPSE-BENCHMARKS.md) [Transfer source](../sources/S-0008.md)
+Terra implemented the native fixed FP32 cuBLAS projection, its output overwrite control and the GGML CPU attention fixture. Luna reviewed their layouts, expected values, output checks and retained source identities. The coordinator checked the fixture literals against the prior Python inputs and reran the identified builds. Both are complete as engineering checks. The NVML counter status probe confirmed availability on the local GPU. Update cadence and the workload's energy are still unknown. Review of the exact nvbandwidth source and executable catalog is also complete. [Operator and telemetry checks](SYNAPSE-BENCHMARKS.md) [Transfer source](../sources/S-0008.md)
+
+Cross-version checks exposed two issues. On Python 3.12.10, the prior low-resolution Windows journal clock could stop a short synthetic pilot at tied timestamps. The launcher now uses the higher-resolution performance counter and preserves an incomplete journal if its clock still ties or reverses. On Python 3.10.22, an uncached platform metadata call consumed an unrelated mocked subprocess response in the host-inventory test. The test now isolates both platform queries and checks the exact three expected commands. The 3.10 binary was unpacked into ignored project storage. The optional alias creation failed there, and invoking the unpacked executable directly allowed validation to continue without a workstation-wide Python installation.
 
 The remaining prerequisite for a scientific iteration is author selection in T-0001. Choose Q-0002 for the smallest reference study or resolve T-0002 first if selecting Q-0003. Q-0004 is a follow-up proposal. Wait to build a full workload suite or fit L0 parameters until the selected experimental boundary and accepted evidence justify those steps.
