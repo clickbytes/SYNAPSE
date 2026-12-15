@@ -85,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-122 claims stand: 12 assumed, 6 reported, 28 checked, 61 computed, 15 derived.
+123 claims stand: 12 assumed, 6 reported, 28 checked, 62 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -209,6 +209,7 @@ Nothing has been refuted yet.
 - [C-0120](claims/C-0120.md) · computation, computed · Rolling eight slots reduced the mapped R8 subset area by 38.203 percent against sixteen slots.
 - [C-0121](claims/C-0121.md) · computation, computed · In zero-offset intermittent DMA 128 replay, rolling R8 with nine slots used 190033904 cycles versus 192394860 for R4.
 - [C-0122](claims/C-0122.md) · computation, computed · At zero offsets with intermittent DMA 128, accepting a first write on the last read edge reduced simulated R8/64 cycles from 193843912 to 190738732 with eight packed slots.
+- [C-0123](claims/C-0123.md) · computation, computed · In all 693 projection-reset periodic phase combinations at intermittent DMA 128, eight-slot R8 turnover exceeded R4 throughput per mapped subset area at equal frequency and after a modeled 0.5 percent frequency loss at fixed cycles.
 
 ## What is open, and who has to move it
 

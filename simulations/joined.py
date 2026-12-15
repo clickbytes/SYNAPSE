@@ -18,13 +18,22 @@ from simulations.request_enable import (
 )
 
 
-def build(r, b, mutant=False):
+def build(r, b, mutant=False, *, compact=False, turnover=False):
+    if (compact and (r, b) != (8, 64)) or (turnover and not compact):
+        raise ValueError("compact geometry")
     tool = shutil.which("yowasp-yosys") or shutil.which("yosys")
     folder = Path(__file__).with_name("logic")
     source = "\n".join(
         (folder / (p + ".v")).read_text()
-        for p in ("vector_store", "row_control", "stage_enable", "joined")
+        for p in (
+            "vector_store",
+            "compact" if compact else "row_control",
+            "stage_enable",
+            "joined",
+        )
     )
+    if turnover:
+        source = "`define TURNOVER\n" + source
     if mutant:
         source = source.replace(
             "consume = issue;", "consume = activations && allow_issue && move[0];"

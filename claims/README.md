@@ -128,3 +128,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0120](../claims/C-0120.md) | Rolling R8 slots cut mapped storage but lose the intermittent cycle advantage | computation | computed | unknown | not compared |
 | [C-0121](../claims/C-0121.md) | Nine rolling slots restore the intermittent R8 cycle advantage in zero-offset replay | computation | computed | unknown | not compared |
 | [C-0122](../claims/C-0122.md) | Read-before-write turnover recovers intermittent R8 efficiency with eight slots | computation | computed | unknown | not compared |
+| [C-0123](../claims/C-0123.md) | Turnover tolerates a modeled half-percent clock loss across periodic DMA 128 phases | computation | computed | unknown | not compared |
