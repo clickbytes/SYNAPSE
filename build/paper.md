@@ -115,6 +115,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0080](../claims/C-0080.md) | The 1152-token endpoint error exceeds the short-context envelope most after prefill | computation | computed | unknown | not compared |
 | [C-0081](../claims/C-0081.md) | Equal matrix utilization reverses 22 of 45 prefill pairs in the fixed-size A1 diagnostic | computation | computed | unknown | not compared |
 | [C-0082](../claims/C-0082.md) | Two packed tile buffers reduce modeled P1 cycles on the four-position smoke stream | computation | computed | unknown | not compared |
+| [C-0083](../claims/C-0083.md) | Early release removes the second P1 buffer advantage under serialized packed access | computation | computed | unknown | not compared |
 
 ## 3. What is open
 

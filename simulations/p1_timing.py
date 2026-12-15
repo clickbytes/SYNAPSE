@@ -32,27 +32,53 @@ class Hardware:
             raise ValueError("invalid hardware")
 
 
-def tiles(n, width, stride, h):
-    """Blocking DMA into each slot. Compute holds its slot through writeback."""
+@dataclass(frozen=True)
+class BankPolicy:
+    shared: bool
+    early: bool
+
+
+def tiles(n, width, stride, h, policy=None):
+    """Blocking DMA into each slot. Default ownership lasts through writeback."""
     free = [0] * h.buffers
-    bus = alu = 0
+    bus = alu = read_end = 0
     for i, start in enumerate(range(0, n, h.rows)):
         size = min(n - start, h.rows)
         payload = size * stride
         slot = i % h.buffers
         begin = max(bus, free[slot])
+        if policy and policy.shared:
+            begin = max(begin, read_end)
         bus = begin + h.latency + ceil(payload, min(h.bus, h.local))
         compute = max(bus, alu)
         # Three serial stages, one packed buffer bank and a vector bank.
+        read_end = compute + ceil(payload, h.local)
         alu = (
-            compute
-            + ceil(payload, h.local)
+            read_end
             + ceil(size * width, h.decode)
             + ceil(size * width, h.mac)
             + ceil(size * 4, h.local)
         )
-        free[slot] = alu
+        free[slot] = read_end if policy and policy.early else alu
         yield slot, begin, bus, compute, alu
+
+
+def matrix_cycles(n, width, stride, h, policy=None):
+    """Exact initiation interval for uniform tiles. Replay ragged final tiles."""
+    count, tail = divmod(n, h.rows)
+    if tail:
+        for *_, end in tiles(n, width, stride, h, policy):
+            pass
+        return end
+    _, _, dma, _, first = next(tiles(n, width, stride, h, policy))
+    service = first - dma
+    if h.buffers == 1 and not (policy and policy.early):
+        period = first
+    elif h.buffers == 1 or (policy and policy.shared):
+        period = max(service, ceil(stride * h.rows, h.local) + dma)
+    else:
+        period = max(service, dma)
+    return first + (count - 1) * period
 
 
 def validate(data, tensors, tokens):
@@ -99,7 +125,7 @@ def validate(data, tensors, tokens):
         yield pos, pc, op, d, a, b, weight, out, kv
 
 
-def simulate(stream, h, events=None):
+def simulate(stream, h, events=None, *, policy=None):
     slots = {}
     peak = 0
     for _, _, op, d, a, b, w, n, kv in stream:
@@ -110,6 +136,8 @@ def simulate(stream, h, events=None):
     latch = max(slots.values()) if slots else 0
     staging = max(row[-1] for row in stream)
     allocated = sum(slots.values()) + peak * h.buffers + latch + staging
+    if policy is not None:
+        allocated += peak  # packed compute latch in the ablation
     if allocated > h.capacity:
         raise ValueError("SRAM overflow")
     results = []
@@ -135,8 +163,8 @@ def simulate(stream, h, events=None):
             cycles += ceil(4 * width, h.local)
             local = 4 * (width + n) + 2 * w
             r["macs"] += width * n
-            for slot, begin, end, compute, done in tiles(n, width, w // n, h):
-                r["tiles"] += 1
+            r["tiles"] += ceil(n, h.rows)
+            done = matrix_cycles(n, width, w // n, h, policy)
             cycles += done
         elif op == "KV_WRITE":
             r["kv_write"] += kv
@@ -171,7 +199,7 @@ def simulate(stream, h, events=None):
     return dict(hardware=asdict(h), allocated=allocated, tokens=results)
 
 
-def replay(folder, model):
+def checked_stream(folder, model):
     check = json.loads((folder / "check.json").read_text())
     if check["model"] != SHA or sha(model) != SHA or check["layers"] != 36:
         raise ValueError("model")
@@ -194,7 +222,11 @@ def replay(folder, model):
             raise ValueError("failed conformance")
     tensors = {t.name: t for t in GGUFReader(model).tensors}
     data = (folder / "stream.txt").read_bytes()
-    stream = list(validate(data, tensors, check["tokens"]))
+    return list(validate(data, tensors, check["tokens"]))
+
+
+def replay(folder, model):
+    stream = checked_stream(folder, model)
     events = []
     baseline = simulate(stream, Hardware(buffers=1), events)
     double = simulate(stream, Hardware(), events)

@@ -1,0 +1,106 @@
+[
+  {
+    "shared": false,
+    "early": false,
+    "buffers": 1,
+    "allocated": 1646976,
+    "cycles": [
+      161400772,
+      161414632,
+      161428492,
+      161442352
+    ],
+    "total": 645686248
+  },
+  {
+    "shared": false,
+    "early": false,
+    "buffers": 2,
+    "allocated": 1774656,
+    "cycles": [
+      86243770,
+      86257630,
+      86271490,
+      86285350
+    ],
+    "total": 345058240
+  },
+  {
+    "shared": false,
+    "early": true,
+    "buffers": 1,
+    "allocated": 1646976,
+    "cycles": [
+      98714665,
+      98728525,
+      98742385,
+      98756245
+    ],
+    "total": 394941820
+  },
+  {
+    "shared": false,
+    "early": true,
+    "buffers": 2,
+    "allocated": 1774656,
+    "cycles": [
+      86243770,
+      86257630,
+      86271490,
+      86285350
+    ],
+    "total": 345058240
+  },
+  {
+    "shared": true,
+    "early": false,
+    "buffers": 1,
+    "allocated": 1646976,
+    "cycles": [
+      161400772,
+      161414632,
+      161428492,
+      161442352
+    ],
+    "total": 645686248
+  },
+  {
+    "shared": true,
+    "early": false,
+    "buffers": 2,
+    "allocated": 1774656,
+    "cycles": [
+      98714665,
+      98728525,
+      98742385,
+      98756245
+    ],
+    "total": 394941820
+  },
+  {
+    "shared": true,
+    "early": true,
+    "buffers": 1,
+    "allocated": 1646976,
+    "cycles": [
+      98714665,
+      98728525,
+      98742385,
+      98756245
+    ],
+    "total": 394941820
+  },
+  {
+    "shared": true,
+    "early": true,
+    "buffers": 2,
+    "allocated": 1774656,
+    "cycles": [
+      98714665,
+      98728525,
+      98742385,
+      98756245
+    ],
+    "total": 394941820
+  }
+]

@@ -58,3 +58,53 @@ class Pipeline(unittest.TestCase):
                 (folder / "check.json").write_text(json.dumps(check))
                 with self.assertRaisesRegex(ValueError, "conformance"):
                     replay(folder, None)
+
+    def test_conflicts_and_fast_path(self):
+        from itertools import product
+        from simulations.p1_timing import BankPolicy, matrix_cycles
+
+        for shared, early, slots, bus, rows in product(
+            [True, False], [True, False], [1, 2], [8, 32, 256], [1, 16, 31]
+        ):
+            h = Hardware(buffers=slots, bus=bus, rows=rows)
+            policy = BankPolicy(shared, early)
+            for n in (1, 64, 93, 128):
+                ends = [0] * slots
+                port = alu = dma = 0
+                for i, (slot, start, stop, compute, done) in enumerate(
+                    tiles(n, 256, 144, h, policy)
+                ):
+                    self.assertGreaterEqual(
+                        start, max(dma, ends[slot], port if shared else 0)
+                    )
+                    self.assertGreaterEqual(compute, max(stop, alu))
+                    size = min(rows, n - i * rows)
+                    port = compute + (size * 144 + 127) // 128
+                    ends[slot] = port if early else done
+                    dma, alu = stop, done
+                self.assertEqual(matrix_cycles(n, 256, 144, h, policy), alu)
+
+    def test_frozen_ablation(self):
+        import json
+        from pathlib import Path
+
+        runs = json.loads(Path("experiments/phase2/p1/ports.json").read_text())
+        self.assertEqual(
+            [x["total"] for x in runs],
+            [
+                645686248,
+                345058240,
+                394941820,
+                345058240,
+                645686248,
+                394941820,
+                394941820,
+                394941820,
+            ],
+        )
+        self.assertEqual(runs[6]["cycles"], runs[7]["cycles"])
+        self.assertTrue(
+            all(
+                b < a for a, b in zip(runs[4]["cycles"], runs[5]["cycles"], strict=True)
+            )
+        )
