@@ -1,0 +1,205 @@
+// Candidate Q15 collector. No execution or performance claim follows from this source.
+#include <cuda_runtime.h>
+#include <chrono>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+namespace {
+constexpr std::size_t kWords = 64u * 1024u * 1024u / sizeof(std::uint32_t);
+constexpr unsigned kComputeBlocks = 24, kComputeThreads = 128;
+constexpr unsigned kMemoryBlocks = 96, kMemoryThreads = 256;
+constexpr unsigned kComputeCount = kComputeBlocks * kComputeThreads;
+constexpr std::uint32_t kRounds = 200000;
+constexpr unsigned kWarmup = 2, kSamples = 5;
+
+void checked(cudaError_t status, const char * operation) {
+    if (status != cudaSuccess) throw std::runtime_error(std::string(operation) + ": " + cudaGetErrorString(status));
+}
+
+__global__ void phase_control_compute(std::uint32_t * out, std::uint32_t rounds) {
+    unsigned i = blockIdx.x * blockDim.x + threadIdx.x;
+    std::uint32_t value = i + 1u;
+    for (std::uint32_t j = 0; j < rounds; ++j) value = value * 1664525u + 1013904223u;
+    out[i] = value;
+}
+
+__global__ void phase_control_memory(const std::uint32_t * input, std::uint32_t * out, std::size_t count) {
+    std::size_t i = blockIdx.x * blockDim.x + threadIdx.x;
+    const std::size_t stride = gridDim.x * blockDim.x;
+    for (; i < count; i += stride) out[i] = (input[i] ^ 0x5a5a5a5au) + static_cast<std::uint32_t>(i) * 17u;
+}
+
+// Compose affine maps modulo 2^32 independently of the device iteration loop.
+void affine_power(std::uint32_t rounds, std::uint32_t & mul, std::uint32_t & add) {
+    std::uint32_t a = 1664525u, b = 1013904223u;
+    mul = 1u; add = 0u;
+    while (rounds) {
+        if (rounds & 1u) { add = a * add + b; mul = a * mul; }
+        b = a * b + b; a = a * a; rounds >>= 1;
+    }
+}
+
+struct Mode { const char * name; bool compute, memory; int kind; bool compute_first; };
+// kind: 0 solo, 1 same stream, 2 cross-stream dependency, 3 common release.
+const Mode modes[] = {
+    {"compute", true, false, 0, true}, {"memory", false, true, 0, false},
+    {"serial_cm", true, true, 1, true}, {"serial_mc", true, true, 1, false},
+    {"dependency_cm", true, true, 2, true}, {"dependency_mc", true, true, 2, false},
+    {"common_cm", true, true, 3, true}, {"common_mc", true, true, 3, false},
+};
+
+struct Resources {
+    std::uint32_t * input = nullptr, * memory_out = nullptr, * compute_out = nullptr;
+    cudaStream_t control = nullptr, compute = nullptr, memory = nullptr;
+    cudaEvent_t start = nullptr, compute_done = nullptr, memory_done = nullptr, stop = nullptr;
+    ~Resources() {
+        if (stop) cudaEventDestroy(stop);
+        if (memory_done) cudaEventDestroy(memory_done);
+        if (compute_done) cudaEventDestroy(compute_done);
+        if (start) cudaEventDestroy(start);
+        if (memory) cudaStreamDestroy(memory);
+        if (compute) cudaStreamDestroy(compute);
+        if (control) cudaStreamDestroy(control);
+        if (compute_out) cudaFree(compute_out);
+        if (memory_out) cudaFree(memory_out);
+        if (input) cudaFree(input);
+    }
+};
+
+void launch_compute(Resources & r, cudaStream_t stream, std::uint32_t rounds) {
+    phase_control_compute<<<kComputeBlocks, kComputeThreads, 0, stream>>>(r.compute_out, rounds);
+    checked(cudaGetLastError(), "compute launch");
+    checked(cudaEventRecord(r.compute_done, stream), "compute completion marker");
+}
+void launch_memory(Resources & r, cudaStream_t stream) {
+    phase_control_memory<<<kMemoryBlocks, kMemoryThreads, 0, stream>>>(r.input, r.memory_out, kWords);
+    checked(cudaGetLastError(), "memory launch");
+    checked(cudaEventRecord(r.memory_done, stream), "memory completion marker");
+}
+
+void trial(Resources & r, const Mode & mode, unsigned iteration, unsigned order_index, int block, bool warmup, bool trace,
+           const cudaDeviceProp & prop, const char * bus, int runtime, int driver,
+           const std::vector<std::uint32_t> & expected_input, std::vector<std::uint32_t> & host_memory) {
+    const auto rounds = kRounds;
+    checked(cudaMemsetAsync(r.compute_out, 0xa5, kComputeCount * sizeof(std::uint32_t), r.control), "reset compute");
+    checked(cudaMemsetAsync(r.memory_out, 0xa5, kWords * sizeof(std::uint32_t), r.control), "reset memory");
+    checked(cudaStreamSynchronize(r.control), "finish resets");
+    const auto host_start = std::chrono::steady_clock::now();
+    checked(cudaEventRecord(r.start, r.control), "start marker");
+    checked(cudaStreamWaitEvent(r.compute, r.start, 0), "compute start wait");
+    checked(cudaStreamWaitEvent(r.memory, r.start, 0), "memory start wait");
+    cudaStream_t cs = r.compute, ms = mode.kind == 1 ? r.compute : r.memory;
+    if (mode.compute_first) {
+        if (mode.compute) launch_compute(r, cs, rounds);
+        if (mode.kind == 2) checked(cudaStreamWaitEvent(ms, r.compute_done, 0), "memory dependency");
+        if (mode.memory) launch_memory(r, ms);
+    } else {
+        if (mode.memory) launch_memory(r, ms);
+        if (mode.kind == 2) checked(cudaStreamWaitEvent(cs, r.memory_done, 0), "compute dependency");
+        if (mode.compute) launch_compute(r, cs, rounds);
+    }
+    if (mode.compute) checked(cudaStreamWaitEvent(r.control, r.compute_done, 0), "control compute wait");
+    if (mode.memory) checked(cudaStreamWaitEvent(r.control, r.memory_done, 0), "control memory wait");
+    checked(cudaEventRecord(r.stop, r.control), "stop marker");
+    checked(cudaEventSynchronize(r.stop), "stop synchronization");
+    const auto host_end = std::chrono::steady_clock::now();
+    float envelope = 0, compute_ms = 0, memory_ms = 0;
+    checked(cudaEventElapsedTime(&envelope, r.start, r.stop), "envelope elapsed");
+    if (mode.compute) checked(cudaEventElapsedTime(&compute_ms, r.start, r.compute_done), "compute elapsed");
+    if (mode.memory) checked(cudaEventElapsedTime(&memory_ms, r.start, r.memory_done), "memory elapsed");
+    std::vector<std::uint32_t> host_compute(kComputeCount);
+    std::uint64_t compute_sum = 0, memory_sum = 0;
+    bool valid = true;
+    if (mode.compute) {
+        checked(cudaMemcpy(host_compute.data(), r.compute_out, host_compute.size() * sizeof(std::uint32_t), cudaMemcpyDeviceToHost), "copy compute result");
+        std::uint32_t mul, add; affine_power(rounds, mul, add);
+        for (std::size_t i = 0; i < host_compute.size(); ++i) {
+            compute_sum += host_compute[i];
+            if (host_compute[i] != mul * static_cast<std::uint32_t>(i + 1) + add) valid = false;
+        }
+    }
+    if (mode.memory) {
+        checked(cudaMemcpy(host_memory.data(), r.memory_out, kWords * sizeof(std::uint32_t), cudaMemcpyDeviceToHost), "copy memory result");
+        for (std::size_t i = 0; i < kWords; ++i) {
+            memory_sum += host_memory[i];
+            if (host_memory[i] != ((expected_input[i] ^ 0x5a5a5a5au) + static_cast<std::uint32_t>(i) * 17u)) valid = false;
+        }
+    }
+    const auto host_ns = std::chrono::duration_cast<std::chrono::nanoseconds>(host_end - host_start).count();
+    std::printf("{\"schema\":\"synapse-phase-control/0.1\",\"mode\":\"%s\",\"block\":%d,\"order_index\":%u,\"iteration\":%u,\"warmup\":%s,\"trace_only\":%s,\"device_ordinal\":0,\"pci\":\"%s\",\"sm\":\"%d.%d\",\"runtime_version\":%d,\"driver_version\":%d,\"compute_blocks\":%u,\"compute_threads\":%u,\"rounds\":%u,\"memory_blocks\":%u,\"memory_threads\":%u,\"memory_words\":%llu,\"host_ns\":%lld,\"device_envelope_ms\":%.9g,",
+                mode.name, block, order_index, iteration, warmup ? "true" : "false", trace ? "true" : "false", bus, prop.major, prop.minor,
+                runtime, driver, kComputeBlocks, kComputeThreads, rounds, kMemoryBlocks, kMemoryThreads,
+                static_cast<unsigned long long>(kWords), static_cast<long long>(host_ns), envelope);
+    if (mode.compute) std::printf("\"compute_completion_ms\":%.9g,\"compute_checksum\":\"%llu\",", compute_ms, static_cast<unsigned long long>(compute_sum));
+    else std::printf("\"compute_completion_ms\":null,\"compute_checksum\":null,");
+    if (mode.memory) std::printf("\"memory_completion_ms\":%.9g,\"memory_checksum\":\"%llu\",", memory_ms, static_cast<unsigned long long>(memory_sum));
+    else std::printf("\"memory_completion_ms\":null,\"memory_checksum\":null,");
+    std::printf("\"correct\":%s}\n", valid ? "true" : "false");
+    std::fflush(stdout);
+    if (!valid) throw std::runtime_error("output correctness failed");
+}
+} // namespace
+
+int main(int argc, char ** argv) {
+    bool trace = false;
+    int block = -1;
+    const char * selected_mode = nullptr;
+    for (int i = 1; i < argc; ++i) {
+        if (std::strcmp(argv[i], "--trace-only") == 0) trace = true;
+        else if (std::strcmp(argv[i], "--block") == 0 && i + 1 < argc &&
+                 std::strlen(argv[i + 1]) == 1 && argv[i + 1][0] >= '0' && argv[i + 1][0] <= '3') block = argv[++i][0] - '0';
+        else if (std::strcmp(argv[i], "--mode") == 0 && i + 1 < argc) selected_mode = argv[++i];
+        else { std::fprintf(stderr, "usage: phase_control --block 0|1|2|3 [--trace-only --mode PAIRED_MODE]\n"); return 2; }
+    }
+    const Mode * selected = nullptr;
+    if (selected_mode) for (const auto & mode : modes) {
+        if (std::strcmp(selected_mode, mode.name) == 0 && mode.compute && mode.memory) selected = &mode;
+    }
+    if (block < 0 || (trace && !selected) || (!trace && selected_mode)) {
+        std::fprintf(stderr, "--block required; --mode is required only for a paired --trace-only trial\n"); return 2;
+    }
+    try {
+        Resources r;
+        checked(cudaSetDevice(0), "select device");
+        cudaDeviceProp prop{}; char bus[32]{}; int runtime = 0, driver = 0;
+        checked(cudaGetDeviceProperties(&prop, 0), "device properties");
+        checked(cudaDeviceGetPCIBusId(bus, sizeof(bus), 0), "PCI identity");
+        checked(cudaRuntimeGetVersion(&runtime), "runtime version");
+        checked(cudaDriverGetVersion(&driver), "driver version");
+        checked(cudaMalloc(&r.input, kWords * sizeof(std::uint32_t)), "allocate input");
+        checked(cudaMalloc(&r.memory_out, kWords * sizeof(std::uint32_t)), "allocate memory output");
+        checked(cudaMalloc(&r.compute_out, kComputeCount * sizeof(std::uint32_t)), "allocate compute output");
+        checked(cudaStreamCreateWithFlags(&r.control, cudaStreamNonBlocking), "control stream");
+        checked(cudaStreamCreateWithFlags(&r.compute, cudaStreamNonBlocking), "compute stream");
+        checked(cudaStreamCreateWithFlags(&r.memory, cudaStreamNonBlocking), "memory stream");
+        checked(cudaEventCreate(&r.start), "start event");
+        checked(cudaEventCreate(&r.compute_done), "compute event");
+        checked(cudaEventCreate(&r.memory_done), "memory event");
+        checked(cudaEventCreate(&r.stop), "stop event");
+        std::vector<std::uint32_t> input(kWords), output(kWords);
+        for (std::size_t i = 0; i < kWords; ++i) input[i] = static_cast<std::uint32_t>(i) * 31u + 7u;
+        checked(cudaMemcpy(r.input, input.data(), kWords * sizeof(std::uint32_t), cudaMemcpyHostToDevice), "upload input");
+        if (trace) {
+            trial(r, *selected, 1, 1, block, false, true, prop, bus, runtime, driver, input, output);
+            return 0;
+        }
+        const unsigned total = kWarmup + kSamples;
+        for (unsigned iteration = 0; iteration < total; ++iteration) {
+            for (unsigned j = 0; j < sizeof(modes) / sizeof(modes[0]); ++j) {
+                const unsigned count = static_cast<unsigned>(sizeof(modes) / sizeof(modes[0]));
+                const unsigned rotated = (j + (block >= 2 ? count / 2 : 0)) % count;
+                unsigned index = block % 2 == 0 ? rotated : count - 1 - rotated;
+                trial(r, modes[index], iteration + 1, j + 1, block, iteration < kWarmup, false, prop, bus, runtime, driver, input, output);
+            }
+        }
+    } catch (const std::exception & exc) {
+        std::fprintf(stderr, "phase_control: %s\n", exc.what());
+        return 1;
+    }
+    return 0;
+}
