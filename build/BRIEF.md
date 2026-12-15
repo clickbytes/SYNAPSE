@@ -8,7 +8,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 130: 12 assumed, 6 reported, 28 checked, 69 computed, 15 derived |
+| Claims | 131: 12 assumed, 6 reported, 28 checked, 70 computed, 15 derived |
 | Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 2: 2 closed |
@@ -152,6 +152,7 @@ Nothing yet.
 - [C-0128](../claims/C-0128.md) · computation, computed · The maximizing R8 turnover path ended at storage.data[1][0] at both loads. Disabling same-edge refill and remapping reduced the maximum structural D arrival from 1069.32 ps to 859.56 ps at 2 fF and 899.22 ps at 10 fF. R4 stayed at 833.53 ps. Disabling refill…
 - [C-0129](../claims/C-0129.md) · computation, computed · At intermittent DMA128 zero offsets, adding one registered input transfer to non-turnover R8 reduced request cycles from 193843912 to 191289336. Maximum structural D arrival was 893.51 ps at both loads versus 1069.32 ps for turnover R8. Equal-clock throughput…
 - [C-0130](../claims/C-0130.md) · computation, computed · In the revised layer-zero proxy, weight ownership reduced fabric bytes at equal backing traffic in all twelve P2 versus P1 comparisons. P4 reduced backing traffic and cycles at four requests in six of six comparisons. P6 reduced cycles at context 4096 in four…
+- [C-0131](../claims/C-0131.md) · computation, computed · On the frozen two-request 1152-position service grid at least one shortlisted genome remained nondominated in every case. Neither minimized cycles throughout. Column placement was nondominated in 20 cases and row placement in 13. Both native projections passe…
 
 ## Open questions
 

@@ -52,6 +52,12 @@ tr.active td{background:#203e51}tr:hover td{background:#25475c}
 <p>36 legal designs · 12 scenarios each · Sums give each scenario one run. Both frontier designs place attention and projection at memory, share weight tiles across contexts and wait for a head barrier.</p>
 <div class="scroll"><table><thead><tr><th>Partition<th>Genes<th>Cycles<th>Backing B<th>Link B</tr></thead><tbody id="best"></tbody></table></div>
 <p id="recall"></p><small>Hits count distinct frontier designs found in 12 evaluations per run. Seeds 11, 23 and 47. No optimizer is selected from these three runs.</small></section>
+<section><h2>Which partition wins on unseen work?</h2>
+<p>1,152 positions · Two requests · Simulated attention and projection only. The validation grid uses a synthetic history. Each choice changes one assumption from baseline.</p>
+<label>Resource change <select id="stress"></select></label>
+<div class="scroll"><table><thead><tr><th>Link B/cycle<th>Row cycles<th>Column cycles<th>Fastest genome<th>Pareto set</tr></thead><tbody id="holdout"></tbody></table></div>
+<p>The faster partition changes with link width. No A2 selection. Energy, clock, area and manufacturing cost remain unvalidated.</p>
+<small>Separate functional test · Both native FP32 projections passed against FP64 on four archived snapshots. The synthetic timing grid does not verify model quality at 1,152 positions.</small></section>
 <p><a href="p1.html#close">Frozen P1 controls</a></p><p>P1 uses the common proxy. The original P1 measurements remain separate. This screen cannot establish hardware speed, energy use or full-model token rates.</p>
 <script type="application/json" id="receipt">@ROWS@</script>
 <script>
@@ -124,6 +130,15 @@ for(const [id,score] of Object.entries(meta.winners)){
  const tr=add($('best'),'tr');add(tr,'td',id[2]==='1'?'Columns':'Rows');add(tr,'td',id);for(const n of score)add(tr,'td',fmt(n));
 }
 $('recall').textContent=['random','evolution'].map(m=>m+' hits · '+meta.trials.filter(t=>t[0]===m).map(t=>t[2]+'/'+Object.keys(meta.winners).length).join(', ')).join('    /    ');
-for(const select of document.querySelectorAll('select')) select.onchange=draw;
+for(const select of document.querySelectorAll('section:first-of-type select')) select.onchange=draw;
+for(const c of new Set(meta.validation.map(r=>r.case)))add($('stress'),'option',c);
+function stress(){
+ $('holdout').replaceChildren();
+ for(const r of meta.validation.filter(t=>t.case===$('stress').value)){
+   const tr=add($('holdout'),'tr');
+   for(const v of [r.width,...r.scores.map(fmt),r.fastest.join(', '),r.frontier.join(', ')])add(tr,'td',v);
+ }
+}
+$('stress').onchange=stress;stress();
 draw();
 </script></html>

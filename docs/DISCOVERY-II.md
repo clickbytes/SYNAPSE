@@ -86,3 +86,26 @@ Compare numerical output to numeric.json. The search command writes stdout. Comp
 ## Validation registration | frozen shortlist
 
 Lock 110011 and 111011 from c2bed72. No tuning on this set. Evaluate all 36 genomes at 1152 positions, two requests and link widths 32 and 128. Use baseline plus one factor at a time: backing 16/64 B per cycle, local 128/512 B per cycle, fallback 32/64/96 of the installed lanes, startup 1/16 cycles. Hold other resources unchanged. Predict at least one shortlisted genome is Pareto in every scenario. Test the stronger claim that one fixed shortlisted design also has minimum cycles in every scenario. Reject on any counterexample. Compare the four archived layer-zero attention vectors projected through actual Q4_K blocks via two native C++20 owner schedules with FP32 products and accumulation against FP64 NumPy with independent dequantization. Require all output elements within 2e-5 absolute plus 2e-5 relative, one full matrix read per schedule and explicitly counted partial transfers. Report failures without changing tolerances. No A2 promotion without independent numerical, service and physical evidence. Compare available CPU/GPU reference scopes explicitly.
+
+## C-0131 | Validation and decision
+
+**No A2 designation.** The current evidence supports testing the memory-local column reduction and row gathering alternatives on larger graphs. It cannot justify choosing a processor. The [validation receipt](../experiments/discovery/validation.json) contains 720 simulated points. With the default resources at 1152 positions and two requests both designs moved 24788992 backing bytes. Columns moved 233472 link bytes versus 364544 for rows. Columns led by 725 cycles at 32 B/cycle. Rows led by 1575 at 128. Reserving 96 lanes for fallback changed the fastest designs to 101111 and 001011 respectively. The shortlist survived the Pareto gate but failed the single fastest design gate.
+
+**Component implementation.** The [C++ schedules](../simulations/owners.cpp) decode one 256-element block at a time with the P1 decoder and reuse it across four vectors. Each of eight owners handles 320 rows or two adjacent blocks per row. The column version adds partial vectors in owner order. One CPU process emulates owners serially. Against independently decoded FP64 projections, worst absolute errors were 1.375e-6 for rows and 1.751e-7 for columns. These are four real attention snapshots, separate from the synthetic held-out timing geometry. The projection counters describe logical work. They exclude loading the input files, query preparation, final delivery and physical communication.
+
+~~~text
+python -m simulations.discovery_validation dist/new-online/trace.f32 dist/q.gguf
+python -m unittest simulations.test_discovery_engine simulations.test_discovery_numeric simulations.test_discovery_search simulations.test_discovery_validation
+~~~
+
+Compare stdout with validation.json. Reproduce in a separate worktree with local input paths, including the original SHA-pinned model. The checked-in files contain only summaries and schedules.
+
+### Physical reference boundary
+
+The [archived physical test](../experiments/mission/comparison.md) used Qwen3-4B Q4_K_M with FP16 KV, one sequence and 32 teacher-forced steps. At 320 prompt tokens the derived rates from measured durations were 47.983 prefill and 6.209 decode tokens/s on CPU and 1825.855 and 118.309 on GPU. All four fitted models failed held-out p90 error limits (C-0077). The 1152 endpoint discrepancy remains unresolved (C-0080). These are historical figures. No GPU was launched.
+
+Discovery uses FP32 payload sizes for one layer's attention and output projection, starts with existing history, and has no calibrated cycle period. Full-model TTFT, decode rate, watts, area, manufacturing cost and physical speedup are unavailable. Dividing a full-request duration by component cycles would be invalid. A matched operator-level CPU capture and a capped GPU capture under T-0008 are still needed.
+
+### Handoff
+
+M1 through M8 have component-level artifacts. M9 has independent counting and one held-out shape, with broader calibration open. M10 records a negative selection decision. M11 covers two concrete projection schedules only. M12 remains open for compatible physical comparisons. No universal optimizer result, hardware readiness or energy advantage is implied. Next test the two layouts on complete layer data movement, including preceding Q/K/V generation and downstream residual consumers. Preserve this holdout as evaluated and reserve new shapes before future selection.

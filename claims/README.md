@@ -136,3 +136,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0128](../claims/C-0128.md) | Removing same-edge refill shifts the limiting R8 register and cuts modeled arrival time | computation | computed | unknown | not compared |
 | [C-0129](../claims/C-0129.md) | Registered R8 ingress improves the timing screen but loses area efficiency to R4 | computation | computed | unknown | not compared |
 | [C-0130](../claims/C-0130.md) | Layer-zero placement and context sharing change traffic and cycle rankings across seven proxies | computation | computed | unknown | not compared |
+| [C-0131](../claims/C-0131.md) | Held-out service reverses projection order and leaves A2 unselected | computation | computed | unknown | not compared |

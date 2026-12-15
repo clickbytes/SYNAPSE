@@ -15,7 +15,18 @@ def render():
         )
 
     search = read("search")
+    validation = read("validation")
     meta = dict(
+        validation=[
+            dict(
+                case=t["case"],
+                width=t["width"],
+                fastest=t["fastest"],
+                scores=[t["points"][k]["cycles"] for k in search["frontier"]],
+                frontier=t["frontier"],
+            )
+            for t in validation["cases"]
+        ],
         families=read("genome")["families"],
         winners={
             k: [search["space"][k][x] for x in search["objectives"]]
