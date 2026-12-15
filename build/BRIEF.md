@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 12: 5 assumed, 3 computed, 4 derived |
-| Questions | 5 open or proposed, of 8 |
+| Claims | 15: 6 assumed, 4 computed, 5 derived |
+| Questions | 4 open or proposed, of 8 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 34: 34 extract |
 | Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 3 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 4 neutral |
 
 ## What has been overturned
 
@@ -34,6 +34,9 @@ Nothing yet.
 - [C-0010](../claims/C-0010.md) · theorem, derived · Given the Q-0007 phase policies and common FIFO arrivals, shared prefill completion is at most q+h abstract time units behind the unit-rate prefill-only FIFO reference. For request i, q+h <= P_i(1/x-1) suffices for shared first token at or before split first…
 - [C-0011](../claims/C-0011.md) · computation, computed · In the preregistered two-request witness, arrivals are at times 0 and 7/2, each request needs prefill work 1 and decode work 4, and q is 2. Raising h from 0 to 1 advances the second first-token event from time 6 to 5 while final completion moves from time 10…
 - [C-0012](../claims/C-0012.md) · theorem, derived · For an initially idle Q-0007 shared server and a simultaneous finite burst of positive-work requests, the makespan from the burst arrival is the sum of all phase work plus h times the sum over requests of ceil(D_i/q). First-token times from arrival are cumula…
+- [C-0013](../claims/C-0013.md) · assumption, assumed · In the Q-0008 model, homogeneous requests require positive compute and memory service in both phases. Each resource has a unit total rate. A phase uses its two assigned capacities concurrently, with duration given by the slower resource. The split assigns the…
+- [C-0014](../claims/C-0014.md) · theorem, derived · Under C-0013, the optimal saturated split interval is the larger of the combined compute work and combined memory work per request. Coordinatewise proportional resource shares attain it. It is strictly less than the full-capacity serial interval exactly when…
+- [C-0015](../claims/C-0015.md) · computation, computed · In the Q-0008 grid evaluated on 2026-12-15, the proportional split strictly improves saturated completion interval in 18 of 81 work pairs, and the nine fixed share pairs improve it in 14 of 729 work-and-allocation cases. For the registered complementary pair,…
 
 ## Open questions
 
@@ -43,7 +46,6 @@ Nothing yet.
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0008](../questions/Q-0008.md) | When can complementary compute and memory demands improve phase-split throughput under equal resource budgets? | proposed | actionable · data | Derive the throughput bound and how a split attains it or falls short. Check the preregistered demand and allocation grid and verify its finite-burst predictions independently. Protocol |
 
 ## Iterations under way
 

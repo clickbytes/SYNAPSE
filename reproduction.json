@@ -193,6 +193,65 @@
       },
       "outputs": [],
       "output_sha256": {}
+    },
+    {
+      "name": "phase-two-resource: run",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-two-resource/run.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-two-resource/run.py"
+      ],
+      "input_sha256": {
+        "simulations/phase-two-resource/run.py": "d918edc2a1fe99ff773673892e7892f0a285f142694572f67d28496a5e1f6cdf"
+      },
+      "outputs": [
+        "simulations/phase-two-resource/results.csv"
+      ],
+      "output_sha256": {
+        "simulations/phase-two-resource/results.csv": "d5c2efae8a444545b86a7890c5981bd147b8b8b33c60b17b7096ec2dba0fc18a"
+      }
+    },
+    {
+      "name": "phase-two-resource: check_events",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-two-resource/check_events.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-two-resource/check_events.py",
+        "simulations/phase-two-resource/results.csv"
+      ],
+      "input_sha256": {
+        "simulations/phase-two-resource/check_events.py": "e24211b3be1f98f9f990449454e74e823339ec9b851413d125ad2ec9eb36da08",
+        "simulations/phase-two-resource/results.csv": "d5c2efae8a444545b86a7890c5981bd147b8b8b33c60b17b7096ec2dba0fc18a"
+      },
+      "outputs": [],
+      "output_sha256": {}
+    },
+    {
+      "name": "phase-two-resource: summarize",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-two-resource/summarize.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-two-resource/summarize.py",
+        "simulations/phase-two-resource/results.csv"
+      ],
+      "input_sha256": {
+        "simulations/phase-two-resource/summarize.py": "a9e10e314a9f02f9d652d1387a137ddec5c1aae251be0821874cc0f0182fd5f1",
+        "simulations/phase-two-resource/results.csv": "d5c2efae8a444545b86a7890c5981bd147b8b8b33c60b17b7096ec2dba0fc18a"
+      },
+      "outputs": [],
+      "output_sha256": {}
     }
   ]
 }

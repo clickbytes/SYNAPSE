@@ -66,9 +66,8 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 ## What is happening now
 
 - No iteration has been closed yet.
-- Recommended next: [Q-0008](questions/Q-0008.md) When can complementary compute and memory demands improve phase-split throughput under equal resource budgets?
-  - Needs: data
-  - To be worked on the branch `version/0.1`
+- No additional question is ready for the project to take up unaided.
+- Choose the first question for the branch `version/0.1` with the author.
 
 ## What has been overturned
 
@@ -76,7 +75,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-12 claims stand: 5 assumed, 3 computed, 4 derived.
+15 claims stand: 6 assumed, 4 computed, 5 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -90,12 +89,14 @@ Nothing has been refuted yet.
 - [C-0010](claims/C-0010.md) · theorem, derived · Given the Q-0007 phase policies and common FIFO arrivals, shared prefill completion is at most q+h abstract time units behind the unit-rate prefill-only FIFO reference.
 - [C-0011](claims/C-0011.md) · computation, computed · In the preregistered two-request witness, arrivals are at times 0 and 7/2, each request needs prefill work 1 and decode work 4, and q is 2.
 - [C-0012](claims/C-0012.md) · theorem, derived · For an initially idle Q-0007 shared server and a simultaneous finite burst of positive-work requests, the makespan from the burst arrival is the sum of all phase work plus h times the sum over requests of ceil(D_i/q).
+- [C-0013](claims/C-0013.md) · assumption, assumed · In the Q-0008 model, homogeneous requests require positive compute and memory service in both phases.
+- [C-0014](claims/C-0014.md) · theorem, derived · Under C-0013, the optimal saturated split interval is the larger of the combined compute work and combined memory work per request.
+- [C-0015](claims/C-0015.md) · computation, computed · In the Q-0008 grid evaluated on 2026-12-15, the proportional split strictly improves saturated completion interval in 18 of 81 work pairs, and the nine fixed share pairs improve it in 14 of 729 work-and-allocation cases.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0008 When can complementary compute and memory demands improve phase-split throughput under equal resource budgets? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 | author, Q-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?<br>Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU? |
 

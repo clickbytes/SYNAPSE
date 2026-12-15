@@ -38,6 +38,9 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0010](../claims/C-0010.md) | The decode quantum plus its overhead bounds shared prefill delay | theorem | derived | unknown | not compared |
 | [C-0011](../claims/C-0011.md) | Increasing decode overhead can advance one first token while delaying final completion | computation | computed | unknown | not compared |
 | [C-0012](../claims/C-0012.md) | Shared makespan for a simultaneous burst includes the cost of every decode fragment | theorem | derived | unknown | not compared |
+| [C-0013](../claims/C-0013.md) | Two independently partitionable resource capacities | assumption | assumed | known | not compared |
+| [C-0014](../claims/C-0014.md) | Exact throughput bound for complementary phase demands | theorem | derived | unknown | not compared |
+| [C-0015](../claims/C-0015.md) | Complementarity and finite bursts in the frozen two-resource grid | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -49,4 +52,3 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0008](../questions/Q-0008.md) | When can complementary compute and memory demands improve phase-split throughput under equal resource budgets? | proposed | actionable · data | Derive the throughput bound and how a split attains it or falls short. Check the preregistered demand and allocation grid and verify its finite-burst predictions independently. Protocol |

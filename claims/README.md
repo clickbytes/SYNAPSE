@@ -18,3 +18,6 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0010](../claims/C-0010.md) | The decode quantum plus its overhead bounds shared prefill delay | theorem | derived | unknown | not compared |
 | [C-0011](../claims/C-0011.md) | Increasing decode overhead can advance one first token while delaying final completion | computation | computed | unknown | not compared |
 | [C-0012](../claims/C-0012.md) | Shared makespan for a simultaneous burst includes the cost of every decode fragment | theorem | derived | unknown | not compared |
+| [C-0013](../claims/C-0013.md) | Two independently partitionable resource capacities | assumption | assumed | known | not compared |
+| [C-0014](../claims/C-0014.md) | Exact throughput bound for complementary phase demands | theorem | derived | unknown | not compared |
+| [C-0015](../claims/C-0015.md) | Complementarity and finite bursts in the frozen two-resource grid | computation | computed | unknown | not compared |
