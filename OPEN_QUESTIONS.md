@@ -16,6 +16,14 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position.
 
+## Q-0044 · Can a balanced FP32 accumulation pipeline improve all-position fidelity at a matched hardware budget?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0044.md)
+
+**Under way in:** I-0006
+
+**What would close it.** Compare identical prompts and dot shapes, report numerical misses and matched cycle counts independently. Reject scope beyond those tested inputs.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002

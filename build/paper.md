@@ -4,7 +4,7 @@
 
 clickbytes
 
-**Version 0.4.0** · a research programme, not peer reviewed
+**Version 0.5.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -182,3 +182,4 @@ The questions this work has not settled, each with what would close it and what 
 | --- | --- | --- | --- | --- |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
 | [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
+| [Q-0044](../questions/Q-0044.md) | Can a balanced FP32 accumulation pipeline improve all-position fidelity at a matched hardware budget? | proposed | active · I-0006 | Compare identical prompts and dot shapes, report numerical misses and matched cycle counts independently. Reject scope beyond those tested inputs. |

@@ -67,7 +67,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.4.0**, released 2026-12-15.
+**Version 0.5.0**, in progress, draft: this is not a release. The last released version is 0.4.0, on 2026-12-15.
 
 ## What is happening now
 
@@ -75,9 +75,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0043](questions/Q-0043.md) Can fanout costs reverse the row bus ranking under matched projection resources?
   - Decision: Accept the bounded tree and order predictions and the equal-root and local suffix controls.
   - Direction of its changes: neutral
+- Under way: [I-0006](iterations/I-0006.md) Can a balanced FP32 accumulation pipeline improve all-position fidelity at a matched hardware budget? · running · on the branch `version/0.5`
 - Recommended next: [Q-0038](questions/Q-0038.md) Does the CUDA route effect follow the primer operator or the scored operator?
   - Needs: data
-  - To be worked on the branch `version/0.5`
+  - To be worked on the branch `version/0.6`
 
 ## What has been overturned
 
@@ -233,6 +234,7 @@ Nothing has been refuted yet.
 | Needs | Open |
 | --- | --- |
 | data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>T-0010 Compare computational organizations in Architecture Discovery II |
+| active I-0006 | Q-0044 Can a balanced FP32 accumulation pipeline improve all-position fidelity at a matched hardware budget? |
 | blocked | T-0008 Design a verifiably capped continuation for the interrupted control study |
 
 ## Recent versions

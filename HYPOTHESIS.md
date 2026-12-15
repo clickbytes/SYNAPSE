@@ -1,6 +1,6 @@
 # SYNAPSE: the hypothesis
 
-**Version:** 0.4.0
+**Version:** 0.5.0
 
 **Status:** a research programme, not a confirmed theory. Unpublished and not peer reviewed.
 
