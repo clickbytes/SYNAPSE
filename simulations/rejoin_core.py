@@ -67,14 +67,18 @@ def fragment(h, ages, i, j):
     return a, b, acc
 
 
-def run(case, action, paid=False, trace=False):
+def run(case, action, paid=False, trace=False, attention=None):
     bus, store, num, denom = case
     if action not in (*ACTIONS, "base", "isolated"):
         raise ValueError("action")
     if min(num, denom) <= 0 or (paid and action not in ACTIONS):
         raise ValueError("decision")
     h = machine(bus, store)
-    arrival = (account(h, (0,))["cycles"] + dispatch(1)) * num // denom
+    first = (
+        account(h, (0,))["cycles"] if attention is None else attention.central_first(h)
+    )
+    arrival = (first + dispatch(1)) * num // denom
+    slice_work = fragment if attention is None else attention.fragment
     now = 0
     ready = [arrival, 0, 0, 0]
     done = [[] for _ in ready]
@@ -84,7 +88,7 @@ def run(case, action, paid=False, trace=False):
     log = []
 
     def duration(ages):
-        return account(h, ages)["cycles"] + len(ages) * scan(h)
+        return slice_work(h, ages, 0, 10)[2]["cycles"] + len(ages) * scan(h)
 
     def emit(kind, cost, lanes, **fields):
         nonlocal now
@@ -100,7 +104,7 @@ def run(case, action, paid=False, trace=False):
 
     def compute(group, i, j):
         ages = tuple(len(done[lane]) for lane in group)
-        a, b, acc = fragment(h, ages, i, j)
+        a, b, acc = slice_work(h, ages, i, j)
         usage.update(acc)
         emit("execution", acc["cycles"], group, pc=[a, b], ages=list(ages))
 
@@ -157,10 +161,11 @@ def run(case, action, paid=False, trace=False):
             else:
                 compute(group, 9, 10)
         complete(group)
+    extra = 0 if attention is None else 432 * attention.history * 8192
     if (
-        usage["macs"] != 48274341888
+        usage["macs"] != 48274341888 + extra
         or usage["ops"] != 8364
-        or usage["kv_read"] + usage["kv_write"] != 10616832
+        or usage["kv_read"] + usage["kv_write"] != 10616832 + extra
     ):
         raise ValueError("work mismatch")
     a, b, c = done[0]
