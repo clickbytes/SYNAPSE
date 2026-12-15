@@ -1,0 +1,74 @@
+{
+  "resources": {
+    "owners": 8,
+    "lanes": 128,
+    "backing_width": 32,
+    "scratch_width": 256,
+    "scratch": 524288,
+    "capacity": 67108864,
+    "descriptor": 16,
+    "state": 256,
+    "start": 4,
+    "chunk": 128,
+    "fallback": 16,
+    "code": 4096
+  },
+  "families": {
+    "P1": {
+      "near_kv": false,
+      "near_weights": false,
+      "columns": false,
+      "stream": false,
+      "threads": false,
+      "reuse": false
+    },
+    "P2": {
+      "near_kv": false,
+      "near_weights": true,
+      "columns": false,
+      "stream": false,
+      "threads": false,
+      "reuse": false
+    },
+    "P3": {
+      "near_kv": false,
+      "near_weights": false,
+      "columns": true,
+      "stream": false,
+      "threads": false,
+      "reuse": false
+    },
+    "P4": {
+      "near_kv": false,
+      "near_weights": false,
+      "columns": false,
+      "stream": false,
+      "threads": true,
+      "reuse": true
+    },
+    "P5": {
+      "near_kv": false,
+      "near_weights": false,
+      "columns": true,
+      "stream": true,
+      "threads": false,
+      "reuse": false
+    },
+    "P6": {
+      "near_kv": true,
+      "near_weights": false,
+      "columns": false,
+      "stream": false,
+      "threads": false,
+      "reuse": false
+    },
+    "P7": {
+      "near_kv": true,
+      "near_weights": true,
+      "columns": true,
+      "stream": true,
+      "threads": true,
+      "reuse": true
+    }
+  }
+}

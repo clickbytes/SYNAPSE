@@ -63,6 +63,8 @@ class Resources:
     state: int = 256
     start: int = 4
     chunk: int = 128
+    fallback: int = 16
+    code: int = 4096
 
 
 HW = Resources()
@@ -180,12 +182,21 @@ def simulate(genome, context, requests, link_width, *, full=False, hw=HW):
     # At reduction the KV/weight slots can be reclaimed after the join.
     if g.columns:
         scratch = max(scratch, active * (9 * 10240 + hw.state) + 4096)
+    else:
+        scratch += active * 16384
+    hybrid = g.near_kv and g.near_weights
+    if hw.fallback <= 0 or hw.fallback >= hw.lanes or hw.fallback % 2 or hw.code <= 0:
+        raise ValueError("fallback")
+    if hybrid:
+        scratch += hw.code
     capacity = 320 * 2304 + requests * context * 1024
     if scratch > hw.scratch or capacity > hw.capacity:
         raise ValueError("capacity")
     s = Schedule(link_width, hw)
     add = s.add
-    lanes = hw.lanes // (2 if g.near_kv != g.near_weights else 1)
+    lanes = (hw.lanes - hw.fallback * hybrid) // (
+        2 if g.stream or g.near_kv != g.near_weights else 1
+    )
 
     def command(deps, op, count=1):
         return add(deps, op, "control", count * hw.descriptor)
@@ -200,7 +211,15 @@ def simulate(genome, context, requests, link_width, *, full=False, hw=HW):
         return add(
             [dep],
             op,
-            unit("memoryALU" if near else "centralALU", i),
+            unit(
+                ("memoryALU" if near else "centralALU")
+                + (
+                    (".attention" if op == "grouped attention" else ".projection")
+                    if g.stream
+                    else ""
+                ),
+                i,
+            ),
             cycles=ceil(macs + other, lanes),
             macs=macs,
         )
@@ -246,9 +265,13 @@ def simulate(genome, context, requests, link_width, *, full=False, hw=HW):
                 # With column ownership, a head group is consumed at its owner.
                 if g.columns:
                     if g.near_kv != g.near_weights:
+                        dep = add([dep], "head read", local, 2048)
                         dep = route(dep, "move head group", 2048)
+                        dep = add([dep], "head store", local, 2048)
                 else:
+                    dep = add([dep], "head read", local, 2048)
                     dep = route(dep, "gather head group", 2048)
+                    dep = add([dep], "gather store", "local.0", 2048)
             heads.append(dep)
         barrier = None if g.stream else command(heads, "head barrier", 8)
         done = []
@@ -256,6 +279,7 @@ def simulate(genome, context, requests, link_width, *, full=False, hw=HW):
             local = unit("local", i)
             dep = heads[i] if g.stream else barrier
             if not g.columns:
+                dep = add([dep], "gather read", "local.0", batch * 16384)
                 dep = route(dep, "replicate activation", batch * 16384)
                 dep = add([dep], "stage activation", local, batch * 16384)
             width = 512 if g.columns else 4096
@@ -284,12 +308,18 @@ def simulate(genome, context, requests, link_width, *, full=False, hw=HW):
                         coeff,
                     )
                     dep = add([dep], "write results", local, users * 64 * 4)
-            dep = add([dep], "read results", local, batch * rows * 4)
+            done.append(dep)
+        barrier = command(done, "reclaim projection slots", 8) if g.columns else None
+        transfers = []
+        for i, ready in enumerate(done):
+            dep = add(
+                [ready, barrier], "read results", unit("local", i), batch * rows * 4
+            )
             dep = route(
                 dep, "partial sums" if g.columns else "output rows", batch * rows * 4
             )
-            done.append(dep)
-        fence = command(done, "join", 8)
+            transfers.append(dep)
+        fence = command(transfers, "join", 8)
         if g.columns:
             # One designated owner reduces the eight partial vectors in order.
             fence = add(
@@ -319,7 +349,9 @@ def comparison():
         group = []
         for family, g in FAMILIES.items():
             row = simulate(g, *args, full=True)
-            row["events"] = row["events"][:24]
+            events = row["events"]
+            start = next(i for i, e in enumerate(events) if e["op"] == "weight read")
+            row["events"] = events[:8] + events[start : start + 8] + events[-8:]
             group.append(dict(family=family, **row))
         for x in group:
             axes = ("cycles", "backing", "link")

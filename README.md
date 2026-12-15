@@ -85,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-129 claims stand: 12 assumed, 6 reported, 28 checked, 68 computed, 15 derived.
+130 claims stand: 12 assumed, 6 reported, 28 checked, 69 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -216,6 +216,7 @@ Nothing has been refuted yet.
 - [C-0127](claims/C-0127.md) · computation, computed · Bottom-up grouping reduced buffer counts by 69.17 percent for R4 and 62.66 percent for R8.
 - [C-0128](claims/C-0128.md) · computation, computed · The maximizing R8 turnover path ended at storage.data[1][0] at both loads.
 - [C-0129](claims/C-0129.md) · computation, computed · At intermittent DMA128 zero offsets, adding one registered input transfer to non-turnover R8 reduced request cycles from 193843912 to 191289336.
+- [C-0130](claims/C-0130.md) · computation, computed · In the revised layer-zero proxy, weight ownership reduced fabric bytes at equal backing traffic in all twelve P2 versus P1 comparisons.
 
 ## What is open, and who has to move it
 

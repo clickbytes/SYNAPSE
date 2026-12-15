@@ -162,6 +162,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0127](../claims/C-0127.md) | Packing P1 buffer trees reverses the area order while R8 has later register arrivals | computation | computed | unknown | not compared |
 | [C-0128](../claims/C-0128.md) | Removing same-edge refill shifts the limiting R8 register and cuts modeled arrival time | computation | computed | unknown | not compared |
 | [C-0129](../claims/C-0129.md) | Registered R8 ingress improves the timing screen but loses area efficiency to R4 | computation | computed | unknown | not compared |
+| [C-0130](../claims/C-0130.md) | Layer-zero placement and context sharing change traffic and cycle rankings across seven proxies | computation | computed | unknown | not compared |
 
 ## 3. What is open
 

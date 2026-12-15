@@ -31,7 +31,7 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <main><table><thead><tr><th>PC<th>Instruction<th>Start<th>Cycles<th>Weights B<th>KV B<th>Local B</thead><tbody id="rows"></tbody></table></main>
 <p>Cycles restart at each position. The second buffer overlaps DMA and compute within a matrix. Traffic is logical payload. Probe copies, host I/O, cache lines, control wiring and silicon costs are excluded.</p>
 <section id="close">
-<small>P1 CLOSE &nbsp; / &nbsp; C-0128 &middot; C-0129 &nbsp; / &nbsp; <a href="../../docs/PHASE-II-CLOSE.md">Read the phase review</a></small>
+<small>P1 CLOSE &nbsp; / &nbsp; C-0128 &middot; C-0129 &nbsp; / &nbsp; <a href="../../docs/PHASE-II-CLOSE.md">Read the phase review</a> &nbsp; / &nbsp; <a href="discovery.html">Explore P1-P7</a></small>
 <h2>Does a registered input pay for its area?</h2>
 <p>Four matched variants &middot; Intermittent input and issue &middot; DMA 128 B/cycle &middot; Zero offsets</p>
 <label>Output load <select id="loadChoice"><option value="2">2 fF</option><option value="10">10 fF</option></select></label>

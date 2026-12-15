@@ -1,0 +1,125 @@
+{
+  "trace_sha256": "52b04fc824e660bdbd19a4bcb02ff75844ab35de384771e1cf218c4f7fd00401",
+  "model": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "tokens": [
+    1000,
+    1001,
+    1002,
+    88
+  ],
+  "tensor": "blk.0.attn_output.weight",
+  "dtype": "float64",
+  "atol": 2e-05,
+  "rtol": 2e-05,
+  "coverage": {
+    "positions": 4,
+    "private_prefix_lengths": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "query_heads": 32,
+    "kv_owners": 8,
+    "head_width": 128,
+    "projection_shape": [
+      2560,
+      4096
+    ],
+    "row_owners": 8,
+    "shared_tiles": 40,
+    "tile_rows": 64,
+    "partial_columns": 512,
+    "streaming_groups": 8
+  },
+  "errors": {
+    "central_vs_archive": {
+      "values": 16384,
+      "max_abs": 1.4212187426920764e-08,
+      "misses": 0,
+      "misses_by_position": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "kv_heads_vs_archive": {
+      "values": 16384,
+      "max_abs": 1.4212187426920764e-08,
+      "misses": 0,
+      "misses_by_position": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "kv_heads_vs_central": {
+      "values": 16384,
+      "max_abs": 2.0469737016526324e-16,
+      "misses": 0,
+      "misses_by_position": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "kv_heads": {
+      "values": 10240,
+      "max_abs": 6.661338147750939e-16,
+      "misses": 0,
+      "misses_by_position": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "row_shards": {
+      "values": 10240,
+      "max_abs": 6.661338147750939e-16,
+      "misses": 0,
+      "misses_by_position": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "shared_tiles": {
+      "values": 10240,
+      "max_abs": 4.996003610813204e-16,
+      "misses": 0,
+      "misses_by_position": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "column_partials": {
+      "values": 10240,
+      "max_abs": 6.661338147750939e-16,
+      "misses": 0,
+      "misses_by_position": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "streaming": {
+      "values": 10240,
+      "max_abs": 6.661338147750939e-16,
+      "misses": 0,
+      "misses_by_position": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

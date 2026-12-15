@@ -49,3 +49,36 @@ Enumerate every combination of memory-side KV and weights, row or column partiti
 ### Engineering correction after the first named-family pilot
 
 The archived exploratory pilot precedes search. The reviewer found that owner streaming lacked separate stage resources and the hybrid lacked fallback reservations. Lead review also found incomplete hub and partial storage accounting. Preserve pilot results, rerun identical gates and label all revised comparisons post-pilot. Freeze these corrections before the first search. Split lanes equally between streaming stages or distinct compute locations. When both operators are memory-side, reserve 16 of 128 lanes per owner for general fallback and 4096 scratch bytes for resident code. Charge activation gathering, staging and replication reads. Transfer column partials only after projection completes, when stage slots can be reclaimed. Keep the 512 KiB cap and all rejection rules. No other outcome-dependent tuning.
+
+## C-0130 | First comparison
+
+[Offline explorer](../dashboard/processor/discovery.html) · [Genome](../experiments/discovery/genome.json) · [Comparison](../experiments/discovery/comparison.json) · [Search](../experiments/discovery/search.json)
+
+**Functionally verified.** Four successive Qwen3-4B layer-zero prefixes from one sequence, with private KV snapshots. The actual Q4_K output matrix has 2560 rows and 4096 columns. FP64 full causal attention and head shards each differ from the archived online FP32 attention by at most 1.43e-8. FP64 projection decompositions agree within 6.67e-16 after shared GGUF decoding. This does not verify a new quantizer or any full-model candidate.
+
+**Simulated.** One append and attention plus projection per request. Initial state is preloaded backing weights, historical KV and a ready query. Query generation and model loading are excluded. Headers, wire delays and clocks are unavailable. The scheduling engine queues dependency-ready commands per resource, using node order for ties. End times release dependents only after every predecessor finishes. Events serialize on each shared channel. Owner-local admission is bounded by the current head batch and one tile. P4 uses batched independent snapshots with a shared tile, private state and explicit wake, join and retirement commands. Migration is deferred. P5 consumes an owner's completed head batch without the global barrier. Its overlap is across owners only. P7 combines streaming, memory-side work and reuse with reserved fallback capacity. It does not execute a general fallback program.
+
+Each FP32 history step is 8192 B across eight KV heads. One head owner processes 128 positions per chunk, four query heads, 1024 useful MACs and 32 normalization work units per position. One 64-row projection tile pays one unpack work unit per coefficient and one MAC per user per coefficient. Reduction pays one add per contributing value beyond the first. These work units and throughput assumptions are speculative. Row partitioning gathers and replicates the 16 KiB activation. Column partitioning transfers eight 10 KiB partials for reduction. The hub uses owner zero scratch. Each transfer pays startup and rounded service. Control uses a separate 16 B/cycle port with 16-byte instructions and 256-byte context state. Utilization is useful MACs divided by installed lane cycles. Wait sums overlap across units. Logical byte counts by interface must not be added as unique payload. Zero wire cost inside an owner and preinstalled code are assumptions. No physical cost ranking is available.
+
+| Simulated batch cycles | P1 | P2 | P3 | P4 | P5 | P6 | P7 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 4 positions, 1 request, 32 B/cycle | 197061 | 76441 | 192121 | 197096 | 192095 | 200645 | 81982 |
+| 4 positions, 4 requests, 128 B/cycle | 258896 | 288384 | 238704 | 99573 | 320260 | 340328 | 157160 |
+| 4096 positions, 1 request, 128 B/cycle | 333600 | 343547 | 328539 | 333635 | 351278 | 316683 | 320501 |
+
+**Derived.** The summed frontier uses bit order near KV, near weights, columns, streaming, contexts, reuse. Both designs combine local execution and context reuse without splitting into dedicated streaming stages. Row placement 110011 used 3107479 cycles and 5468160 link bytes. Column placement 111011 used 3111446 cycles and 3502080 link bytes. Both used 427868160 backing bytes. These sums weight each grid cell once, not by a measured consumer distribution. Both optimizers averaged two thirds recall. Host seconds in search.json are measured orchestration costs, excluded from scores.
+
+### Reproduce
+
+Use the closing report environment with single-thread BLAS. The pinned trace is local. Recreate with the online implementation and a fresh receipt path if needed. No weights or probes are published.
+
+~~~text
+python -m simulations.packed --full --online --generate 1 --receipt dist/new-online
+python -c "from simulations.discovery_numeric import *; print(json.dumps(run(Path('dist/new-online/trace.f32'),Path('dist/q.gguf')),indent=2))"
+python -m simulations.discovery_engine
+python -m simulations.discovery_search
+python -m simulations.discovery_view
+python -m unittest simulations.test_discovery_engine simulations.test_discovery_numeric simulations.test_discovery_search
+~~~
+
+Compare numerical output to numeric.json. The search command writes stdout. Compare all fields except timing with search.json. The dashboard embeds samples of eight events at dispatch, first weight read and completion. For full traces call simulate with full=True. The engine and view regenerate deterministic files. Use an isolated copy for reproduction. The original pilot remains accessible at a0b71b7.
