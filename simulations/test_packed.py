@@ -72,3 +72,50 @@ class Packed(unittest.TestCase):
                 self.assertNotEqual(call("-1").returncode, 0)
                 model.write_bytes(b"")
                 self.assertNotEqual(call("0").returncode, 0)
+
+    def test_grouped_attention_prefix(self):
+        # Identical first two inputs must be independent of the last lane.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            exe = root / "p.exe"
+            subprocess.run(
+                [
+                    "g++",
+                    "-std=c++20",
+                    "-ffp-contract=off",
+                    Path(__file__).with_name("packed.cpp"),
+                    "-o",
+                    exe,
+                ],
+                check=True,
+            )
+            model, program, trace, log = [root / x for x in ("m", "p", "t", "log")]
+
+            def ins(op, d=0, a=0, b=0, i=0):
+                return struct.pack("<BBBBH", OPS.index(op), d, a, b, i)
+
+            program.write_bytes(
+                b"P\1"
+                + ins("EMBED")
+                + ins("EMBED", 1, i=1)
+                + ins("KV_WRITE", 0, 1, 1)
+                + ins("ATTENTION", 2)
+                + ins("TRACE", 0, 2)
+                + ins("HALT")
+            )
+            blocks = np.random.default_rng(42).integers(256, size=(60, 144), dtype="u1")
+            blocks[:, :4] = [0, 16, 0, 20]
+            model.write_bytes(blocks.tobytes())
+
+            def run(group, tokens):
+                text = f"2\n0 3 4096 144\n6912 3 1024 144\n{tokens}\n"
+                subprocess.run(
+                    [exe, model, program, trace, log, str(group)],
+                    input=text.encode(),
+                    check=True,
+                )
+                return trace.read_bytes()
+
+            serial = run(1, "0 1 2")
+            self.assertEqual(serial, run(3, "0 1 2"))
+            self.assertEqual(serial[: 2 * 4096 * 4], run(3, "0 1 0")[: 2 * 4096 * 4])

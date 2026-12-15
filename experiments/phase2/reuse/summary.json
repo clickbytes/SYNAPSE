@@ -1,0 +1,19 @@
+{
+  "trace_sha256": "52b04fc824e660bdbd19a4bcb02ff75844ab35de384771e1cf218c4f7fd00401",
+  "serial": [
+    7473978012,
+    2491326004
+  ],
+  "grouped": [
+    2492898972,
+    2491326004
+  ],
+  "storage": {
+    "vectors": 2253312,
+    "packed": 7980,
+    "decoded": 38912,
+    "gain": 10240,
+    "kv": 32768,
+    "scores": 32
+  }
+}

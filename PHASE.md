@@ -98,3 +98,13 @@ C-0084 records incomplete coverage by both methods. Run python -m simulations.p1
 ### P1 packed row reuse registration
 
 Against 00d86d9 on the pinned Qwen GGUF, execute 1000,1001,1002 then one greedy feedback step. Compare serialized P1 with a lockstep prompt group of three and an isolated feedback step. Read and unpack one matrix row once per group, keep gains and embeddings per position. Check every probe and all logits bitwise against serial execution plus the existing P1 conformance receipt. Predict more than 60 percent fewer prompt model payload bytes, unchanged feedback payload and identical causal outputs. Reject on any mismatch or if static vector slots across the group, one packed and decoded row, gains, KV staging and attention scores exceed 4 MiB. Trace exports and host bookkeeping are outside the modeled device. Preserve raw counters. Lead owns execution, reviewer checks traffic and causal isolation independently. No speed or DRAM controller claim.
+
+### C-0085 reproduction
+
+Use fresh output paths. The original serial comparator was the 00d86d9 interpreter. Group size one now exercises the serial schedule in the same binary. Reproduce in the same compiler and NumPy environment for exact archived comparisons.
+
+    python -m simulations.packed --full --generate 1 --receipt dist/new-serial
+    python -m simulations.packed --full --generate 1 --group 3 --receipt dist/new-group
+    python -m simulations.p1_reuse dist/new-group dist/new-serial/trace.f32
+
+The grouped stream is instruction-major inside each prompt group. MATVEC charges its entire read to the first lane. Other lanes use the same decoded row. Each attention query reads keys and values only through its own position. Negative feedback sentinels form singleton groups. The archived summary arrays are prompt and feedback bytes, respectively. Reserve three static vector files, a packed and decoded row, one scale vector, external KV staging and one FP64 score vector per serial head. Probe dumps and host temporaries are instrumentation. The CLI writes raw outputs only into the requested local receipt directory. Repository evidence stores their SHA256. The P1 timing explorer still describes serialized execution. Grouped timing needs explicit activation reuse, compute and transfer service before ranking.

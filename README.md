@@ -85,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-84 claims stand: 12 assumed, 6 reported, 28 checked, 23 computed, 15 derived.
+85 claims stand: 12 assumed, 6 reported, 28 checked, 24 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -171,6 +171,7 @@ Nothing has been refuted yet.
 - [C-0082](claims/C-0082.md) · computation, computed · On 15 December 2026 the specified P1 scheduler used 345,058,240 simulated cycles with two packed tile buffers versus 645,686,248 with one across four sequential Qwen3-4B positions.
 - [C-0083](claims/C-0083.md) · computation, computed · On 15 December 2026 the four P1 positions of C-0082 each tied for one versus two packed slots under the shared-port, early-release policy.
 - [C-0084](claims/C-0084.md) · computation, computed · On 15 December 2026 each of six 16-evaluation searches found two to five of the seven distinct nondominated cycle, byte and packed-port triples in the registered 56-configuration P1 grid.
+- [C-0085](claims/C-0085.md) · computation, computed · For Qwen3-4B IDs 1000, 1001 and 1002 on 15 December 2026, sharing each packed matrix row across the three prompt positions reduced P1 model payload reads from 7,473,978,012 to 2,492,898,972 bytes.
 
 ## What is open, and who has to move it
 

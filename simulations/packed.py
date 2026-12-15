@@ -76,7 +76,9 @@ def compile_program(tensors, layers):
     ), instructions
 
 
-def execute(model, tensors, tokens, layers, folder, receipt=None):
+def execute(model, tensors, tokens, layers, folder, receipt=None, *, group=1):
+    if group != 1 and receipt is None:
+        raise ValueError("grouped execution requires a receipt")
     code, ops = compile_program(tensors, layers)
     program = folder / "program.bin"
     program.write_bytes(code)
@@ -101,7 +103,7 @@ def execute(model, tensors, tokens, layers, folder, receipt=None):
         )
     trace = folder / "trace.f32"
     subprocess.run(
-        [exe, model, program, trace] + ([receipt] if receipt else []),
+        [exe, model, program, trace] + ([receipt, str(group)] if receipt else []),
         input=("\n".join(lines + list(map(str, tokens))) + "\n").encode(),
         check=True,
     )
@@ -125,7 +127,12 @@ def main():
     parser.add_argument(
         "--receipt", type=Path, help="new directory for P1 functional instruction log"
     )
+    parser.add_argument(
+        "--group", type=int, default=1, help="prompt positions sharing a packed row"
+    )
     args = parser.parse_args()
+    if not 1 <= args.group <= 128 or (args.group > 1 and not args.receipt):
+        parser.error("group must be 1..128 and grouping needs --receipt")
     if (
         args.generate < 0
         or (args.generate and not args.full)
@@ -150,7 +157,11 @@ def main():
             layers,
             Path(tmp),
             args.receipt / "stream.txt" if args.receipt else None,
+            group=args.group,
         )
+        digest = sha(Path(tmp) / "trace.f32")
+        if args.receipt:
+            (args.receipt / "trace.f32").write_bytes((Path(tmp) / "trace.f32").read_bytes())
     emb = tensors["token_embd.weight"]
     if args.generate:
         sequence[len(args.tokens) :] = (
@@ -203,6 +214,12 @@ def main():
             ):
                 raise ValueError(metrics)
     if args.receipt:
+        (args.receipt / "execution.json").write_text(
+            json.dumps(
+                dict(group=args.group, trace_sha256=digest, prompt=len(args.tokens)),
+                indent=2,
+            )
+        )
         (args.receipt / "check.json").write_text(json.dumps(result, indent=2))
     print(json.dumps(result, indent=2))
 

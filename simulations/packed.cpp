@@ -25,11 +25,18 @@ double dot(const float *a, const float *b, int n) {
     sum += double(a[i]) * b[i];
   return sum;
 }
-V project(ifstream &f, Tensor t, const V &x, int token) {
+V project(ifstream &f, Tensor t, const V &x, int token,
+          const vector<const V *> &other = {}, vector<V> *results = nullptr) {
   bool embed = token >= 0;
   check(t.width > 0 && t.width <= 65536 && t.width % 256 == 0 && t.rows > 0 &&
         t.rows <= 200000 && (t.bytes == 144 || t.bytes == 210));
   check(embed ? token < t.rows : x.size() == size_t(t.width));
+  if (!other.empty()) {
+    check(!embed && results);
+    for (auto src : other)
+      check(src->size() == x.size());
+    results->assign(other.size(), V(t.rows));
+  }
   int stride = t.width / 256 * t.bytes;
   f.seekg(t.offset + (embed ? token * 1LL * stride : 0));
   V out(embed ? t.width : t.rows), w(t.width);
@@ -43,6 +50,8 @@ V project(ifstream &f, Tensor t, const V &x, int token) {
     if (embed)
       return w;
     out[i] = dot(w.data(), x.data(), t.width);
+    for (size_t j = 0; j < other.size(); j++)
+      (*results)[j][i] = dot(w.data(), other[j]->data(), t.width);
   }
   return out;
 }
@@ -73,14 +82,14 @@ V rotate_heads(V x, int pos) {
   return x;
 }
 V attend(const V &q, const Cache &c, int pos) {
-  check(q.size() == 4096 && c.keys.size() == size_t(pos + 1) &&
+  check(q.size() == 4096 && c.keys.size() >= size_t(pos + 1) &&
         c.values.size() == c.keys.size());
   V out(4096);
   for (int h = 0; h < 32; h++) {
     int base = (h / 4) * 128;
     vector<double> scores;
-    for (auto &k : c.keys)
-      scores.push_back(dot(q.data() + 128 * h, k.data() + base, 128) /
+    for (int k = 0; k <= pos; k++)
+      scores.push_back(dot(q.data() + 128 * h, c.keys[k].data() + base, 128) /
                        sqrt(128.));
     double m = *max_element(scores.begin(), scores.end()), den = 0;
     for (auto &s : scores)
@@ -96,9 +105,9 @@ V attend(const V &q, const Cache &c, int pos) {
 }
 // P1 descriptor stream. Registers reset per token, cache persists per layer.
 int main(int argc, char **argv) try {
-  check(argc == 4 || argc == 5);
+  check(argc >= 4 && argc <= 6);
   ofstream log;
-  if (argc == 5)
+  if (argc >= 5)
     log.open(argv[4]);
   ifstream f(argv[1], ios::binary), program(argv[2], ios::binary);
   ofstream trace(argv[3], ios::binary);
@@ -111,98 +120,131 @@ int main(int argc, char **argv) try {
     check(bool(cin >> t.offset >> t.rows >> t.width >> t.bytes) &&
           t.offset >= 0);
   }
-  int token, pos = 0, predicted = -1;
-  while (cin >> token) {
-    if (token == -1)
-      token = predicted;
+  int predicted = -1;
+  int group = argc == 6 ? stoi(argv[5]) : 1;
+  check(group >= 1 && group <= 128);
+  vector<int> tokens;
+  int input;
+  while (cin >> input) {
+    check(tokens.size() < 40960 && input >= -1);
+    tokens.push_back(input);
+  }
+  check(!tokens.empty() && cin.eof());
+  for (size_t base = 0; base < tokens.size();) {
+    size_t batch = 1;
+    if (tokens[base] == -1) {
+      check(predicted >= 0);
+      tokens[base] = predicted;
+    } else {
+      while (batch < size_t(group) && base + batch < tokens.size() &&
+             tokens[base + batch] >= 0)
+        batch++;
+    }
     predicted = -1;
-    check(token >= 0 && pos < 40960);
+    vector<map<int, V>> registers(batch);
+    vector<V> probes(batch);
     program.clear();
     program.seekg(0);
     check(program.get() == 'P' && program.get() == 1);
-    map<int, V> r;
+
     int pc = 0;
     while (true) {
       unsigned char ins[6];
       check(bool(program.read((char *)ins, 6)));
       auto [op, d, a, b, l, h] = ins;
       int id = l + 256 * h;
-      weight_bytes = 0;
-      auto record = [&](size_t size, size_t kv = 0) {
-        if (argc == 5)
-          check(bool(log << pos << " " << token << " " << pc++ << " " << int(op)
-                         << " " << int(d) << " " << int(a) << " " << int(b)
-                         << " " << id << " " << weight_bytes << " " << size
-                         << " " << kv << "\n"));
-      };
+      vector<V> remaining;
+      for (size_t lane = 0; lane < batch; lane++) {
+        int pos = int(base + lane), token = tokens[pos];
+        auto &r = registers[lane];
+        weight_bytes = 0;
+        auto record = [&](size_t size, size_t kv = 0) {
+          if (argc >= 5)
+            check(bool(log << pos << " " << token << " " << pc << " " << int(op)
+                           << " " << int(d) << " " << int(a) << " " << int(b)
+                           << " " << id << " " << weight_bytes << " " << size
+                           << " " << kv << "\n"));
+        };
+        if (!op) {
+          record(0);
+          continue;
+        }
+        V y;
+        if (op == 1)
+          y = project(f, tensors.at(id), {}, token);
+        else {
+          const V &x = r.at(a);
+          switch (op) {
+          case 2:
+            if (lane == 0) {
+              vector<const V *> other;
+              for (size_t j = 1; j < batch; j++)
+                other.push_back(&registers[j].at(a));
+              y = project(f, tensors.at(id), x, -1, other, &remaining);
+            } else
+              y = move(remaining.at(lane - 1));
+            break;
+          case 3:
+            y = norm(f, tensors.at(id), x);
+            break;
+          case 4:
+            y = rotate_heads(x, pos);
+            break;
+          case 5: {
+            auto &c = caches[id];
+            check(x.size() == 1024 && r.at(b).size() == 1024 &&
+                  c.keys.size() == size_t(pos));
+            c.keys.push_back(x);
+            c.values.push_back(r.at(b));
+            record(0, 4 * (x.size() + r.at(b).size()));
+            continue;
+          }
+          case 6:
+            y = attend(x, caches.at(id), pos);
+            break;
+          case 7:
+          case 8: {
+            auto &z = r.at(b);
+            check(x.size() == z.size());
+            y = x;
+            for (size_t j = 0; j < x.size(); j++)
+              y[j] = op == 7 ? x[j] + z[j] : x[j] * z[j];
+            break;
+          }
+          case 9:
+            y = x;
+            for (auto &v : y)
+              v = v / (1 + exp(-double(v)));
+            break;
+          case 10:
+            if (x.size() == 151936)
+              predicted = max_element(x.begin(), x.end()) - x.begin();
+            probes[lane].insert(probes[lane].end(), x.begin(), x.end());
+            record(0);
+            continue;
+          default:
+            check(false);
+          }
+        }
+        for (float v : y)
+          check(isfinite(v));
+        record(y.size(), op == 6 ? 4 * size_t(pos + 1) *
+                                       (caches.at(id).keys.front().size() +
+                                        caches.at(id).values.front().size())
+                                 : 0);
+        r[d] = move(y);
+      }
       if (!op) {
-        record(0);
         check(program.peek() == EOF);
         break;
       }
-      V y;
-      if (op == 1)
-        y = project(f, tensors.at(id), {}, token);
-      else {
-        const V &x = r.at(a);
-        switch (op) {
-        case 2:
-          y = project(f, tensors.at(id), x, -1);
-          break;
-        case 3:
-          y = norm(f, tensors.at(id), x);
-          break;
-        case 4:
-          y = rotate_heads(x, pos);
-          break;
-        case 5: {
-          auto &c = caches[id];
-          check(x.size() == 1024 && r.at(b).size() == 1024 &&
-                c.keys.size() == size_t(pos));
-          c.keys.push_back(x);
-          c.values.push_back(r.at(b));
-          record(0, 4 * (x.size() + r.at(b).size()));
-          continue;
-        }
-        case 6:
-          y = attend(x, caches.at(id), pos);
-          break;
-        case 7:
-        case 8: {
-          auto &z = r.at(b);
-          check(x.size() == z.size());
-          y = x;
-          for (size_t j = 0; j < x.size(); j++)
-            y[j] = op == 7 ? x[j] + z[j] : x[j] * z[j];
-          break;
-        }
-        case 9:
-          y = x;
-          for (auto &v : y)
-            v = v / (1 + exp(-double(v)));
-          break;
-        case 10:
-          if (x.size() == 151936)
-            predicted = max_element(x.begin(), x.end()) - x.begin();
-          check(bool(trace.write((const char *)x.data(), 4 * x.size())));
-          record(0);
-          continue;
-        default:
-          check(false);
-        }
-      }
-      for (float v : y)
-        check(isfinite(v));
-      record(y.size(), op == 6 ? 4 * caches.at(id).keys.size() *
-                                     (caches.at(id).keys.front().size() +
-                                      caches.at(id).values.front().size())
-                               : 0);
-      r[d] = move(y);
+      pc++;
     }
-    pos++;
+    for (auto &row : probes)
+      check(bool(trace.write((const char *)row.data(), 4 * row.size())));
+    base += batch;
   }
-  check(pos > 0 && cin.eof());
-  if (argc == 5) {
+  if (argc >= 5) {
     log.close();
     check(bool(log));
   }
