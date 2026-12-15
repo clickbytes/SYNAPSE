@@ -142,24 +142,33 @@ flowchart TD
   C["Q-0002 · CPU footprint pilot · synthetic replay checked"]
   B["T-0002 · author selects inference model, build and budget"]
   F["Q-0003 · fixed-token, placement and quality preflight · draft"]
-  P["Commit prediction separately and freeze selected executable and manifest"]
-  G["Run registered quality and placement checks"]
-  R["Collect the selected physical reference and retain failures"]
+  PC["Freeze CPU executable and manifest and commit prediction before measurement"]
+  PI["Freeze inference build, workload and manifest and commit prediction before measurement"]
+  G["Run registered inference quality and placement checks"]
+  RC["Collect and retain CPU reference attempts"]
+  RI["Collect and retain inference reference attempts"]
   A["Verify CPU pilot raw captures, order and protocol"]
   V["T-0005 · independent review of inference capture"]
-  M["M02 · analytical bounds using accepted reference evidence"]
-  H --> P
-  H -->|if Q-0003 is selected| B
-  C -->|if selected| P
+  MC["M02 · conditional CPU memory inputs at the tested boundary"]
+  MI["M02 · conditional inference inputs at the tested boundaries"]
+  U["Record failure or insufficient evidence and identify the next question"]
+  Q4["Q-0004 · follow-up GPU footprint latency proposal"]
+  H -->|if CPU selected| C
+  H -->|if inference selected| B
+  C --> PC
   B --> F
-  F -->|if selected| P
-  P -->|CPU memory| R
-  P -->|inference| G
-  G -->|registered gates pass| R
-  R -->|inference| V
-  R -->|CPU memory| A
-  A --> M
-  V --> M
+  F --> PI
+  PC --> RC
+  PI --> G
+  G -->|gates pass| RI
+  G -->|gate fails or unresolved| U
+  RC --> A
+  RI --> V
+  A -->|accepted| MC
+  V -->|accepted| MI
+  A -->|inconclusive| U
+  V -->|inconclusive| U
+  H -.->|possible later selection| Q4
 ```
 
 CPU memory evidence can constrain only the corresponding L0 memory inputs. It leaves phase-level inference and energy parameters unresolved. Later experiments can add those inputs without widening the scope of the initial pilot.
