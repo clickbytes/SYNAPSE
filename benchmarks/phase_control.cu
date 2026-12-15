@@ -154,6 +154,7 @@ int main(int argc, char ** argv) {
     int block = -1;
     const char * selected_mode = nullptr;
     const char * primer_name = nullptr;
+    const char * worker_epochs = nullptr;
     bool swap_primer_stream = false;
     bool reverse_worker_creation = false, reverse_primer_waits = false, swap_scored_workers = false;
     std::uint32_t rounds = kRounds;
@@ -168,6 +169,10 @@ int main(int argc, char ** argv) {
         else if (std::strcmp(argv[i], "--reverse-worker-creation") == 0) reverse_worker_creation = true;
         else if (std::strcmp(argv[i], "--reverse-primer-waits") == 0) reverse_primer_waits = true;
         else if (std::strcmp(argv[i], "--swap-scored-streams") == 0) swap_scored_workers = true;
+        else if (std::strcmp(argv[i], "--worker-epochs") == 0 && i + 1 < argc && !worker_epochs &&
+                 (std::strcmp(argv[i + 1], "AAA") == 0 || std::strcmp(argv[i + 1], "ABA") == 0 ||
+                  std::strcmp(argv[i + 1], "BAB") == 0 || std::strcmp(argv[i + 1], "BBB") == 0))
+            worker_epochs = argv[++i];
         else if (std::strcmp(argv[i], "--compute-rounds") == 0 && i + 1 < argc &&
                  (std::strcmp(argv[i + 1], "50000") == 0 || std::strcmp(argv[i + 1], "75000") == 0 ||
                   std::strcmp(argv[i + 1], "125000") == 0 || std::strcmp(argv[i + 1], "200000") == 0 ||
@@ -190,7 +195,9 @@ int main(int argc, char ** argv) {
     }
     if (block < 0 || (trace && (!selected || primer_name)) || (!trace && selected_mode) ||
         (primer_name && !primer) || (swap_primer_stream && (!primer || primer->kind != 0)) ||
-        (reverse_primer_waits && !primer)) {
+        (reverse_primer_waits && !primer) ||
+        (worker_epochs && (trace || swap_scored_workers || swap_primer_stream || reverse_worker_creation ||
+                           reverse_primer_waits || !primer_name || std::strcmp(primer_name, "compute") != 0))) {
         std::fprintf(stderr, "invalid block, trace or primer options\n"); return 2;
     }
     try {
@@ -233,13 +240,15 @@ int main(int argc, char ** argv) {
                   rounds, words, swap_primer_stream, reverse_primer_waits);
         }
         const unsigned total = kWarmup + kSamples;
-        for (unsigned iteration = 0; iteration < total; ++iteration) {
+        const unsigned iterations = worker_epochs ? 3 * total : total;
+        for (unsigned iteration = 0; iteration < iterations; ++iteration) {
             for (unsigned j = 0; j < sizeof(modes) / sizeof(modes[0]); ++j) {
                 const unsigned count = static_cast<unsigned>(sizeof(modes) / sizeof(modes[0]));
                 const unsigned rotated = (j + (block >= 2 ? count / 2 : 0)) % count;
                 unsigned index = block % 2 == 0 ? rotated : count - 1 - rotated;
-                trial(r, modes[index], iteration + 1, j + 1, block, iteration < kWarmup, false,
-                      prop, bus, runtime, driver, input, output, rounds, words, swap_scored_workers);
+                const bool swapped = worker_epochs ? worker_epochs[iteration / total] == 'B' : swap_scored_workers;
+                trial(r, modes[index], iteration + 1, j + 1, block, iteration % total < kWarmup, false,
+                      prop, bus, runtime, driver, input, output, rounds, words, swapped);
             }
         }
     } catch (const std::exception & exc) {
