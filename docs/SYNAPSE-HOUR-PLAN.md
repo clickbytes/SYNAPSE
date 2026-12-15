@@ -2,7 +2,7 @@
 
 **Status:** coordination record for a 60-minute working block. This is not a ResearchGraph iteration, prediction, preregistration, or finding. No new scientific IDs are allocated until the author chooses the formulation and first question.
 
-## Current starting point
+## Starting point of the working block
 
 - Branch `version/0.1` is active. Benchmark-run provenance capture is in `a9c57db`; committed-manifest and clean-tree enforcement is in `3d2f73b`.
 - The named SYNAPSE setup, workstation inventory, manifest-gated runner and descriptive JSON analyzer are committed.
@@ -11,7 +11,7 @@
 - `llama-bench` and a selected, licensed GGUF model are not available in the checkout. The next measurement therefore depends on the author's model/tool choice and a frozen manifest.
 - There are no SYNAPSE performance claims or physical benchmark results.
 
-## Completed engineering checkpoint
+## Earlier engineering checkpoint
 
 - `python build.py --check` and `python research.py validate` passed. `python build.py --test` passed all suites: 222 tests total, 219 passed and 3 skipped at the earlier checkpoint. The focused benchmark-runner suite passed 14 tests. These validate project tooling and synthetic fixtures; they are not physical performance evidence.
 - The runner records the project commit and worktree state, hashes and embeds the existing host inventory, retains fresh `synapse.py doctor` output, and refuses to start unless the exact manifest is committed at `HEAD` and the tree is clean. The gate is covered by targeted tests and the full suite; see 3d2f73b.
@@ -19,7 +19,7 @@
 - Intel's product page identifies the i5-12600K as 6 P-cores plus 4 E-cores and 16 threads ([S-0006](../sources/S-0006.md)). The M01 thread sweep is therefore revised to 6, 10 and 16 threads as separate paired CPU/CUDA cells; `-t` alone does not establish core placement.
 - ResearchGraph now has 11 records, 6 sources, 0 claims and 0 iterations. `T-0001` and `Q-0001` need the author's formulation and first-question choice; `T-0002` records the separate model/build/budget decision. No physical benchmark, simulator calibration or architecture search was run in this checkpoint.
 
-## Adaptive graph for the next hour
+## Adaptive graph for a one-hour block
 
 Start the clock when work resumes. The coordinator reviews each new artifact immediately and updates the ledger at most ten minutes later. Time boxes guide priorities. Only the proposed work queue can change during review. Preserve registered methods, failed attempts and original predictions.
 
@@ -30,7 +30,10 @@ flowchart TD
   C --> D[Log defect, alternative explanation and next check]
   D --> E{New evidence or decision?}
   E -->|Yes| B
-  E -->|No| Z[Record remaining gaps and hand off]
+  E -->|No| W{Time and independent work available?}
+  W -->|Yes| V[Advance the highest-priority unblocked preparation]
+  V --> D
+  W -->|No| Z[Record remaining gaps and hand off]
   B -->|Yes| F[Record assumptions, decision and first question]
   F --> G{T-0002 resources agreed?}
   G -->|Pending| C
@@ -56,6 +59,19 @@ flowchart TD
 ```
 
 If approval arrives mid-block, resume at the earliest unmet dependency. If the author chooses a different first question, archive this proposal and replan around that question. Never shorten a registered run to fit the hour. Reserve the final ten minutes for review. A 30-minute run must start by minute 20 with all setup complete, otherwise defer it.
+
+## Checkpoint after local preparation
+
+The coordinator assigned larger independent implementation and audit tasks to Terra and short review passes to Luna with high reasoning. The coordinator integrated changes, exercised failure paths and revised the queue after identifying risks to scientific interpretation.
+
+| Workstream | Completed preparation | Remaining dependency |
+| --- | --- | --- |
+| Hypothesis and first question | Reviewed the draft thresholds and separated baseline feasibility from architecture advantage. | Author formulation and choice under [T-0001](../tasks/T-0001.md) and [Q-0001](../questions/Q-0001.md). |
+| Paired inference reference | Draft fixed-token quality gate, balanced fresh-process plan, manifest/package binding and separate artifact review. | Author model, exact build and budget under [T-0002](../tasks/T-0002.md). Establish placement, quality and fit in the registered preflight. |
+| CPU memory control | Single-pass collector, manifest-gated launcher and offline replay. Verified partial-capture logic with synthetic processes. Windows affinity passed a timing-free check. | If selected, freeze footprints, logical CPU, sample history, process order, interpretation rule and budget. [CPU memory proposal](SYNAPSE-M01-MEMORY.md) |
+| GPU environment | Activated x64 compiler and enumerated the local GPU through the CUDA runtime. Retained version differences and failure controls. | Select an exact workload tool and test its numerical and placement properties under the registered method. [CUDA inventory](../experiments/inventory/host-cuda-2026-12-15.json) |
+
+The next dependency is the choice of a first question. The paired prefill/decode baseline directly addresses the inference reference. The CPU memory control would answer a narrower question about effective read rates across footprint sizes. Its completed engineering can be reused whichever experiment is selected first.
 
 ### Starting status
 
