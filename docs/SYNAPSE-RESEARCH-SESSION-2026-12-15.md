@@ -24,12 +24,13 @@ flowchart TD
   V["Held-out traces · Compare physical controls before ranking"]
   F --> C
   C --> K
-  K --> T --> X --> D
+  K --> T --> X
+  X -. informs optional rate probes .-> D
   C --> E --> A
   K --> A
   A --> P
   A --> J
-  A --> D
+  A -. motivates the shared controls .-> D
   C --> M
   H --> R --> V
   P --> V
@@ -39,6 +40,8 @@ flowchart TD
 ```
 
 For the full native graph, run `python research.py graph --format mermaid`. Use `python research.py trace Q-0019` to follow the final calibration branch into its claims and evidence. Use `python research.py reproduce` to rebuild saved deterministic outputs and rerun their independent checks.
+
+Arrows show scientific progression and how one result informs another test. Q-0015's basic overlap and copy controls can proceed independently of rate attribution. The author gate applies to selection of the first formal physical baseline.
 
 The history audit checked that each of the fourteen committed protocol blobs still matches its preregistration and is an ancestor of the first results commit. A clean-checkout review found three reproduction digests reflecting stray Windows line endings in the working copy. The manifest now pins the canonical Git bytes for every protocol. Numerical artifacts and registered predictions were unchanged.
 
