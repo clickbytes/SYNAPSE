@@ -1,0 +1,15 @@
+{
+  "executable_sha256": "13428306d622f648587cabdf439cf33ddc81bb78cd95b0b5ba3fb1d25beef16e",
+  "local_compiler_input_sha256": "cf56d57800569d1204e3db8b85c6ef91ac34998b11a19785e5aeffc82ec5bc6e",
+  "compiler": "nvcc 13.4.59 and MSVC 19.51.36260",
+  "build": [
+    "nvcc",
+    "-std=c++17",
+    "-arch=sm_86",
+    "-Xcompiler=/W4",
+    "benchmarks\\phase_control.cu",
+    "-lcuda",
+    "-o",
+    "dist\\synapse\\session-90m\\q37-phase-control.exe"
+  ]
+}

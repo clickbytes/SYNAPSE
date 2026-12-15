@@ -1,0 +1,870 @@
+{
+  "base_bytes": 1622400,
+  "packed_bytes": 2490539520,
+  "rows": [
+    {
+      "bus": 32,
+      "path": 64,
+      "reuse": false,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 252953474
+    },
+    {
+      "bus": 32,
+      "path": 64,
+      "reuse": false,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 16089088000,
+      "cycles": 252953474
+    },
+    {
+      "bus": 32,
+      "path": 64,
+      "reuse": false,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 16089088000,
+      "cycles": 252953474
+    },
+    {
+      "bus": 32,
+      "path": 64,
+      "reuse": false,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 16089088000,
+      "cycles": 253110706
+    },
+    {
+      "bus": 32,
+      "path": 64,
+      "reuse": true,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 252953474
+    },
+    {
+      "bus": 32,
+      "path": 64,
+      "reuse": true,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 8044544000,
+      "cycles": 127336090
+    },
+    {
+      "bus": 32,
+      "path": 64,
+      "reuse": true,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 4022272000,
+      "cycles": 79254356
+    },
+    {
+      "bus": 32,
+      "path": 64,
+      "reuse": true,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 2011136000,
+      "cycles": 79137517
+    },
+    {
+      "bus": 32,
+      "path": 128,
+      "reuse": false,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 127257474
+    },
+    {
+      "bus": 32,
+      "path": 128,
+      "reuse": false,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 16089088000,
+      "cycles": 127257474
+    },
+    {
+      "bus": 32,
+      "path": 128,
+      "reuse": false,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 16089088000,
+      "cycles": 127414706
+    },
+    {
+      "bus": 32,
+      "path": 128,
+      "reuse": false,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 16089088000,
+      "cycles": 128043634
+    },
+    {
+      "bus": 32,
+      "path": 128,
+      "reuse": true,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 127257474
+    },
+    {
+      "bus": 32,
+      "path": 128,
+      "reuse": true,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 8044544000,
+      "cycles": 79253850
+    },
+    {
+      "bus": 32,
+      "path": 128,
+      "reuse": true,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 4022272000,
+      "cycles": 79135493
+    },
+    {
+      "bus": 32,
+      "path": 128,
+      "reuse": true,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 2011136000,
+      "cycles": 79137517
+    },
+    {
+      "bus": 32,
+      "path": 256,
+      "reuse": false,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 123641138
+    },
+    {
+      "bus": 32,
+      "path": 256,
+      "reuse": false,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 16089088000,
+      "cycles": 79254103
+    },
+    {
+      "bus": 32,
+      "path": 256,
+      "reuse": false,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 16089088000,
+      "cycles": 79255115
+    },
+    {
+      "bus": 32,
+      "path": 256,
+      "reuse": false,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 16089088000,
+      "cycles": 79257139
+    },
+    {
+      "bus": 32,
+      "path": 256,
+      "reuse": true,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 123641138
+    },
+    {
+      "bus": 32,
+      "path": 256,
+      "reuse": true,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 8044544000,
+      "cycles": 79250561
+    },
+    {
+      "bus": 32,
+      "path": 256,
+      "reuse": true,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 4022272000,
+      "cycles": 79135493
+    },
+    {
+      "bus": 32,
+      "path": 256,
+      "reuse": true,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 2011136000,
+      "cycles": 79137517
+    },
+    {
+      "bus": 32,
+      "path": 512,
+      "reuse": false,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 123641138
+    },
+    {
+      "bus": 32,
+      "path": 512,
+      "reuse": false,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 16089088000,
+      "cycles": 79250561
+    },
+    {
+      "bus": 32,
+      "path": 512,
+      "reuse": false,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 16089088000,
+      "cycles": 79135493
+    },
+    {
+      "bus": 32,
+      "path": 512,
+      "reuse": false,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 16089088000,
+      "cycles": 79137517
+    },
+    {
+      "bus": 32,
+      "path": 512,
+      "reuse": true,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 123641138
+    },
+    {
+      "bus": 32,
+      "path": 512,
+      "reuse": true,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 8044544000,
+      "cycles": 79250561
+    },
+    {
+      "bus": 32,
+      "path": 512,
+      "reuse": true,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 4022272000,
+      "cycles": 79135493
+    },
+    {
+      "bus": 32,
+      "path": 512,
+      "reuse": true,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 2011136000,
+      "cycles": 79137517
+    },
+    {
+      "bus": 64,
+      "path": 64,
+      "reuse": false,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 252803909
+    },
+    {
+      "bus": 64,
+      "path": 64,
+      "reuse": false,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 16089088000,
+      "cycles": 252803909
+    },
+    {
+      "bus": 64,
+      "path": 64,
+      "reuse": false,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 16089088000,
+      "cycles": 252803909
+    },
+    {
+      "bus": 64,
+      "path": 64,
+      "reuse": false,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 16089088000,
+      "cycles": 252961141
+    },
+    {
+      "bus": 64,
+      "path": 64,
+      "reuse": true,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 252803909
+    },
+    {
+      "bus": 64,
+      "path": 64,
+      "reuse": true,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 8044544000,
+      "cycles": 127186525
+    },
+    {
+      "bus": 64,
+      "path": 64,
+      "reuse": true,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 4022272000,
+      "cycles": 64495757
+    },
+    {
+      "bus": 64,
+      "path": 64,
+      "reuse": true,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 2011136000,
+      "cycles": 40222837
+    },
+    {
+      "bus": 64,
+      "path": 128,
+      "reuse": false,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 127107909
+    },
+    {
+      "bus": 64,
+      "path": 128,
+      "reuse": false,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 16089088000,
+      "cycles": 127107909
+    },
+    {
+      "bus": 64,
+      "path": 128,
+      "reuse": false,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 16089088000,
+      "cycles": 127265141
+    },
+    {
+      "bus": 64,
+      "path": 128,
+      "reuse": false,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 16089088000,
+      "cycles": 127894069
+    },
+    {
+      "bus": 64,
+      "path": 128,
+      "reuse": true,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 127107909
+    },
+    {
+      "bus": 64,
+      "path": 128,
+      "reuse": true,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 8044544000,
+      "cycles": 64338525
+    },
+    {
+      "bus": 64,
+      "path": 128,
+      "reuse": true,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 4022272000,
+      "cycles": 40220813
+    },
+    {
+      "bus": 64,
+      "path": 128,
+      "reuse": true,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 2011136000,
+      "cycles": 40222837
+    },
+    {
+      "bus": 64,
+      "path": 256,
+      "reuse": false,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 123491573
+    },
+    {
+      "bus": 64,
+      "path": 256,
+      "reuse": false,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 16089088000,
+      "cycles": 64417141
+    },
+    {
+      "bus": 64,
+      "path": 256,
+      "reuse": false,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 16089088000,
+      "cycles": 64731605
+    },
+    {
+      "bus": 64,
+      "path": 256,
+      "reuse": false,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 16089088000,
+      "cycles": 65360533
+    },
+    {
+      "bus": 64,
+      "path": 256,
+      "reuse": true,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 123491573
+    },
+    {
+      "bus": 64,
+      "path": 256,
+      "reuse": true,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 8044544000,
+      "cycles": 63316517
+    },
+    {
+      "bus": 64,
+      "path": 256,
+      "reuse": true,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 4022272000,
+      "cycles": 40220813
+    },
+    {
+      "bus": 64,
+      "path": 256,
+      "reuse": true,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 2011136000,
+      "cycles": 40222837
+    },
+    {
+      "bus": 64,
+      "path": 512,
+      "reuse": false,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 123491573
+    },
+    {
+      "bus": 64,
+      "path": 512,
+      "reuse": false,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 16089088000,
+      "cycles": 63316517
+    },
+    {
+      "bus": 64,
+      "path": 512,
+      "reuse": false,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 16089088000,
+      "cycles": 40220813
+    },
+    {
+      "bus": 64,
+      "path": 512,
+      "reuse": false,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 16089088000,
+      "cycles": 40222837
+    },
+    {
+      "bus": 64,
+      "path": 512,
+      "reuse": true,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 123491573
+    },
+    {
+      "bus": 64,
+      "path": 512,
+      "reuse": true,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 8044544000,
+      "cycles": 63316517
+    },
+    {
+      "bus": 64,
+      "path": 512,
+      "reuse": true,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 4022272000,
+      "cycles": 40220813
+    },
+    {
+      "bus": 64,
+      "path": 512,
+      "reuse": true,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 2011136000,
+      "cycles": 40222837
+    },
+    {
+      "bus": 128,
+      "path": 64,
+      "reuse": false,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 252729145
+    },
+    {
+      "bus": 128,
+      "path": 64,
+      "reuse": false,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 16089088000,
+      "cycles": 252729145
+    },
+    {
+      "bus": 128,
+      "path": 64,
+      "reuse": false,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 16089088000,
+      "cycles": 252729145
+    },
+    {
+      "bus": 128,
+      "path": 64,
+      "reuse": false,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 16089088000,
+      "cycles": 252886377
+    },
+    {
+      "bus": 128,
+      "path": 64,
+      "reuse": true,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 252729145
+    },
+    {
+      "bus": 128,
+      "path": 64,
+      "reuse": true,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 8044544000,
+      "cycles": 127111761
+    },
+    {
+      "bus": 128,
+      "path": 64,
+      "reuse": true,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 4022272000,
+      "cycles": 64420993
+    },
+    {
+      "bus": 128,
+      "path": 64,
+      "reuse": true,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 2011136000,
+      "cycles": 34019001
+    },
+    {
+      "bus": 128,
+      "path": 128,
+      "reuse": false,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 127033145
+    },
+    {
+      "bus": 128,
+      "path": 128,
+      "reuse": false,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 16089088000,
+      "cycles": 127033145
+    },
+    {
+      "bus": 128,
+      "path": 128,
+      "reuse": false,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 16089088000,
+      "cycles": 127190377
+    },
+    {
+      "bus": 128,
+      "path": 128,
+      "reuse": false,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 16089088000,
+      "cycles": 127819305
+    },
+    {
+      "bus": 128,
+      "path": 128,
+      "reuse": true,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 127033145
+    },
+    {
+      "bus": 128,
+      "path": 128,
+      "reuse": true,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 8044544000,
+      "cycles": 64263761
+    },
+    {
+      "bus": 128,
+      "path": 128,
+      "reuse": true,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 4022272000,
+      "cycles": 33390073
+    },
+    {
+      "bus": 128,
+      "path": 128,
+      "reuse": true,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 2011136000,
+      "cycles": 34019001
+    },
+    {
+      "bus": 128,
+      "path": 256,
+      "reuse": false,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 123416809
+    },
+    {
+      "bus": 128,
+      "path": 256,
+      "reuse": false,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 16089088000,
+      "cycles": 64342377
+    },
+    {
+      "bus": 128,
+      "path": 256,
+      "reuse": false,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 16089088000,
+      "cycles": 64656841
+    },
+    {
+      "bus": 128,
+      "path": 256,
+      "reuse": false,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 16089088000,
+      "cycles": 65285769
+    },
+    {
+      "bus": 128,
+      "path": 256,
+      "reuse": true,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 123416809
+    },
+    {
+      "bus": 128,
+      "path": 256,
+      "reuse": true,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 8044544000,
+      "cycles": 63241753
+    },
+    {
+      "bus": 128,
+      "path": 256,
+      "reuse": true,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 4022272000,
+      "cycles": 33390073
+    },
+    {
+      "bus": 128,
+      "path": 256,
+      "reuse": true,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 2011136000,
+      "cycles": 34019001
+    },
+    {
+      "bus": 128,
+      "path": 512,
+      "reuse": false,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 123416809
+    },
+    {
+      "bus": 128,
+      "path": 512,
+      "reuse": false,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 16089088000,
+      "cycles": 63241753
+    },
+    {
+      "bus": 128,
+      "path": 512,
+      "reuse": false,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 16089088000,
+      "cycles": 33390073
+    },
+    {
+      "bus": 128,
+      "path": 512,
+      "reuse": false,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 16089088000,
+      "cycles": 34019001
+    },
+    {
+      "bus": 128,
+      "path": 512,
+      "reuse": true,
+      "r": 1,
+      "extra_bytes": 2020,
+      "activation_bytes": 16089088000,
+      "cycles": 123416809
+    },
+    {
+      "bus": 128,
+      "path": 512,
+      "reuse": true,
+      "r": 2,
+      "extra_bytes": 2440,
+      "activation_bytes": 8044544000,
+      "cycles": 63241753
+    },
+    {
+      "bus": 128,
+      "path": 512,
+      "reuse": true,
+      "r": 4,
+      "extra_bytes": 3280,
+      "activation_bytes": 4022272000,
+      "cycles": 33390073
+    },
+    {
+      "bus": 128,
+      "path": 512,
+      "reuse": true,
+      "r": 8,
+      "extra_bytes": 4960,
+      "activation_bytes": 2011136000,
+      "cycles": 34019001
+    }
+  ]
+}

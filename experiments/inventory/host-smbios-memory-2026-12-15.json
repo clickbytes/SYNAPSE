@@ -1,0 +1,52 @@
+{
+  "schema": "synapse-host-memory-firmware-inventory/0.1",
+  "captured_local": "2026-12-15T02:53:45.1243675+01:00",
+  "evidence_class": "inventory",
+  "argv": [
+    "powershell",
+    "-NoProfile",
+    "-File",
+    "benchmarks/windows_smbios_memory.ps1"
+  ],
+  "snapshot": {
+    "schema": "synapse-windows-smbios-memory/0.1",
+    "smbios_version": "3.6",
+    "records": [
+      {
+        "capacity_bytes": 34359738368,
+        "nominal_speed_mt_s": 2400,
+        "configured_speed_mt_s": 3000,
+        "nominal_speed_raw_word": 2400,
+        "configured_speed_raw_word": 3000
+      },
+      {
+        "capacity_bytes": 34359738368,
+        "nominal_speed_mt_s": 2400,
+        "configured_speed_mt_s": 3000,
+        "nominal_speed_raw_word": 2400,
+        "configured_speed_raw_word": 3000
+      },
+      {
+        "capacity_bytes": 34359738368,
+        "nominal_speed_mt_s": 2400,
+        "configured_speed_mt_s": 3000,
+        "nominal_speed_raw_word": 2400,
+        "configured_speed_raw_word": 3000
+      },
+      {
+        "capacity_bytes": 34359738368,
+        "nominal_speed_mt_s": 2400,
+        "configured_speed_mt_s": 3000,
+        "nominal_speed_raw_word": 2400,
+        "configured_speed_raw_word": 3000
+      }
+    ],
+    "empty_socket_records": 0,
+    "limitations": [
+      "Firmware declarations, not measured operating rates.",
+      "Memory-device records do not establish channel topology."
+    ]
+  },
+  "source_record": "S-0016",
+  "observation": "Each configured field exceeds the maximum-capable field reported for the same memory device."
+}

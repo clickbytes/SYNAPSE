@@ -1,0 +1,60 @@
+[
+  {
+    "format": "Q4_K",
+    "lanes": 1,
+    "values": 32768,
+    "cells": {
+      "$_AND_": 62,
+      "$_MUX_": 1104,
+      "$_OR_": 17,
+      "$_XOR_": 32
+    },
+    "total": 1215,
+    "block_bits": 1152,
+    "refill_cycles": 2
+  },
+  {
+    "format": "Q4_K",
+    "lanes": 16,
+    "values": 32768,
+    "cells": {
+      "$_AND_": 992,
+      "$_MUX_": 1044,
+      "$_OR_": 272,
+      "$_XOR_": 512
+    },
+    "total": 2820,
+    "block_bits": 1152,
+    "refill_cycles": 2
+  },
+  {
+    "format": "Q6_K",
+    "lanes": 1,
+    "values": 32768,
+    "cells": {
+      "$_AND_": 150,
+      "$_MUX_": 1650,
+      "$_NOT_": 264,
+      "$_OR_": 46,
+      "$_XOR_": 99
+    },
+    "total": 2209,
+    "block_bits": 1680,
+    "refill_cycles": 2
+  },
+  {
+    "format": "Q6_K",
+    "lanes": 16,
+    "values": 32768,
+    "cells": {
+      "$_AND_": 2400,
+      "$_MUX_": 1560,
+      "$_NOT_": 264,
+      "$_OR_": 736,
+      "$_XOR_": 1584
+    },
+    "total": 6544,
+    "block_bits": 1680,
+    "refill_cycles": 2
+  }
+]

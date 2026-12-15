@@ -1,0 +1,1 @@
+{"schema":"synapse-phase-copy-control/0.1","mode":"copy","block":1,"round":1,"order_index":1,"warmup":true,"trace_only":false,"size_mib":64,"bytes":67108864,"device_ordinal":0,"pci":"0000:01:00.0","sm":"8.6","runtime_version":13020,"driver_version":13020,"device_envelope_ms":0.252959996,"host_ns":673100,"checksum":"4094443724734464","correct":false}

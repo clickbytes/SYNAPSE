@@ -1,0 +1,386 @@
+[
+  {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-control-bd83e73\\sweep-0-order-0-profiled",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "0"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 90,
+    "trace": {
+      "schema": "synapse-phase-control-block-trace-review/0.1",
+      "status": "complete",
+      "trace_sha256": "7f3affb505628db4772fdfd7771f81f9326a7b6698d343022567443a2f031501",
+      "stdout_sha256": "c637f25e3a01e0b7765274f90258010181aeaf13f4280d45b902b21326e9a699",
+      "block": 0,
+      "device_ordinal": 0,
+      "context_id": 1,
+      "global_pid": 282648173871104,
+      "declared_pci": "0000:01:00.0",
+      "stdout_binding": "embedded stdout matched to kernel globalPid",
+      "external_stdout_sha256": null,
+      "limitations": [
+        "Process and stdout association is declared by the Nsight export.",
+        "Recorded kernel overlap does not establish hardware resource use or scientific acceptance."
+      ]
+    },
+    "warnings": [
+      "WARNING: CPU context switches trace requires administrative privileges, disabling."
+    ],
+    ".sqlite_sha256": "7f3affb505628db4772fdfd7771f81f9326a7b6698d343022567443a2f031501",
+    ".nsys-rep_sha256": "8bd42d4235215122c276103f722f4b0d9d7c26bbbd9c84d352f4129a9dcfc62c",
+    "name": "sweep-0-order-0-profiled"
+  },
+  {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "0"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "name": "sweep-0-order-0-unprofiled"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-control-bd83e73\\sweep-0-order-1-profiled",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "1"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 90,
+    "trace": {
+      "schema": "synapse-phase-control-block-trace-review/0.1",
+      "status": "complete",
+      "trace_sha256": "d26f3e24288a326f8ccf21fa8257f026d5bffeb8883f7e53c6bf69486aa81774",
+      "stdout_sha256": "25965635efb3d3753729d35d30d8dda2fb47b987a1b2a5303ab2b48b0bf02ea0",
+      "block": 1,
+      "device_ordinal": 0,
+      "context_id": 1,
+      "global_pid": 283011568369664,
+      "declared_pci": "0000:01:00.0",
+      "stdout_binding": "embedded stdout matched to kernel globalPid",
+      "external_stdout_sha256": null,
+      "limitations": [
+        "Process and stdout association is declared by the Nsight export.",
+        "Recorded kernel overlap does not establish hardware resource use or scientific acceptance."
+      ]
+    },
+    "warnings": [
+      "WARNING: CPU context switches trace requires administrative privileges, disabling."
+    ],
+    ".sqlite_sha256": "d26f3e24288a326f8ccf21fa8257f026d5bffeb8883f7e53c6bf69486aa81774",
+    ".nsys-rep_sha256": "16989b350b55b40677cda86e8b23565598fb0f7cd87202ea1206cb5183fef290",
+    "name": "sweep-0-order-1-profiled"
+  },
+  {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "1"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "name": "sweep-0-order-1-unprofiled"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-control-bd83e73\\sweep-0-order-2-profiled",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "2"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 90,
+    "trace": {
+      "schema": "synapse-phase-control-block-trace-review/0.1",
+      "status": "complete",
+      "trace_sha256": "146894f4ec345492e5da7cf0360eaaefcc1b931b6b61e47c1e83e8b3b8b52dc1",
+      "stdout_sha256": "58931b258f056f92f507eb1aba03317a1107da3e9d520cb686463169786f0575",
+      "block": 2,
+      "device_ordinal": 0,
+      "context_id": 1,
+      "global_pid": 283354897317888,
+      "declared_pci": "0000:01:00.0",
+      "stdout_binding": "embedded stdout matched to kernel globalPid",
+      "external_stdout_sha256": null,
+      "limitations": [
+        "Process and stdout association is declared by the Nsight export.",
+        "Recorded kernel overlap does not establish hardware resource use or scientific acceptance."
+      ]
+    },
+    "warnings": [
+      "WARNING: CPU context switches trace requires administrative privileges, disabling."
+    ],
+    ".sqlite_sha256": "146894f4ec345492e5da7cf0360eaaefcc1b931b6b61e47c1e83e8b3b8b52dc1",
+    ".nsys-rep_sha256": "bcbfb132df1c62dd9e5fd13d375a46f742c8aeff6d4c8ed75a49dea3eee57945",
+    "name": "sweep-0-order-2-profiled"
+  },
+  {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "2"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "name": "sweep-0-order-2-unprofiled"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-control-bd83e73\\sweep-0-order-3-profiled",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "3"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 90,
+    "trace": {
+      "schema": "synapse-phase-control-block-trace-review/0.1",
+      "status": "complete",
+      "trace_sha256": "cb1b433eb7b3db4156984cac4e860b46a699dc7adf3884fd0d61b1880aea43ef",
+      "stdout_sha256": "e2994d8a81df5a9fd26e8bef8e6443e4e0d0b0d06b73cd46d34b3dece01f2854",
+      "block": 3,
+      "device_ordinal": 0,
+      "context_id": 1,
+      "global_pid": 283443883671552,
+      "declared_pci": "0000:01:00.0",
+      "stdout_binding": "embedded stdout matched to kernel globalPid",
+      "external_stdout_sha256": null,
+      "limitations": [
+        "Process and stdout association is declared by the Nsight export.",
+        "Recorded kernel overlap does not establish hardware resource use or scientific acceptance."
+      ]
+    },
+    "warnings": [
+      "WARNING: CPU context switches trace requires administrative privileges, disabling."
+    ],
+    ".sqlite_sha256": "cb1b433eb7b3db4156984cac4e860b46a699dc7adf3884fd0d61b1880aea43ef",
+    ".nsys-rep_sha256": "5f3808e6733f29b437ed26032d9a79d1805757ac90b61db05b44fcf127076a67",
+    "name": "sweep-0-order-3-profiled"
+  },
+  {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "3"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "name": "sweep-0-order-3-unprofiled"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-control-bd83e73\\sweep-1-order-0-profiled",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "0"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 90,
+    "trace": {
+      "schema": "synapse-phase-control-block-trace-review/0.1",
+      "status": "complete",
+      "trace_sha256": "d47231bbe871f0633dd41879c7f84629c01b1400f2af3064a6793401a881b015",
+      "stdout_sha256": "3dca97e3080c98d9d72dfc1af73b1de052fcac72a411556471132e541c5ee9dc",
+      "block": 0,
+      "device_ordinal": 0,
+      "context_id": 1,
+      "global_pid": 283097736151040,
+      "declared_pci": "0000:01:00.0",
+      "stdout_binding": "embedded stdout matched to kernel globalPid",
+      "external_stdout_sha256": null,
+      "limitations": [
+        "Process and stdout association is declared by the Nsight export.",
+        "Recorded kernel overlap does not establish hardware resource use or scientific acceptance."
+      ]
+    },
+    "warnings": [
+      "WARNING: CPU context switches trace requires administrative privileges, disabling."
+    ],
+    ".sqlite_sha256": "d47231bbe871f0633dd41879c7f84629c01b1400f2af3064a6793401a881b015",
+    ".nsys-rep_sha256": "f0387c2de67f48f11096e285e00623af7cea0a929f0bcdc4091586bd6fa0ffd7",
+    "name": "sweep-1-order-0-profiled"
+  },
+  {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "0"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "name": "sweep-1-order-0-unprofiled"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-control-bd83e73\\sweep-1-order-1-profiled",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "1"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 90,
+    "trace": {
+      "schema": "synapse-phase-control-block-trace-review/0.1",
+      "status": "complete",
+      "trace_sha256": "e9dcc95969862ba989672e3470c71f3b1a070b4ebaff12f5a1917bbec6fed681",
+      "stdout_sha256": "1a4c2f786561c22712b24d407d79bdf47f108830e984928c3bc3d7c106ab1acd",
+      "block": 1,
+      "device_ordinal": 0,
+      "context_id": 1,
+      "global_pid": 281963931893760,
+      "declared_pci": "0000:01:00.0",
+      "stdout_binding": "embedded stdout matched to kernel globalPid",
+      "external_stdout_sha256": null,
+      "limitations": [
+        "Process and stdout association is declared by the Nsight export.",
+        "Recorded kernel overlap does not establish hardware resource use or scientific acceptance."
+      ]
+    },
+    "warnings": [
+      "WARNING: CPU context switches trace requires administrative privileges, disabling."
+    ],
+    ".sqlite_sha256": "e9dcc95969862ba989672e3470c71f3b1a070b4ebaff12f5a1917bbec6fed681",
+    ".nsys-rep_sha256": "84a9216446da9aa77ec14bc78e59c41d00d992f95a7685f081817a5c090801e2",
+    "name": "sweep-1-order-1-profiled"
+  },
+  {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "1"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "name": "sweep-1-order-1-unprofiled"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-control-bd83e73\\sweep-1-order-2-profiled",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "2"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 90,
+    "trace": {
+      "schema": "synapse-phase-control-block-trace-review/0.1",
+      "status": "complete",
+      "trace_sha256": "19d85736a1a98b4edb66ca12859740c635a2463d05e25f8ac28eb7fd9cc8a76d",
+      "stdout_sha256": "13fa24304f7f2440532017ebfafaff0a13e746ec7c7bde688c2d65f96085ab37",
+      "block": 2,
+      "device_ordinal": 0,
+      "context_id": 1,
+      "global_pid": 282000506224640,
+      "declared_pci": "0000:01:00.0",
+      "stdout_binding": "embedded stdout matched to kernel globalPid",
+      "external_stdout_sha256": null,
+      "limitations": [
+        "Process and stdout association is declared by the Nsight export.",
+        "Recorded kernel overlap does not establish hardware resource use or scientific acceptance."
+      ]
+    },
+    "warnings": [
+      "WARNING: CPU context switches trace requires administrative privileges, disabling."
+    ],
+    ".sqlite_sha256": "19d85736a1a98b4edb66ca12859740c635a2463d05e25f8ac28eb7fd9cc8a76d",
+    ".nsys-rep_sha256": "f42ecd86acb7f46a47c523098d082f4606cf2b31ff44f8eec4fea96b42219b3a",
+    "name": "sweep-1-order-2-profiled"
+  },
+  {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "2"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "name": "sweep-1-order-2-unprofiled"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-control-bd83e73\\sweep-1-order-3-profiled",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "3"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 90,
+    "trace": {
+      "schema": "synapse-phase-control-block-trace-review/0.1",
+      "status": "complete",
+      "trace_sha256": "4396698e98e6a6a4b1d2067d17d7bdfecc274b41c15c2548e29f75c3c8b23749",
+      "stdout_sha256": "56ab00b08f114994100544b96deda9563289a77d9497b7ca83b3cee2b6a66cec",
+      "block": 3,
+      "device_ordinal": 0,
+      "context_id": 1,
+      "global_pid": 283125988982784,
+      "declared_pci": "0000:01:00.0",
+      "stdout_binding": "embedded stdout matched to kernel globalPid",
+      "external_stdout_sha256": null,
+      "limitations": [
+        "Process and stdout association is declared by the Nsight export.",
+        "Recorded kernel overlap does not establish hardware resource use or scientific acceptance."
+      ]
+    },
+    "warnings": [
+      "WARNING: CPU context switches trace requires administrative privileges, disabling."
+    ],
+    ".sqlite_sha256": "4396698e98e6a6a4b1d2067d17d7bdfecc274b41c15c2548e29f75c3c8b23749",
+    ".nsys-rep_sha256": "dac0582cd43f44436e9bb508bab34bfcf17d840823e56357a5b5a5fd6d11b0f0",
+    "name": "sweep-1-order-3-profiled"
+  },
+  {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "3"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "name": "sweep-1-order-3-unprofiled"
+  }
+]

@@ -1,0 +1,7 @@
+h,static_first,static_second,static_end,min_shared_end,shared_second_at_deadline,attaining_delay,static_pareto
+0,5,10,15,61/4,,,nondominated
+1/12,61/12,61/6,61/4,61/4,41/4,13/4,nondominated
+7/80,407/80,407/40,1221/80,61/4,817/80,261/80,nondominated
+1/11,56/11,112/11,168/11,61/4,112/11,36/11,dominated
+1/10,51/10,51/5,153/10,61/4,101/10,33/10,dominated
+1/8,41/8,41/4,123/8,61/4,79/8,27/8,dominated

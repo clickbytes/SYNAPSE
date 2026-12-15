@@ -26,7 +26,17 @@ A5: A finite search budget and legal component library constrain what a negative
 
 ## What would count against it
 
-No eligible candidate improves the preregistered reference on the frozen workloads under the registered search budget, or apparent improvements disappear under independent calibration, held-out workloads, communication/energy/cost uncertainty, or RTL/physical validation. Such results reject the bounded tested configuration space, not every possible future processor. A candidate is rejected if it violates any hard constraint or correctness gate. A negative result is publishable.
+Results count against the proposed discovery when a completed search yields no eligible improvement against the preregistered reference, or when apparent improvements disappear under independent calibration, held-out workloads, communication, energy or cost uncertainty, or RTL and physical validation. A candidate is rejected if it violates any hard constraint or correctness gate. A negative result is publishable with its coverage and limits.
+
+For adoption review, distinguish two propositions. A budgeted discovery claim can predict that a specified search method will produce at least one candidate meeting the frozen constraints under a stated budget. If the experiment completes and yields none, that prediction fails. A claim that no feasible candidate exists in a finite domain needs exhaustive coverage or a valid exclusion bound for the untested candidates. Preserve the evaluated set, coverage and unresolved evaluations when reporting a negative search result.
+
+Evaluate the provisional energy and throughput targets separately from Pareto dominance. For instance, a candidate at exactly 0.9 times reference throughput could satisfy the throughput floor and still trade throughput for energy. A Pareto comparison requires checking each declared objective against its comparable reference and uncertainty rule.
+
+## Candidate comparison rules for author review
+
+Freeze the workload, quality conditions, reference, objective units and directions, measurement boundaries and uncertainty policy. For each hard constraint, record pass, fail or unresolved under the frozen rule. A candidate with an unresolved gate remains unresolved. Compare complete objective vectors only within the registered scope, and retain every failed and incomplete evaluation with its provenance.
+
+Shared calibration and reference measurements can correlate the compared objectives. For example, costs of `s` and `1.1s` under the same positive calibration factor preserve their ordering for every allowed factor. Separate marginal ranges can overlap even when that paired ordering is fixed. Conversely, assuming a common factor without evidence can create false certainty. State the joint uncertainty assumptions or apply conservative simultaneous bounds. Retain the evaluated domain and unresolved comparisons when reporting a nondominated set.
 
 ## Non-goals
 

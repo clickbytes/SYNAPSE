@@ -1,0 +1,110 @@
+[
+  {
+    "context": 320,
+    "phase": "pp",
+    "gpu_ms": 175.2604,
+    "speculative_ms": {
+      "nominal": 70.59338611453784,
+      "tensor_layout": 71.42439146517518,
+      "double_hops": 70.65089675829088,
+      "double_unpack": 70.80801523541696,
+      "half_compute": 140.39236688376857,
+      "one_more_memory_wait": 70.59634611453782,
+      "half_channels": 71.34495961705572,
+      "combined": 143.25819278404973
+    },
+    "min_bandwidth": 22.190476770767305,
+    "min_compute_fraction": 0.4000721224063171,
+    "min_uniform_factor": 0.40277231013278625
+  },
+  {
+    "context": 320,
+    "phase": "tg",
+    "gpu_ms": 270.4784,
+    "speculative_ms": {
+      "nominal": 210.31477393498162,
+      "tensor_layout": 210.38426855702824,
+      "double_hops": 218.32311826158332,
+      "double_unpack": 210.31477393498162,
+      "half_compute": 210.31477393498162,
+      "one_more_memory_wait": 210.40949393498158,
+      "half_channels": 416.57381809082574,
+      "combined": 417.9581630258425
+    },
+    "min_bandwidth": 396.38004723940907,
+    "min_compute_fraction": 0.11132768664998491,
+    "min_uniform_factor": 0.7774181679333962
+  },
+  {
+    "context": 512,
+    "phase": "pp",
+    "gpu_ms": 119.9674,
+    "speculative_ms": {
+      "nominal": 113.21095897548356,
+      "tensor_layout": 114.41986491794894,
+      "double_hops": 113.26900190704377,
+      "double_unpack": 113.4255880963627,
+      "half_compute": 225.62476172273628,
+      "one_more_memory_wait": 113.21391897548357,
+      "half_channels": 113.96475107311807,
+      "combined": 229.24913968959723
+    },
+    "min_bandwidth": 51.388758206530696,
+    "min_compute_fraction": 0.9433042946739825,
+    "min_uniform_factor": 0.9436783914620568
+  },
+  {
+    "context": 512,
+    "phase": "tg",
+    "gpu_ms": 301.1193,
+    "speculative_ms": {
+      "nominal": 212.5487013330756,
+      "tensor_layout": 212.70923341708186,
+      "double_hops": 220.07906310230555,
+      "double_unpack": 212.5487013330756,
+      "half_compute": 212.5487013330756,
+      "one_more_memory_wait": 212.64342133307557,
+      "half_channels": 421.1057610733353,
+      "combined": 422.594927031664
+    },
+    "min_bandwidth": 359.3782388332239,
+    "min_compute_fraction": 0.10044671300726538,
+    "min_uniform_factor": 0.705686664168506
+  },
+  {
+    "context": 832,
+    "phase": "pp",
+    "gpu_ms": 268.0534,
+    "speculative_ms": {
+      "nominal": 186.07273651111856,
+      "tensor_layout": 187.9086387891799,
+      "double_hops": 186.1649579792228,
+      "double_unpack": 186.5019947528768,
+      "half_compute": 371.16622332430535,
+      "one_more_memory_wait": 186.07857651111857,
+      "half_channels": 186.96898600351346,
+      "combined": 376.63853450904725
+    },
+    "min_bandwidth": 32.70324979223554,
+    "min_compute_fraction": 0.6930415639396281,
+    "min_uniform_factor": 0.6941503139748544
+  },
+  {
+    "context": 832,
+    "phase": "tg",
+    "gpu_ms": 424.7298,
+    "speculative_ms": {
+      "nominal": 216.41877832805946,
+      "tensor_layout": 216.4913963238157,
+      "double_hops": 223.44360910324457,
+      "double_unpack": 216.41877832805946,
+      "half_compute": 216.41877832805946,
+      "one_more_memory_wait": 216.51349832805943,
+      "half_channels": 428.80586404234515,
+      "combined": 430.20279804373797
+    },
+    "min_bandwidth": 258.48033536763,
+    "min_compute_fraction": 0.07164076926946913,
+    "min_uniform_factor": 0.5093372494846916
+  }
+]

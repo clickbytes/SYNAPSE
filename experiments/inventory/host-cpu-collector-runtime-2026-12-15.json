@@ -1,0 +1,23 @@
+{
+  "schema": "synapse-host-cpu-collector-runtime/0.1",
+  "evidence_class": "inventory",
+  "captured_date": "2026-12-15",
+  "collector_sha256": "22f1a37256679ae24e9701fd02050e1e1c23ea506750dbd5593398866a5a1599",
+  "debugger": "GNU gdb 14.2 for MinGW-W64 x86_64",
+  "argv": ["gdb", "-nx", "-batch", "-iex", "set auto-load off", "-ex", "break main", "-ex", "run", "-ex", "info sharedlibrary", "-ex", "continue", "--args", "dist/synapse/repro-cpu-20261215T0249003622564Z/repro1.exe", "--self-test"],
+  "self_test": "pass",
+  "modules_at_main": [
+    {"path": "C:\\Windows\\SYSTEM32\\ntdll.dll", "sha256": "57d5743ebd5ec1c068106b1302d4b1add62654520f5ec2dce60a5953663250c4"},
+    {"path": "C:\\Windows\\System32\\kernel32.dll", "sha256": "0ba1fe400b2c45abea43787a7e61bd80732ff7b1c8523511c95570e894a0806b"},
+    {"path": "C:\\Windows\\System32\\KernelBase.dll", "sha256": "8c756c9ca90c6a5575dc0eb976c5eee0f949d4b374db8c1f5ea43d2dc6d7a5e0"},
+    {"path": "C:\\Windows\\System32\\ucrtbase.dll", "sha256": "18ed36d47831baf05497058acbe4cf150e3fe3bf2ca25486978946b1308e6c45"},
+    {"path": "C:\\Strawberry\\c\\bin\\libgcc_s_seh-1.dll", "sha256": "89f1eaf8576f691e1aafc8707173618a74b8c82d6d0ac17a1be62c76a6c79aa1"},
+    {"path": "C:\\Strawberry\\c\\bin\\libstdc++-6.dll", "sha256": "7b787b2436175470328e47193c292b047a4cac9df7ad4b5800b2f876fe305832"},
+    {"path": "C:\\Strawberry\\c\\bin\\libwinpthread-1.dll", "sha256": "4bde68fbb2c6a9a64535928fc505056ebf6f5dc44f82ea2eaac3c714dc22ce79"}
+  ],
+  "limitations": [
+    "GDB listed paths at main in a debug launch. The hashes describe the on-disk files at those paths read after the launch.",
+    "The selected experiment must establish its own loaded-module identity and observation boundary.",
+    "The self-test invoked no timed collector mode. Timer behavior and physical conditions were not measured."
+  ]
+}

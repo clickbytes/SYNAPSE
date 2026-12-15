@@ -1,0 +1,222 @@
+{
+  "base_bytes": 1622400,
+  "fp_payload_bytes": 16089088000,
+  "rows": [
+    {
+      "bus": 32,
+      "mode": "shared",
+      "width": 128,
+      "aggregate": 128,
+      "slot_bytes": 2468,
+      "cycles": 252167314
+    },
+    {
+      "bus": 32,
+      "mode": "shared",
+      "width": 256,
+      "aggregate": 256,
+      "slot_bytes": 2468,
+      "cycles": 126471314
+    },
+    {
+      "bus": 32,
+      "mode": "shared",
+      "width": 512,
+      "aggregate": 512,
+      "slot_bytes": 2468,
+      "cycles": 79251067
+    },
+    {
+      "bus": 32,
+      "mode": "separate",
+      "width": 128,
+      "aggregate": 256,
+      "slot_bytes": 2468,
+      "cycles": 127100242
+    },
+    {
+      "bus": 32,
+      "mode": "separate",
+      "width": 256,
+      "aggregate": 512,
+      "slot_bytes": 2468,
+      "cycles": 79252079
+    },
+    {
+      "bus": 32,
+      "mode": "separate",
+      "width": 512,
+      "aggregate": 1024,
+      "slot_bytes": 2468,
+      "cycles": 79131445
+    },
+    {
+      "bus": 32,
+      "mode": "forward",
+      "width": 128,
+      "aggregate": 128,
+      "slot_bytes": 548,
+      "cycles": 126549930
+    },
+    {
+      "bus": 32,
+      "mode": "forward",
+      "width": 256,
+      "aggregate": 256,
+      "slot_bytes": 676,
+      "cycles": 79251320
+    },
+    {
+      "bus": 32,
+      "mode": "forward",
+      "width": 512,
+      "aggregate": 512,
+      "slot_bytes": 932,
+      "cycles": 79131192
+    },
+    {
+      "bus": 64,
+      "mode": "shared",
+      "width": 128,
+      "aggregate": 128,
+      "slot_bytes": 2468,
+      "cycles": 252017749
+    },
+    {
+      "bus": 64,
+      "mode": "shared",
+      "width": 256,
+      "aggregate": 256,
+      "slot_bytes": 2468,
+      "cycles": 126321749
+    },
+    {
+      "bus": 64,
+      "mode": "shared",
+      "width": 512,
+      "aggregate": 512,
+      "slot_bytes": 2468,
+      "cycles": 63473749
+    },
+    {
+      "bus": 64,
+      "mode": "separate",
+      "width": 128,
+      "aggregate": 256,
+      "slot_bytes": 2468,
+      "cycles": 126950677
+    },
+    {
+      "bus": 64,
+      "mode": "separate",
+      "width": 256,
+      "aggregate": 512,
+      "slot_bytes": 2468,
+      "cycles": 63788213
+    },
+    {
+      "bus": 64,
+      "mode": "separate",
+      "width": 512,
+      "aggregate": 1024,
+      "slot_bytes": 2468,
+      "cycles": 40216765
+    },
+    {
+      "bus": 64,
+      "mode": "forward",
+      "width": 128,
+      "aggregate": 128,
+      "slot_bytes": 548,
+      "cycles": 126400365
+    },
+    {
+      "bus": 64,
+      "mode": "forward",
+      "width": 256,
+      "aggregate": 256,
+      "slot_bytes": 676,
+      "cycles": 63552365
+    },
+    {
+      "bus": 64,
+      "mode": "forward",
+      "width": 512,
+      "aggregate": 512,
+      "slot_bytes": 932,
+      "cycles": 40216512
+    },
+    {
+      "bus": 128,
+      "mode": "shared",
+      "width": 128,
+      "aggregate": 128,
+      "slot_bytes": 2468,
+      "cycles": 251942985
+    },
+    {
+      "bus": 128,
+      "mode": "shared",
+      "width": 256,
+      "aggregate": 256,
+      "slot_bytes": 2468,
+      "cycles": 126246985
+    },
+    {
+      "bus": 128,
+      "mode": "shared",
+      "width": 512,
+      "aggregate": 512,
+      "slot_bytes": 2468,
+      "cycles": 63398985
+    },
+    {
+      "bus": 128,
+      "mode": "separate",
+      "width": 128,
+      "aggregate": 256,
+      "slot_bytes": 2468,
+      "cycles": 126875913
+    },
+    {
+      "bus": 128,
+      "mode": "separate",
+      "width": 256,
+      "aggregate": 512,
+      "slot_bytes": 2468,
+      "cycles": 63713449
+    },
+    {
+      "bus": 128,
+      "mode": "separate",
+      "width": 512,
+      "aggregate": 1024,
+      "slot_bytes": 2468,
+      "cycles": 32132217
+    },
+    {
+      "bus": 128,
+      "mode": "forward",
+      "width": 128,
+      "aggregate": 128,
+      "slot_bytes": 548,
+      "cycles": 126325601
+    },
+    {
+      "bus": 128,
+      "mode": "forward",
+      "width": 256,
+      "aggregate": 256,
+      "slot_bytes": 676,
+      "cycles": 63477601
+    },
+    {
+      "bus": 128,
+      "mode": "forward",
+      "width": 512,
+      "aggregate": 512,
+      "slot_bytes": 932,
+      "cycles": 32053601
+    }
+  ]
+}

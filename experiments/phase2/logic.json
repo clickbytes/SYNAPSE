@@ -1,0 +1,16 @@
+{
+  "tool": "Yosys 0.71",
+  "reset_first": true,
+  "bounded_steps": 12,
+  "induction": true,
+  "stall_mutation_detected": true,
+  "reference_and": 1,
+  "cells": {
+    "$_AND_": 100,
+    "$_MUX_": 22,
+    "$_NOT_": 37,
+    "$_OR_": 69,
+    "$_SDFFE_PP0P_": 32,
+    "$_XOR_": 36
+  }
+}

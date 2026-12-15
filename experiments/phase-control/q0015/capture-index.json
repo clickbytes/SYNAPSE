@@ -1,0 +1,350 @@
+{
+  "pre": {
+    "argv": [
+      "nvidia-smi",
+      "--query-gpu=index,name,pci.bus_id,driver_version,temperature.gpu,clocks.gr,clocks.mem,utilization.gpu",
+      "--format=csv,noheader,nounits"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 10,
+    "local_artifacts": {
+      "pre.out": {
+        "size": 75,
+        "sha256": "48c8b49eb0822fb94838ee9e340bb420cf6539c3113f916729f882a887e0486b"
+      },
+      "pre.err": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "post": {
+    "argv": [
+      "nvidia-smi",
+      "--query-gpu=index,name,pci.bus_id,driver_version,temperature.gpu,clocks.gr,clocks.mem,utilization.gpu",
+      "--format=csv,noheader,nounits"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 10,
+    "local_artifacts": {
+      "post.out": {
+        "size": 77,
+        "sha256": "da562b1c12e5755956bf4f9927bb94d54956a160f5db40934848ed27c3b9737f"
+      },
+      "post.err": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "block-0": {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "0"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "local_artifacts": {
+      "block-0.out": {
+        "size": 31174,
+        "sha256": "8038bf72e7448d394bfd2567b3c515c0e3b608d1820f477e5db099185be34d3b"
+      },
+      "block-0.err": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "block-1": {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "1"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "local_artifacts": {
+      "block-1.out": {
+        "size": 31167,
+        "sha256": "44d2cea24e36cf933b9df7be09dbe8e046258d7b625e47aa574acbd150b8899e"
+      },
+      "block-1.err": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "block-2": {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "2"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "local_artifacts": {
+      "block-2.out": {
+        "size": 31171,
+        "sha256": "deefffd8a8095ba530151ac1ad1d59abacac8a6d0902ec79f62e0d78be9f76bd"
+      },
+      "block-2.err": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "block-3": {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "3"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "local_artifacts": {
+      "block-3.out": {
+        "size": 31144,
+        "sha256": "ac993e44c34adce5632d77b8f65da3799ecf1826b455a5bf72263d7ad8c47e2c"
+      },
+      "block-3.err": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "trace-serial_cm-1": {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-control-545ea96\\trace-serial_cm-1",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "0",
+      "--trace-only",
+      "--mode",
+      "serial_cm"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 90,
+    "local_artifacts": {
+      "trace-serial_cm-1.out": {
+        "size": 7364,
+        "sha256": "1911a0235a8427d125d48c9d20d57ad4f978cc8cdc8b27a0962fc576618aa28b"
+      },
+      "trace-serial_cm-1.err": {
+        "size": 83,
+        "sha256": "10f0dddd23c3d804f3dd52bb77d3b2eb010bfe6f1fcc2dee9739e922faa4554b"
+      },
+      "trace-serial_cm-1.sqlite": {
+        "size": 286720,
+        "sha256": "8d57da304ba100114c833942166dcb726fda16d061628098565ef5eff9ccae68"
+      },
+      "trace-serial_cm-1.nsys-rep": {
+        "size": 60057,
+        "sha256": "85cb91f2d881bd50d231527ba3f10a111f85a8f03c71d0a3556596eeeb335ec4"
+      }
+    },
+    "warnings": [
+      "WARNING: CPU context switches trace requires administrative privileges, disabling."
+    ]
+  },
+  "trace-serial_mc-1": {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-control-545ea96\\trace-serial_mc-1",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "0",
+      "--trace-only",
+      "--mode",
+      "serial_mc"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 90,
+    "local_artifacts": {
+      "trace-serial_mc-1.out": {
+        "size": 7364,
+        "sha256": "c15f9c7e7cfd3a4f71979f324baf2b9342ffe8558dd464d6d84e62cd3b731cd9"
+      },
+      "trace-serial_mc-1.err": {
+        "size": 83,
+        "sha256": "10f0dddd23c3d804f3dd52bb77d3b2eb010bfe6f1fcc2dee9739e922faa4554b"
+      },
+      "trace-serial_mc-1.sqlite": {
+        "size": 286720,
+        "sha256": "902071aa6be535537afeea6c5358b22b6139343d7c876db25db3765899df1e14"
+      },
+      "trace-serial_mc-1.nsys-rep": {
+        "size": 60044,
+        "sha256": "9644f31b5425f81ef0a0d1e169fb8ba366f7d688677fd69ddcf515d25de182c1"
+      }
+    },
+    "warnings": [
+      "WARNING: CPU context switches trace requires administrative privileges, disabling."
+    ]
+  },
+  "trace-dependency_cm-1": {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-control-545ea96\\trace-dependency_cm-1",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "0",
+      "--trace-only",
+      "--mode",
+      "dependency_cm"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 90,
+    "local_artifacts": {
+      "trace-dependency_cm-1.out": {
+        "size": 7828,
+        "sha256": "235673f65b025d5beab7037d60c7c25b8b67e63c981fc9497faed2be8e54f858"
+      },
+      "trace-dependency_cm-1.err": {
+        "size": 83,
+        "sha256": "10f0dddd23c3d804f3dd52bb77d3b2eb010bfe6f1fcc2dee9739e922faa4554b"
+      },
+      "trace-dependency_cm-1.sqlite": {
+        "size": 286720,
+        "sha256": "67da826852f974b56a91ad07bf79a8556e809b17eb2b8b86e5e551221478c754"
+      },
+      "trace-dependency_cm-1.nsys-rep": {
+        "size": 60138,
+        "sha256": "d2de147e70e16ace65ccbc2563cd23d4426c4333a998400865ef8f483ac390e4"
+      }
+    },
+    "warnings": [
+      "WARNING: CPU context switches trace requires administrative privileges, disabling."
+    ]
+  },
+  "trace-dependency_mc-1": {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-control-545ea96\\trace-dependency_mc-1",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "0",
+      "--trace-only",
+      "--mode",
+      "dependency_mc"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 90,
+    "local_artifacts": {
+      "trace-dependency_mc-1.out": {
+        "size": 7828,
+        "sha256": "dc47d8a4e9eb951fdb607eb92329a8e030fb16dd27ab8bc200357f4a239a5fc5"
+      },
+      "trace-dependency_mc-1.err": {
+        "size": 83,
+        "sha256": "10f0dddd23c3d804f3dd52bb77d3b2eb010bfe6f1fcc2dee9739e922faa4554b"
+      },
+      "trace-dependency_mc-1.sqlite": {
+        "size": 286720,
+        "sha256": "5787c08e4a3c94fa2cb9d1892bc93cc0afc89036c7fbbfc53c691cad49cec441"
+      },
+      "trace-dependency_mc-1.nsys-rep": {
+        "size": 60131,
+        "sha256": "91693ce495f92bb23e7d82c79f5e52928f4d9ff6c70b15b562c0e0dfe3d57007"
+      }
+    },
+    "warnings": [
+      "WARNING: CPU context switches trace requires administrative privileges, disabling."
+    ]
+  },
+  "trace-common_cm-1": {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-control-545ea96\\trace-common_cm-1",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "0",
+      "--trace-only",
+      "--mode",
+      "common_cm"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 90,
+    "local_artifacts": {
+      "trace-common_cm-1.out": {
+        "size": 7364,
+        "sha256": "28ac192ceb59fba48ecd412383d355ecf01d770f2012326507a6a2fb8cb0c1ce"
+      },
+      "trace-common_cm-1.err": {
+        "size": 83,
+        "sha256": "10f0dddd23c3d804f3dd52bb77d3b2eb010bfe6f1fcc2dee9739e922faa4554b"
+      },
+      "trace-common_cm-1.sqlite": {
+        "size": 286720,
+        "sha256": "cca9c16ae7b96fb452653c6d50b4b8d5266dac5165b77cdb428711b9be0c9af2"
+      },
+      "trace-common_cm-1.nsys-rep": {
+        "size": 60054,
+        "sha256": "186720c3036d2f0b8bbd422478172095f4b1b615d4597680a052855c36333962"
+      }
+    },
+    "warnings": [
+      "WARNING: CPU context switches trace requires administrative privileges, disabling."
+    ]
+  },
+  "trace-common_mc-1": {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-control-545ea96\\trace-common_mc-1",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control.exe",
+      "--block",
+      "0",
+      "--trace-only",
+      "--mode",
+      "common_mc"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 90,
+    "local_artifacts": {
+      "trace-common_mc-1.out": {
+        "size": 7364,
+        "sha256": "60947c336aed7404d5dbc1e71ad3cb783948f1fb2052a381d4c98dc4b04f0a98"
+      },
+      "trace-common_mc-1.err": {
+        "size": 83,
+        "sha256": "10f0dddd23c3d804f3dd52bb77d3b2eb010bfe6f1fcc2dee9739e922faa4554b"
+      },
+      "trace-common_mc-1.sqlite": {
+        "size": 286720,
+        "sha256": "39234a51308de4a32c7e0d10a5976ec4074d60965f8a1f9f75fd5c9032ddd205"
+      },
+      "trace-common_mc-1.nsys-rep": {
+        "size": 60036,
+        "sha256": "366578fdcfd594bf97af5a64a1025b85ba03715a1f2d8beedf894b6cfb3c3826"
+      }
+    },
+    "warnings": [
+      "WARNING: CPU context switches trace requires administrative privileges, disabling."
+    ]
+  }
+}

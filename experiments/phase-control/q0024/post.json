@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "nvidia-smi",
+    "--query-gpu=index,name,pci.bus_id,driver_version,temperature.gpu,clocks.gr,clocks.mem,utilization.gpu",
+    "--format=csv,noheader,nounits"
+  ],
+  "returncode": 0,
+  "timeout_limit_s": 10
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "synapse-host-toolchain-inventory/0.1",
+  "captured_local": "2026-12-14T22:35:12.6881000+01:00",
+  "evidence_class": "inventory",
+  "host_inventory": "experiments/inventory/host-2026-12-14.json",
+  "collection_method": "PowerShell Get-Command lookup and native --version commands in the current user PATH",
+  "found_in_path": [
+    "nvcc.exe",
+    "nvidia-smi.exe",
+    "ncu.bat",
+    "gcc.exe",
+    "clang++.exe",
+    "cmake.exe",
+    "ninja.exe"
+  ],
+  "not_found_in_path": [
+    "nsys",
+    "cl",
+    "llama-bench"
+  ],
+  "versions": {
+    "cuda_compiler": "13.4.59",
+    "nsight_compute_cli": "2026.3.1.0 (build 38829034)",
+    "clang": "22.1.8 (x86_64-pc-windows-msvc target)",
+    "gcc": "13.2.0 (MinGW-W64 x86_64-ucrt-posix-seh)",
+    "cmake": "3.29.2",
+    "ninja": "1.12.0"
+  },
+  "implications_and_limits": [
+    "Nsight Compute is available for later kernel-level diagnostics; this inventory did not launch it or a CUDA workload.",
+    "Nsight Systems and llama-bench were not found in the current PATH, so no whole-process timeline or model throughput result is available.",
+    "Compiler presence and version output do not prove that nvcc can build the selected llama.cpp revision with a supported host compiler.",
+    "This PATH lookup is not an exhaustive software inventory."
+  ]
+}

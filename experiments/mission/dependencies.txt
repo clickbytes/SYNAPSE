@@ -1,0 +1,173 @@
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.14.41
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+
+Dump of file ..\lm\bin\matched.exe
+
+File Type: EXECUTABLE IMAGE
+
+  Image has the following dependencies:
+
+    llama.dll
+    KERNEL32.dll
+
+  Summary
+
+        3000 .data
+        1000 .fptable
+        3000 .pdata
+       13000 .rdata
+        1000 .reloc
+       29000 .text
+
+Dump of file ..\lm\bin\ggml-base.dll
+
+File Type: DLL
+
+  Image has the following dependencies:
+
+    KERNEL32.dll
+    VCOMP140.DLL
+    MSVCP140.dll
+    VCRUNTIME140.dll
+    VCRUNTIME140_1.dll
+    api-ms-win-crt-runtime-l1-1-0.dll
+    api-ms-win-crt-stdio-l1-1-0.dll
+    api-ms-win-crt-math-l1-1-0.dll
+    api-ms-win-crt-heap-l1-1-0.dll
+    api-ms-win-crt-time-l1-1-0.dll
+    api-ms-win-crt-string-l1-1-0.dll
+    api-ms-win-crt-environment-l1-1-0.dll
+    api-ms-win-crt-convert-l1-1-0.dll
+    api-ms-win-crt-utility-l1-1-0.dll
+
+  Summary
+
+        2000 .data
+        7000 .pdata
+       28000 .rdata
+        1000 .reloc
+        1000 .rsrc
+       80000 .text
+
+Dump of file ..\lm\bin\ggml-cpu.dll
+
+File Type: DLL
+
+  Image has the following dependencies:
+
+    ggml-base.dll
+    KERNEL32.dll
+    ADVAPI32.dll
+    VCOMP140.DLL
+    MSVCP140.dll
+    VCRUNTIME140.dll
+    VCRUNTIME140_1.dll
+    api-ms-win-crt-stdio-l1-1-0.dll
+    api-ms-win-crt-math-l1-1-0.dll
+    api-ms-win-crt-convert-l1-1-0.dll
+    api-ms-win-crt-environment-l1-1-0.dll
+    api-ms-win-crt-runtime-l1-1-0.dll
+    api-ms-win-crt-string-l1-1-0.dll
+    api-ms-win-crt-heap-l1-1-0.dll
+
+  Summary
+
+       86000 .data
+        6000 .pdata
+       2E000 .rdata
+        1000 .reloc
+        1000 .rsrc
+       DC000 .text
+
+Dump of file ..\lm\bin\ggml-cuda.dll
+
+File Type: DLL
+
+  Image has the following dependencies:
+
+    ggml-base.dll
+    cublas64_13.dll
+    cublasLt64_13.dll
+    KERNEL32.dll
+    MSVCP140.dll
+    VCRUNTIME140_1.dll
+    VCRUNTIME140.dll
+    api-ms-win-crt-math-l1-1-0.dll
+    api-ms-win-crt-convert-l1-1-0.dll
+    api-ms-win-crt-environment-l1-1-0.dll
+    api-ms-win-crt-stdio-l1-1-0.dll
+    api-ms-win-crt-runtime-l1-1-0.dll
+    api-ms-win-crt-string-l1-1-0.dll
+    api-ms-win-crt-heap-l1-1-0.dll
+
+  Summary
+
+       45000 .data
+        1000 .nvFatBi
+     2C8F000 .nv_fatb
+       2E000 .pdata
+      4F1000 .rdata
+        1000 .reloc
+        1000 .rsrc
+      D08000 .text
+
+Dump of file ..\lm\bin\ggml.dll
+
+File Type: DLL
+
+  Image has the following dependencies:
+
+    ggml-cpu.dll
+    ggml-cuda.dll
+    ggml-base.dll
+    KERNEL32.dll
+    MSVCP140.dll
+    VCRUNTIME140.dll
+    VCRUNTIME140_1.dll
+    api-ms-win-crt-runtime-l1-1-0.dll
+    api-ms-win-crt-heap-l1-1-0.dll
+    api-ms-win-crt-string-l1-1-0.dll
+    api-ms-win-crt-environment-l1-1-0.dll
+    api-ms-win-crt-locale-l1-1-0.dll
+
+  Summary
+
+        1000 .data
+        1000 .pdata
+        6000 .rdata
+        1000 .reloc
+        1000 .rsrc
+        8000 .text
+
+Dump of file ..\lm\bin\llama.dll
+
+File Type: DLL
+
+  Image has the following dependencies:
+
+    ggml.dll
+    ggml-base.dll
+    KERNEL32.dll
+    MSVCP140.dll
+    VCRUNTIME140.dll
+    VCRUNTIME140_1.dll
+    api-ms-win-crt-runtime-l1-1-0.dll
+    api-ms-win-crt-convert-l1-1-0.dll
+    api-ms-win-crt-environment-l1-1-0.dll
+    api-ms-win-crt-math-l1-1-0.dll
+    api-ms-win-crt-string-l1-1-0.dll
+    api-ms-win-crt-stdio-l1-1-0.dll
+    api-ms-win-crt-heap-l1-1-0.dll
+    api-ms-win-crt-filesystem-l1-1-0.dll
+
+  Summary
+
+       1E000 .data
+       13000 .pdata
+       78000 .rdata
+        3000 .reloc
+        1000 .rsrc
+      2C4000 .text

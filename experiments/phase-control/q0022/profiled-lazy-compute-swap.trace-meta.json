@@ -1,0 +1,51 @@
+{
+  "schema": "synapse-phase-control-block-trace-review/0.1",
+  "status": "complete",
+  "trace_sha256": "5ad4c6a2c8841ba68cf60d0d4f4d09b650565b3b051d35e1bacfdf2d5abd9579",
+  "stdout_sha256": "d398d66ad6e5717b12fb67409a7315f9d438effcc0b14ba2e6dc93ee0c1a3f50",
+  "block": 3,
+  "device_ordinal": 0,
+  "context_id": 1,
+  "global_pid": 283028077150208,
+  "declared_pci": "0000:01:00.0",
+  "primer": {
+    "mode": "compute",
+    "stream_id": 15,
+    "scored_role_stream_relation": "swapped"
+  },
+  "module_loading": "LAZY",
+  "upload": {
+    "start_ns": 865089759,
+    "end_ns": 877134465,
+    "stream_id": 7,
+    "bytes": 67108864,
+    "first_kernel_start_ns": 877740834,
+    "first_kernel_start_minus_upload_end_ns": 606369
+  },
+  "stdout_binding": "embedded stdout matched to kernel globalPid",
+  "external_stdout_sha256": null,
+  "limitations": [
+    "Process and stdout association is declared by the Nsight export.",
+    "Recorded kernel overlap does not establish hardware resource use or scientific acceptance."
+  ],
+  "report_sha256": "2dd00ef19a9bb534d5605a272bfc793f1f5fd0f4b242c4d7f6fba2453dd12a69",
+  "capture": {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-control-138dbb1\\profiled-lazy-compute-swap",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_control_first_stream.exe",
+      "--block",
+      "3",
+      "--prime",
+      "compute",
+      "--swap-prime-stream"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 90,
+    "requested_loading": "LAZY"
+  }
+}

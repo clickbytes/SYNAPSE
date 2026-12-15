@@ -4,12 +4,61 @@
 
 Generated from the question records in `questions/`: where the thinking forks, what would close each fork, and what it needs.
 
-## Q-0001 · What is the hypothesis, stated so that an observation could refute it?
+## Q-0038 · Does the CUDA route effect follow the primer operator or the scored operator?
 
-**Status:** proposed · **Needs:** author · [record](questions/Q-0001.md)
+**Status:** proposed · **Needs:** data · [record](questions/Q-0038.md)
 
-**What would close it.** A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by naming that decision in `answered_by`.
+**What would close it.** Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes.
+
+## Q-0040 · Does repeating the token sequence explain the 1152-token endpoint discrepancy?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0040.md)
+
+**What would close it.** Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position.
+
+## Q-0041 · Does costed adaptive placement beat fixed ownership on complete Qwen layers?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0041.md)
+
+**What would close it.** Compare identical layer outputs, resource limits and phase-specific schedules. Bound recoverable cycles with a free oracle, then charge policy, storage, synchronization and redistribution. Reserve new workloads. Reject promotion on a numerical failure or no held-out gain after costs.
 
 ## Settled
 
-- [Q-0002](questions/Q-0002.md) · Example: does the estimator reproduce its saved table from the seed? · answered by C-0001, I-0001
+- [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
+- [Q-0002](questions/Q-0002.md) · Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? · answered by C-0070
+- [Q-0003](questions/Q-0003.md) · Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? · answered by C-0075, C-0076
+- [Q-0004](questions/Q-0004.md) · Does a larger device-resident chain increase dependent-load latency on the reference GPU? · answered by C-0072
+- [Q-0005](questions/Q-0005.md) · Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget? · answered by C-0004, C-0005
+- [Q-0006](questions/Q-0006.md) · Does bounded decode blocking erase the static split first-token advantage against a shared phase-aware scheduler? · answered by C-0007, C-0008
+- [Q-0007](questions/Q-0007.md) · How does decode fragment overhead change the shared-first guarantee and individual first-token times? · answered by C-0010, C-0011, C-0012
+- [Q-0008](questions/Q-0008.md) · When can complementary compute and memory demands improve phase-split throughput under equal resource budgets? · answered by C-0014, C-0015
+- [Q-0009](questions/Q-0009.md) · How do coupled resource shares and transfer work limit phase-split throughput? · answered by C-0017, C-0018
+- [Q-0010](questions/Q-0010.md) · Can phase timings identify the resource demands needed to predict a split gain? · answered by C-0019, C-0020
+- [Q-0011](questions/Q-0011.md) · When are resource-based scheduling decisions robust to bounded probe error? · answered by C-0024, C-0025
+- [Q-0012](questions/Q-0012.md) · Does elastic shared phase execution capture the resource complementarity attributed to a static split? · answered by C-0026, C-0027
+- [Q-0013](questions/Q-0013.md) · When can contention justify static separation after accounting for transfer work? · answered by C-0029, C-0030
+- [Q-0014](questions/Q-0014.md) · Can local arbitration remove the modeled advantage of static isolation? · answered by C-0031, C-0032
+- [Q-0015](questions/Q-0015.md) · Can the local CUDA reference separate realized overlap from scheduling and transfer cost? · answered by C-0046, C-0047, C-0048, C-0049, C-0052, C-0053
+- [Q-0016](questions/Q-0016.md) · Can a split that loses makespan remain Pareto competitive on first-token timing? · answered by C-0033, C-0034
+- [Q-0017](questions/Q-0017.md) · Can the energy optimum disagree with the fastest phase policy at identical work? · answered by C-0038, C-0039
+- [Q-0018](questions/Q-0018.md) · Does mean resource demand preserve phase rankings for heterogeneous workloads? · answered by C-0041, C-0042
+- [Q-0019](questions/Q-0019.md) · Can cross-coupled rate probes reverse a scheduling decision without revealing a bad fit? · answered by C-0044, C-0045
+- [Q-0020](questions/Q-0020.md) · Does the local CUDA overlap outcome persist across orders and matched process profiles? · answered by C-0048, C-0049
+- [Q-0021](questions/Q-0021.md) · Does the first submitted CUDA schedule predict later common-event performance within one process? · answered by C-0050
+- [Q-0022](questions/Q-0022.md) · Does the first-kernel effect depend on stream role or CUDA module-loading mode? · answered by C-0054
+- [Q-0023](questions/Q-0023.md) · Does an explicit upload-completion barrier restore correctness in the local D2D control? · answered by C-0052, C-0053
+- [Q-0024](questions/Q-0024.md) · Does the CUDA stop-event wait policy change the reliability of the host copy envelope? · answered by C-0055
+- [Q-0025](questions/Q-0025.md) · Does the first-worker effect follow stream creation order, wait order or logical role? · answered by C-0056
+- [Q-0026](questions/Q-0026.md) · Does the first-work effect follow the subsequent compute role and respond to requested CUDA queue count? · answered by C-0057
+- [Q-0027](questions/Q-0027.md) · Can the local NVML counter distinguish bounded CUDA work from a preceding no-worker interval? · answered by C-0058
+- [Q-0028](questions/Q-0028.md) · Do simple calibrated timing envelopes generalize across held-out CUDA workload shapes? · answered by C-0059
+- [Q-0029](questions/Q-0029.md) · Can desktop variation imitate a board-energy load step with no project workload? · answered by C-0060
+- [Q-0030](questions/Q-0030.md) · Does a compute-specific penalty predict the adverse stream regime on new workload shapes? · answered by C-0061
+- [Q-0031](questions/Q-0031.md) · Does the local overlap sensitivity transfer to a cuBLAS GEMM and streaming pair? · answered by C-0063
+- [Q-0032](questions/Q-0032.md) · Which observed kernel span explains the adverse paired trace envelope? · answered by C-0062
+- [Q-0033](questions/Q-0033.md) · Does the local timing regime follow stream roles when they change inside a warm process? · answered by C-0064
+- [Q-0034](questions/Q-0034.md) · Does a faster measured pair also preserve both operator completion times? · answered by C-0065
+- [Q-0035](questions/Q-0035.md) · Is the warm timing class visible during the first cycle after stream roles change? · answered by C-0066
+- [Q-0036](questions/Q-0036.md) · Does the recurrence route effect survive inside the matched SGEMM benchmark runner? · answered by C-0067
+- [Q-0037](questions/Q-0037.md) · Can the CUDA stream priority hint recover operator readiness without slowing the pair? · answered by C-0068
+- [Q-0039](questions/Q-0039.md) · Can a bounded design beat both matched references on unseen shapes? · answered by C-0077, C-0078

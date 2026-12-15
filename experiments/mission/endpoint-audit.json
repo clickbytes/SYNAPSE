@@ -1,0 +1,348 @@
+{
+  "rows": [
+    {
+      "context": 128,
+      "phase": "prefill",
+      "accepted": true,
+      "rmse": 0.06210776126520744,
+      "top": {
+        "cpu": 198,
+        "gpu": 198
+      },
+      "margin": {
+        "cpu": 0.7172727584838867,
+        "gpu": 0.7869873046875
+      }
+    },
+    {
+      "context": 128,
+      "phase": "decode",
+      "accepted": true,
+      "rmse": 0.07090075161595928,
+      "top": {
+        "cpu": 198,
+        "gpu": 198
+      },
+      "margin": {
+        "cpu": 0.9083318710327148,
+        "gpu": 0.8965301513671875
+      }
+    },
+    {
+      "context": 256,
+      "phase": "prefill",
+      "accepted": true,
+      "rmse": 0.06400771761129015,
+      "top": {
+        "cpu": 352,
+        "gpu": 352
+      },
+      "margin": {
+        "cpu": 0.37376880645751953,
+        "gpu": 0.3751363754272461
+      }
+    },
+    {
+      "context": 256,
+      "phase": "decode",
+      "accepted": true,
+      "rmse": 0.060701648535220566,
+      "top": {
+        "cpu": 198,
+        "gpu": 82
+      },
+      "margin": {
+        "cpu": 0.06657791137695312,
+        "gpu": 0.017824172973632812
+      }
+    },
+    {
+      "context": 320,
+      "phase": "prefill",
+      "accepted": true,
+      "rmse": 0.06387803774493837,
+      "top": {
+        "cpu": 417,
+        "gpu": 417
+      },
+      "margin": {
+        "cpu": 0.47459983825683594,
+        "gpu": 0.5277910232543945
+      }
+    },
+    {
+      "context": 320,
+      "phase": "decode",
+      "accepted": true,
+      "rmse": 0.07553089395221184,
+      "top": {
+        "cpu": 64,
+        "gpu": 64
+      },
+      "margin": {
+        "cpu": 1.4068632125854492,
+        "gpu": 1.4755611419677734
+      }
+    },
+    {
+      "context": 384,
+      "phase": "prefill",
+      "accepted": true,
+      "rmse": 0.10597611940044088,
+      "top": {
+        "cpu": 271,
+        "gpu": 271
+      },
+      "margin": {
+        "cpu": 1.2727775573730469,
+        "gpu": 1.288492202758789
+      }
+    },
+    {
+      "context": 384,
+      "phase": "decode",
+      "accepted": true,
+      "rmse": 0.06306397668479782,
+      "top": {
+        "cpu": 198,
+        "gpu": 198
+      },
+      "margin": {
+        "cpu": 0.33144569396972656,
+        "gpu": 0.4232053756713867
+      }
+    },
+    {
+      "context": 512,
+      "phase": "prefill",
+      "accepted": true,
+      "rmse": 0.060982675940936946,
+      "top": {
+        "cpu": 198,
+        "gpu": 271
+      },
+      "margin": {
+        "cpu": 0.0019292831420898438,
+        "gpu": 0.03949546813964844
+      }
+    },
+    {
+      "context": 512,
+      "phase": "decode",
+      "accepted": true,
+      "rmse": 0.05194305452774005,
+      "top": {
+        "cpu": 271,
+        "gpu": 271
+      },
+      "margin": {
+        "cpu": 0.19925689697265625,
+        "gpu": 0.20402240753173828
+      }
+    },
+    {
+      "context": 576,
+      "phase": "prefill",
+      "accepted": true,
+      "rmse": 0.06317903085184197,
+      "top": {
+        "cpu": 198,
+        "gpu": 198
+      },
+      "margin": {
+        "cpu": 0.7542886734008789,
+        "gpu": 0.755396842956543
+      }
+    },
+    {
+      "context": 576,
+      "phase": "decode",
+      "accepted": true,
+      "rmse": 0.08553512788579579,
+      "top": {
+        "cpu": 198,
+        "gpu": 198
+      },
+      "margin": {
+        "cpu": 0.7512521743774414,
+        "gpu": 0.731358528137207
+      }
+    },
+    {
+      "context": 640,
+      "phase": "prefill",
+      "accepted": true,
+      "rmse": 0.08213169757637483,
+      "top": {
+        "cpu": 275,
+        "gpu": 275
+      },
+      "margin": {
+        "cpu": 0.3134794235229492,
+        "gpu": 0.08436012268066406
+      }
+    },
+    {
+      "context": 640,
+      "phase": "decode",
+      "accepted": true,
+      "rmse": 0.0607300768187876,
+      "top": {
+        "cpu": 198,
+        "gpu": 198
+      },
+      "margin": {
+        "cpu": 0.43222618103027344,
+        "gpu": 0.4241971969604492
+      }
+    },
+    {
+      "context": 768,
+      "phase": "prefill",
+      "accepted": true,
+      "rmse": 0.057714647218859834,
+      "top": {
+        "cpu": 198,
+        "gpu": 198
+      },
+      "margin": {
+        "cpu": 0.2863941192626953,
+        "gpu": 0.22231388092041016
+      }
+    },
+    {
+      "context": 768,
+      "phase": "decode",
+      "accepted": true,
+      "rmse": 0.059153661114784414,
+      "top": {
+        "cpu": 198,
+        "gpu": 198
+      },
+      "margin": {
+        "cpu": 0.9054946899414062,
+        "gpu": 0.86370849609375
+      }
+    },
+    {
+      "context": 832,
+      "phase": "prefill",
+      "accepted": true,
+      "rmse": 0.05784233946245671,
+      "top": {
+        "cpu": 291,
+        "gpu": 291
+      },
+      "margin": {
+        "cpu": 0.5200185775756836,
+        "gpu": 0.6936559677124023
+      }
+    },
+    {
+      "context": 832,
+      "phase": "decode",
+      "accepted": true,
+      "rmse": 0.07025333636097635,
+      "top": {
+        "cpu": 198,
+        "gpu": 198
+      },
+      "margin": {
+        "cpu": 0.7093915939331055,
+        "gpu": 0.780609130859375
+      }
+    },
+    {
+      "context": 896,
+      "phase": "prefill",
+      "accepted": true,
+      "rmse": 0.04774144648902268,
+      "top": {
+        "cpu": 198,
+        "gpu": 198
+      },
+      "margin": {
+        "cpu": 0.7997932434082031,
+        "gpu": 0.847285270690918
+      }
+    },
+    {
+      "context": 896,
+      "phase": "decode",
+      "accepted": true,
+      "rmse": 0.057075436639050826,
+      "top": {
+        "cpu": 198,
+        "gpu": 198
+      },
+      "margin": {
+        "cpu": 0.5388078689575195,
+        "gpu": 0.5450353622436523
+      }
+    },
+    {
+      "context": 1152,
+      "phase": "prefill",
+      "accepted": false,
+      "rmse": 0.35703937235133165,
+      "top": {
+        "cpu": 1155,
+        "gpu": 1155
+      },
+      "margin": {
+        "cpu": 1.140645980834961,
+        "gpu": 1.45440673828125
+      }
+    },
+    {
+      "context": 1152,
+      "phase": "decode",
+      "accepted": false,
+      "rmse": 0.19004003958576476,
+      "top": {
+        "cpu": 1187,
+        "gpu": 1187
+      },
+      "margin": {
+        "cpu": 19.874027252197266,
+        "gpu": 19.86887550354004
+      }
+    }
+  ],
+  "short_maxima": {
+    "prefill": {
+      "context": 384,
+      "phase": "prefill",
+      "accepted": true,
+      "rmse": 0.10597611940044088,
+      "top": {
+        "cpu": 271,
+        "gpu": 271
+      },
+      "margin": {
+        "cpu": 1.2727775573730469,
+        "gpu": 1.288492202758789
+      }
+    },
+    "decode": {
+      "context": 576,
+      "phase": "decode",
+      "accepted": true,
+      "rmse": 0.08553512788579579,
+      "top": {
+        "cpu": 198,
+        "gpu": 198
+      },
+      "margin": {
+        "cpu": 0.7512521743774414,
+        "gpu": 0.731358528137207
+      }
+    }
+  },
+  "first_repeat_zero_based": 997,
+  "excess": {
+    "prefill": 0.25106325295089077,
+    "decode": 0.10450491169996898
+  },
+  "signature": true
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "synapse-host-inventory/0.1",
+  "captured_date": "2026-12-14",
+  "evidence_class": "inventory",
+  "scope": "Local workstation capability snapshot; no inference benchmark was run.",
+  "collection_methods": [
+    "python synapse.py doctor",
+    "Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors,MaxClockSpeed",
+    "Get-CimInstance Win32_ComputerSystem | Select-Object -ExpandProperty TotalPhysicalMemory",
+    "Get-CimInstance Win32_PhysicalMemory | Select-Object Capacity,Speed,ConfiguredClockSpeed",
+    "nvcc --version",
+    "nvidia-smi --query-gpu=name,memory.total,driver_version,pstate,temperature.gpu,power.draw,power.limit,utilization.gpu,clocks.current.sm,clocks.current.memory --format=csv,noheader"
+  ],
+  "host": {
+    "os": "Windows 10, version 10.0.19044",
+    "architecture": "AMD64",
+    "cpu": {
+      "name": "12th Gen Intel(R) Core(TM) i5-12600K",
+      "physical_cores_reported_by_wmi": 10,
+      "logical_processors_reported_by_wmi": 16,
+      "wmi_max_clock_speed_mhz": 3700
+    },
+    "memory": {
+      "total_physical_bytes_reported_by_wmi": 137186381824,
+      "dimms_reported_by_wmi": 4,
+      "each_dimm_capacity_bytes": 34359738368,
+      "wmi_speed_mhz": 2400,
+      "wmi_configured_clock_speed_mhz": 3000
+    },
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3070 Ti",
+      "memory_mib": 8192,
+      "driver": "595.71",
+      "single_nvidia_smi_snapshot": {
+        "pstate": "P8",
+        "temperature_c": 58,
+        "power_draw_w": 18.57,
+        "power_limit_w": 290.0,
+        "utilization_percent": 20,
+        "sm_clock_mhz": 210,
+        "memory_clock_mhz": 405
+      }
+    },
+    "software": {
+      "python": "3.14.7",
+      "cuda_compiler": "13.4.59",
+      "git_available": true,
+      "cmake_available": true,
+      "llama_bench_available": false
+    }
+  },
+  "limits": [
+    "This is an inventory snapshot, not measured benchmark performance.",
+    "The GPU telemetry fields are one instantaneous sample; utilization was 20 percent and no controlled GPU workload was launched by this inventory procedure.",
+    "The reported GPU power is instantaneous board telemetry, not integrated energy or wall power.",
+    "WMI reports DIMM speed 2400 MHz and configured clock speed 3000 MHz; the discrepancy is unresolved, and memory channels were not independently verified.",
+    "No physical throughput, latency, memory bandwidth, energy, or controlled thermal result has been measured.",
+    "No model or llama.cpp build was selected or downloaded."
+  ]
+}

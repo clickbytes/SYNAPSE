@@ -1,0 +1,5686 @@
+{
+  "schema": "synapse-phase-completion-tradeoff/0.1",
+  "comparison": "paired common minus same-order serial device event offset in microseconds",
+  "overall": {
+    "q0028": {
+      "0": {
+        "comparisons": 162,
+        "faster_pair": 80,
+        "faster_pair_preserving_both": 24,
+        "faster_pair_delaying_serial_first": 56,
+        "faster_pair_delaying_either": 56
+      },
+      "2": {
+        "comparisons": 162,
+        "faster_pair": 61,
+        "faster_pair_preserving_both": 11,
+        "faster_pair_delaying_serial_first": 50,
+        "faster_pair_delaying_either": 50
+      },
+      "5": {
+        "comparisons": 162,
+        "faster_pair": 54,
+        "faster_pair_preserving_both": 43,
+        "faster_pair_delaying_serial_first": 11,
+        "faster_pair_delaying_either": 11
+      }
+    },
+    "q0031": {
+      "0": {
+        "comparisons": 64,
+        "faster_pair": 45,
+        "faster_pair_preserving_both": 13,
+        "faster_pair_delaying_serial_first": 31,
+        "faster_pair_delaying_either": 32
+      },
+      "2": {
+        "comparisons": 64,
+        "faster_pair": 31,
+        "faster_pair_preserving_both": 4,
+        "faster_pair_delaying_serial_first": 27,
+        "faster_pair_delaying_either": 27
+      },
+      "5": {
+        "comparisons": 64,
+        "faster_pair": 27,
+        "faster_pair_preserving_both": 2,
+        "faster_pair_delaying_serial_first": 25,
+        "faster_pair_delaying_either": 25
+      }
+    }
+  },
+  "cells": [
+    {
+      "key": [
+        "q0028",
+        50000,
+        16,
+        "matched-1",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 2,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 1,
+          "faster_pair_delaying_either": 1
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        50000,
+        16,
+        "matched-1",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 1,
+          "faster_pair_delaying_either": 1
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        50000,
+        16,
+        "matched-8",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 3,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        50000,
+        16,
+        "matched-8",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 2,
+          "faster_pair_delaying_serial_first": 1,
+          "faster_pair_delaying_either": 1
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        50000,
+        16,
+        "other-8",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        50000,
+        16,
+        "other-8",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        50000,
+        32,
+        "matched-1",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        50000,
+        32,
+        "matched-1",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 2,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 1,
+          "faster_pair_delaying_either": 1
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        50000,
+        32,
+        "matched-8",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 3,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        50000,
+        32,
+        "matched-8",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 3,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        50000,
+        32,
+        "other-8",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        50000,
+        32,
+        "other-8",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        50000,
+        64,
+        "matched-1",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        50000,
+        64,
+        "matched-1",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        50000,
+        64,
+        "matched-8",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 3,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        50000,
+        64,
+        "matched-8",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 2,
+          "faster_pair_delaying_either": 2
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 2,
+          "faster_pair_delaying_either": 2
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 2,
+          "faster_pair_delaying_serial_first": 1,
+          "faster_pair_delaying_either": 1
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        50000,
+        64,
+        "other-8",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        50000,
+        64,
+        "other-8",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        200000,
+        16,
+        "matched-1",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        200000,
+        16,
+        "matched-1",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        200000,
+        16,
+        "matched-8",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 3,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        200000,
+        16,
+        "matched-8",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 3,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        200000,
+        16,
+        "other-8",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        200000,
+        16,
+        "other-8",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        200000,
+        32,
+        "matched-1",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        200000,
+        32,
+        "matched-1",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 2,
+          "faster_pair_preserving_both": 2,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        200000,
+        32,
+        "matched-8",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 3,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        200000,
+        32,
+        "matched-8",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 2,
+          "faster_pair_delaying_serial_first": 1,
+          "faster_pair_delaying_either": 1
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        200000,
+        32,
+        "other-8",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        200000,
+        32,
+        "other-8",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        200000,
+        64,
+        "matched-1",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 2,
+          "faster_pair_delaying_serial_first": 1,
+          "faster_pair_delaying_either": 1
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 2,
+          "faster_pair_preserving_both": 2,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        200000,
+        64,
+        "matched-1",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 3,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        200000,
+        64,
+        "matched-8",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        200000,
+        64,
+        "matched-8",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 2,
+          "faster_pair_delaying_serial_first": 1,
+          "faster_pair_delaying_either": 1
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        200000,
+        64,
+        "other-8",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        200000,
+        64,
+        "other-8",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        400000,
+        16,
+        "matched-1",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        400000,
+        16,
+        "matched-1",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 2,
+          "faster_pair_preserving_both": 2,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        400000,
+        16,
+        "matched-8",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 2,
+          "faster_pair_delaying_either": 2
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 3,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        400000,
+        16,
+        "matched-8",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 2,
+          "faster_pair_delaying_either": 2
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 3,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        400000,
+        16,
+        "other-8",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        400000,
+        16,
+        "other-8",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        400000,
+        32,
+        "matched-1",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        400000,
+        32,
+        "matched-1",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        400000,
+        32,
+        "matched-8",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 2,
+          "faster_pair_delaying_either": 2
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 2,
+          "faster_pair_delaying_either": 2
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 3,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        400000,
+        32,
+        "matched-8",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 3,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        400000,
+        32,
+        "other-8",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        400000,
+        32,
+        "other-8",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        400000,
+        64,
+        "matched-1",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        400000,
+        64,
+        "matched-1",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        400000,
+        64,
+        "matched-8",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        400000,
+        64,
+        "matched-8",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 2,
+          "faster_pair_delaying_serial_first": 1,
+          "faster_pair_delaying_either": 1
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        400000,
+        64,
+        "other-8",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0028",
+        400000,
+        64,
+        "other-8",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 3,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0031",
+        512,
+        1,
+        "other",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 4,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 2,
+          "faster_pair_delaying_serial_first": 1,
+          "faster_pair_delaying_either": 1
+        },
+        "2": {
+          "comparisons": 4,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 4,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0031",
+        512,
+        1,
+        "other",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 4,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 4,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 4,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0031",
+        512,
+        1,
+        "own",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 4,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 3,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 4,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 4,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0031",
+        512,
+        1,
+        "own",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 4,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 4,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 4,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0031",
+        512,
+        8,
+        "other",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 4,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 4,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 4,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        }
+      }
+    },
+    {
+      "key": [
+        "q0031",
+        512,
+        8,
+        "other",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 4,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 4,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 4,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        }
+      }
+    },
+    {
+      "key": [
+        "q0031",
+        512,
+        8,
+        "own",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 4,
+          "faster_pair": 4,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 4,
+          "faster_pair_delaying_either": 4
+        },
+        "2": {
+          "comparisons": 4,
+          "faster_pair": 4,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 4,
+          "faster_pair_delaying_either": 4
+        },
+        "5": {
+          "comparisons": 4,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        }
+      }
+    },
+    {
+      "key": [
+        "q0031",
+        512,
+        8,
+        "own",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 4,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "2": {
+          "comparisons": 4,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 4,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        }
+      }
+    },
+    {
+      "key": [
+        "q0031",
+        1024,
+        1,
+        "other",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 4,
+          "faster_pair": 2,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 1,
+          "faster_pair_delaying_either": 1
+        },
+        "2": {
+          "comparisons": 4,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 4,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0031",
+        1024,
+        1,
+        "other",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 4,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 4,
+          "faster_pair": 1,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 4,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0031",
+        1024,
+        1,
+        "own",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 4,
+          "faster_pair": 2,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 1
+        },
+        "2": {
+          "comparisons": 4,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 4,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0031",
+        1024,
+        1,
+        "own",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 4,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 3,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "2": {
+          "comparisons": 4,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        },
+        "5": {
+          "comparisons": 4,
+          "faster_pair": 0,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 0,
+          "faster_pair_delaying_either": 0
+        }
+      }
+    },
+    {
+      "key": [
+        "q0031",
+        1024,
+        8,
+        "other",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 4,
+          "faster_pair": 4,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 4,
+          "faster_pair_delaying_either": 4
+        },
+        "2": {
+          "comparisons": 4,
+          "faster_pair": 4,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 4,
+          "faster_pair_delaying_either": 4
+        },
+        "5": {
+          "comparisons": 4,
+          "faster_pair": 4,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 4,
+          "faster_pair_delaying_either": 4
+        }
+      }
+    },
+    {
+      "key": [
+        "q0031",
+        1024,
+        8,
+        "other",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 4,
+          "faster_pair": 4,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 4,
+          "faster_pair_delaying_either": 4
+        },
+        "2": {
+          "comparisons": 4,
+          "faster_pair": 4,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 4,
+          "faster_pair": 4,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        }
+      }
+    },
+    {
+      "key": [
+        "q0031",
+        1024,
+        8,
+        "own",
+        "cm"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 4,
+          "faster_pair": 4,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 4,
+          "faster_pair_delaying_either": 4
+        },
+        "2": {
+          "comparisons": 4,
+          "faster_pair": 4,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 4,
+          "faster_pair_delaying_either": 4
+        },
+        "5": {
+          "comparisons": 4,
+          "faster_pair": 3,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        }
+      }
+    },
+    {
+      "key": [
+        "q0031",
+        1024,
+        8,
+        "own",
+        "mc"
+      ],
+      "tolerances_us": {
+        "0": {
+          "comparisons": 4,
+          "faster_pair": 4,
+          "faster_pair_preserving_both": 0,
+          "faster_pair_delaying_serial_first": 4,
+          "faster_pair_delaying_either": 4
+        },
+        "2": {
+          "comparisons": 4,
+          "faster_pair": 4,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        },
+        "5": {
+          "comparisons": 4,
+          "faster_pair": 4,
+          "faster_pair_preserving_both": 1,
+          "faster_pair_delaying_serial_first": 3,
+          "faster_pair_delaying_either": 3
+        }
+      }
+    }
+  ],
+  "processes": [
+    {
+      "dataset": "q0028",
+      "process": "q28-0-50000-16-matched-8.out",
+      "cell": [
+        50000,
+        16,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 2.2720024000000008,
+        "memory": -48.191994799999996,
+        "pair": -48.191994099999995
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-50000-16-matched-8.out",
+      "cell": [
+        50000,
+        16,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -79.8720012,
+        "memory": 5.280002899999997,
+        "pair": -47.007993299999995
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-50000-16-other-8.out",
+      "cell": [
+        50000,
+        16,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 241.2800086,
+        "memory": -52.416004,
+        "pair": 157.31199099999998
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-50000-16-other-8.out",
+      "cell": [
+        50000,
+        16,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 154.752002,
+        "memory": -1.2159943999999894,
+        "pair": 154.751986
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-50000-16-matched-1.out",
+      "cell": [
+        50000,
+        16,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 0.0,
+        "pair": -1.0239930000000008
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-50000-16-matched-1.out",
+      "cell": [
+        50000,
+        16,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 0.0,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-50000-32-matched-8.out",
+      "cell": [
+        50000,
+        32,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 4.032000899999999,
+        "memory": -50.46400399999998,
+        "pair": -50.17600900000002
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-50000-32-matched-8.out",
+      "cell": [
+        50000,
+        32,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -156.5760036,
+        "memory": 2.048000999999994,
+        "pair": -49.63199800000001
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-50000-32-other-8.out",
+      "cell": [
+        50000,
+        32,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 313.5999965,
+        "memory": -52.224010000000014,
+        "pair": 153.85601000000003
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-50000-32-other-8.out",
+      "cell": [
+        50000,
+        32,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 151.20001199999996,
+        "memory": -0.1280009999999887,
+        "pair": 151.42399
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-50000-32-matched-1.out",
+      "cell": [
+        50000,
+        32,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 1.0240004000000025,
+        "memory": 0.0,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-50000-32-matched-1.out",
+      "cell": [
+        50000,
+        32,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 1.024007999999993,
+        "memory": 1.024007999999993,
+        "pair": 1.0239930000000008
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-50000-64-matched-8.out",
+      "cell": [
+        50000,
+        64,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 3.711998500000001,
+        "memory": -48.54398900000001,
+        "pair": -48.86400700000004
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-50000-64-matched-8.out",
+      "cell": [
+        50000,
+        64,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -320.5120076,
+        "memory": -2.7840140000000013,
+        "pair": -53.24798800000002
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-50000-64-other-8.out",
+      "cell": [
+        50000,
+        64,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 472.2560157,
+        "memory": -51.23197999999996,
+        "pair": 150.49597600000004
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-50000-64-other-8.out",
+      "cell": [
+        50000,
+        64,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 149.215967,
+        "memory": 1.0240080000000207,
+        "pair": 148.28798100000006
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-50000-64-matched-1.out",
+      "cell": [
+        50000,
+        64,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 0.8000140000000155,
+        "pair": 1.0240080000000207
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-50000-64-matched-1.out",
+      "cell": [
+        50000,
+        64,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -0.6079970000000268,
+        "memory": -1.0240069999999935,
+        "pair": -1.0240069999999935
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-200000-16-matched-8.out",
+      "cell": [
+        200000,
+        16,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 2.048000999999994,
+        "memory": -193.53601369999998,
+        "pair": -80.735997
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-200000-16-matched-8.out",
+      "cell": [
+        200000,
+        16,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -81.60000999999997,
+        "memory": 4.096001400000008,
+        "pair": -80.51198699999998
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-200000-16-other-8.out",
+      "cell": [
+        200000,
+        16,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 740.35199,
+        "memory": -194.7839934,
+        "pair": 658.432007
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-200000-16-other-8.out",
+      "cell": [
+        200000,
+        16,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 653.3120279999999,
+        "memory": -1.0560006000000093,
+        "pair": 653.5679699999998
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-200000-16-matched-1.out",
+      "cell": [
+        200000,
+        16,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 1.0239930000000008,
+        "memory": 0.0,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-200000-16-matched-1.out",
+      "cell": [
+        200000,
+        16,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 0.0,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-200000-32-matched-8.out",
+      "cell": [
+        200000,
+        32,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 3.2959870000000002,
+        "memory": -192.25600300000002,
+        "pair": -155.32799
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-200000-32-matched-8.out",
+      "cell": [
+        200000,
+        32,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -154.656008,
+        "memory": 4.224003000000004,
+        "pair": -154.816016
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-200000-32-other-8.out",
+      "cell": [
+        200000,
+        32,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 809.9200329999999,
+        "memory": -195.29599,
+        "pair": 650.5280429999999
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-200000-32-other-8.out",
+      "cell": [
+        200000,
+        32,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 652.288046,
+        "memory": -0.7680059999999878,
+        "pair": 652.096064
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-200000-32-matched-1.out",
+      "cell": [
+        200000,
+        32,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 1.0239930000000008,
+        "memory": 1.7279980000000084,
+        "pair": 1.0240079999999652
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-200000-32-matched-1.out",
+      "cell": [
+        200000,
+        32,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -2.0480149999999586,
+        "memory": 0.0,
+        "pair": -1.0240080000000207
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-200000-64-matched-8.out",
+      "cell": [
+        200000,
+        64,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 5.280002999999978,
+        "memory": -188.28803299999996,
+        "pair": -187.519997
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-200000-64-matched-8.out",
+      "cell": [
+        200000,
+        64,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -316.16000899999995,
+        "memory": 6.464003999999967,
+        "pair": -189.50399699999997
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-200000-64-other-8.out",
+      "cell": [
+        200000,
+        64,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 964.25602,
+        "memory": -195.80799299999995,
+        "pair": 644.991996
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-200000-64-other-8.out",
+      "cell": [
+        200000,
+        64,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 645.120029,
+        "memory": -0.2560010000000057,
+        "pair": 646.144031
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-200000-64-matched-1.out",
+      "cell": [
+        200000,
+        64,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 1.0239930000000008,
+        "memory": -2.0160080000000136,
+        "pair": -2.0480149999999586
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-200000-64-matched-1.out",
+      "cell": [
+        200000,
+        64,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -1.9839999999999858,
+        "memory": -1.9839999999999858,
+        "pair": -1.9840000000000968
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-400000-16-matched-8.out",
+      "cell": [
+        400000,
+        16,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 1.9200149999999971,
+        "memory": -381.8880093,
+        "pair": -79.135984
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-400000-16-matched-8.out",
+      "cell": [
+        400000,
+        16,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -81.24801500000001,
+        "memory": 1.9840001999999886,
+        "pair": -80.89599000000003
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-400000-16-other-8.out",
+      "cell": [
+        400000,
+        16,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 1401.696053,
+        "memory": -574.7840034000001,
+        "pair": 1318.751962
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-400000-16-other-8.out",
+      "cell": [
+        400000,
+        16,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 1125.440005,
+        "memory": 1.2800022999999994,
+        "pair": 1125.3760489999997
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-400000-16-matched-1.out",
+      "cell": [
+        400000,
+        16,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 2.0479860000000016,
+        "pair": 2.048015000000014
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-400000-16-matched-1.out",
+      "cell": [
+        400000,
+        16,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -1.023977999999981,
+        "memory": 0.0,
+        "pair": -1.0240080000000207
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-400000-32-matched-8.out",
+      "cell": [
+        400000,
+        32,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 4.2880180000000045,
+        "memory": -384.00000300000005,
+        "pair": -154.62401499999996
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-400000-32-matched-8.out",
+      "cell": [
+        400000,
+        32,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -155.64799299999999,
+        "memory": 3.743991000000002,
+        "pair": -154.62401500000007
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-400000-32-other-8.out",
+      "cell": [
+        400000,
+        32,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 1475.903955,
+        "memory": -386.36800700000003,
+        "pair": 1315.840005
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-400000-32-other-8.out",
+      "cell": [
+        400000,
+        32,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 1315.0399969999999,
+        "memory": 0.3520109999999854,
+        "pair": 1315.1680250000002
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-400000-32-matched-1.out",
+      "cell": [
+        400000,
+        32,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 1.023977999999981,
+        "memory": 0.0,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-400000-32-matched-1.out",
+      "cell": [
+        400000,
+        32,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 2.047956000000073,
+        "memory": 2.0479999999999943,
+        "pair": 3.072023999999951
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-400000-64-matched-8.out",
+      "cell": [
+        400000,
+        64,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 6.976009000000005,
+        "memory": -380.1600040000001,
+        "pair": -311.52001
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-400000-64-matched-8.out",
+      "cell": [
+        400000,
+        64,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -316.415995,
+        "memory": 6.143987000000017,
+        "pair": -316.44800399999997
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-400000-64-other-8.out",
+      "cell": [
+        400000,
+        64,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 1850.3681150000002,
+        "memory": -178.17604599999993,
+        "pair": 1529.8559030000001
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-400000-64-other-8.out",
+      "cell": [
+        400000,
+        64,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 1308.512097,
+        "memory": -2.6879910000000007,
+        "pair": 1308.6721309999998
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-400000-64-matched-1.out",
+      "cell": [
+        400000,
+        64,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.9599919999999651,
+        "memory": 1.0240079999999097,
+        "pair": 2.047956000000073
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-0-400000-64-matched-1.out",
+      "cell": [
+        400000,
+        64,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -1.0240080000000207,
+        "memory": -1.6639820000000083,
+        "pair": -1.6640419999999212
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-50000-16-matched-8.out",
+      "cell": [
+        50000,
+        16,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 3.263998800000001,
+        "memory": -48.44800379999999,
+        "pair": -48.1920021
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-50000-16-matched-8.out",
+      "cell": [
+        50000,
+        16,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -78.7840078,
+        "memory": 3.072001099999999,
+        "pair": -48.1280016
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-50000-16-other-8.out",
+      "cell": [
+        50000,
+        16,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 242.43198669999998,
+        "memory": -51.19999469999999,
+        "pair": 159.743994
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-50000-16-other-8.out",
+      "cell": [
+        50000,
+        16,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 157.53599999999997,
+        "memory": 0.7360056000000059,
+        "pair": 157.40798400000003
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-50000-16-matched-1.out",
+      "cell": [
+        50000,
+        16,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.15999750000000174,
+        "memory": 0.0,
+        "pair": -1.0240080000000207
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-50000-16-matched-1.out",
+      "cell": [
+        50000,
+        16,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 0.16000119999999562,
+        "pair": -1.0240080000000207
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-50000-32-matched-8.out",
+      "cell": [
+        50000,
+        32,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 3.072000999999998,
+        "memory": -50.048008,
+        "pair": -49.79199100000001
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-50000-32-matched-8.out",
+      "cell": [
+        50000,
+        32,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -156.51199590000002,
+        "memory": 3.2320019999999836,
+        "pair": -49.152002
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-50000-32-other-8.out",
+      "cell": [
+        50000,
+        32,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 312.0639959,
+        "memory": -51.552012000000005,
+        "pair": 153.24799700000003
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-50000-32-other-8.out",
+      "cell": [
+        50000,
+        32,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 152.57598499999997,
+        "memory": -1.2160089999999901,
+        "pair": 152.28798999999998
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-50000-32-matched-1.out",
+      "cell": [
+        50000,
+        32,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": -0.5760040000000188,
+        "pair": -0.7359980000000155
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-50000-32-matched-1.out",
+      "cell": [
+        50000,
+        32,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 0.607996999999999,
+        "pair": -0.4160109999999939
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-50000-64-matched-8.out",
+      "cell": [
+        50000,
+        64,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 2.9760002999999964,
+        "memory": -49.184023999999994,
+        "pair": -48.22400200000004
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-50000-64-matched-8.out",
+      "cell": [
+        50000,
+        64,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -322.5599936,
+        "memory": 5.472003999999975,
+        "pair": -46.752006000000016
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-50000-64-other-8.out",
+      "cell": [
+        50000,
+        64,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 475.0399854,
+        "memory": -52.863985,
+        "pair": 149.503976
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-50000-64-other-8.out",
+      "cell": [
+        50000,
+        64,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 160.70398699999998,
+        "memory": 2.84799899999999,
+        "pair": 160.70398600000001
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-50000-64-matched-1.out",
+      "cell": [
+        50000,
+        64,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": -3.071992999999995,
+        "pair": -3.071992999999995
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-50000-64-matched-1.out",
+      "cell": [
+        50000,
+        64,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 0.0,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-200000-16-matched-8.out",
+      "cell": [
+        200000,
+        16,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 3.071993999999995,
+        "memory": -192.511998,
+        "pair": -78.591988
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-200000-16-matched-8.out",
+      "cell": [
+        200000,
+        16,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -79.80801199999999,
+        "memory": 3.072001099999999,
+        "pair": -79.74399600000001
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-200000-16-other-8.out",
+      "cell": [
+        200000,
+        16,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 737.312019,
+        "memory": -194.72000760000003,
+        "pair": 654.399991
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-200000-16-other-8.out",
+      "cell": [
+        200000,
+        16,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 659.1359679999999,
+        "memory": 1.184001599999998,
+        "pair": 658.432007
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-200000-16-matched-1.out",
+      "cell": [
+        200000,
+        16,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 0.7680060000000433,
+        "pair": 1.7919840000000242
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-200000-16-matched-1.out",
+      "cell": [
+        200000,
+        16,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 0.0,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-200000-32-matched-8.out",
+      "cell": [
+        200000,
+        32,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 3.135994000000003,
+        "memory": -192.44799,
+        "pair": -155.519992
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-200000-32-matched-8.out",
+      "cell": [
+        200000,
+        32,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -154.71999399999999,
+        "memory": 7.167994999999983,
+        "pair": -154.68800099999996
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-200000-32-other-8.out",
+      "cell": [
+        200000,
+        32,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 813.9520620000001,
+        "memory": -200.703993,
+        "pair": 656.3519510000001
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-200000-32-other-8.out",
+      "cell": [
+        200000,
+        32,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 654.624018,
+        "memory": -0.22399400000000513,
+        "pair": 654.560003
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-200000-32-matched-1.out",
+      "cell": [
+        200000,
+        32,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": -0.4160109999999939,
+        "pair": -1.0239780000000365
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-200000-32-matched-1.out",
+      "cell": [
+        200000,
+        32,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -1.0240079999999652,
+        "memory": -1.024007999999993,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-200000-64-matched-8.out",
+      "cell": [
+        200000,
+        64,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 5.7920069999999875,
+        "memory": -201.72798599999996,
+        "pair": -201.72798699999998
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-200000-64-matched-8.out",
+      "cell": [
+        200000,
+        64,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -314.36801,
+        "memory": 3.2000249999999952,
+        "pair": -192.384004
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-200000-64-other-8.out",
+      "cell": [
+        200000,
+        64,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 980.89603,
+        "memory": -195.45596799999998,
+        "pair": 654.3360309999999
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-200000-64-other-8.out",
+      "cell": [
+        200000,
+        64,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 654.303971,
+        "memory": 1.8559999999999688,
+        "pair": 654.3039660000001
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-200000-64-matched-1.out",
+      "cell": [
+        200000,
+        64,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": -1.0239480000000523,
+        "pair": -1.0239480000000523
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-200000-64-matched-1.out",
+      "cell": [
+        200000,
+        64,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -1.0240080000000207,
+        "memory": -2.048015999999986,
+        "pair": -2.047955999999962
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-400000-16-matched-8.out",
+      "cell": [
+        400000,
+        16,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 2.0800240000000136,
+        "memory": -383.2959903,
+        "pair": -79.71200300000004
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-400000-16-matched-8.out",
+      "cell": [
+        400000,
+        16,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -79.19999999999999,
+        "memory": 3.168001700000006,
+        "pair": -78.62398000000003
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-400000-16-other-8.out",
+      "cell": [
+        400000,
+        16,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 1401.056023,
+        "memory": -388.7039874,
+        "pair": 1317.888052
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-400000-16-other-8.out",
+      "cell": [
+        400000,
+        16,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 1322.080051,
+        "memory": 0.09600079999999567,
+        "pair": 1322.367965
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-400000-16-matched-1.out",
+      "cell": [
+        400000,
+        16,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": -1.023977999999981,
+        "memory": -2.0479860000000016,
+        "pair": -1.0240080000000207
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-400000-16-matched-1.out",
+      "cell": [
+        400000,
+        16,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -2.207995000000018,
+        "memory": -1.0240002999999942,
+        "pair": -2.0480160000000414
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-400000-32-matched-8.out",
+      "cell": [
+        400000,
+        32,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": -194.59199899999996,
+        "memory": -791.584029,
+        "pair": -567.167998
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-400000-32-matched-8.out",
+      "cell": [
+        400000,
+        32,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -155.807972,
+        "memory": 4.0640090000000075,
+        "pair": -155.26399
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-400000-32-other-8.out",
+      "cell": [
+        400000,
+        32,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 1476.448,
+        "memory": -386.015982,
+        "pair": 1313.727974
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-400000-32-other-8.out",
+      "cell": [
+        400000,
+        32,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 1314.687966,
+        "memory": 0.9919999999999929,
+        "pair": 1313.8560080000002
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-400000-32-matched-1.out",
+      "cell": [
+        400000,
+        32,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": -1.0240080000000207,
+        "memory": 1.0239480000000523,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-400000-32-matched-1.out",
+      "cell": [
+        400000,
+        32,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 0.0,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-400000-64-matched-8.out",
+      "cell": [
+        400000,
+        64,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 7.167994999999983,
+        "memory": -381.280005,
+        "pair": -316.95997700000004
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-400000-64-matched-8.out",
+      "cell": [
+        400000,
+        64,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -319.48801900000007,
+        "memory": 2.0160080000000136,
+        "pair": -318.464041
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-400000-64-other-8.out",
+      "cell": [
+        400000,
+        64,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 1644.543977,
+        "memory": -383.16798199999994,
+        "pair": 1323.0079970000002
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-400000-64-other-8.out",
+      "cell": [
+        400000,
+        64,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 1319.935973,
+        "memory": 2.2400020000000187,
+        "pair": 1319.711983
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-400000-64-matched-1.out",
+      "cell": [
+        400000,
+        64,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.2560019999999774,
+        "memory": 1.0240080000000207,
+        "pair": 1.0240080000000207
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-1-400000-64-matched-1.out",
+      "cell": [
+        400000,
+        64,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 2.048015999999986,
+        "pair": 1.024006999999938
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-50000-16-matched-8.out",
+      "cell": [
+        50000,
+        16,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 2.8800032999999963,
+        "memory": -48.28799530000001,
+        "pair": -48.320003000000014
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-50000-16-matched-8.out",
+      "cell": [
+        50000,
+        16,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -79.26400390000002,
+        "memory": 2.2400022000000073,
+        "pair": -49.152002
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-50000-16-other-8.out",
+      "cell": [
+        50000,
+        16,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 240.44800200000003,
+        "memory": -52.032009099999996,
+        "pair": 157.535986
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-50000-16-other-8.out",
+      "cell": [
+        50000,
+        16,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 157.92000299999998,
+        "memory": 0.8319988000000111,
+        "pair": 157.695994
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-50000-16-matched-1.out",
+      "cell": [
+        50000,
+        16,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 0.0,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-50000-16-matched-1.out",
+      "cell": [
+        50000,
+        16,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 0.736005599999992,
+        "pair": 1.0239930000000008
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-50000-32-matched-8.out",
+      "cell": [
+        50000,
+        32,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 2.815999100000001,
+        "memory": -49.983993000000005,
+        "pair": -49.28000299999999
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-50000-32-matched-8.out",
+      "cell": [
+        50000,
+        32,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -157.37599490000002,
+        "memory": 2.048000999999994,
+        "pair": -51.872
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-50000-32-other-8.out",
+      "cell": [
+        50000,
+        32,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 313.27999009999996,
+        "memory": -49.376011,
+        "pair": 154.62400100000002
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-50000-32-other-8.out",
+      "cell": [
+        50000,
+        32,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 155.90401000000003,
+        "memory": 1.0239930000000008,
+        "pair": 154.879987
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-50000-32-matched-1.out",
+      "cell": [
+        50000,
+        32,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.7039980000000043,
+        "memory": -0.1920009999999972,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-50000-32-matched-1.out",
+      "cell": [
+        50000,
+        32,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -1.3439950000000145,
+        "memory": -1.0239920000000013,
+        "pair": -1.0239930000000008
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-50000-64-matched-8.out",
+      "cell": [
+        50000,
+        64,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 2.848002999999995,
+        "memory": -44.160009,
+        "pair": -43.648003999999965
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-50000-64-matched-8.out",
+      "cell": [
+        50000,
+        64,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -321.53598559999995,
+        "memory": 3.0719940000000223,
+        "pair": -49.152016999999994
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-50000-64-other-8.out",
+      "cell": [
+        50000,
+        64,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 480.7679729000001,
+        "memory": -55.29600400000001,
+        "pair": 153.60000699999998
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-50000-64-other-8.out",
+      "cell": [
+        50000,
+        64,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 153.60000700000003,
+        "memory": -2.0160080000000136,
+        "pair": 153.75998600000003
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-50000-64-matched-1.out",
+      "cell": [
+        50000,
+        64,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 0.8639990000000042,
+        "pair": 1.0240080000000207
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-50000-64-matched-1.out",
+      "cell": [
+        50000,
+        64,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -1.0240069999999935,
+        "memory": 0.0,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-200000-16-matched-8.out",
+      "cell": [
+        200000,
+        16,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 2.592012000000005,
+        "memory": -191.8080001,
+        "pair": -79.20001500000001
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-200000-16-matched-8.out",
+      "cell": [
+        200000,
+        16,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -79.80799600000002,
+        "memory": 3.0720010000000046,
+        "pair": -79.93599700000001
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-200000-16-other-8.out",
+      "cell": [
+        200000,
+        16,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 740.1599879999999,
+        "memory": -194.78399270000003,
+        "pair": 658.176005
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-200000-16-other-8.out",
+      "cell": [
+        200000,
+        16,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 652.319998,
+        "memory": 0.7999986999999986,
+        "pair": 652.447998
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-200000-16-matched-1.out",
+      "cell": [
+        200000,
+        16,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 0.0,
+        "pair": -0.1280009999999887
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-200000-16-matched-1.out",
+      "cell": [
+        200000,
+        16,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -1.0240080000000207,
+        "memory": -1.0240002999999942,
+        "pair": -1.0240080000000207
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-200000-32-matched-8.out",
+      "cell": [
+        200000,
+        32,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 4.383996000000002,
+        "memory": -192.63999200000003,
+        "pair": -154.62398499999998
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-200000-32-matched-8.out",
+      "cell": [
+        200000,
+        32,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -154.91201,
+        "memory": 3.071993999999995,
+        "pair": -155.58399199999997
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-200000-32-other-8.out",
+      "cell": [
+        200000,
+        32,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 810.0480339999999,
+        "memory": -195.26401199999998,
+        "pair": 648.2560629999998
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-200000-32-other-8.out",
+      "cell": [
+        200000,
+        32,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 652.9920389999999,
+        "memory": 1.1519939999999895,
+        "pair": 652.448024
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-200000-32-matched-1.out",
+      "cell": [
+        200000,
+        32,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 1.0239930000000008,
+        "memory": 2.0479860000000016,
+        "pair": 2.0479860000000016
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-200000-32-matched-1.out",
+      "cell": [
+        200000,
+        32,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": -1.024007999999993,
+        "pair": -1.0240069999999935
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-200000-64-matched-8.out",
+      "cell": [
+        200000,
+        64,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 5.888000000000004,
+        "memory": -191.74400000000003,
+        "pair": -191.52000499999994
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-200000-64-matched-8.out",
+      "cell": [
+        200000,
+        64,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -318.687975,
+        "memory": 3.136008999999995,
+        "pair": -192.44801999999999
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-200000-64-other-8.out",
+      "cell": [
+        200000,
+        64,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 980.224046,
+        "memory": -193.279981,
+        "pair": 656.543966
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-200000-64-other-8.out",
+      "cell": [
+        200000,
+        64,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 651.584031,
+        "memory": 0.6720129999999713,
+        "pair": 652.4800060000001
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-200000-64-matched-1.out",
+      "cell": [
+        200000,
+        64,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": -3.3280249999999567,
+        "pair": -4.095972000000003
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-200000-64-matched-1.out",
+      "cell": [
+        200000,
+        64,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -1.0240080000000207,
+        "memory": -1.0240080000000207,
+        "pair": -1.0239480000000523
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-400000-16-matched-8.out",
+      "cell": [
+        400000,
+        16,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 2.048015999999986,
+        "memory": -382.97600330000006,
+        "pair": -80.704004
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-400000-16-matched-8.out",
+      "cell": [
+        400000,
+        16,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -80.73601200000002,
+        "memory": 3.072001099999999,
+        "pair": -79.71197299999999
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-400000-16-other-8.out",
+      "cell": [
+        400000,
+        16,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 1404.800025,
+        "memory": -386.1760054,
+        "pair": 1322.8800620000002
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-400000-16-other-8.out",
+      "cell": [
+        400000,
+        16,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 1318.976043,
+        "memory": -0.03200019999999304,
+        "pair": 1318.976047
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-400000-16-matched-1.out",
+      "cell": [
+        400000,
+        16,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": -0.06398600000001586,
+        "memory": 0.22399500000003236,
+        "pair": 1.023977999999981
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-400000-16-matched-1.out",
+      "cell": [
+        400000,
+        16,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 0.7359980000000155,
+        "memory": 0.0,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-400000-32-matched-8.out",
+      "cell": [
+        400000,
+        32,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 4.735977000000002,
+        "memory": -383.99998899999997,
+        "pair": -154.11201100000005
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-400000-32-matched-8.out",
+      "cell": [
+        400000,
+        32,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -154.81597200000002,
+        "memory": 3.0720090000000146,
+        "pair": -154.81600199999994
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-400000-32-other-8.out",
+      "cell": [
+        400000,
+        32,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 1473.280014,
+        "memory": -386.912019,
+        "pair": 1310.879942
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-400000-32-other-8.out",
+      "cell": [
+        400000,
+        32,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 1319.936039,
+        "memory": -1.0240080000000207,
+        "pair": 1320.064012
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-400000-32-matched-1.out",
+      "cell": [
+        400000,
+        32,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": -1.023977999999981,
+        "memory": -2.3039580000000504,
+        "pair": -3.007948000000038
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-400000-32-matched-1.out",
+      "cell": [
+        400000,
+        32,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -1.0240080000000207,
+        "memory": -1.0239920000000013,
+        "pair": -2.0480149999999586
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-400000-64-matched-8.out",
+      "cell": [
+        400000,
+        64,
+        "matched-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 5.759983999999996,
+        "memory": -382.62400099999996,
+        "pair": -318.144024
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-400000-64-matched-8.out",
+      "cell": [
+        400000,
+        64,
+        "matched-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -317.76002,
+        "memory": 3.0719930000000506,
+        "pair": -318.112015
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-400000-64-other-8.out",
+      "cell": [
+        400000,
+        64,
+        "other-8"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 1642.33589,
+        "memory": -385.120004,
+        "pair": 1316.767936
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-400000-64-other-8.out",
+      "cell": [
+        400000,
+        64,
+        "other-8"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 1312.767927,
+        "memory": -0.35202499999997805,
+        "pair": 1314.8159389999998
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-400000-64-matched-1.out",
+      "cell": [
+        400000,
+        64,
+        "matched-1"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": -1.7920129999999812,
+        "pair": -1.0240080000000207
+      }
+    },
+    {
+      "dataset": "q0028",
+      "process": "q28-2-400000-64-matched-1.out",
+      "cell": [
+        400000,
+        64,
+        "matched-1"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 0.9599919999999651,
+        "memory": -0.22399400000000513,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-0-512-1-other.out",
+      "cell": [
+        512,
+        1,
+        "other"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": -0.8959993999999999,
+        "memory": -1.3120180000000259,
+        "pair": -1.3119880000000417
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-0-512-1-other.out",
+      "cell": [
+        512,
+        1,
+        "other"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 2.0479860000000016,
+        "memory": 1.023977999999981,
+        "pair": 1.0240080000000207
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-0-512-1-own.out",
+      "cell": [
+        512,
+        1,
+        "own"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": -0.3839992000000056,
+        "memory": -1.6959910000000078,
+        "pair": -0.6720130000000268
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-0-512-1-own.out",
+      "cell": [
+        512,
+        1,
+        "own"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -1.0240079999999652,
+        "memory": 0.0,
+        "pair": -1.0239780000000365
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-0-512-8-other.out",
+      "cell": [
+        512,
+        8,
+        "other"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 11.4239976,
+        "memory": -14.176010999999988,
+        "pair": -14.33599000000002
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-0-512-8-other.out",
+      "cell": [
+        512,
+        8,
+        "other"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -312.3200013,
+        "memory": 23.519993000000017,
+        "pair": -13.343989
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-0-512-8-own.out",
+      "cell": [
+        512,
+        8,
+        "own"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 13.952001899999997,
+        "memory": -11.455982999999947,
+        "pair": -11.456013000000043
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-0-512-8-own.out",
+      "cell": [
+        512,
+        8,
+        "own"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -313.3439976,
+        "memory": 24.44797700000001,
+        "pair": -12.288004000000019
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-0-1024-1-other.out",
+      "cell": [
+        1024,
+        1,
+        "other"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 1.024007999999993,
+        "memory": 1.0240079999999097,
+        "pair": 1.0240080000000207
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-0-1024-1-other.out",
+      "cell": [
+        1024,
+        1,
+        "other"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 1.0240080000000207,
+        "memory": 0.31998699999996605,
+        "pair": 0.12797100000006
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-0-1024-1-own.out",
+      "cell": [
+        1024,
+        1,
+        "own"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 0.3199580000000646,
+        "pair": -0.3840329999998948
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-0-1024-1-own.out",
+      "cell": [
+        1024,
+        1,
+        "own"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": -1.984001000000013,
+        "pair": -0.9599920000000761
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-0-1024-8-other.out",
+      "cell": [
+        1024,
+        8,
+        "other"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 12.288003999999992,
+        "memory": -17.40798299999996,
+        "pair": -18.43202100000002
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-0-1024-8-other.out",
+      "cell": [
+        1024,
+        8,
+        "other"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -312.319979,
+        "memory": 161.79200999999998,
+        "pair": -16.383976000000022
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-0-1024-8-own.out",
+      "cell": [
+        1024,
+        8,
+        "own"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 14.496013000000001,
+        "memory": -17.408013,
+        "pair": -17.47202800000003
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-0-1024-8-own.out",
+      "cell": [
+        1024,
+        8,
+        "own"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -312.28803100000005,
+        "memory": 160.351992,
+        "pair": -18.84797199999999
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-1-512-1-other.out",
+      "cell": [
+        512,
+        1,
+        "other"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": -0.12800100000000258,
+        "memory": -1.023977999999981,
+        "pair": -1.0240080000000207
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-1-512-1-other.out",
+      "cell": [
+        512,
+        1,
+        "other"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 0.03200800000002779,
+        "memory": 0.22402399999998934,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-1-512-1-own.out",
+      "cell": [
+        512,
+        1,
+        "own"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": -1.5679899999999636,
+        "pair": -0.7359980000000155
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-1-512-1-own.out",
+      "cell": [
+        512,
+        1,
+        "own"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 0.35199499999999384,
+        "memory": 1.0240079999999652,
+        "pair": 1.0240079999999652
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-1-512-8-other.out",
+      "cell": [
+        512,
+        8,
+        "other"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 12.575998899999997,
+        "memory": -12.896000999999991,
+        "pair": -12.480021000000008
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-1-512-8-other.out",
+      "cell": [
+        512,
+        8,
+        "other"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -311.48801039999995,
+        "memory": 26.17600600000003,
+        "pair": -9.503990000000018
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-1-512-8-own.out",
+      "cell": [
+        512,
+        8,
+        "own"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 12.927997900000001,
+        "memory": -14.751999999999988,
+        "pair": -14.335989999999965
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-1-512-8-own.out",
+      "cell": [
+        512,
+        8,
+        "own"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -313.3439976,
+        "memory": 24.639993999999998,
+        "pair": -12.352020000000019
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-1-1024-1-other.out",
+      "cell": [
+        1024,
+        1,
+        "other"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.3519959999999933,
+        "memory": 0.0,
+        "pair": -0.927984999999909
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-1-1024-1-other.out",
+      "cell": [
+        1024,
+        1,
+        "other"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -1.0240080000000207,
+        "memory": -1.023977999999981,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-1-1024-1-own.out",
+      "cell": [
+        1024,
+        1,
+        "own"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.19200199999999668,
+        "memory": -0.8960369999999607,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-1-1024-1-own.out",
+      "cell": [
+        1024,
+        1,
+        "own"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -1.0240079999999097,
+        "memory": -1.0240079999999652,
+        "pair": -1.024007000000049
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-1-1024-8-other.out",
+      "cell": [
+        1024,
+        8,
+        "other"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 12.79999399999998,
+        "memory": -16.767979000000043,
+        "pair": -16.76797899999999
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-1-1024-8-other.out",
+      "cell": [
+        1024,
+        8,
+        "other"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -308.95999100000006,
+        "memory": 160.06401200000002,
+        "pair": -17.727972000000037
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-1-1024-8-own.out",
+      "cell": [
+        1024,
+        8,
+        "own"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 13.312012000000012,
+        "memory": -17.567993000000058,
+        "pair": -18.783987000000003
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-1-1024-8-own.out",
+      "cell": [
+        1024,
+        8,
+        "own"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -311.679989,
+        "memory": 157.08798099999998,
+        "pair": -21.503985000000004
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-2-512-1-other.out",
+      "cell": [
+        512,
+        1,
+        "other"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 1.0240004000000025,
+        "memory": 1.215993999999998,
+        "pair": 1.215993999999998
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-2-512-1-other.out",
+      "cell": [
+        512,
+        1,
+        "other"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 1.0240079999999652,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-2-512-1-own.out",
+      "cell": [
+        512,
+        1,
+        "own"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.35200270000000644,
+        "memory": 2.0480160000000414,
+        "pair": 2.048015999999986
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-2-512-1-own.out",
+      "cell": [
+        512,
+        1,
+        "own"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -0.9599929999999923,
+        "memory": 0.0,
+        "pair": 0.0
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-2-512-8-other.out",
+      "cell": [
+        512,
+        8,
+        "other"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 329.6959883,
+        "memory": -32.28798500000002,
+        "pair": 5.952000999999985
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-2-512-8-other.out",
+      "cell": [
+        512,
+        8,
+        "other"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 3.551990000000005,
+        "memory": 2.2400029999999904,
+        "pair": 3.6160049999999777
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-2-512-8-own.out",
+      "cell": [
+        512,
+        8,
+        "own"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 327.7440144,
+        "memory": -40.031998999999985,
+        "pair": -2.1439789999999626
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-2-512-8-own.out",
+      "cell": [
+        512,
+        8,
+        "own"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 4.160017000000016,
+        "memory": 3.904014999999983,
+        "pair": 5.3119960000000415
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-2-1024-1-other.out",
+      "cell": [
+        1024,
+        1,
+        "other"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.8320059999999962,
+        "memory": -0.1599790000000878,
+        "pair": 0.8639690000000755
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-2-1024-1-other.out",
+      "cell": [
+        1024,
+        1,
+        "other"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 1.0240079999999097,
+        "memory": 1.0240079999999652,
+        "pair": 1.0240080000000207
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-2-1024-1-own.out",
+      "cell": [
+        1024,
+        1,
+        "own"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": 1.0240080000000207,
+        "pair": 1.024007000000049
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-2-1024-1-own.out",
+      "cell": [
+        1024,
+        1,
+        "own"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -2.0479860000000016,
+        "memory": -2.0479849999999744,
+        "pair": -1.0240080000000207
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-2-1024-8-other.out",
+      "cell": [
+        1024,
+        8,
+        "other"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 316.767991,
+        "memory": -179.20002300000004,
+        "pair": -7.840007999999954
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-2-1024-8-other.out",
+      "cell": [
+        1024,
+        8,
+        "other"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -5.952000999999929,
+        "memory": 1.9519929999999852,
+        "pair": -6.144017000000002
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-2-1024-8-own.out",
+      "cell": [
+        1024,
+        8,
+        "own"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 318.75202,
+        "memory": -173.05600699999997,
+        "pair": -4.096031
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-2-1024-8-own.out",
+      "cell": [
+        1024,
+        8,
+        "own"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -7.679998999999937,
+        "memory": 1.376002999999959,
+        "pair": -7.871986000000053
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-3-512-1-other.out",
+      "cell": [
+        512,
+        1,
+        "other"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.735998099999996,
+        "memory": 0.0,
+        "pair": -1.0240079999999652
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-3-512-1-other.out",
+      "cell": [
+        512,
+        1,
+        "other"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -2.048015999999986,
+        "memory": -2.1120020000000017,
+        "pair": -2.0479860000000016
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-3-512-1-own.out",
+      "cell": [
+        512,
+        1,
+        "own"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": -0.9920000000000484,
+        "pair": -0.9919999999999929
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-3-512-1-own.out",
+      "cell": [
+        512,
+        1,
+        "own"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 1.0240080000000207,
+        "memory": 1.0240080000000207,
+        "pair": 1.0240080000000207
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-3-512-8-other.out",
+      "cell": [
+        512,
+        8,
+        "other"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 13.6319995,
+        "memory": -10.944009000000033,
+        "pair": -11.264025999999983
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-3-512-8-other.out",
+      "cell": [
+        512,
+        8,
+        "other"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -313.5679956,
+        "memory": 24.576008000000037,
+        "pair": -13.311982
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-3-512-8-own.out",
+      "cell": [
+        512,
+        8,
+        "own"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 12.288000399999998,
+        "memory": -12.288003999999964,
+        "pair": -12.288003999999964
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-3-512-8-own.out",
+      "cell": [
+        512,
+        8,
+        "own"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -316.1919863,
+        "memory": 22.752017000000013,
+        "pair": -15.13600399999998
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-3-1024-1-other.out",
+      "cell": [
+        1024,
+        1,
+        "other"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 0.0,
+        "memory": -0.8639690000000755,
+        "pair": -1.8239610000000406
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-3-1024-1-other.out",
+      "cell": [
+        1024,
+        1,
+        "other"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -1.3760329999999987,
+        "memory": -2.048015999999986,
+        "pair": -2.0480150000000696
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-3-1024-1-own.out",
+      "cell": [
+        1024,
+        1,
+        "own"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": -0.1280009999999887,
+        "memory": -0.7680059999999322,
+        "pair": -0.9919999999999929
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-3-1024-1-own.out",
+      "cell": [
+        1024,
+        1,
+        "own"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": 2.0160080000000136,
+        "memory": 1.023977999999981,
+        "pair": 1.0240079999999097
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-3-1024-8-other.out",
+      "cell": [
+        1024,
+        8,
+        "other"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 15.264003999999998,
+        "memory": -18.43202100000002,
+        "pair": -20.480007000000022
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-3-1024-8-other.out",
+      "cell": [
+        1024,
+        8,
+        "other"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -309.24801599999995,
+        "memory": 160.95998900000004,
+        "pair": -17.18401900000005
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-3-1024-8-own.out",
+      "cell": [
+        1024,
+        8,
+        "own"
+      ],
+      "order": "cm",
+      "deltas_us": {
+        "compute": 14.591991999999998,
+        "memory": -17.18401999999997,
+        "pair": -17.152011999999996
+      }
+    },
+    {
+      "dataset": "q0031",
+      "process": "q31-3-1024-8-own.out",
+      "cell": [
+        1024,
+        8,
+        "own"
+      ],
+      "order": "mc",
+      "deltas_us": {
+        "compute": -311.071977,
+        "memory": 160.99199599999997,
+        "pair": -17.31202000000004
+      }
+    }
+  ]
+}

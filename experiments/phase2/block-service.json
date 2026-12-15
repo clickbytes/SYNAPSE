@@ -1,0 +1,135 @@
+{
+  "blocks": {
+    "144": 12257280,
+    "210": 3454720
+  },
+  "matvec_bytes": 2490539520,
+  "local_read_beats": 31424000,
+  "allocated": [
+    1622610,
+    1622820
+  ],
+  "fixed": 237300,
+  "rows": [
+    {
+      "bus": 32,
+      "fused": false,
+      "shared": false,
+      "cycles": [
+        96973897,
+        79251067
+      ],
+      "saving_pct": 18.2759
+    },
+    {
+      "bus": 32,
+      "fused": false,
+      "shared": true,
+      "cycles": [
+        173360668,
+        142093900
+      ],
+      "saving_pct": 18.0357
+    },
+    {
+      "bus": 32,
+      "fused": true,
+      "shared": false,
+      "cycles": [
+        79250561,
+        79130939
+      ],
+      "saving_pct": 0.1509
+    },
+    {
+      "bus": 32,
+      "fused": true,
+      "shared": true,
+      "cycles": [
+        141936668,
+        110669900
+      ],
+      "saving_pct": 22.0287
+    },
+    {
+      "bus": 64,
+      "fused": false,
+      "shared": false,
+      "cycles": [
+        94740517,
+        63473749
+      ],
+      "saving_pct": 33.0025
+    },
+    {
+      "bus": 64,
+      "fused": false,
+      "shared": true,
+      "cycles": [
+        134445988,
+        103179220
+      ],
+      "saving_pct": 23.256
+    },
+    {
+      "bus": 64,
+      "fused": true,
+      "shared": false,
+      "cycles": [
+        63316517,
+        40216259
+      ],
+      "saving_pct": 36.4838
+    },
+    {
+      "bus": 64,
+      "fused": true,
+      "shared": true,
+      "cycles": [
+        103021988,
+        71755220
+      ],
+      "saving_pct": 30.3496
+    },
+    {
+      "bus": 128,
+      "fused": false,
+      "shared": false,
+      "cycles": [
+        94665753,
+        63398985
+      ],
+      "saving_pct": 33.0286
+    },
+    {
+      "bus": 128,
+      "fused": false,
+      "shared": true,
+      "cycles": [
+        114995412,
+        83728644
+      ],
+      "saving_pct": 27.1896
+    },
+    {
+      "bus": 128,
+      "fused": true,
+      "shared": false,
+      "cycles": [
+        63241753,
+        31974985
+      ],
+      "saving_pct": 49.4401
+    },
+    {
+      "bus": 128,
+      "fused": true,
+      "shared": true,
+      "cycles": [
+        83571412,
+        52304644
+      ],
+      "saving_pct": 37.4132
+    }
+  ]
+}

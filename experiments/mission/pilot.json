@@ -1,0 +1,212 @@
+{
+  "schema": "synapse-cpu-memory-pilot-summary/0.1",
+  "scientific_acceptance": "unverified",
+  "manifest_sha256": "c7a94ed1a14fefd8c3f9f15ee82f1e3ea96a01cba6ce714484be48c118e2cc49",
+  "journal_sha256": "2ff82d5877c993e78c15eabe7fa5ae1787ac47b6534de0f3a6808dbb2b9857b1",
+  "project_git_commit": "744640c7805af01b73c1a75b268f87280e8ec20f",
+  "identical_stdout": [],
+  "statistic": "median effective read GB/s across all samples within each process",
+  "comparisons": [
+    {
+      "small_slot": 1,
+      "large_slot": 2,
+      "small_median_gb_per_second": 74.89828571428572,
+      "large_median_gb_per_second": 16.82221542626526,
+      "small_over_large": 4.452343750000001
+    },
+    {
+      "small_slot": 4,
+      "large_slot": 3,
+      "small_median_gb_per_second": 74.89828571428572,
+      "large_median_gb_per_second": 13.868333126679063,
+      "small_over_large": 5.400669642857144
+    }
+  ],
+  "same_footprint_ratios": [
+    {
+      "footprint": "small",
+      "numerator_slot": 1,
+      "denominator_slot": 4,
+      "median_rate_ratio": 1.0
+    },
+    {
+      "footprint": "large",
+      "numerator_slot": 2,
+      "denominator_slot": 3,
+      "median_rate_ratio": 1.2129947609856369
+    }
+  ],
+  "process_samples": [
+    {
+      "slot": 1,
+      "samples": [
+        {
+          "index": 1,
+          "read_gb_per_second": 43.690666666666665
+        },
+        {
+          "index": 2,
+          "read_gb_per_second": 74.89828571428572
+        },
+        {
+          "index": 3,
+          "read_gb_per_second": 74.89828571428572
+        },
+        {
+          "index": 4,
+          "read_gb_per_second": 77.10117647058824
+        },
+        {
+          "index": 5,
+          "read_gb_per_second": 74.89828571428572
+        },
+        {
+          "index": 6,
+          "read_gb_per_second": 74.89828571428572
+        },
+        {
+          "index": 7,
+          "read_gb_per_second": 77.10117647058824
+        },
+        {
+          "index": 8,
+          "read_gb_per_second": 74.89828571428572
+        },
+        {
+          "index": 9,
+          "read_gb_per_second": 74.89828571428572
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "samples": [
+        {
+          "index": 1,
+          "read_gb_per_second": 17.035733252100627
+        },
+        {
+          "index": 2,
+          "read_gb_per_second": 19.689834815010414
+        },
+        {
+          "index": 3,
+          "read_gb_per_second": 18.755446745479446
+        },
+        {
+          "index": 4,
+          "read_gb_per_second": 17.73255753732329
+        },
+        {
+          "index": 5,
+          "read_gb_per_second": 2.6039750579123613
+        },
+        {
+          "index": 6,
+          "read_gb_per_second": 16.193833160396707
+        },
+        {
+          "index": 7,
+          "read_gb_per_second": 9.492731310559444
+        },
+        {
+          "index": 8,
+          "read_gb_per_second": 16.40843639208783
+        },
+        {
+          "index": 9,
+          "read_gb_per_second": 16.82221542626526
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "samples": [
+        {
+          "index": 1,
+          "read_gb_per_second": 16.48785415950076
+        },
+        {
+          "index": 2,
+          "read_gb_per_second": 16.412449313996426
+        },
+        {
+          "index": 3,
+          "read_gb_per_second": 13.211186487390988
+        },
+        {
+          "index": 4,
+          "read_gb_per_second": 15.748818173284521
+        },
+        {
+          "index": 5,
+          "read_gb_per_second": 13.708555787065407
+        },
+        {
+          "index": 6,
+          "read_gb_per_second": 14.845123213732691
+        },
+        {
+          "index": 7,
+          "read_gb_per_second": 13.129509909416392
+        },
+        {
+          "index": 8,
+          "read_gb_per_second": 13.868333126679063
+        },
+        {
+          "index": 9,
+          "read_gb_per_second": 12.485834635707375
+        }
+      ]
+    },
+    {
+      "slot": 4,
+      "samples": [
+        {
+          "index": 1,
+          "read_gb_per_second": 56.98782608695652
+        },
+        {
+          "index": 2,
+          "read_gb_per_second": 74.89828571428572
+        },
+        {
+          "index": 3,
+          "read_gb_per_second": 74.89828571428572
+        },
+        {
+          "index": 4,
+          "read_gb_per_second": 77.10117647058824
+        },
+        {
+          "index": 5,
+          "read_gb_per_second": 77.10117647058824
+        },
+        {
+          "index": 6,
+          "read_gb_per_second": 74.89828571428572
+        },
+        {
+          "index": 7,
+          "read_gb_per_second": 77.10117647058824
+        },
+        {
+          "index": 8,
+          "read_gb_per_second": 77.10117647058824
+        },
+        {
+          "index": 9,
+          "read_gb_per_second": 74.89828571428572
+        }
+      ]
+    }
+  ],
+  "reason": null,
+  "limitations": [
+    "Descriptive only; no pooled samples, threshold, or scientific acceptance.",
+    "Algorithmic read rates do not establish DRAM traffic or cache residency.",
+    "The supplied review and its local journal are declarations, not proof of execution."
+  ],
+  "review_sha256": "abf1f6469e358a7d7b6f0c9f4c26cef7b05d1319a50632de470bfa99da90f063"
+}

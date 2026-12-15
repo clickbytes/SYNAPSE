@@ -1,4 +1,4 @@
-# Research Boilerplate: the hypothesis
+# SYNAPSE: the hypothesis
 
 **Version:** 0.1.0
 
@@ -8,22 +8,27 @@ This file holds the current formulation and nothing else: no number that a recor
 
 ## Statement
 
-*Not yet written.* State what is proposed in a few sentences that an observation, a computation or a proof could count against. Q-0001 asks for it and T-0001 is the task.
+H-SYNAPSE-001 (D-0002, 2026-12-15). Under a shared resource envelope, a transformer specialist may improve latency, throughput or energy efficiency through locality, less movement, specialized execution and scheduling.
 
 ## What is assumed
 
-Each assumption is a claim of type `assumption` with status `assumed`, kept apart from what is derived or computed. List their identifiers here once they exist.
+C-0069 limits the first comparison to fixed token replay.
 
 ## What would refute it
 
-The observations that would end the hypothesis, as distinct from the ones that would end a single claim. Written before the results they concern, dated, and never reworded after a result without a decision saying so.
+Reject discovery for a registered search if no legal candidate improves a held-out metric at matched quality and constraints beyond uncertainty. Exclusion requires exhaustive coverage of the defined domain. An unvalidated comparison is inconclusive.
 
-## What is meant by the words
+For matched interventions reject each local prediction if its stated effect fails.
 
-Each term is defined once, where it is introduced. When a word has several meanings that the evidence can reach separately, name them here and make every claim say which one it reaches.
+- H01. Memory service accounts for more than half of decode time under a bandwidth intervention.
+- H02. More usable local storage reduces off-chip bytes and time.
+- H03. Split phase resources reduce aggregate service time at fixed mix.
+- H04. Lower precision increases throughput at matched numerical quality.
+- H05. Scheduling reduces stalled cycles.
+- H06. Search beats manual selection at equal evaluation count.
+- H07. Heterogeneous units extend the homogeneous latency-energy frontier.
+- H08. Changing workload or memory reverses at least one robust design ranking.
 
 ## What remains
 
-The queue of the programme: the open questions in the order they should be taken, each with the first step that would decide it. The full list is generated in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md); this section holds only the order and the reason for it.
-
-1. Q-0001: the first formulation.
+Start with Q-0002, then Q-0004 and Q-0003 before modeling.

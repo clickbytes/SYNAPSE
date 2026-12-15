@@ -1,0 +1,178 @@
+{
+  "copy-4-profiled": {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-copy-b659173\\copy-4-profiled",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_copy_control_barrier.exe",
+      "--block",
+      "0",
+      "--trace-size-mib",
+      "4"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 90,
+    "raw_sha256": {
+      "copy-4-profiled.err": "10f0dddd23c3d804f3dd52bb77d3b2eb010bfe6f1fcc2dee9739e922faa4554b",
+      "copy-4-profiled.nsys-rep": "6af82fc34cefd2b963087194285e624505d22d7b48858002b24fb059d7eaf57e",
+      "copy-4-profiled.out": "0e03f2b52e40f532688e8f74b70e35facd5020be07f931a63652a031a35711cd",
+      "copy-4-profiled.sqlite": "957d8f7fcb156c186da6a99157445ee9c35cd856ca43e9546acbbdc5f2cb2bc8"
+    }
+  },
+  "copy-64-profiled": {
+    "argv": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe",
+      "profile",
+      "--sample=none",
+      "--trace=cuda,nvtx",
+      "--export=sqlite",
+      "--output=D:\\Git\\SYNAPSE\\dist\\synapse\\phase-copy-b659173\\copy-64-profiled",
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_copy_control_barrier.exe",
+      "--block",
+      "0",
+      "--trace-size-mib",
+      "64"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 90,
+    "raw_sha256": {
+      "copy-64-profiled.err": "10f0dddd23c3d804f3dd52bb77d3b2eb010bfe6f1fcc2dee9739e922faa4554b",
+      "copy-64-profiled.nsys-rep": "e588f5bd4a30dc5f28e7ab226e2e3376fa8c5bb9f0a6bf7718decda809f3946e",
+      "copy-64-profiled.out": "c8b07f53a6d16f9515f22510648ab31bf7515607dcd0a4de8f935f0ec59eef89",
+      "copy-64-profiled.sqlite": "b502090310768a46688ec3c8985a83be9992762adb3d205c045abc383198405b"
+    }
+  },
+  "post": {
+    "argv": [
+      "nvidia-smi",
+      "--query-gpu=index,name,pci.bus_id,driver_version,temperature.gpu,clocks.gr,clocks.mem,utilization.gpu",
+      "--format=csv,noheader,nounits"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 10,
+    "raw_sha256": {
+      "post.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "post.out": "dd2ea430c8f785469d1c25674b4fb5ed65f5407d5950f69ed6ed6e42c0815285"
+    }
+  },
+  "pre": {
+    "argv": [
+      "nvidia-smi",
+      "--query-gpu=index,name,pci.bus_id,driver_version,temperature.gpu,clocks.gr,clocks.mem,utilization.gpu",
+      "--format=csv,noheader,nounits"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 10,
+    "raw_sha256": {
+      "pre.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pre.out": "d88bb8391697c97c482e6edc82ee5ecb7fd758636ca1bbcff74b3ba34d751aa2"
+    }
+  },
+  "sweep-0-block-0": {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_copy_control_barrier.exe",
+      "--block",
+      "0"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "raw_sha256": {
+      "sweep-0-block-0.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sweep-0-block-0.out": "d8ca8d97b58441dbf4b07b97a2fc819ff694ee1c2ecbfd4194e0ea7c72131822"
+    }
+  },
+  "sweep-0-block-1": {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_copy_control_barrier.exe",
+      "--block",
+      "1"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "raw_sha256": {
+      "sweep-0-block-1.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sweep-0-block-1.out": "bc1cfd5d07750ae11be803abb5ed26b6415153a996a8031ff89034aaa0c7e225"
+    }
+  },
+  "sweep-0-block-2": {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_copy_control_barrier.exe",
+      "--block",
+      "2"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "raw_sha256": {
+      "sweep-0-block-2.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sweep-0-block-2.out": "69d62e42cc359e9c95dad8d808c3fcefd85fdf547fa983e609807b830e4fc46e"
+    }
+  },
+  "sweep-0-block-3": {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_copy_control_barrier.exe",
+      "--block",
+      "3"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "raw_sha256": {
+      "sweep-0-block-3.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sweep-0-block-3.out": "470368e3c0cf547f87984147d0b29582e6f0e8ae5f21a79e1fa8514b5ce052ee"
+    }
+  },
+  "sweep-1-block-0": {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_copy_control_barrier.exe",
+      "--block",
+      "0"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "raw_sha256": {
+      "sweep-1-block-0.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sweep-1-block-0.out": "7de5824a0ebc51a8bf87a2dd056d1d410156fa46b70191e22f4a0e83bfce5b13"
+    }
+  },
+  "sweep-1-block-1": {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_copy_control_barrier.exe",
+      "--block",
+      "1"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "raw_sha256": {
+      "sweep-1-block-1.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sweep-1-block-1.out": "81299f80c745d0b83876d347eda990b2ee59f5d27550e95719535e7a44086948"
+    }
+  },
+  "sweep-1-block-2": {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_copy_control_barrier.exe",
+      "--block",
+      "2"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "raw_sha256": {
+      "sweep-1-block-2.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sweep-1-block-2.out": "af5d135249cb4bbae67cfa10e11c20c1235d646bff41b3cec385c12331076c86"
+    }
+  },
+  "sweep-1-block-3": {
+    "argv": [
+      "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_copy_control_barrier.exe",
+      "--block",
+      "3"
+    ],
+    "returncode": 0,
+    "timeout_limit_s": 60,
+    "raw_sha256": {
+      "sweep-1-block-3.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sweep-1-block-3.out": "acf3b7badfe11387c2dad71b7a519fa6e9afdb13d1e34516bdda0e55224b33a8"
+    }
+  }
+}

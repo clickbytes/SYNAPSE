@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "D:\\Git\\SYNAPSE\\dist\\synapse\\phase_copy_wait.exe",
+    "--block",
+    "2",
+    "--wait-mode",
+    "blocking"
+  ],
+  "returncode": 0,
+  "timeout_limit_s": 60
+}

@@ -1,0 +1,767 @@
+{
+  "fixed": 1032360,
+  "rows": [
+    {
+      "bus": 32,
+      "stalled": false,
+      "designs": {
+        "r4": {
+          "cycles": 316866624,
+          "early": 0,
+          "drain": 20240,
+          "blocked": 61160192,
+          "masked": 0,
+          "activation": 4048,
+          "weight": 128953784,
+          "issued": 125696000,
+          "denied": 58330880
+        },
+        "r8": {
+          "cycles": 316874796,
+          "early": 0,
+          "drain": 20240,
+          "blocked": 61045248,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 129072852,
+          "issued": 125696000,
+          "denied": 55679520
+        },
+        "8": {
+          "cycles": 316867124,
+          "early": 0,
+          "drain": 20240,
+          "blocked": 60826896,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 129283532,
+          "issued": 125696000,
+          "denied": 57592760
+        },
+        "9": {
+          "cycles": 316867124,
+          "early": 0,
+          "drain": 20240,
+          "blocked": 60826896,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 129283532,
+          "issued": 125696000,
+          "denied": 56963832
+        },
+        "10": {
+          "cycles": 316867124,
+          "early": 0,
+          "drain": 20240,
+          "blocked": 60826896,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 129283532,
+          "issued": 125696000,
+          "denied": 56334904
+        },
+        "11": {
+          "cycles": 316867124,
+          "early": 0,
+          "drain": 20240,
+          "blocked": 60826896,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 129283532,
+          "issued": 125696000,
+          "denied": 55705976
+        },
+        "12": {
+          "cycles": 316867124,
+          "early": 0,
+          "drain": 20240,
+          "blocked": 60826896,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 129283532,
+          "issued": 125696000,
+          "denied": 55077048
+        },
+        "13": {
+          "cycles": 316867124,
+          "early": 0,
+          "drain": 20240,
+          "blocked": 60826896,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 129283532,
+          "issued": 125696000,
+          "denied": 54448120
+        },
+        "14": {
+          "cycles": 316867124,
+          "early": 0,
+          "drain": 20240,
+          "blocked": 60826896,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 129283532,
+          "issued": 125696000,
+          "denied": 53819192
+        },
+        "15": {
+          "cycles": 316867124,
+          "early": 0,
+          "drain": 20240,
+          "blocked": 60826896,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 129283532,
+          "issued": 125696000,
+          "denied": 53009112
+        },
+        "16": {
+          "cycles": 316867124,
+          "early": 0,
+          "drain": 20240,
+          "blocked": 60826896,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 129283532,
+          "issued": 125696000,
+          "denied": 49996120
+        }
+      }
+    },
+    {
+      "bus": 32,
+      "stalled": true,
+      "designs": {
+        "r4": {
+          "cycles": 316882068,
+          "early": 0,
+          "drain": 19444,
+          "blocked": 20228484,
+          "masked": 75861356,
+          "activation": 1012,
+          "weight": 94043412,
+          "issued": 125696000,
+          "denied": 13806664
+        },
+        "r8": {
+          "cycles": 316885776,
+          "early": 0,
+          "drain": 18788,
+          "blocked": 22002580,
+          "masked": 75026224,
+          "activation": 5060,
+          "weight": 93104764,
+          "issued": 125696000,
+          "denied": 10887524
+        },
+        "8": {
+          "cycles": 316891084,
+          "early": 0,
+          "drain": 18576,
+          "blocked": 12402404,
+          "masked": 79036724,
+          "activation": 5060,
+          "weight": 98699960,
+          "issued": 125696000,
+          "denied": 16116540
+        },
+        "9": {
+          "cycles": 316877384,
+          "early": 0,
+          "drain": 19444,
+          "blocked": 21474444,
+          "masked": 75329576,
+          "activation": 5060,
+          "weight": 93320500,
+          "issued": 125696000,
+          "denied": 11771568
+        },
+        "10": {
+          "cycles": 316875656,
+          "early": 0,
+          "drain": 18580,
+          "blocked": 21761120,
+          "masked": 75164276,
+          "activation": 5060,
+          "weight": 93198260,
+          "issued": 125696000,
+          "denied": 10779092
+        },
+        "11": {
+          "cycles": 316875656,
+          "early": 0,
+          "drain": 18580,
+          "blocked": 21761120,
+          "masked": 75164276,
+          "activation": 5060,
+          "weight": 93198260,
+          "issued": 125696000,
+          "denied": 9825984
+        },
+        "12": {
+          "cycles": 316875656,
+          "early": 0,
+          "drain": 18580,
+          "blocked": 21761120,
+          "masked": 75164276,
+          "activation": 5060,
+          "weight": 93198260,
+          "issued": 125696000,
+          "denied": 8904356
+        },
+        "13": {
+          "cycles": 316875656,
+          "early": 0,
+          "drain": 18580,
+          "blocked": 21761120,
+          "masked": 75164276,
+          "activation": 5060,
+          "weight": 93198260,
+          "issued": 125696000,
+          "denied": 7983160
+        },
+        "14": {
+          "cycles": 316875656,
+          "early": 0,
+          "drain": 18580,
+          "blocked": 21761120,
+          "masked": 75164276,
+          "activation": 5060,
+          "weight": 93198260,
+          "issued": 125696000,
+          "denied": 7078424
+        },
+        "15": {
+          "cycles": 316875656,
+          "early": 0,
+          "drain": 18580,
+          "blocked": 21761120,
+          "masked": 75164276,
+          "activation": 5060,
+          "weight": 93198260,
+          "issued": 125696000,
+          "denied": 6066980
+        },
+        "16": {
+          "cycles": 316875656,
+          "early": 0,
+          "drain": 18580,
+          "blocked": 21761120,
+          "masked": 75164276,
+          "activation": 5060,
+          "weight": 93198260,
+          "issued": 125696000,
+          "denied": 4664156
+        }
+      }
+    },
+    {
+      "bus": 64,
+      "stalled": false,
+      "designs": {
+        "r4": {
+          "cycles": 194727136,
+          "early": 6227712,
+          "drain": 20240,
+          "blocked": 62545188,
+          "masked": 0,
+          "activation": 4048,
+          "weight": 5429300,
+          "issued": 125696000,
+          "denied": 62050632
+        },
+        "r8": {
+          "cycles": 194735304,
+          "early": 8303616,
+          "drain": 20240,
+          "blocked": 62528364,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 5450244,
+          "issued": 125696000,
+          "denied": 61617180
+        },
+        "8": {
+          "cycles": 194727928,
+          "early": 5795136,
+          "drain": 20240,
+          "blocked": 62479556,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 5491676,
+          "issued": 125696000,
+          "denied": 61916496
+        },
+        "9": {
+          "cycles": 194727928,
+          "early": 6314112,
+          "drain": 20240,
+          "blocked": 62479556,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 5491676,
+          "issued": 125696000,
+          "denied": 61806544
+        },
+        "10": {
+          "cycles": 194727928,
+          "early": 6833088,
+          "drain": 20240,
+          "blocked": 62479556,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 5491676,
+          "issued": 125696000,
+          "denied": 61696592
+        },
+        "11": {
+          "cycles": 194727928,
+          "early": 7352064,
+          "drain": 20240,
+          "blocked": 62479556,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 5491676,
+          "issued": 125696000,
+          "denied": 61586640
+        },
+        "12": {
+          "cycles": 194727928,
+          "early": 7871040,
+          "drain": 20240,
+          "blocked": 62479556,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 5491676,
+          "issued": 125696000,
+          "denied": 61476688
+        },
+        "13": {
+          "cycles": 194727928,
+          "early": 8390016,
+          "drain": 20240,
+          "blocked": 62479556,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 5491676,
+          "issued": 125696000,
+          "denied": 61366736
+        },
+        "14": {
+          "cycles": 194727928,
+          "early": 8908992,
+          "drain": 20240,
+          "blocked": 62479556,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 5491676,
+          "issued": 125696000,
+          "denied": 61256784
+        },
+        "15": {
+          "cycles": 194727928,
+          "early": 9427968,
+          "drain": 20240,
+          "blocked": 62479556,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 5491676,
+          "issued": 125696000,
+          "denied": 61117616
+        },
+        "16": {
+          "cycles": 194727928,
+          "early": 9946944,
+          "drain": 20240,
+          "blocked": 62479556,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 5491676,
+          "issued": 125696000,
+          "denied": 60597576
+        }
+      }
+    },
+    {
+      "bus": 64,
+      "stalled": true,
+      "designs": {
+        "r4": {
+          "cycles": 196670296,
+          "early": 5465016,
+          "drain": 18368,
+          "blocked": 21821988,
+          "masked": 42010100,
+          "activation": 1012,
+          "weight": 6090468,
+          "issued": 125696000,
+          "denied": 14991588
+        },
+        "r8": {
+          "cycles": 194745920,
+          "early": 7698960,
+          "drain": 18080,
+          "blocked": 22703408,
+          "masked": 41455080,
+          "activation": 5060,
+          "weight": 3835932,
+          "issued": 125696000,
+          "denied": 12403152
+        },
+        "8": {
+          "cycles": 197802604,
+          "early": 5126688,
+          "drain": 18792,
+          "blocked": 12677096,
+          "masked": 46411024,
+          "activation": 5060,
+          "weight": 11962272,
+          "issued": 125696000,
+          "denied": 16626944
+        },
+        "9": {
+          "cycles": 194825876,
+          "early": 5763096,
+          "drain": 18944,
+          "blocked": 22422484,
+          "masked": 41626152,
+          "activation": 5060,
+          "weight": 4024876,
+          "issued": 125696000,
+          "denied": 13090400
+        },
+        "10": {
+          "cycles": 194735804,
+          "early": 6287328,
+          "drain": 18728,
+          "blocked": 22661668,
+          "masked": 41476860,
+          "activation": 5060,
+          "weight": 3845128,
+          "issued": 125696000,
+          "denied": 12831804
+        },
+        "11": {
+          "cycles": 194735804,
+          "early": 6806304,
+          "drain": 18728,
+          "blocked": 22661668,
+          "masked": 41476860,
+          "activation": 5060,
+          "weight": 3845128,
+          "issued": 125696000,
+          "denied": 12663104
+        },
+        "12": {
+          "cycles": 194735804,
+          "early": 7325280,
+          "drain": 18728,
+          "blocked": 22661668,
+          "masked": 41476860,
+          "activation": 5060,
+          "weight": 3845128,
+          "issued": 125696000,
+          "denied": 12501388
+        },
+        "13": {
+          "cycles": 194735804,
+          "early": 7844256,
+          "drain": 18728,
+          "blocked": 22661668,
+          "masked": 41476860,
+          "activation": 5060,
+          "weight": 3845128,
+          "issued": 125696000,
+          "denied": 12339248
+        },
+        "14": {
+          "cycles": 194735804,
+          "early": 8363232,
+          "drain": 18728,
+          "blocked": 22661668,
+          "masked": 41476860,
+          "activation": 5060,
+          "weight": 3845128,
+          "issued": 125696000,
+          "denied": 12182004
+        },
+        "15": {
+          "cycles": 194735804,
+          "early": 8882208,
+          "drain": 18728,
+          "blocked": 22661668,
+          "masked": 41476860,
+          "activation": 5060,
+          "weight": 3845128,
+          "issued": 125696000,
+          "denied": 12008436
+        },
+        "16": {
+          "cycles": 194735804,
+          "early": 9401184,
+          "drain": 18728,
+          "blocked": 22661668,
+          "masked": 41476860,
+          "activation": 5060,
+          "weight": 3845128,
+          "issued": 125696000,
+          "denied": 11760840
+        }
+      }
+    },
+    {
+      "bus": 128,
+      "stalled": false,
+      "designs": {
+        "r4": {
+          "cycles": 189909540,
+          "early": 7515216,
+          "drain": 20240,
+          "blocked": 62840484,
+          "masked": 0,
+          "activation": 4048,
+          "weight": 316408,
+          "issued": 125696000,
+          "denied": 62831376
+        },
+        "r8": {
+          "cycles": 189917708,
+          "early": 10030464,
+          "drain": 20240,
+          "blocked": 62840556,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 320456,
+          "issued": 125696000,
+          "denied": 62823864
+        },
+        "8": {
+          "cycles": 189910476,
+          "early": 7018320,
+          "drain": 20240,
+          "blocked": 62840408,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 313372,
+          "issued": 125696000,
+          "denied": 62831156
+        },
+        "9": {
+          "cycles": 189910476,
+          "early": 7645224,
+          "drain": 20240,
+          "blocked": 62840408,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 313372,
+          "issued": 125696000,
+          "denied": 62829132
+        },
+        "10": {
+          "cycles": 189910476,
+          "early": 8272128,
+          "drain": 20240,
+          "blocked": 62840408,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 313372,
+          "issued": 125696000,
+          "denied": 62827108
+        },
+        "11": {
+          "cycles": 189910476,
+          "early": 8899032,
+          "drain": 20240,
+          "blocked": 62840408,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 313372,
+          "issued": 125696000,
+          "denied": 62825084
+        },
+        "12": {
+          "cycles": 189910476,
+          "early": 9525936,
+          "drain": 20240,
+          "blocked": 62840408,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 313372,
+          "issued": 125696000,
+          "denied": 62823060
+        },
+        "13": {
+          "cycles": 189910476,
+          "early": 10152840,
+          "drain": 20240,
+          "blocked": 62840408,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 313372,
+          "issued": 125696000,
+          "denied": 62821036
+        },
+        "14": {
+          "cycles": 189910476,
+          "early": 10779744,
+          "drain": 20240,
+          "blocked": 62840408,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 313372,
+          "issued": 125696000,
+          "denied": 62818864
+        },
+        "15": {
+          "cycles": 189910476,
+          "early": 11406648,
+          "drain": 20240,
+          "blocked": 62840408,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 313372,
+          "issued": 125696000,
+          "denied": 62816120
+        },
+        "16": {
+          "cycles": 189910476,
+          "early": 12033552,
+          "drain": 20240,
+          "blocked": 62840408,
+          "masked": 0,
+          "activation": 8096,
+          "weight": 313372,
+          "issued": 125696000,
+          "denied": 62807520
+        }
+      }
+    },
+    {
+      "bus": 128,
+      "stalled": true,
+      "designs": {
+        "r4": {
+          "cycles": 192394860,
+          "early": 6592540,
+          "drain": 19232,
+          "blocked": 22138856,
+          "masked": 40609644,
+          "activation": 1012,
+          "weight": 2897756,
+          "issued": 125696000,
+          "denied": 15159112
+        },
+        "r8": {
+          "cycles": 189927680,
+          "early": 9411020,
+          "drain": 19372,
+          "blocked": 22850488,
+          "masked": 40086528,
+          "activation": 5060,
+          "weight": 237872,
+          "issued": 125696000,
+          "denied": 12716384
+        },
+        "8": {
+          "cycles": 193843912,
+          "early": 6132588,
+          "drain": 18068,
+          "blocked": 12702216,
+          "masked": 45319888,
+          "activation": 5060,
+          "weight": 9070320,
+          "issued": 125696000,
+          "denied": 16741864
+        },
+        "9": {
+          "cycles": 190033904,
+          "early": 6891604,
+          "drain": 19016,
+          "blocked": 22492272,
+          "masked": 40329508,
+          "activation": 5060,
+          "weight": 459688,
+          "issued": 125696000,
+          "denied": 13164268
+        },
+        "10": {
+          "cycles": 189917856,
+          "early": 7513372,
+          "drain": 18800,
+          "blocked": 22850492,
+          "masked": 40084212,
+          "activation": 5060,
+          "weight": 230932,
+          "issued": 125696000,
+          "denied": 13281208
+        },
+        "11": {
+          "cycles": 189917856,
+          "early": 8140276,
+          "drain": 18800,
+          "blocked": 22850492,
+          "masked": 40084212,
+          "activation": 5060,
+          "weight": 230932,
+          "issued": 125696000,
+          "denied": 13278608
+        },
+        "12": {
+          "cycles": 189917856,
+          "early": 8767180,
+          "drain": 18800,
+          "blocked": 22850492,
+          "masked": 40084212,
+          "activation": 5060,
+          "weight": 230932,
+          "issued": 125696000,
+          "denied": 13276368
+        },
+        "13": {
+          "cycles": 189917856,
+          "early": 9394084,
+          "drain": 18800,
+          "blocked": 22850492,
+          "masked": 40084212,
+          "activation": 5060,
+          "weight": 230932,
+          "issued": 125696000,
+          "denied": 13272752
+        },
+        "14": {
+          "cycles": 189917856,
+          "early": 10020988,
+          "drain": 18800,
+          "blocked": 22850492,
+          "masked": 40084212,
+          "activation": 5060,
+          "weight": 230932,
+          "issued": 125696000,
+          "denied": 13270212
+        },
+        "15": {
+          "cycles": 189917856,
+          "early": 10647892,
+          "drain": 18800,
+          "blocked": 22850492,
+          "masked": 40084212,
+          "activation": 5060,
+          "weight": 230932,
+          "issued": 125696000,
+          "denied": 13266596
+        },
+        "16": {
+          "cycles": 189917856,
+          "early": 11274796,
+          "drain": 18800,
+          "blocked": 22850492,
+          "masked": 40084212,
+          "activation": 5060,
+          "weight": 230932,
+          "issued": 125696000,
+          "denied": 13262908
+        }
+      }
+    }
+  ]
+}

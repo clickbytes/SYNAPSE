@@ -1,0 +1,141 @@
+{
+  "cells": {
+    "fixed": {
+      "registers": 37,
+      "logic": 156
+    },
+    "hold": {
+      "registers": 37,
+      "logic": 161
+    }
+  },
+  "mutation_rejected": true,
+  "rows": [
+    {
+      "hold": "none",
+      "stalled": false,
+      "r": 4,
+      "cycles": 341,
+      "extra": 0
+    },
+    {
+      "hold": "none",
+      "stalled": false,
+      "r": 8,
+      "cycles": 349,
+      "extra": 0
+    },
+    {
+      "hold": "none",
+      "stalled": false,
+      "r": 4,
+      "cycles": 341,
+      "extra": 0
+    },
+    {
+      "hold": "none",
+      "stalled": true,
+      "r": 4,
+      "cycles": 472,
+      "extra": 0
+    },
+    {
+      "hold": "none",
+      "stalled": true,
+      "r": 8,
+      "cycles": 483,
+      "extra": 0
+    },
+    {
+      "hold": "none",
+      "stalled": true,
+      "r": 4,
+      "cycles": 472,
+      "extra": 0
+    },
+    {
+      "hold": "periodic",
+      "stalled": false,
+      "r": 4,
+      "cycles": 506,
+      "extra": 165
+    },
+    {
+      "hold": "periodic",
+      "stalled": false,
+      "r": 8,
+      "cycles": 514,
+      "extra": 165
+    },
+    {
+      "hold": "periodic",
+      "stalled": false,
+      "r": 4,
+      "cycles": 506,
+      "extra": 165
+    },
+    {
+      "hold": "periodic",
+      "stalled": true,
+      "r": 4,
+      "cycles": 690,
+      "extra": 218
+    },
+    {
+      "hold": "periodic",
+      "stalled": true,
+      "r": 8,
+      "cycles": 701,
+      "extra": 218
+    },
+    {
+      "hold": "periodic",
+      "stalled": true,
+      "r": 4,
+      "cycles": 690,
+      "extra": 218
+    },
+    {
+      "hold": "final",
+      "stalled": false,
+      "r": 4,
+      "cycles": 358,
+      "extra": 17
+    },
+    {
+      "hold": "final",
+      "stalled": false,
+      "r": 8,
+      "cycles": 366,
+      "extra": 17
+    },
+    {
+      "hold": "final",
+      "stalled": false,
+      "r": 4,
+      "cycles": 358,
+      "extra": 17
+    },
+    {
+      "hold": "final",
+      "stalled": true,
+      "r": 4,
+      "cycles": 489,
+      "extra": 17
+    },
+    {
+      "hold": "final",
+      "stalled": true,
+      "r": 8,
+      "cycles": 500,
+      "extra": 17
+    },
+    {
+      "hold": "final",
+      "stalled": true,
+      "r": 4,
+      "cycles": 489,
+      "extra": 17
+    }
+  ]
+}

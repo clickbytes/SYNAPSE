@@ -1,0 +1,59 @@
+{
+  "beats": 31424000,
+  "rows": [
+    {
+      "bus": 32,
+      "latency": 1,
+      "cycles": 79133216,
+      "admission_stalls": 0
+    },
+    {
+      "bus": 32,
+      "latency": 2,
+      "cycles": 79249549,
+      "admission_stalls": 30166144
+    },
+    {
+      "bus": 32,
+      "latency": 4,
+      "cycles": 123641138,
+      "admission_stalls": 90498432
+    },
+    {
+      "bus": 64,
+      "latency": 1,
+      "cycles": 40218536,
+      "admission_stalls": 0
+    },
+    {
+      "bus": 64,
+      "latency": 2,
+      "cycles": 63002053,
+      "admission_stalls": 30166144
+    },
+    {
+      "bus": 64,
+      "latency": 4,
+      "cycles": 123491573,
+      "admission_stalls": 90498432
+    },
+    {
+      "bus": 128,
+      "latency": 1,
+      "cycles": 32682529,
+      "admission_stalls": 0
+    },
+    {
+      "bus": 128,
+      "latency": 2,
+      "cycles": 62927289,
+      "admission_stalls": 30166144
+    },
+    {
+      "bus": 128,
+      "latency": 4,
+      "cycles": 123416809,
+      "admission_stalls": 90498432
+    }
+  ]
+}

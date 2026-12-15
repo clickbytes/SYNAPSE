@@ -6,5 +6,134 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 
 | Id | Claim | Type | Status | Novelty | Against its source |
 | --- | --- | --- | --- | --- | --- |
-| [C-0001](../claims/C-0001.md) | Example: the Monte Carlo estimator returns 3.14700 for pi at 100,000 draws with the fixed seed | computation | computed | known | not compared |
-| [C-0002](../claims/C-0002.md) | Example: Python's seeded generator returns the same sequence on every supported version | assumption | assumed | known | not compared |
+| [C-0001](../claims/C-0001.md) | The phase split worksheet conserves a linear service budget across its policies | assumption | assumed | known | not compared |
+| [C-0002](../claims/C-0002.md) | Both phase scheduling policies process identical requests in FIFO order without dropping work | assumption | assumed | known | not compared |
+| [C-0003](../claims/C-0003.md) | The phase split worksheet observes first token at prefill completion | assumption | assumed | known | not compared |
+| [C-0004](../claims/C-0004.md) | Static separation cannot advance completion relative to shared whole-request FIFO under the linear service model | theorem | derived | reformulation | not compared |
+| [C-0005](../claims/C-0005.md) | Static separation advances some first tokens while delaying completion in the preregistered synthetic burst | computation | computed | reformulation | not compared |
+| [C-0006](../claims/C-0006.md) | Shared phase priority bounds nonpreemptive decode blocking by one operation | assumption | assumed | known | not compared |
+| [C-0007](../claims/C-0007.md) | One decode quantum bounds shared prefill delay and gives a sufficient condition for matching static-split first-token times | theorem | derived | unknown | not compared |
+| [C-0008](../claims/C-0008.md) | The phase-aware synthetic comparison separates first-token dominance from completion ordering | computation | computed | unknown | not compared |
+| [C-0009](../claims/C-0009.md) | Each shared decode fragment occupies the server for useful work plus a fixed overhead | assumption | assumed | known | not compared |
+| [C-0010](../claims/C-0010.md) | The decode quantum plus its overhead bounds shared prefill delay | theorem | derived | unknown | not compared |
+| [C-0011](../claims/C-0011.md) | Increasing decode overhead can advance one first token while delaying final completion | computation | computed | unknown | not compared |
+| [C-0012](../claims/C-0012.md) | Shared makespan for a simultaneous burst includes the cost of every decode fragment | theorem | derived | unknown | not compared |
+| [C-0013](../claims/C-0013.md) | Two independently partitionable resource capacities | assumption | assumed | known | not compared |
+| [C-0014](../claims/C-0014.md) | Exact throughput bound for complementary phase demands | theorem | derived | unknown | not compared |
+| [C-0015](../claims/C-0015.md) | Complementarity and finite bursts in the frozen two-resource grid | computation | computed | unknown | not compared |
+| [C-0016](../claims/C-0016.md) | The constrained tandem charges transfer work to decode memory | assumption | assumed | known | not compared |
+| [C-0017](../claims/C-0017.md) | Coupled resource shares yield an exact minimum split interval | theorem | derived | unknown | not compared |
+| [C-0018](../claims/C-0018.md) | Coupling can reverse a throughput gain at fixed transfer work | computation | computed | unknown | not compared |
+| [C-0019](../claims/C-0019.md) | Two ideal orthogonal probes identify the dominant resource | theorem | derived | unknown | not compared |
+| [C-0020](../claims/C-0020.md) | Equal isolated phase timing can conceal distinct split outcomes | computation | computed | unknown | not compared |
+| [C-0021](../claims/C-0021.md) | H100 copy bandwidth and GEMM throughput scale differently in DuetServe | observation | reported | known | found |
+| [C-0022](../claims/C-0022.md) | Compute Instances share memory within a MIG GPU Instance | observation | reported | known | found |
+| [C-0023](../claims/C-0023.md) | Standard Nsight Compute measurements may serialize and replay work | observation | reported | known | found |
+| [C-0024](../claims/C-0024.md) | Exact baseline and bounded probes determine phase faces | theorem | derived | unknown | not compared |
+| [C-0025](../claims/C-0025.md) | Wider timing bounds can erase every certified split win in the frozen grid | computation | computed | unknown | not compared |
+| [C-0026](../claims/C-0026.md) | Idle resource lending preserves or improves each phase completion | theorem | derived | unknown | not compared |
+| [C-0027](../claims/C-0027.md) | Elastic shared execution captures the finite-burst complementarity witness | computation | computed | unknown | not compared |
+| [C-0028](../claims/C-0028.md) | Admission overlap reduces capacity on each contended resource | assumption | assumed | known | not compared |
+| [C-0029](../claims/C-0029.md) | The two-request crossover depends on irreducible contention and handoff work | theorem | derived | unknown | not compared |
+| [C-0030](../claims/C-0030.md) | Handoff work reverses the static split ordering at fixed modeled loss | computation | computed | unknown | not compared |
+| [C-0031](../claims/C-0031.md) | Resource arbitration consumes at least one setup on the critical middle path | theorem | derived | unknown | not compared |
+| [C-0032](../claims/C-0032.md) | Local arbitration removes some apparent static wins at fixed contention | computation | computed | unknown | not compared |
+| [C-0033](../claims/C-0033.md) | The fastest second prefill under a fixed makespan deadline | theorem | derived | unknown | not compared |
+| [C-0034](../claims/C-0034.md) | The static witness can lose makespan and remain nondominated | computation | computed | unknown | not compared |
+| [C-0035](../claims/C-0035.md) | Sarathi-Serve ablations trade first-token and inter-token latency | observation | reported | known | found |
+| [C-0036](../claims/C-0036.md) | DistServe reports low KV transfer time under its selected NVLink placement | observation | reported | known | found |
+| [C-0037](../claims/C-0037.md) | The equal-work model charges baseline power and incremental phase costs | assumption | assumed | known | not compared |
+| [C-0038](../claims/C-0038.md) | The energy ordering depends on separate timing and cost terms | theorem | derived | unknown | not compared |
+| [C-0039](../claims/C-0039.md) | Equal-work timing and energy winners can disagree in either direction | computation | computed | unknown | not compared |
+| [C-0040](../claims/C-0040.md) | MLCommons power setup instruments the system under test power path | observation | reported | known | found |
+| [C-0041](../claims/C-0041.md) | Periodic fixed-share throughput depends on mean service after phase maxima | theorem | derived | unknown | not compared |
+| [C-0042](../claims/C-0042.md) | Mean vectors can hide a false split win and burst order sensitivity | computation | computed | unknown | not compared |
+| [C-0043](../claims/C-0043.md) | Rate probes have exact target effects and bounded one-sided cross-effects | assumption | assumed | known | not compared |
+| [C-0044](../claims/C-0044.md) | Consistent orthogonal probes can falsely reject a gain under cross-effects | theorem | derived | unknown | not compared |
+| [C-0045](../claims/C-0045.md) | Bounded cross-effect inversion preserves uncertainty in false rejections | computation | computed | unknown | not compared |
+| [C-0046](../claims/C-0046.md) | Unprofiled CUDA common-event envelopes improved in aggregate but reversed in one process | observation | checked | unknown | not compared |
+| [C-0047](../claims/C-0047.md) | Single-pair CUDA profile captures showed zero overlap in all six observed schedules | observation | checked | unknown | not compared |
+| [C-0048](../claims/C-0048.md) | The slow common-event block order replicated in two independent sweeps | observation | checked | unknown | not compared |
+| [C-0049](../claims/C-0049.md) | Positive matched-profile overlap occurred in both fast and slow CUDA pairs | observation | checked | unknown | not compared |
+| [C-0050](../claims/C-0050.md) | Compute-first and memory-first primers produced opposite subsequent overlap timing regimes | observation | checked | unknown | not compared |
+| [C-0051](../claims/C-0051.md) | A local D2D copy read while the source upload was still active and failed validation | observation | checked | unknown | found in part |
+| [C-0052](../claims/C-0052.md) | Explicit upload completion restored all observed local copy checks | observation | checked | unknown | not compared |
+| [C-0053](../claims/C-0053.md) | The corrected local copy control separated payload cost from an empty event envelope | observation | checked | unknown | not compared |
+| [C-0054](../claims/C-0054.md) | The first active worker stream predicted the persistent CUDA timing regime | observation | checked | unknown | not compared |
+| [C-0055](../claims/C-0055.md) | Both stop-event wait policies failed the matched host-proxy criterion | observation | checked | unknown | not compared |
+| [C-0056](../claims/C-0056.md) | The first-work effect survived changes in worker creation and primer wait order | observation | checked | unknown | not compared |
+| [C-0057](../claims/C-0057.md) | Relative stream identity and requested queue count selected distinct timing regimes | observation | checked | unknown | not compared |
+| [C-0058](../claims/C-0058.md) | The board counter was readable but the bounded load did not consistently exceed the preceding desktop interval | observation | checked | unknown | found in part |
+| [C-0059](../claims/C-0059.md) | Solo-envelope models generalized across held-out shapes only for two tested regimes | observation | checked | unknown | not compared |
+| [C-0060](../claims/C-0060.md) | No-worker NVML placebo windows could imitate the registered load-step signal | observation | checked | unknown | not compared |
+| [C-0061](../claims/C-0061.md) | Compute-duration penalty predicted the local adverse stream envelope on six held-out shapes | observation | checked | unknown | not compared |
+| [C-0062](../claims/C-0062.md) | Longer traced compute spans accompanied the adverse local envelope | observation | checked | unknown | not compared |
+| [C-0063](../claims/C-0063.md) | The strong worker-route signature did not transfer to the tested cuBLAS pair | observation | checked | unknown | not compared |
+| [C-0064](../claims/C-0064.md) | Within-process stream role reversals switched the local recurrence timing regime | observation | checked | unknown | not compared |
+| [C-0065](../claims/C-0065.md) | A faster measured pair sometimes delayed its serial-first operator | observation | checked | unknown | not compared |
+| [C-0066](../claims/C-0066.md) | Warm role reversals usually changed both timing classes by the first warmup cycle | observation | checked | unknown | not compared |
+| [C-0067](../claims/C-0067.md) | The strong route effect remained recurrence-specific in the matched CUDA runner | observation | checked | unknown | not compared |
+| [C-0068](../claims/C-0068.md) | The highest stream priority did not recover compute readiness on the adverse route | observation | checked | unknown | not compared |
+| [C-0069](../claims/C-0069.md) | Fixed token replay approximates the selected inference phases | assumption | assumed | unknown | not compared |
+| [C-0070](../claims/C-0070.md) | Both pilot blocks exceed the useful read-rate margin | observation | checked | unknown | not compared |
+| [C-0071](../claims/C-0071.md) | A phase roofline and proxy design costs can screen fixed-token inference | assumption | assumed | unknown | not compared |
+| [C-0072](../claims/C-0072.md) | Device dependent hop time more than doubles across the registered footprints | observation | checked | unknown | not compared |
+| [C-0073](../claims/C-0073.md) | Both affinity classes pass the local useful-read contrast despite unstable large-buffer rates | observation | checked | unknown | not compared |
+| [C-0074](../claims/C-0074.md) | Evolution narrowly lowers all three paired screening minima under assumed costs | computation | computed | unknown | not compared |
+| [C-0075](../claims/C-0075.md) | The paired numerical screen fails at 1152 despite matching top logits | observation | checked | unknown | not compared |
+| [C-0076](../claims/C-0076.md) | Ten short prompts pass endpoint tolerances but two change greedy token identity | observation | checked | unknown | not compared |
+| [C-0077](../claims/C-0077.md) | All four reference phase models miss the held-out tail target | computation | computed | unknown | not compared |
+| [C-0078](../claims/C-0078.md) | The frozen specialist fails to dominate under adverse service assumptions | computation | computed | unknown | not compared |
+| [C-0079](../claims/C-0079.md) | A current-rate correction has only two complete follow-up pairs | computation | computed | unknown | not compared |
+| [C-0080](../claims/C-0080.md) | The 1152-token endpoint error exceeds the short-context envelope most after prefill | computation | computed | unknown | not compared |
+| [C-0081](../claims/C-0081.md) | Equal matrix utilization reverses 22 of 45 prefill pairs in the fixed-size A1 diagnostic | computation | computed | unknown | not compared |
+| [C-0082](../claims/C-0082.md) | Two packed tile buffers reduce modeled P1 cycles on the four-position smoke stream | computation | computed | unknown | not compared |
+| [C-0083](../claims/C-0083.md) | Early release removes the second P1 buffer advantage under serialized packed access | computation | computed | unknown | not compared |
+| [C-0084](../claims/C-0084.md) | All six budgeted P1 searches miss at least two exhaustive frontier triples | computation | computed | unknown | not compared |
+| [C-0085](../claims/C-0085.md) | Sharing Qwen matrix rows cuts three-position prompt payload with identical P1 probes and logits | computation | computed | unknown | not compared |
+| [C-0086](../claims/C-0086.md) | Prompt sharing reduces modeled cycles while four-position KV residency saves little feedback traffic | computation | computed | unknown | not compared |
+| [C-0087](../claims/C-0087.md) | Two private P1 contexts share feedback weights at a first-completion cost | computation | computed | unknown | not compared |
+| [C-0088](../claims/C-0088.md) | Fixed waiting helps close pairs but does not reduce summed response on three eight-request fixtures | computation | computed | unknown | not compared |
+| [C-0089](../claims/C-0089.md) | Layer rendezvous trades first completion for summed response at four registered gaps | computation | computed | unknown | not compared |
+| [C-0090](../claims/C-0090.md) | The fixed-policy P1 composition grid separates earliest completion from minimum pair service | computation | computed | unknown | not compared |
+| [C-0091](../claims/C-0091.md) | Two P1 provisions reach the three timing minima in separate operating profiles | computation | computed | unknown | not compared |
+| [C-0092](../claims/C-0092.md) | P1 streaming attention bounds scratch but four local FP32 positions barely reduce long KV traffic | computation | computed | unknown | not compared |
+| [C-0093](../claims/C-0093.md) | FP16 P1 cache passes four logit checks but fails five strict intermediate comparisons | computation | computed | unknown | not compared |
+| [C-0094](../claims/C-0094.md) | Near-memory attention reduces P1 link bytes above four external positions without reducing backing reads | computation | computed | unknown | not compared |
+| [C-0095](../claims/C-0095.md) | Memory-side service reverses with lane count but not pipelining at 4096 positions in the tested grid | computation | computed | unknown | not compared |
+| [C-0096](../claims/C-0096.md) | A fixed 64 plus 64 P1 split loses at 4096 positions where an added 64-lane engine wins | computation | computed | unknown | not compared |
+| [C-0097](../claims/C-0097.md) | Aligned P1 packed selectors share selection cost | computation | computed | unknown | not compared |
+| [C-0098](../claims/C-0098.md) | P1 block overlap depends on arithmetic service and DMA bandwidth | computation | computed | unknown | not compared |
+| [C-0099](../claims/C-0099.md) | Early P1 release matches an extra packed slot with one decoded latch | computation | computed | unknown | not compared |
+| [C-0100](../claims/C-0100.md) | P1 direct forwarding gains depend on DMA bandwidth | computation | computed | unknown | not compared |
+| [C-0101](../claims/C-0101.md) | P1 row dependencies amplify reduction latency at high bandwidth | computation | computed | unknown | not compared |
+| [C-0102](../claims/C-0102.md) | Four P1 row contexts hide most ordered accumulation stalls with independent ports | computation | computed | unknown | not compared |
+| [C-0103](../claims/C-0103.md) | P1 activation reuse shifts the preferred context count with delivery width | computation | computed | unknown | not compared |
+| [C-0104](../claims/C-0104.md) | P1 rotated FP32 projections match serial tree outputs on four Qwen positions | computation | computed | unknown | not compared |
+| [C-0105](../claims/C-0105.md) | Selectable P1 bank control preserves FIFO order across reachable stalls | computation | computed | unknown | not compared |
+| [C-0106](../claims/C-0106.md) | P1 drained switching preserves packed Q and V tile outputs under stalls | computation | computed | unknown | not compared |
+| [C-0107](../claims/C-0107.md) | P1 synthesized issue tags and completion reproduce drained tile timing | computation | computed | unknown | not compared |
+| [C-0108](../claims/C-0108.md) | P1 global arithmetic holds preserve final retirement across drained switches | computation | computed | unknown | not compared |
+| [C-0109](../claims/C-0109.md) | P1 local backpressure recovers cycles under intermittent input and issue | computation | computed | unknown | not compared |
+| [C-0110](../claims/C-0110.md) | P1 local enable advantage survives intermittent phase shifts but vanishes with continuous input | computation | computed | unknown | not compared |
+| [C-0111](../claims/C-0111.md) | P1 mixed tile crossover depends on local clock loss | computation | computed | unknown | not compared |
+| [C-0112](../claims/C-0112.md) | P1 request DMA limits local enable gains under intermittent service | computation | computed | unknown | not compared |
+| [C-0113](../claims/C-0113.md) | P1 context count preference reverses with activation bandwidth | computation | computed | unknown | not compared |
+| [C-0114](../claims/C-0114.md) | P1 activation stores share payload size but differ in control and fanout | computation | computed | unknown | not compared |
+| [C-0115](../claims/C-0115.md) | Joined P1 bank and activation controls reproduce frontier service cycles | computation | computed | unknown | not compared |
+| [C-0116](../claims/C-0116.md) | Joint prefetch reduces isolated P1 tile handoff cycles | computation | computed | unknown | not compared |
+| [C-0117](../claims/C-0117.md) | P1 early tile delivery gains vanish at the narrowest tested DMA rate | computation | computed | unknown | not compared |
+| [C-0118](../claims/C-0118.md) | P1 R8 leads only under high DMA and intermittent input in the tested phase sweep | computation | computed | unknown | not compared |
+| [C-0119](../claims/C-0119.md) | P1 register-mapped weight banks outweigh the R8 cycle gain in the compared subset | computation | computed | unknown | not compared |
+| [C-0120](../claims/C-0120.md) | Rolling R8 slots cut mapped storage but lose the intermittent cycle advantage | computation | computed | unknown | not compared |
+| [C-0121](../claims/C-0121.md) | Nine rolling slots restore the intermittent R8 cycle advantage in zero-offset replay | computation | computed | unknown | not compared |
+| [C-0122](../claims/C-0122.md) | Read-before-write turnover recovers intermittent R8 efficiency with eight slots | computation | computed | unknown | not compared |
+| [C-0123](../claims/C-0123.md) | Turnover tolerates a modeled half-percent clock loss across periodic DMA 128 phases | computation | computed | unknown | not compared |
+| [C-0124](../claims/C-0124.md) | Integrated P1 forwarding preserves packed blocks through same-address refill | computation | computed | unknown | not compared |
+| [C-0125](../claims/C-0125.md) | Unbuffered P1 mappings exceed characterized loads and block a clock comparison | computation | computed | unknown | not compared |
+| [C-0126](../claims/C-0126.md) | Bounded fanout restores mapped load coverage but R8 readiness remains slower | computation | computed | unknown | not compared |
+| [C-0127](../claims/C-0127.md) | Packing P1 buffer trees reverses the area order while R8 has later register arrivals | computation | computed | unknown | not compared |
+| [C-0128](../claims/C-0128.md) | Removing same-edge refill shifts the limiting R8 register and cuts modeled arrival time | computation | computed | unknown | not compared |
+| [C-0129](../claims/C-0129.md) | Registered R8 ingress improves the timing screen but loses area efficiency to R4 | computation | computed | unknown | not compared |
+| [C-0130](../claims/C-0130.md) | Layer-zero placement and context sharing change traffic and cycle rankings across seven proxies | computation | computed | unknown | not compared |
+| [C-0131](../claims/C-0131.md) | Held-out service reverses projection order and leaves A2 unselected | computation | computed | unknown | not compared |

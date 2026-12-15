@@ -1,0 +1,695 @@
+{
+  "schema": "synapse-worker-epochs-summary/0.1",
+  "status": "complete",
+  "identity": [
+    "0000:01:00.0",
+    "8.6",
+    13020,
+    13020
+  ],
+  "checksums": {
+    "compute": "6593691321856",
+    "memory": "25005873763975168"
+  },
+  "processes": [
+    {
+      "block": 0,
+      "position": 0,
+      "path": "AAA",
+      "epochs": [
+        {
+          "epoch": 1,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6329191208319728,
+            "mc": 0.6287915710981917
+          },
+          "classification": "fast"
+        },
+        {
+          "epoch": 2,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6308593475930393,
+            "mc": 0.6315789268292489
+          },
+          "classification": "fast"
+        },
+        {
+          "epoch": 3,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6379648031236301,
+            "mc": 0.948038151354907
+          },
+          "classification": "fast"
+        }
+      ],
+      "classification": [
+        "fast",
+        "fast",
+        "fast"
+      ],
+      "matches_predicted_path": true,
+      "stdout_sha256": "b9236b0f75ef38036572b02d5e2eb755683fcc510d6a4d6737d4edb0d94ecec7"
+    },
+    {
+      "block": 0,
+      "position": 1,
+      "path": "ABA",
+      "epochs": [
+        {
+          "epoch": 1,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6306483603078359,
+            "mc": 0.6333618233363377
+          },
+          "classification": "fast"
+        },
+        {
+          "epoch": 2,
+          "role": "B",
+          "ratios": {
+            "cm": 2.2474328310896046,
+            "mc": 2.250428044455289
+          },
+          "classification": "slow"
+        },
+        {
+          "epoch": 3,
+          "role": "A",
+          "ratios": {
+            "cm": 0.860471316069054,
+            "mc": 0.8580231767243186
+          },
+          "classification": "fast"
+        }
+      ],
+      "classification": [
+        "fast",
+        "slow",
+        "fast"
+      ],
+      "matches_predicted_path": true,
+      "stdout_sha256": "1c6ab35fc0fb3c294abecdb66b23314ab5929244dafc486471154a0c135218c5"
+    },
+    {
+      "block": 0,
+      "position": 2,
+      "path": "BAB",
+      "epochs": [
+        {
+          "epoch": 1,
+          "role": "B",
+          "ratios": {
+            "cm": 2.2480469365082683,
+            "mc": 2.2528848255330285
+          },
+          "classification": "slow"
+        },
+        {
+          "epoch": 2,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6312446504245458,
+            "mc": 0.632934586778516
+          },
+          "classification": "fast"
+        },
+        {
+          "epoch": 3,
+          "role": "B",
+          "ratios": {
+            "cm": 2.263671841170639,
+            "mc": 1.9048629978416325
+          },
+          "classification": "slow"
+        }
+      ],
+      "classification": [
+        "slow",
+        "fast",
+        "slow"
+      ],
+      "matches_predicted_path": true,
+      "stdout_sha256": "464b1a058e483471f8bfedd44a398d287ae8303a7fdaefe9636d963deb9021e4"
+    },
+    {
+      "block": 0,
+      "position": 3,
+      "path": "BBB",
+      "epochs": [
+        {
+          "epoch": 1,
+          "role": "B",
+          "ratios": {
+            "cm": 2.246543453094921,
+            "mc": 2.246093811504543
+          },
+          "classification": "slow"
+        },
+        {
+          "epoch": 2,
+          "role": "B",
+          "ratios": {
+            "cm": 2.25428091802327,
+            "mc": 2.2531128354131944
+          },
+          "classification": "slow"
+        },
+        {
+          "epoch": 3,
+          "role": "B",
+          "ratios": {
+            "cm": 2.261338607164625,
+            "mc": 2.5184851454662716
+          },
+          "classification": "slow"
+        }
+      ],
+      "classification": [
+        "slow",
+        "slow",
+        "slow"
+      ],
+      "matches_predicted_path": true,
+      "stdout_sha256": "595aadcb5f68be659ee2b39461751d38228c0bc1ec98e02fd32ea96744c67c9d"
+    },
+    {
+      "block": 1,
+      "position": 0,
+      "path": "BBB",
+      "epochs": [
+        {
+          "epoch": 1,
+          "role": "B",
+          "ratios": {
+            "cm": 2.2472797554855313,
+            "mc": 2.2486739497623858
+          },
+          "classification": "slow"
+        },
+        {
+          "epoch": 2,
+          "role": "B",
+          "ratios": {
+            "cm": 2.252502560143476,
+            "mc": 2.246575400217058
+          },
+          "classification": "slow"
+        },
+        {
+          "epoch": 3,
+          "role": "B",
+          "ratios": {
+            "cm": 1.344023344072475,
+            "mc": 1.417863687051841
+          },
+          "classification": "slow"
+        }
+      ],
+      "classification": [
+        "slow",
+        "slow",
+        "slow"
+      ],
+      "matches_predicted_path": true,
+      "stdout_sha256": "f5e5c79a1140b70b532b425257dae71f633a7b9cf019570d561c564392c59de0"
+    },
+    {
+      "block": 1,
+      "position": 1,
+      "path": "BAB",
+      "epochs": [
+        {
+          "epoch": 1,
+          "role": "B",
+          "ratios": {
+            "cm": 2.2549020916309277,
+            "mc": 2.244793675621034
+          },
+          "classification": "slow"
+        },
+        {
+          "epoch": 2,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6346554792208231,
+            "mc": 0.6339345462490759
+          },
+          "classification": "fast"
+        },
+        {
+          "epoch": 3,
+          "role": "B",
+          "ratios": {
+            "cm": 1.476927220415926,
+            "mc": 1.8712871497493726
+          },
+          "classification": "slow"
+        }
+      ],
+      "classification": [
+        "slow",
+        "fast",
+        "slow"
+      ],
+      "matches_predicted_path": true,
+      "stdout_sha256": "f817c9046e6204ae77edf72a3e9a5c7ea9dc4496dcffa4d63702b4a655e42184"
+    },
+    {
+      "block": 1,
+      "position": 2,
+      "path": "ABA",
+      "epochs": [
+        {
+          "epoch": 1,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6306185382344999,
+            "mc": 0.6285993288864246
+          },
+          "classification": "fast"
+        },
+        {
+          "epoch": 2,
+          "role": "B",
+          "ratios": {
+            "cm": 2.2494803192321413,
+            "mc": 2.2495709215745836
+          },
+          "classification": "slow"
+        },
+        {
+          "epoch": 3,
+          "role": "A",
+          "ratios": {
+            "cm": 0.8088452304057648,
+            "mc": 0.8201765321494117
+          },
+          "classification": "fast"
+        }
+      ],
+      "classification": [
+        "fast",
+        "slow",
+        "fast"
+      ],
+      "matches_predicted_path": true,
+      "stdout_sha256": "854790e7e53c34450953d963446625f22b1c321d56c67f1c1adae54c0eccf30b"
+    },
+    {
+      "block": 1,
+      "position": 3,
+      "path": "AAA",
+      "epochs": [
+        {
+          "epoch": 1,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6318627828999451,
+            "mc": 0.634438887329066
+          },
+          "classification": "fast"
+        },
+        {
+          "epoch": 2,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6386642345612976,
+            "mc": 0.6300820178693062
+          },
+          "classification": "fast"
+        },
+        {
+          "epoch": 3,
+          "role": "A",
+          "ratios": {
+            "cm": 0.8570364432409562,
+            "mc": 0.8735397970365466
+          },
+          "classification": "fast"
+        }
+      ],
+      "classification": [
+        "fast",
+        "fast",
+        "fast"
+      ],
+      "matches_predicted_path": true,
+      "stdout_sha256": "eec9e46bf4c3fd40d75cb1107bb94f566fd24de225b569ac97207dcd60081afa"
+    },
+    {
+      "block": 2,
+      "position": 0,
+      "path": "BAB",
+      "epochs": [
+        {
+          "epoch": 1,
+          "role": "B",
+          "ratios": {
+            "cm": 2.2565612112046,
+            "mc": 2.24951275908969
+          },
+          "classification": "slow"
+        },
+        {
+          "epoch": 2,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6301370105171253,
+            "mc": 0.6357632203283028
+          },
+          "classification": "fast"
+        },
+        {
+          "epoch": 3,
+          "role": "B",
+          "ratios": {
+            "cm": 2.2343265018269634,
+            "mc": 1.4249476465841058
+          },
+          "classification": "slow"
+        }
+      ],
+      "classification": [
+        "slow",
+        "fast",
+        "slow"
+      ],
+      "matches_predicted_path": true,
+      "stdout_sha256": "0160fe573d2b7c2095eaa2fb87fddc4df0e4925a5715f384c84a3711987dee57"
+    },
+    {
+      "block": 2,
+      "position": 1,
+      "path": "BBB",
+      "epochs": [
+        {
+          "epoch": 1,
+          "role": "B",
+          "ratios": {
+            "cm": 2.2315174503715416,
+            "mc": 2.2475375052436
+          },
+          "classification": "slow"
+        },
+        {
+          "epoch": 2,
+          "role": "B",
+          "ratios": {
+            "cm": 2.2546032011698656,
+            "mc": 2.2539605244924683
+          },
+          "classification": "slow"
+        },
+        {
+          "epoch": 3,
+          "role": "B",
+          "ratios": {
+            "cm": 2.2926622626383297,
+            "mc": 2.2428865184969085
+          },
+          "classification": "slow"
+        }
+      ],
+      "classification": [
+        "slow",
+        "slow",
+        "slow"
+      ],
+      "matches_predicted_path": true,
+      "stdout_sha256": "6dbc358d52d1bdcdd106557cceb07184559ef79ae588ac2c9449f045285699f2"
+    },
+    {
+      "block": 2,
+      "position": 2,
+      "path": "AAA",
+      "epochs": [
+        {
+          "epoch": 1,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6308593475930393,
+            "mc": 0.6301644983941004
+          },
+          "classification": "fast"
+        },
+        {
+          "epoch": 2,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6344604351700982,
+            "mc": 0.6344945500607457
+          },
+          "classification": "fast"
+        },
+        {
+          "epoch": 3,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6359809918024398,
+            "mc": 0.6313601120700851
+          },
+          "classification": "fast"
+        }
+      ],
+      "classification": [
+        "fast",
+        "fast",
+        "fast"
+      ],
+      "matches_predicted_path": true,
+      "stdout_sha256": "b62114f4076525cb1cfae231e1994c10ff88a0b0d0ff88daa5291b41490a5626"
+    },
+    {
+      "block": 2,
+      "position": 3,
+      "path": "ABA",
+      "epochs": [
+        {
+          "epoch": 1,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6352977118096848,
+            "mc": 0.6292903745200416
+          },
+          "classification": "fast"
+        },
+        {
+          "epoch": 2,
+          "role": "B",
+          "ratios": {
+            "cm": 2.257016712871807,
+            "mc": 2.257902836268267
+          },
+          "classification": "slow"
+        },
+        {
+          "epoch": 3,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6313725829758998,
+            "mc": 0.6343828180020572
+          },
+          "classification": "fast"
+        }
+      ],
+      "classification": [
+        "fast",
+        "slow",
+        "fast"
+      ],
+      "matches_predicted_path": true,
+      "stdout_sha256": "0f3bb29a66f5409a22801471226038c40ab6a20bd886a0379f51ce8b7ecfa901"
+    },
+    {
+      "block": 3,
+      "position": 0,
+      "path": "ABA",
+      "epochs": [
+        {
+          "epoch": 1,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6338582482733823,
+            "mc": 0.6326418840805222
+          },
+          "classification": "fast"
+        },
+        {
+          "epoch": 2,
+          "role": "B",
+          "ratios": {
+            "cm": 2.243774361121701,
+            "mc": 2.25000008058548
+          },
+          "classification": "slow"
+        },
+        {
+          "epoch": 3,
+          "role": "A",
+          "ratios": {
+            "cm": 0.8933194976361309,
+            "mc": 0.6335282597748203
+          },
+          "classification": "fast"
+        }
+      ],
+      "classification": [
+        "fast",
+        "slow",
+        "fast"
+      ],
+      "matches_predicted_path": true,
+      "stdout_sha256": "5cc2e4a299c441de61712caeae4f37bb2e4385812da855221ae9bfefe5ec41db"
+    },
+    {
+      "block": 3,
+      "position": 1,
+      "path": "AAA",
+      "epochs": [
+        {
+          "epoch": 1,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6334150639267002,
+            "mc": 0.635112063286823
+          },
+          "classification": "fast"
+        },
+        {
+          "epoch": 2,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6345825360004091,
+            "mc": 0.633500524976885
+          },
+          "classification": "fast"
+        },
+        {
+          "epoch": 3,
+          "role": "A",
+          "ratios": {
+            "cm": 0.6331076469875143,
+            "mc": 0.6344815295116287
+          },
+          "classification": "fast"
+        }
+      ],
+      "classification": [
+        "fast",
+        "fast",
+        "fast"
+      ],
+      "matches_predicted_path": true,
+      "stdout_sha256": "f01312e5d75d27ec00535f4e53b924512224f15d36adbbc0a055e50980e1579e"
+    },
+    {
+      "block": 3,
+      "position": 2,
+      "path": "BBB",
+      "epochs": [
+        {
+          "epoch": 1,
+          "role": "B",
+          "ratios": {
+            "cm": 2.2460249897073465,
+            "mc": 2.2602739159247824
+          },
+          "classification": "slow"
+        },
+        {
+          "epoch": 2,
+          "role": "B",
+          "ratios": {
+            "cm": 2.2419746675362404,
+            "mc": 2.2575367661313113
+          },
+          "classification": "slow"
+        },
+        {
+          "epoch": 3,
+          "role": "B",
+          "ratios": {
+            "cm": 1.939476228000117,
+            "mc": 2.358696069816327
+          },
+          "classification": "slow"
+        }
+      ],
+      "classification": [
+        "slow",
+        "slow",
+        "slow"
+      ],
+      "matches_predicted_path": true,
+      "stdout_sha256": "ce65476c9d67e53616be24f0ff9ebe2204ee7d4610f49457dff660f779fb330e"
+    },
+    {
+      "block": 3,
+      "position": 3,
+      "path": "BAB",
+      "epochs": [
+        {
+          "epoch": 1,
+          "role": "B",
+          "ratios": {
+            "cm": 2.25428091802327,
+            "mc": 2.255554146300419
+          },
+          "classification": "slow"
+        },
+        {
+          "epoch": 2,
+          "role": "A",
+          "ratios": {
+            "cm": 0.634438887329066,
+            "mc": 0.6266924693001132
+          },
+          "classification": "fast"
+        },
+        {
+          "epoch": 3,
+          "role": "B",
+          "ratios": {
+            "cm": 2.0362626668760995,
+            "mc": 2.976279689917695
+          },
+          "classification": "slow"
+        }
+      ],
+      "classification": [
+        "slow",
+        "fast",
+        "slow"
+      ],
+      "matches_predicted_path": true,
+      "stdout_sha256": "0d476f977f426dc4bdd291e00779fbd48b5f2d424d1bf67705e73d998de7d9a3"
+    }
+  ],
+  "paths": {
+    "AAA": {
+      "matches": 4,
+      "passes": true
+    },
+    "ABA": {
+      "matches": 4,
+      "passes": true
+    },
+    "BAB": {
+      "matches": 4,
+      "passes": true
+    },
+    "BBB": {
+      "matches": 4,
+      "passes": true
+    }
+  },
+  "prediction_success": true,
+  "limitations": [
+    "Configuration and correctness are reported by process and receipt.",
+    "Logical worker roles do not establish physical queue mapping or overlap."
+  ]
+}

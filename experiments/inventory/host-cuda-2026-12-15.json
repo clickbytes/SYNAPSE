@@ -1,0 +1,56 @@
+{
+  "schema": "synapse-host-cuda-inventory/0.1",
+  "captured_local": "2026-12-15T01:04:32.630154+01:00",
+  "evidence_class": "inventory",
+  "build": {
+    "argv": [
+      "nvcc",
+      "-std=c++17",
+      "-arch=sm_86",
+      "-Xcompiler=/W4",
+      "-o",
+      "dist/synapse/cuda_reference_inventory.exe",
+      "benchmarks/cuda_reference_inventory.cu"
+    ],
+    "nvcc": "13.4.59",
+    "msvc": "19.51.36260",
+    "activation": "Visual Studio 2026 x64 Developer PowerShell",
+    "source_sha256": "eeb845e9a55046999a7763d1cb60297514de0475968c304d03dd093e6d90b690",
+    "executable_sha256": "060a5e392942c9d4c3ff4f5bc7bcfeb987a8cb9d9b8bd50629e0abc77b81ff53"
+  },
+  "captures": [
+    {
+      "argv": [
+        "dist\\synapse\\cuda_reference_inventory.exe"
+      ],
+      "returncode": 0,
+      "stdout": "{\"schema\":\"synapse-cuda-inventory/0.1\",\"status\":\"ok\",\"driver_cuda_version\":13020,\"runtime_version\":13020,\"compile_cudart_version\":13040,\"device_count\":1,\"devices\":[{\"index\":0,\"name\":\"NVIDIA GeForce RTX 3070 Ti\",\"compute_major\":8,\"compute_minor\":6,\"global_memory_bytes\":8589410304,\"l2_cache_bytes\":4194304,\"multiprocessor_count\":48,\"pci_domain\":0,\"pci_bus\":1,\"pci_device\":0}]}\r\n",
+      "stderr": "",
+      "cuda_visible_devices": null
+    },
+    {
+      "argv": [
+        "dist\\synapse\\cuda_reference_inventory.exe"
+      ],
+      "returncode": 1,
+      "stdout": "{\"schema\":\"synapse-cuda-inventory/0.1\",\"status\":\"error\",\"operation\":\"cudaGetDeviceCount\",\"error_code\":100,\"error\":\"no CUDA-capable device is detected\"}\r\n",
+      "stderr": "",
+      "cuda_visible_devices": "-1"
+    },
+    {
+      "argv": [
+        "nvidia-smi",
+        "--query-gpu=name,pci.bus_id,memory.total,driver_version",
+        "--format=csv,noheader,nounits"
+      ],
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3070 Ti, 00000000:01:00.0, 8192, 595.71\r\n",
+      "stderr": ""
+    }
+  ],
+  "limits": [
+    "The program calls CUDA metadata APIs and does not launch a kernel or explicitly allocate device memory.",
+    "Reported global memory is a device property, not free memory or verified model headroom.",
+    "The metadata query does not validate llama.cpp, execution placement, CUDA workload compatibility, or throughput."
+  ]
+}

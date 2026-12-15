@@ -1,0 +1,142 @@
+{
+  "states": 144,
+  "collision_slots": 8,
+  "joined": {
+    "cells": {
+      "AND2_X1": 5,
+      "AND3_X1": 7,
+      "AOI211_X1": 10,
+      "AOI21_X1": 31,
+      "AOI221_X1": 2,
+      "AOI22_X1": 1,
+      "DFF_X1": 8231,
+      "INV_X1": 36,
+      "MUX2_X1": 12291,
+      "NAND2_X1": 27,
+      "NAND3_X1": 6,
+      "NAND4_X1": 3,
+      "NOR2_X1": 24,
+      "NOR3_X1": 4,
+      "NOR4_X1": 17,
+      "OAI211_X1": 2,
+      "OAI21_X1": 18,
+      "OAI221_X1": 1,
+      "OR2_X1": 4,
+      "OR4_X1": 8,
+      "XNOR2_X1": 4
+    },
+    "area": 60315.766,
+    "version": "Yosys 0.71"
+  },
+  "total": 157979.528,
+  "rows": [
+    {
+      "bus": 32,
+      "stalled": false,
+      "r4": 316866624,
+      "original": 316867124,
+      "turnover": {
+        "cycles": 316867124,
+        "early": 0,
+        "drain": 20240,
+        "blocked": 60826896,
+        "masked": 0,
+        "activation": 8096,
+        "weight": 129283532,
+        "issued": 125696000,
+        "denied": 57278296
+      },
+      "relative_efficiency": 0.9993787984409254
+    },
+    {
+      "bus": 32,
+      "stalled": true,
+      "r4": 316882068,
+      "original": 316891084,
+      "turnover": {
+        "cycles": 316879832,
+        "early": 0,
+        "drain": 19372,
+        "blocked": 17528840,
+        "masked": 77320548,
+        "activation": 5060,
+        "weight": 95277652,
+        "issued": 125696000,
+        "denied": 12881416
+      },
+      "relative_efficiency": 0.9993874273420768
+    },
+    {
+      "bus": 64,
+      "stalled": false,
+      "r4": 194727136,
+      "original": 194727928,
+      "turnover": {
+        "cycles": 194727928,
+        "early": 6054624,
+        "drain": 20240,
+        "blocked": 62479556,
+        "masked": 0,
+        "activation": 8096,
+        "weight": 5491676,
+        "issued": 125696000,
+        "denied": 61861520
+      },
+      "relative_efficiency": 0.9993763107186212
+    },
+    {
+      "bus": 64,
+      "stalled": true,
+      "r4": 196670296,
+      "original": 197802604,
+      "turnover": {
+        "cycles": 195377420,
+        "early": 5356368,
+        "drain": 19304,
+        "blocked": 18287684,
+        "masked": 43954216,
+        "activation": 5060,
+        "weight": 6382796,
+        "issued": 125696000,
+        "denied": 13693684
+      },
+      "relative_efficiency": 1.005993600738541
+    },
+    {
+      "bus": 128,
+      "stalled": false,
+      "r4": 189909540,
+      "original": 189910476,
+      "turnover": {
+        "cycles": 189910476,
+        "early": 7331772,
+        "drain": 20240,
+        "blocked": 62840408,
+        "masked": 0,
+        "activation": 8096,
+        "weight": 313372,
+        "issued": 125696000,
+        "denied": 62830144
+      },
+      "relative_efficiency": 0.9993754498275254
+    },
+    {
+      "bus": 128,
+      "stalled": true,
+      "r4": 192394860,
+      "original": 193843912,
+      "turnover": {
+        "cycles": 190738732,
+        "early": 6462444,
+        "drain": 18356,
+        "blocked": 18432308,
+        "masked": 42630188,
+        "activation": 5060,
+        "weight": 2924460,
+        "issued": 125696000,
+        "denied": 13824380
+      },
+      "relative_efficiency": 1.0080576996499988
+    }
+  ]
+}

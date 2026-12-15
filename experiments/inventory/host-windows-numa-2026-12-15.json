@@ -1,0 +1,20 @@
+{
+  "schema": "synapse-windows-numa-inventory/0.1",
+  "captured_date": "2026-12-15",
+  "evidence_class": "inventory",
+  "scope": "Read-only Windows OS topology for the local single-group host.",
+  "method": [
+    "Call GetNumaHighestNodeNumber with a ULONG output and require success.",
+    "With highest node number zero, call GetNumaNodeProcessorMaskEx(0) with an x64 GROUP_AFFINITY and require success.",
+    "Record its Group, the Mask as hexadecimal, and the number of set bits."
+  ],
+  "highest_node": 0,
+  "node_zero_group": 0,
+  "node_zero_group_mask_hex": "0xffff",
+  "logical_processor_bits": 16,
+  "limits": [
+    "A group mask describes OS-reported logical processor locality.",
+    "This observation does not establish memory channel topology, physical page placement or cache residency.",
+    "Neither a stress test nor a timed memory workload was performed."
+  ]
+}

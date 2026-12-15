@@ -1,0 +1,16 @@
+{
+  "executable_sha256": "78156626a1f11ea37399e949079eb2992282ad5fd92c4f399fee7c07fdf4ed50",
+  "local_compiler_input_sha256": "3f170e638e6097f27cb2d42dca41863a60b534be1406c96fc09c0bd548798763",
+  "compiler": "nvcc 13.4.59 and MSVC 19.51.36260",
+  "build": [
+    "nvcc",
+    "-std=c++17",
+    "-arch=sm_86",
+    "-Xcompiler=/W4",
+    "benchmarks\\phase_gemm_probe.cu",
+    "-lcuda",
+    "-lcublas",
+    "-o",
+    "dist\\synapse\\session-90m\\q36-phase-gemm-probe.exe"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "local_write": 0,
+  "local_read": 0,
+  "backing_write": 1179648,
+  "backing_read": 2949120,
+  "to_memory": 3538944,
+  "to_processor": 2359296
+}

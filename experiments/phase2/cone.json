@@ -1,0 +1,915 @@
+{
+  "fixture": {
+    "r": 8,
+    "b": 64,
+    "cycles": 135,
+    "issued": 64,
+    "done": 64,
+    "collisions": 0
+  },
+  "ablation_mapping": {
+    "cells": {
+      "AND2_X1": 9,
+      "AND3_X1": 5,
+      "AND4_X1": 2,
+      "AOI211_X1": 10,
+      "AOI21_X1": 3384,
+      "AOI221_X1": 3,
+      "AOI222_X1": 1680,
+      "AOI22_X1": 3361,
+      "DFF_X1": 23352,
+      "INV_X1": 28,
+      "MUX2_X1": 25735,
+      "NAND2_X1": 32,
+      "NAND3_X1": 1694,
+      "NAND4_X1": 7,
+      "NOR2_X1": 1708,
+      "NOR3_X1": 20,
+      "NOR4_X1": 10,
+      "OAI21_X1": 14,
+      "OAI221_X1": 1,
+      "OR2_X1": 1,
+      "OR3_X1": 2,
+      "OR4_X1": 3,
+      "XNOR2_X1": 3,
+      "XOR2_X1": 1
+    },
+    "area": 168480.676,
+    "version": "Yosys 0.71"
+  },
+  "cycles": [
+    192394860,
+    190738732,
+    193843912
+  ],
+  "designs": [
+    "R4",
+    "R8",
+    "R8 without turnover"
+  ],
+  "rows": [
+    {
+      "r": 4,
+      "packed": true,
+      "buffers": 6150,
+      "max_fanout": 8,
+      "levels": 5,
+      "area": 172869.144,
+      "times": [
+        {
+          "load_ff": 2,
+          "d_pins": 23346,
+          "out_pins": 5782,
+          "d_ps": 833.5303353202581,
+          "out_ps": 451.0592915307415,
+          "port": "issue",
+          "ready_ps": 228.270746957336,
+          "clamped": {}
+        },
+        {
+          "load_ff": 10,
+          "d_pins": 23346,
+          "out_pins": 5782,
+          "d_ps": 833.5303353202581,
+          "out_ps": 472.91808547149543,
+          "port": "issue",
+          "ready_ps": 291.4329325427517,
+          "clamped": {}
+        }
+      ],
+      "paths": [
+        {
+          "root": [
+            "clk[0]",
+            "controller.banks.clk[0]",
+            "controller.clk[0]",
+            "controller.vectors.clk[0]",
+            "storage.clk[0]"
+          ],
+          "target": [
+            "forwarded[75]"
+          ],
+          "steps": [
+            {
+              "cell": "DFF_X1",
+              "src": "CK",
+              "pin": "Q",
+              "ps": 111.0814667700657,
+              "names": [
+                "controller.banks.r[0]",
+                "controller.banks.rd_lane[0]",
+                "controller.rd_lane[0]",
+                "r[0]",
+                "rd_lane[0]",
+                "storage.rd_lane[0]"
+              ]
+            },
+            {
+              "cell": "OR2_X1",
+              "src": "A2",
+              "pin": "ZN",
+              "ps": 58.00952275894297,
+              "names": []
+            },
+            {
+              "cell": "NOR2_X1",
+              "src": "A2",
+              "pin": "ZN",
+              "ps": 25.096602842115026,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 33.954785636493625,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 38.149864500972654,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 42.54994010833535,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 50.87049851358653,
+              "names": []
+            },
+            {
+              "cell": "OR4_X1",
+              "src": "A2",
+              "pin": "ZN",
+              "ps": 107.98115385591852,
+              "names": []
+            },
+            {
+              "cell": "NOR4_X1",
+              "src": "A4",
+              "pin": "ZN",
+              "ps": 73.47487680143294,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 43.705806640446646,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 38.31671258030328,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 42.55005082669615,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 52.84569253586776,
+              "names": []
+            },
+            {
+              "cell": "AOI221_X1",
+              "src": "B1",
+              "pin": "ZN",
+              "ps": 77.57027831742026,
+              "names": []
+            },
+            {
+              "cell": "OAI21_X1",
+              "src": "B1",
+              "pin": "ZN",
+              "ps": 37.37308263166073,
+              "names": []
+            }
+          ]
+        },
+        {
+          "root": [
+            "clk[0]",
+            "controller.banks.clk[0]",
+            "controller.clk[0]",
+            "controller.vectors.clk[0]",
+            "storage.clk[0]"
+          ],
+          "target": [
+            "forwarded[75]"
+          ],
+          "steps": [
+            {
+              "cell": "DFF_X1",
+              "src": "CK",
+              "pin": "Q",
+              "ps": 111.0814667700657,
+              "names": [
+                "controller.banks.r[0]",
+                "controller.banks.rd_lane[0]",
+                "controller.rd_lane[0]",
+                "r[0]",
+                "rd_lane[0]",
+                "storage.rd_lane[0]"
+              ]
+            },
+            {
+              "cell": "OR2_X1",
+              "src": "A2",
+              "pin": "ZN",
+              "ps": 58.00952275894297,
+              "names": []
+            },
+            {
+              "cell": "NOR2_X1",
+              "src": "A2",
+              "pin": "ZN",
+              "ps": 25.096602842115026,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 33.954785636493625,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 38.149864500972654,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 42.54994010833535,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 50.87049851358653,
+              "names": []
+            },
+            {
+              "cell": "OR4_X1",
+              "src": "A2",
+              "pin": "ZN",
+              "ps": 107.98115385591852,
+              "names": []
+            },
+            {
+              "cell": "NOR4_X1",
+              "src": "A4",
+              "pin": "ZN",
+              "ps": 73.47487680143294,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 43.705806640446646,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 38.31671258030328,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 42.55005082669615,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 52.84569253586776,
+              "names": []
+            },
+            {
+              "cell": "AOI221_X1",
+              "src": "B1",
+              "pin": "ZN",
+              "ps": 77.57027831742026,
+              "names": []
+            },
+            {
+              "cell": "OAI21_X1",
+              "src": "B1",
+              "pin": "ZN",
+              "ps": 37.37308263166073,
+              "names": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "r": 8,
+      "packed": true,
+      "buffers": 6176,
+      "max_fanout": 8,
+      "levels": 5,
+      "area": 172967.83,
+      "times": [
+        {
+          "load_ff": 2,
+          "d_pins": 23352,
+          "out_pins": 5782,
+          "d_ps": 1069.3150558735783,
+          "out_ps": 727.4254982890708,
+          "port": "collision",
+          "ready_ps": 640.2992036937488,
+          "clamped": {}
+        },
+        {
+          "load_ff": 10,
+          "d_pins": 23352,
+          "out_pins": 5782,
+          "d_ps": 1069.3150558735783,
+          "out_ps": 768.3526974948187,
+          "port": "collision",
+          "ready_ps": 654.0549268022473,
+          "clamped": {}
+        }
+      ],
+      "paths": [
+        {
+          "root": [
+            "clk[0]",
+            "controller.banks.clk[0]",
+            "controller.clk[0]",
+            "controller.vectors.clk[0]",
+            "storage.clk[0]"
+          ],
+          "target": [
+            "storage.data[1][0]"
+          ],
+          "steps": [
+            {
+              "cell": "DFF_X1",
+              "src": "CK",
+              "pin": "QN",
+              "ps": 78.4532338853926,
+              "names": []
+            },
+            {
+              "cell": "OR4_X1",
+              "src": "A4",
+              "pin": "ZN",
+              "ps": 129.3408072090463,
+              "names": []
+            },
+            {
+              "cell": "NOR4_X1",
+              "src": "A4",
+              "pin": "ZN",
+              "ps": 128.46860459358103,
+              "names": []
+            },
+            {
+              "cell": "AND4_X1",
+              "src": "A4",
+              "pin": "ZN",
+              "ps": 79.06141982673466,
+              "names": []
+            },
+            {
+              "cell": "OAI21_X1",
+              "src": "B1",
+              "pin": "ZN",
+              "ps": 52.160505000700425,
+              "names": []
+            },
+            {
+              "cell": "NAND3_X1",
+              "src": "A2",
+              "pin": "ZN",
+              "ps": 58.833280614049976,
+              "names": []
+            },
+            {
+              "cell": "OAI221_X1",
+              "src": "B2",
+              "pin": "ZN",
+              "ps": 67.04334787227502,
+              "names": []
+            },
+            {
+              "cell": "NAND3_X1",
+              "src": "A3",
+              "pin": "ZN",
+              "ps": 31.433863468597835,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 30.946786286480386,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 48.81914582551898,
+              "names": []
+            },
+            {
+              "cell": "NOR4_X1",
+              "src": "A4",
+              "pin": "ZN",
+              "ps": 103.57645528812591,
+              "names": []
+            },
+            {
+              "cell": "NAND2_X1",
+              "src": "A2",
+              "pin": "ZN",
+              "ps": 31.039240773769336,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 31.431675504959045,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 36.49897037935353,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 42.54850365411776,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 59.07903348001439,
+              "names": []
+            },
+            {
+              "cell": "MUX2_X1",
+              "src": "S",
+              "pin": "Z",
+              "ps": 60.58018221086106,
+              "names": []
+            }
+          ]
+        },
+        {
+          "root": [
+            "clk[0]",
+            "controller.banks.clk[0]",
+            "controller.clk[0]",
+            "controller.vectors.clk[0]",
+            "storage.clk[0]"
+          ],
+          "target": [
+            "storage.data[1][0]"
+          ],
+          "steps": [
+            {
+              "cell": "DFF_X1",
+              "src": "CK",
+              "pin": "QN",
+              "ps": 78.4532338853926,
+              "names": []
+            },
+            {
+              "cell": "OR4_X1",
+              "src": "A4",
+              "pin": "ZN",
+              "ps": 129.3408072090463,
+              "names": []
+            },
+            {
+              "cell": "NOR4_X1",
+              "src": "A4",
+              "pin": "ZN",
+              "ps": 128.46860459358103,
+              "names": []
+            },
+            {
+              "cell": "AND4_X1",
+              "src": "A4",
+              "pin": "ZN",
+              "ps": 79.06141982673466,
+              "names": []
+            },
+            {
+              "cell": "OAI21_X1",
+              "src": "B1",
+              "pin": "ZN",
+              "ps": 52.160505000700425,
+              "names": []
+            },
+            {
+              "cell": "NAND3_X1",
+              "src": "A2",
+              "pin": "ZN",
+              "ps": 58.833280614049976,
+              "names": []
+            },
+            {
+              "cell": "OAI221_X1",
+              "src": "B2",
+              "pin": "ZN",
+              "ps": 67.04334787227502,
+              "names": []
+            },
+            {
+              "cell": "NAND3_X1",
+              "src": "A3",
+              "pin": "ZN",
+              "ps": 31.433863468597835,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 30.946786286480386,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 48.81914582551898,
+              "names": []
+            },
+            {
+              "cell": "NOR4_X1",
+              "src": "A4",
+              "pin": "ZN",
+              "ps": 103.57645528812591,
+              "names": []
+            },
+            {
+              "cell": "NAND2_X1",
+              "src": "A2",
+              "pin": "ZN",
+              "ps": 31.039240773769336,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 31.431675504959045,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 36.49897037935353,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 42.54850365411776,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 59.07903348001439,
+              "names": []
+            },
+            {
+              "cell": "MUX2_X1",
+              "src": "S",
+              "pin": "Z",
+              "ps": 60.58018221086106,
+              "names": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "r": 8,
+      "packed": true,
+      "buffers": 6179,
+      "max_fanout": 8,
+      "levels": 5,
+      "area": 173411.518,
+      "times": [
+        {
+          "load_ff": 2,
+          "d_pins": 23352,
+          "out_pins": 5782,
+          "d_ps": 859.5589081255393,
+          "out_ps": 552.0058955566805,
+          "port": "issue",
+          "ready_ps": 366.480497524059,
+          "clamped": {}
+        },
+        {
+          "load_ff": 10,
+          "d_pins": 23352,
+          "out_pins": 5782,
+          "d_ps": 899.2209135393496,
+          "out_ps": 591.833301906602,
+          "port": "issue",
+          "ready_ps": 393.963888467993,
+          "clamped": {}
+        }
+      ],
+      "paths": [
+        {
+          "root": [
+            "clk[0]",
+            "controller.banks.clk[0]",
+            "controller.clk[0]",
+            "controller.vectors.clk[0]",
+            "storage.clk[0]"
+          ],
+          "target": [
+            "controller.banks.r[2]",
+            "controller.banks.rd_lane[2]",
+            "controller.rd_lane[2]",
+            "r[2]",
+            "rd_lane[2]",
+            "storage.rd_bank[0]"
+          ],
+          "steps": [
+            {
+              "cell": "DFF_X1",
+              "src": "CK",
+              "pin": "QN",
+              "ps": 78.4532338853926,
+              "names": []
+            },
+            {
+              "cell": "OR4_X1",
+              "src": "A4",
+              "pin": "ZN",
+              "ps": 127.48184623804093,
+              "names": []
+            },
+            {
+              "cell": "OR4_X1",
+              "src": "A4",
+              "pin": "ZN",
+              "ps": 138.28225553979053,
+              "names": []
+            },
+            {
+              "cell": "NOR4_X1",
+              "src": "A4",
+              "pin": "ZN",
+              "ps": 112.46121739091332,
+              "names": []
+            },
+            {
+              "cell": "OAI21_X1",
+              "src": "B1",
+              "pin": "ZN",
+              "ps": 44.22454706147504,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 35.153747256728174,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 30.658349908021865,
+              "names": []
+            },
+            {
+              "cell": "AND2_X1",
+              "src": "A1",
+              "pin": "ZN",
+              "ps": 29.240063389635118,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 34.20425056485514,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 41.50550546559341,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 42.555986262283874,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 54.13720122101012,
+              "names": []
+            },
+            {
+              "cell": "AOI21_X1",
+              "src": "B2",
+              "pin": "ZN",
+              "ps": 41.699978517833586,
+              "names": []
+            },
+            {
+              "cell": "NOR3_X1",
+              "src": "A3",
+              "pin": "ZN",
+              "ps": 49.500725423965775,
+              "names": []
+            }
+          ]
+        },
+        {
+          "root": [
+            "clk[0]",
+            "controller.banks.clk[0]",
+            "controller.clk[0]",
+            "controller.vectors.clk[0]",
+            "storage.clk[0]"
+          ],
+          "target": [
+            "controller.vectors.wr[0]"
+          ],
+          "steps": [
+            {
+              "cell": "DFF_X1",
+              "src": "CK",
+              "pin": "Q",
+              "ps": 96.7716908069186,
+              "names": [
+                "controller.vectors.wr[0]"
+              ]
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 26.541764497701326,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 47.32603577240764,
+              "names": []
+            },
+            {
+              "cell": "AND2_X1",
+              "src": "A1",
+              "pin": "ZN",
+              "ps": 38.82151495397337,
+              "names": []
+            },
+            {
+              "cell": "AOI211_X1",
+              "src": "B",
+              "pin": "ZN",
+              "ps": 149.78143305504113,
+              "names": [
+                "act_ready[0]",
+                "controller.act_ready[0]",
+                "controller.vectors.in_ready[0]"
+              ]
+            },
+            {
+              "cell": "NAND2_X1",
+              "src": "A2",
+              "pin": "ZN",
+              "ps": 42.72471757489705,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 34.81383341544185,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 48.796478080818375,
+              "names": []
+            },
+            {
+              "cell": "NOR4_X1",
+              "src": "A4",
+              "pin": "ZN",
+              "ps": 114.41399718983891,
+              "names": []
+            },
+            {
+              "cell": "AND2_X1",
+              "src": "A2",
+              "pin": "ZN",
+              "ps": 53.85680032381163,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 26.964965701584134,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 36.46270944390006,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 42.54847079775222,
+              "names": []
+            },
+            {
+              "cell": "BUF_X1",
+              "src": "A",
+              "pin": "Z",
+              "ps": 58.37161239092191,
+              "names": []
+            },
+            {
+              "cell": "AOI21_X1",
+              "src": "A",
+              "pin": "ZN",
+              "ps": 50.54147996294651,
+              "names": []
+            },
+            {
+              "cell": "NOR2_X1",
+              "src": "A2",
+              "pin": "ZN",
+              "ps": 30.483409571394596,
+              "names": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

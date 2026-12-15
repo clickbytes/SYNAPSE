@@ -1,0 +1,17 @@
+{
+  "schema": "synapse-host-profiler-inventory/0.1",
+  "evidence_class": "inventory",
+  "captured_date": "2026-12-15",
+  "nsight_systems": {
+    "available_in_path": false,
+    "discovery": "Search the installed NVIDIA directories for the Windows x64 executable.",
+    "argv": ["C:\\Program Files\\NVIDIA Corporation\\Nsight Systems 2026.3.2\\target-windows-x64\\nsys.exe", "--version"],
+    "stdout": "NVIDIA Nsight Systems version 2026.3.2.313-263238521929v0",
+    "returncode": 0
+  },
+  "limitations": [
+    "The version command establishes the local CLI starts.",
+    "CUDA trace capture, phase attribution and permissions remain untested.",
+    "No workload or profiler capture was started."
+  ]
+}

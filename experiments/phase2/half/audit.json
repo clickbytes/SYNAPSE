@@ -1,0 +1,5 @@
+{
+  "fp32_bytes": 4128768,
+  "fp16_bytes": 2064384,
+  "rounded_attention_max_abs": 7.523450029633949e-09
+}

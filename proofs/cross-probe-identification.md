@@ -1,0 +1,11 @@
+# Exact target slowdown with unknown one-sided cross-effects
+
+Let `t=max(c,m)`, `U=max(r*c,b*m)` and `V=max(a*c,r*m)`, with `a,b in [1,k]`. For any c,m, the compute probe can attain every value between `max(r*c,m)` and `max(r*c,k*m)`, by continuity. The analogous memory probe endpoints are `max(c,r*m)` and `max(k*c,r*m)`. The unknown factors are independent, so the two interval conditions together exactly describe observability.
+
+On the closed domain of Q-0019, `c,m<=t` and one must equal t. Both observations are at least t. The lower endpoints of the attainable times then yield the upper coordinate constraints `c<=U/r` and `m<=V/r`. The upper endpoints require `(c>=U/r or m>=U/k)` and `(m>=V/r or c>=V/k)`. Choosing an arm of each disjunction and either active baseline face yields a finite union of closed segments. Since C-0017 is coordinatewise nondecreasing in work at fixed policy costs, its bounds occur at attainable endpoint combinations for prefill and decode.
+
+If k<r and c>m, then `U=r*c` exceeds both `a*c` and `r*m`, so U>V. The opposite strict order follows symmetrically and equality in work yields equal probes. At k=r one can set a=r even with c>m, causing a tie. Above r the same strict bottleneck can be reversed when a>r. More generally, an observation above r*t is inconsistent with exact orthogonality.
+
+Whenever the observations are orthogonally consistent, the point `(U/r,V/r)` is an orthogonally consistent demand pair. Indeed both coordinates lie in [1,t], and one is t because the probe of the truly dominant resource is at least r*t and consistency makes both probes at most r*t. Substituting in either orthogonal probe works since both observations are at least t. This point dominates the true work coordinatewise, since exact target scaling implies `U>=r*c` and `V>=r*m`. The same reasoning applies to both phases. If all orthogonally consistent work strictly beats the serial interval, that dominating point does, and monotonicity then ensures the true work also beats it.
+
+The reverse implication fails. With r=4, k=2, work P=(4,1), D=(1,4), and only a=2 for prefill, the probes for P are U=16, V=8. Orthogonality recovers P=(4,2) uniquely. Holding D fixed and using h=2 and delta=2/5, this inferred work ties at 8, but the true interval is 50/7 below 8. Both possibilities fit the bounded model, so its decision is unresolved.

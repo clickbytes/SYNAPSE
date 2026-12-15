@@ -1,0 +1,3 @@
+# S2 collector correction • 2026-12-15
+
+The original input guard required multiples of 128 and rejected the 576 CUDA command before model loading. Preserve failed576. The sole C++ source difference accepts multiples of 64 to enable already registered shapes. No changes to loop, estimator, schedules, gates or test selection. Before continuing require an extra warmup-only 128 pair with unchanged runtime DLL hashes and the same numerical gate. Require identical original vs rebuilt endpoint logits per backend. Stop if that bridge fails. The earlier 256 pair stays under the original identity. Use the corrected collector subsequently. Charge the bridge and failed launch to S2.

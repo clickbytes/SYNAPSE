@@ -1,0 +1,714 @@
+{
+  "boundaries": [
+    {
+      "layer": 1,
+      "next_pc": 28,
+      "serial": 2195005,
+      "paired": 2889896,
+      "weight": 63890484,
+      "shared": 63914088
+    },
+    {
+      "layer": 2,
+      "next_pc": 47,
+      "serial": 4389806,
+      "paired": 5779384,
+      "weight": 127778868,
+      "shared": 127823976
+    },
+    {
+      "layer": 3,
+      "next_pc": 66,
+      "serial": 6584607,
+      "paired": 8668872,
+      "weight": 191667252,
+      "shared": 191733864
+    },
+    {
+      "layer": 4,
+      "next_pc": 85,
+      "serial": 8779408,
+      "paired": 11558360,
+      "weight": 255555636,
+      "shared": 255643752
+    },
+    {
+      "layer": 5,
+      "next_pc": 104,
+      "serial": 10816330,
+      "paired": 14390712,
+      "weight": 312347700,
+      "shared": 312457320
+    },
+    {
+      "layer": 6,
+      "next_pc": 123,
+      "serial": 12853252,
+      "paired": 17223064,
+      "weight": 369139764,
+      "shared": 369270888
+    },
+    {
+      "layer": 7,
+      "next_pc": 142,
+      "serial": 15048053,
+      "paired": 20112552,
+      "weight": 433028148,
+      "shared": 433180776
+    },
+    {
+      "layer": 8,
+      "next_pc": 161,
+      "serial": 17084975,
+      "paired": 22944904,
+      "weight": 489820212,
+      "shared": 489994344
+    },
+    {
+      "layer": 9,
+      "next_pc": 180,
+      "serial": 19121897,
+      "paired": 25777256,
+      "weight": 546612276,
+      "shared": 546807912
+    },
+    {
+      "layer": 10,
+      "next_pc": 199,
+      "serial": 21316698,
+      "paired": 28666744,
+      "weight": 610500660,
+      "shared": 610717800
+    },
+    {
+      "layer": 11,
+      "next_pc": 218,
+      "serial": 23353620,
+      "paired": 31499096,
+      "weight": 667292724,
+      "shared": 667531368
+    },
+    {
+      "layer": 12,
+      "next_pc": 237,
+      "serial": 25390542,
+      "paired": 34331448,
+      "weight": 724084788,
+      "shared": 724344936
+    },
+    {
+      "layer": 13,
+      "next_pc": 256,
+      "serial": 27585343,
+      "paired": 37220936,
+      "weight": 787973172,
+      "shared": 788254824
+    },
+    {
+      "layer": 14,
+      "next_pc": 275,
+      "serial": 29622265,
+      "paired": 40053288,
+      "weight": 844765236,
+      "shared": 845068392
+    },
+    {
+      "layer": 15,
+      "next_pc": 294,
+      "serial": 31659187,
+      "paired": 42885640,
+      "weight": 901557300,
+      "shared": 901881960
+    },
+    {
+      "layer": 16,
+      "next_pc": 313,
+      "serial": 33853988,
+      "paired": 45775128,
+      "weight": 965445684,
+      "shared": 965791848
+    },
+    {
+      "layer": 17,
+      "next_pc": 332,
+      "serial": 35890910,
+      "paired": 48607480,
+      "weight": 1022237748,
+      "shared": 1022605416
+    },
+    {
+      "layer": 18,
+      "next_pc": 351,
+      "serial": 37927832,
+      "paired": 51439832,
+      "weight": 1079029812,
+      "shared": 1079418984
+    },
+    {
+      "layer": 19,
+      "next_pc": 370,
+      "serial": 40122633,
+      "paired": 54329320,
+      "weight": 1142918196,
+      "shared": 1143328872
+    },
+    {
+      "layer": 20,
+      "next_pc": 389,
+      "serial": 42159555,
+      "paired": 57161672,
+      "weight": 1199710260,
+      "shared": 1200142440
+    },
+    {
+      "layer": 21,
+      "next_pc": 408,
+      "serial": 44196477,
+      "paired": 59994024,
+      "weight": 1256502324,
+      "shared": 1256956008
+    },
+    {
+      "layer": 22,
+      "next_pc": 427,
+      "serial": 46391278,
+      "paired": 62883512,
+      "weight": 1320390708,
+      "shared": 1320865896
+    },
+    {
+      "layer": 23,
+      "next_pc": 446,
+      "serial": 48428200,
+      "paired": 65715864,
+      "weight": 1377182772,
+      "shared": 1377679464
+    },
+    {
+      "layer": 24,
+      "next_pc": 465,
+      "serial": 50465122,
+      "paired": 68548216,
+      "weight": 1433974836,
+      "shared": 1434493032
+    },
+    {
+      "layer": 25,
+      "next_pc": 484,
+      "serial": 52659923,
+      "paired": 71437704,
+      "weight": 1497863220,
+      "shared": 1498402920
+    },
+    {
+      "layer": 26,
+      "next_pc": 503,
+      "serial": 54696845,
+      "paired": 74270056,
+      "weight": 1554655284,
+      "shared": 1555216488
+    },
+    {
+      "layer": 27,
+      "next_pc": 522,
+      "serial": 56733767,
+      "paired": 77102408,
+      "weight": 1611447348,
+      "shared": 1612030056
+    },
+    {
+      "layer": 28,
+      "next_pc": 541,
+      "serial": 58928568,
+      "paired": 79991896,
+      "weight": 1675335732,
+      "shared": 1675939944
+    },
+    {
+      "layer": 29,
+      "next_pc": 560,
+      "serial": 60965490,
+      "paired": 82824248,
+      "weight": 1732127796,
+      "shared": 1732753512
+    },
+    {
+      "layer": 30,
+      "next_pc": 579,
+      "serial": 63002412,
+      "paired": 85656600,
+      "weight": 1788919860,
+      "shared": 1789567080
+    },
+    {
+      "layer": 31,
+      "next_pc": 598,
+      "serial": 65197213,
+      "paired": 88546088,
+      "weight": 1852808244,
+      "shared": 1853476968
+    },
+    {
+      "layer": 32,
+      "next_pc": 617,
+      "serial": 67392014,
+      "paired": 91435576,
+      "weight": 1916696628,
+      "shared": 1917386856
+    },
+    {
+      "layer": 33,
+      "next_pc": 636,
+      "serial": 69586815,
+      "paired": 94325064,
+      "weight": 1980585012,
+      "shared": 1981296744
+    },
+    {
+      "layer": 34,
+      "next_pc": 655,
+      "serial": 71781616,
+      "paired": 97214552,
+      "weight": 2044473396,
+      "shared": 2045206632
+    },
+    {
+      "layer": 35,
+      "next_pc": 674,
+      "serial": 73976417,
+      "paired": 100104040,
+      "weight": 2108361780,
+      "shared": 2109116520
+    },
+    {
+      "layer": 36,
+      "next_pc": 693,
+      "serial": 76171218,
+      "paired": 102993528,
+      "weight": 2172250164,
+      "shared": 2173026408
+    }
+  ],
+  "rows": [
+    {
+      "gap": 0,
+      "penalty": 0,
+      "layer": 0,
+      "first": 114619206,
+      "last": 114619206,
+      "response_sum": 229238412,
+      "model_bytes": 2492112488,
+      "ready_delta": {
+        "response_sum": 0,
+        "first": 0,
+        "last": 0,
+        "model_bytes": 0
+      },
+      "bounded_delta": {
+        "response_sum": 0,
+        "first": 0,
+        "last": 0,
+        "model_bytes": 0
+      }
+    },
+    {
+      "gap": 0,
+      "penalty": 862576,
+      "layer": 0,
+      "first": 114619206,
+      "last": 114619206,
+      "response_sum": 229238412,
+      "model_bytes": 2492112488,
+      "ready_delta": {
+        "response_sum": 0,
+        "first": 0,
+        "last": 0,
+        "model_bytes": 0
+      },
+      "bounded_delta": {
+        "response_sum": 0,
+        "first": 0,
+        "last": 0,
+        "model_bytes": 0
+      }
+    },
+    {
+      "gap": 1,
+      "penalty": 0,
+      "layer": 1,
+      "first": 116119320,
+      "last": 116119320,
+      "response_sum": 232238639,
+      "model_bytes": 2555979368,
+      "ready_delta": {
+        "response_sum": -26534250,
+        "first": 29861690,
+        "last": -56395940,
+        "model_bytes": -2426672640
+      },
+      "bounded_delta": {
+        "response_sum": 3000226,
+        "first": 1500113,
+        "last": 1500113,
+        "model_bytes": 63866880
+      }
+    },
+    {
+      "gap": 1,
+      "penalty": 862576,
+      "layer": 1,
+      "first": 117844472,
+      "last": 117844472,
+      "response_sum": 235688943,
+      "model_bytes": 2555979368,
+      "ready_delta": {
+        "response_sum": -23083946,
+        "first": 31586842,
+        "last": -54670788,
+        "model_bytes": -2426672640
+      },
+      "bounded_delta": {
+        "response_sum": 6450530,
+        "first": 3225265,
+        "last": 3225265,
+        "model_bytes": 63866880
+      }
+    },
+    {
+      "gap": 14767238,
+      "penalty": 0,
+      "layer": 7,
+      "first": 124602760,
+      "last": 124602760,
+      "response_sum": 234438282,
+      "model_bytes": 2924988008,
+      "ready_delta": {
+        "response_sum": -9567370,
+        "first": 38345130,
+        "last": -47912500,
+        "model_bytes": -2057664000
+      },
+      "bounded_delta": {
+        "response_sum": -9567368,
+        "first": -4783684,
+        "last": -4783684,
+        "model_bytes": 432875520
+      }
+    },
+    {
+      "gap": 14767238,
+      "penalty": 862576,
+      "layer": 7,
+      "first": 126327912,
+      "last": 126327912,
+      "response_sum": 237888586,
+      "model_bytes": 2924988008,
+      "ready_delta": {
+        "response_sum": -6117066,
+        "first": 40070282,
+        "last": -46187348,
+        "model_bytes": -2057664000
+      },
+      "bounded_delta": {
+        "response_sum": -6117064,
+        "first": -3058532,
+        "last": -3058532,
+        "model_bytes": 432875520
+      }
+    },
+    {
+      "gap": 14767239,
+      "penalty": 0,
+      "layer": 7,
+      "first": 124602760,
+      "last": 124602760,
+      "response_sum": 234438281,
+      "model_bytes": 2924988008,
+      "ready_delta": {
+        "response_sum": -9567370,
+        "first": 38345130,
+        "last": -47912500,
+        "model_bytes": -2057664000
+      },
+      "bounded_delta": {
+        "response_sum": -9567370,
+        "first": -4783685,
+        "last": -4783685,
+        "model_bytes": 432875520
+      }
+    },
+    {
+      "gap": 14767239,
+      "penalty": 862576,
+      "layer": 7,
+      "first": 126327912,
+      "last": 126327912,
+      "response_sum": 237888585,
+      "model_bytes": 2924988008,
+      "ready_delta": {
+        "response_sum": -6117066,
+        "first": 40070282,
+        "last": -46187348,
+        "model_bytes": -2057664000
+      },
+      "bounded_delta": {
+        "response_sum": -6117066,
+        "first": -3058533,
+        "last": -3058533,
+        "model_bytes": 432875520
+      }
+    },
+    {
+      "gap": 14767240,
+      "penalty": 0,
+      "layer": 7,
+      "first": 124602760,
+      "last": 124602760,
+      "response_sum": 234438280,
+      "model_bytes": 2924988008,
+      "ready_delta": {
+        "response_sum": -9567370,
+        "first": 38345130,
+        "last": -47912500,
+        "model_bytes": -2057664000
+      },
+      "bounded_delta": {
+        "response_sum": -39101848,
+        "first": 23577891,
+        "last": -62679739,
+        "model_bytes": -2057664000
+      }
+    },
+    {
+      "gap": 14767240,
+      "penalty": 862576,
+      "layer": 7,
+      "first": 126327912,
+      "last": 126327912,
+      "response_sum": 237888584,
+      "model_bytes": 2924988008,
+      "ready_delta": {
+        "response_sum": -6117066,
+        "first": 40070282,
+        "last": -46187348,
+        "model_bytes": -2057664000
+      },
+      "bounded_delta": {
+        "response_sum": -35651544,
+        "first": 25303043,
+        "last": -60954587,
+        "model_bytes": -2057664000
+      }
+    },
+    {
+      "gap": 57896053,
+      "penalty": 0,
+      "layer": 28,
+      "first": 152484446,
+      "last": 152484446,
+      "response_sum": 247072839,
+      "model_bytes": 4166844008,
+      "ready_delta": {
+        "response_sum": 46196002,
+        "first": 66226816,
+        "last": -20030814,
+        "model_bytes": -815808000
+      },
+      "bounded_delta": {
+        "response_sum": 16661524,
+        "first": 51459577,
+        "last": -34798053,
+        "model_bytes": -815808000
+      }
+    },
+    {
+      "gap": 57896053,
+      "penalty": 862576,
+      "layer": 28,
+      "first": 154209598,
+      "last": 154209598,
+      "response_sum": 250523143,
+      "model_bytes": 4166844008,
+      "ready_delta": {
+        "response_sum": 49646306,
+        "first": 67951968,
+        "last": -18305662,
+        "model_bytes": -815808000
+      },
+      "bounded_delta": {
+        "response_sum": 20111828,
+        "first": 53184729,
+        "last": -33072901,
+        "model_bytes": -815808000
+      }
+    },
+    {
+      "gap": 57896054,
+      "penalty": 0,
+      "layer": 28,
+      "first": 152484446,
+      "last": 152484446,
+      "response_sum": 247072838,
+      "model_bytes": 4166844008,
+      "ready_delta": {
+        "response_sum": 46196002,
+        "first": 66226816,
+        "last": -20030814,
+        "model_bytes": -815808000
+      },
+      "bounded_delta": {
+        "response_sum": 16661524,
+        "first": 51459577,
+        "last": -34798053,
+        "model_bytes": -815808000
+      }
+    },
+    {
+      "gap": 57896054,
+      "penalty": 862576,
+      "layer": 28,
+      "first": 154209598,
+      "last": 154209598,
+      "response_sum": 250523142,
+      "model_bytes": 4166844008,
+      "ready_delta": {
+        "response_sum": 49646306,
+        "first": 67951968,
+        "last": -18305662,
+        "model_bytes": -815808000
+      },
+      "bounded_delta": {
+        "response_sum": 20111828,
+        "first": 53184729,
+        "last": -33072901,
+        "model_bytes": -815808000
+      }
+    },
+    {
+      "gap": 57896055,
+      "penalty": 0,
+      "layer": 28,
+      "first": 152484446,
+      "last": 152484446,
+      "response_sum": 247072837,
+      "model_bytes": 4166844008,
+      "ready_delta": {
+        "response_sum": 46196002,
+        "first": 66226816,
+        "last": -20030814,
+        "model_bytes": -815808000
+      },
+      "bounded_delta": {
+        "response_sum": 16661524,
+        "first": 51459577,
+        "last": -34798053,
+        "model_bytes": -815808000
+      }
+    },
+    {
+      "gap": 57896055,
+      "penalty": 862576,
+      "layer": 28,
+      "first": 154209598,
+      "last": 154209598,
+      "response_sum": 250523141,
+      "model_bytes": 4166844008,
+      "ready_delta": {
+        "response_sum": 49646306,
+        "first": 67951968,
+        "last": -18305662,
+        "model_bytes": -815808000
+      },
+      "bounded_delta": {
+        "response_sum": 20111828,
+        "first": 53184729,
+        "last": -33072901,
+        "model_bytes": -815808000
+      }
+    },
+    {
+      "gap": 86257630,
+      "penalty": 0,
+      "layer": null,
+      "first": 86257630,
+      "last": 172515260,
+      "response_sum": 172515260,
+      "model_bytes": 4982652008,
+      "ready_delta": {
+        "response_sum": 0,
+        "first": 0,
+        "last": 0,
+        "model_bytes": 0
+      },
+      "bounded_delta": {
+        "response_sum": -29534478,
+        "first": -14767239,
+        "last": -14767239,
+        "model_bytes": 0
+      }
+    },
+    {
+      "gap": 86257630,
+      "penalty": 862576,
+      "layer": null,
+      "first": 86257630,
+      "last": 172515260,
+      "response_sum": 172515260,
+      "model_bytes": 4982652008,
+      "ready_delta": {
+        "response_sum": 0,
+        "first": 0,
+        "last": 0,
+        "model_bytes": 0
+      },
+      "bounded_delta": {
+        "response_sum": -29534478,
+        "first": -14767239,
+        "last": -14767239,
+        "model_bytes": 0
+      }
+    },
+    {
+      "gap": 172515260,
+      "penalty": 0,
+      "layer": null,
+      "first": 86257630,
+      "last": 258772890,
+      "response_sum": 172515260,
+      "model_bytes": 4982652008,
+      "ready_delta": {
+        "response_sum": 0,
+        "first": 0,
+        "last": 0,
+        "model_bytes": 0
+      },
+      "bounded_delta": {
+        "response_sum": -29534478,
+        "first": -14767239,
+        "last": -14767239,
+        "model_bytes": 0
+      }
+    },
+    {
+      "gap": 172515260,
+      "penalty": 862576,
+      "layer": null,
+      "first": 86257630,
+      "last": 258772890,
+      "response_sum": 172515260,
+      "model_bytes": 4982652008,
+      "ready_delta": {
+        "response_sum": 0,
+        "first": 0,
+        "last": 0,
+        "model_bytes": 0
+      },
+      "bounded_delta": {
+        "response_sum": -29534478,
+        "first": -14767239,
+        "last": -14767239,
+        "model_bytes": 0
+      }
+    }
+  ]
+}

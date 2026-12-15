@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYNAPSE / Architecture Discovery II</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0d1926;color:#edf6ff;font:16px/1.5 system-ui;max-width:1220px;margin:auto;padding:3vw}
+small,a{color:#7ee9cc}p,label{color:#b4cadf}h1{font-size:clamp(28px,5vw,52px);letter-spacing:-.04em;margin:8px 0}
+h2{margin:0;font-size:21px}section{margin:20px 0;background:#132a3c;padding:18px;border-radius:12px}
+select,button{background:#20384e;color:white;border:1px solid #48718c;border-radius:6px;padding:8px;cursor:pointer}
+button[aria-pressed=true],button:hover{border-color:#7ee9cc;color:#7ee9cc}
+.flex{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font:14px monospace;text-align:right}
+th,td{padding:10px;border-bottom:1px solid #29455c;white-space:nowrap}
+th{color:#b4cadf}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#132a3c}
+tr.active td{background:#203e51}tr:hover td{background:#25475c}
+.track{background:#0d1926;height:7px;margin:6px 0 0;min-width:110px}
+.fill{height:100%;background:#7ee9cc}.blue{background:#89bfff}.amber{background:#ffbf78}
+#timeline .track{min-width:240px;height:12px;margin:0}#timeline td:nth-child(3){width:50%}
+#timeline td:nth-child(2){text-align:left}#notice{color:#ffbf78}
+@media(max-width:700px){section{padding:12px}th,td{padding:8px}label{display:flex;justify-content:space-between;width:100%}}
+.route{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.route b{font-size:14px;background:#20384e;border-left:3px solid #7ee9cc;padding:10px}
+#cost{font-size:14px;color:#b4cadf}
+</style>
+<div class="flex"><small>SYNAPSE &nbsp; / &nbsp; DISCOVERY II</small>
+<a href="../../docs/DISCOVERY-II.md">Research protocol</a></div>
+<h1>Seven paths through attention</h1>
+<p>Qwen3-4B &middot; Layer zero attention and output projection proxy &middot; Simulated, uncalibrated</p>
+<section>
+<div class="flex">
+<label>Context tokens <select id="context"><option>4</option><option>256</option><option>4096</option></select></label>
+<label>Requests <select id="requests"><option>1</option><option>4</option></select></label>
+<label>Link B/cycle <select id="link_width"><option>32</option><option>128</option></select></label>
+</div>
+<p id="notice"></p>
+<h2>Matched batch</h2>
+<p>Each bar scales to its column maximum. Select a family to inspect its event trace.</p>
+<div class="scroll"><table><thead><tr><th>Family<th>Batch cycles<th>Backing B<th>Link B<th>Local B<th>Control B<th>Utilization<th>Pareto</tr></thead>
+<tbody id="matrix"></tbody></table></div>
+<p id="frontier" aria-live="polite"></p>
+<small>Pareto membership minimizes simulated batch cycles, backing memory bytes and communication link bytes together. Local traffic and utilization are separate diagnostics. Interfaces can carry the same data.</small>
+</section>
+<section>
+<h2 id="heading"></h2>
+<div class="route" id="route"></div>
+<p id="cost"></p>
+<p id="sample"></p>
+<div class="scroll"><table id="timeline"><thead><tr><th>Operation<th>Unit<th>Sample window<th>Start<th>End<th>Bytes</tr></thead><tbody id="events"></tbody></table></div>
+</section>
+<section><h2>Search beyond the presets</h2>
+<p>36 legal designs · 12 scenarios each · Sums give each scenario one run. Both frontier designs place attention and projection at memory, share weight tiles across contexts and wait for a head barrier.</p>
+<div class="scroll"><table><thead><tr><th>Partition<th>Genes<th>Cycles<th>Backing B<th>Link B</tr></thead><tbody id="best"></tbody></table></div>
+<p id="recall"></p><small>Hits count distinct frontier designs found in 12 evaluations per run. Seeds 11, 23 and 47. No optimizer is selected from these three runs.</small></section>
+<section><h2>Which partition wins on unseen work?</h2>
+<p>1,152 positions · Two requests · Simulated attention and projection only. The validation grid uses a synthetic history. Each choice changes one assumption from baseline.</p>
+<label>Resource change <select id="stress"></select></label>
+<div class="scroll"><table><thead><tr><th>Link B/cycle<th>Row cycles<th>Column cycles<th>Fastest genome<th>Pareto set</tr></thead><tbody id="holdout"></tbody></table></div>
+<p>The faster partition changes with link width. No A2 selection. Energy, clock, area and manufacturing cost remain unvalidated.</p>
+<small>Separate functional test · Both native FP32 projections passed against FP64 on four archived snapshots. The synthetic timing grid does not verify model quality at 1,152 positions.</small></section>
+<p><a href="p1.html#close">Frozen P1 controls</a></p><p>P1 uses the common proxy. The original P1 measurements remain separate. This screen cannot establish hardware speed, energy use or full-model token rates.</p>
+<script type="application/json" id="receipt">@ROWS@</script>
+<script>
+const $=id=>document.getElementById(id);
+const meta=@META@;
+const rows=JSON.parse($('receipt').textContent);
+const names={P1:'Central execution',P2:'Weight owners',P3:'Scratchpad shards',
+ P4:'Request contexts',P5:'Pipeline stages',P6:'KV owners',P7:'Hybrid local pipeline'};
+let family='P1';
+const fmt=x=>x.toLocaleString('en-US');
+function add(parent,tag,text=''){
+ const node=document.createElement(tag);
+ node.textContent=text;
+ parent.append(node);
+ return node;
+}
+function bar(cell,offset,width,color){
+ const rail=add(cell,'div');
+ rail.className='track';
+ const fill=add(rail,'div');
+ fill.className='fill '+color;
+ fill.style.marginLeft=offset*100+'%';
+ fill.style.width=width*100+'%';
+ if(width>0) fill.style.minWidth='2px';
+}
+function inspect(row){
+ $('heading').textContent=row.family+' / '+names[row.family];
+ const g=meta.families[row.family],route=$('route');
+ route.replaceChildren();
+ const stages=[g.threads?'4 contexts':'Serial request',g.near_kv?'KV owner':'Central attention',g.stream?'Local handoff':'Head barrier',g.near_weights?'Weight owner':'Central projection',g.columns?'Reduce columns':'Gather rows'];
+ stages.forEach((v,i)=>{if(i)add(route,'span','→');add(route,'b',v)});
+ $('cost').textContent=fmt(row.scratch_per_owner)+' B reserved per owner · '+fmt(row.operations)+' operations · '+(100*row.link_busy).toFixed(2)+'% link busy · '+(g.reuse?'Shared tiles':'Private tile reads');
+ const events=row.events;
+ $('events').replaceChildren();
+ if(!events.length){$('sample').textContent='No sampled events.';return}
+ const start=Math.min(...events.map(e=>e.start)),end=Math.max(...events.map(e=>e.end));
+ const span=Math.max(1,end-start);
+ $('sample').textContent=''+events.length+' events sampled at dispatch, first weight read and completion · Cycles '+fmt(start)+' to '+fmt(end)+'. Thin spans have a minimum display width of two pixels.';
+ for(const e of events){
+   const tr=add($('events'),'tr');
+   add(tr,'td',e.op);
+   add(tr,'td',e.unit);
+   bar(add(tr,'td'),(e.start-start)/span,(e.end-e.start)/span,'');
+   for(const v of [e.start,e.end,e.bytes]) add(tr,'td',fmt(v));
+ }
+}
+function draw(){
+ const batch=rows.filter(r=>['context','requests','link_width'].every(k=>r[k]===Number($(k).value)))
+   .sort((a,b)=>a.family.localeCompare(b.family));
+ $('notice').textContent=Number($('context').value)>4?'Synthetic history beyond four tokens.':'Four-token context.';
+ $('matrix').replaceChildren();
+ for(const r of batch){
+   const tr=add($('matrix'),'tr');
+   const btn=add(add(tr,'td'),'button',r.family);
+   btn.setAttribute('aria-pressed',r.family===family);
+   btn.onclick=()=>{family=r.family;draw();$('matrix').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+   if(r.family===family){tr.className='active';inspect(r)}
+   for(const [key,color] of [['cycles',''],['backing','blue'],['link','amber']]){
+     const max=Math.max(1,...batch.map(b=>b[key]));
+     bar(add(tr,'td',fmt(r[key])),0,r[key]/max,color);
+   }
+   add(tr,'td',fmt(r.local));
+   add(tr,'td',fmt(r.control));
+   add(tr,'td',(100*r.utilization).toFixed(2)+'%');
+   add(tr,'td',r.pareto?'Yes':'—');
+ }
+ $('frontier').textContent='Pareto frontier · '+batch.filter(r=>r.pareto).map(r=>r.family).join(', ');
+}
+for(const [id,score] of Object.entries(meta.winners)){
+ const tr=add($('best'),'tr');add(tr,'td',id[2]==='1'?'Columns':'Rows');add(tr,'td',id);for(const n of score)add(tr,'td',fmt(n));
+}
+$('recall').textContent=['random','evolution'].map(m=>m+' hits · '+meta.trials.filter(t=>t[0]===m).map(t=>t[2]+'/'+Object.keys(meta.winners).length).join(', ')).join('    /    ');
+for(const select of document.querySelectorAll('section:first-of-type select')) select.onchange=draw;
+for(const c of new Set(meta.validation.map(r=>r.case)))add($('stress'),'option',c);
+function stress(){
+ $('holdout').replaceChildren();
+ for(const r of meta.validation.filter(t=>t.case===$('stress').value)){
+   const tr=add($('holdout'),'tr');
+   for(const v of [r.width,...r.scores.map(fmt),r.fastest.join(', '),r.frontier.join(', ')])add(tr,'td',v);
+ }
+}
+$('stress').onchange=stress;stress();
+draw();
+</script></html>
