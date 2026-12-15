@@ -9,7 +9,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | | |
 | --- | --- |
 | Claims | 62: 10 assumed, 6 reported, 17 checked, 14 computed, 15 derived |
-| Questions | 5 open or proposed, of 32 |
+| Questions | 6 open or proposed, of 33 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 41: 41 extract |
@@ -94,6 +94,7 @@ Nothing yet.
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
 | [Q-0031](../questions/Q-0031.md) | Does the local overlap sensitivity transfer to a cuBLAS GEMM and streaming pair? | proposed | actionable · data | Freeze a matched cuBLAS/streaming experiment with exact output checks and separate host and device envelopes. Compare own and other primer routes at each requested connection count. |
+| [Q-0033](../questions/Q-0033.md) | Does the local timing regime follow stream roles when they change inside a warm process? | proposed | actionable · data | Compare both reversal paths with matched fixed-role controls across three epochs and four process blocks. Require fast and slow classifications to alternate with the requested roles in both directions. |
 
 ## Iterations under way
 
