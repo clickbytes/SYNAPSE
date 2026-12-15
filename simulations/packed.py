@@ -88,10 +88,11 @@ def execute(
     contexts=1,
     split=0,
     streaming=False,
+    half=False,
 ):
     if contexts not in (1, group) or not 1 <= group <= 128 or len(tokens) % contexts:
         raise ValueError("invalid batch")
-    if (streaming or group != 1) and receipt is None:
+    if (half or streaming or group != 1) and receipt is None:
         raise ValueError("grouped execution requires a receipt")
     code, ops = compile_program(tensors, layers)
     if split:
@@ -128,7 +129,7 @@ def execute(
     subprocess.run(
         [exe, model, program, trace]
         + ([receipt, str(group), str(contexts), str(split)] if receipt else [])
-        + (["online"] if streaming else []),
+        + (["fp16"] if half else ["online"] if streaming else []),
         input=("\n".join(lines + list(map(str, tokens))) + "\n").encode(),
         check=True,
     )
@@ -160,7 +161,14 @@ def main():
         action="store_true",
         help="bounded scratch attention, requires --receipt",
     )
+    parser.add_argument(
+        "--fp16-kv",
+        action="store_true",
+        help="experimental binary16 KV, online attention",
+    )
     args = parser.parse_args()
+    if args.fp16_kv and not (args.receipt and args.full):
+        parser.error("--fp16-kv needs --receipt and --full")
     if not 1 <= args.group <= 128 or (args.group > 1 and not args.receipt):
         parser.error("group must be 1..128 and grouping needs --receipt")
     if (
@@ -189,6 +197,7 @@ def main():
             args.receipt / "stream.txt" if args.receipt else None,
             group=args.group,
             streaming=args.online,
+            half=args.fp16_kv,
         )
         digest = sha(Path(tmp) / "trace.f32")
         if args.receipt:
@@ -209,9 +218,17 @@ def main():
         instructions_per_token=len(ops),
         max_abs={},
     )
+    if args.fp16_kv:
+        result.update(kv="FP16", strict_failures=[], failed_positions=[])
     for key, y in ref.items():
         result["max_abs"][key] = float(np.max(np.abs(actual[key] - y)))
-        np.testing.assert_allclose(actual[key], y, atol=2e-5, rtol=2e-5, err_msg=key)
+        if args.fp16_kv:
+            if not np.allclose(actual[key], y, atol=2e-5, rtol=2e-5):
+                result["strict_failures"].append(key)
+        else:
+            np.testing.assert_allclose(
+                actual[key], y, atol=2e-5, rtol=2e-5, err_msg=key
+            )
     if args.full:
         result["argmax"] = actual["logits"].argmax(1).tolist()
         hidden = ref["output"]
@@ -245,7 +262,10 @@ def main():
                 and metrics["cosine"] >= 0.999
                 and a.argmax() == b.argmax()
             ):
-                raise ValueError(metrics)
+                if args.fp16_kv:
+                    result["failed_positions"].append(len(result["endpoints"]) - 1)
+                else:
+                    raise ValueError(metrics)
     if args.receipt:
         (args.receipt / "execution.json").write_text(
             json.dumps(
@@ -255,6 +275,8 @@ def main():
         )
         (args.receipt / "check.json").write_text(json.dumps(result, indent=2))
     print(json.dumps(result, indent=2))
+    if result.get("failed_positions"):
+        raise ValueError("logit gate failed")
 
 
 if __name__ == "__main__":

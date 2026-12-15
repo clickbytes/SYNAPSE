@@ -8,7 +8,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 92: 12 assumed, 6 reported, 28 checked, 31 computed, 15 derived |
+| Claims | 93: 12 assumed, 6 reported, 28 checked, 32 computed, 15 derived |
 | Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 2: 2 closed |
@@ -114,6 +114,7 @@ Nothing yet.
 - [C-0090](../claims/C-0090.md) · computation, computed · On 15 December 2026 no legal fixed-policy P1 configuration attained all three simulated timing minima. Of 240 configurations, 224 fit 4 MiB. The 33 distinct nondominated objective tuples included resident three-context designs.
 - [C-0091](../claims/C-0091.md) · computation, computed · On 15 December 2026 two of the 224 legal C-0090 provisions attained each of three simulated timing minima in separate operating profiles. Neither belonged to the fixed-policy Pareto frontier. At zero switch cost, selecting eight prompt rows then sixteen feedb…
 - [C-0092](../claims/C-0092.md) · computation, computed · On 15 December 2026 the specified online P1 attention mapping fit four whole FP32 KV positions within 4 MiB. At 4,096 positions retaining that prefix avoided 0.09763 percent of last-step KV payload versus fully external storage.
+- [C-0093](../claims/C-0093.md) · computation, computed · On 15 December 2026 FP16 backing storage for P1 keys and values preserved all four greedy IDs and passed all four registered Qwen3-4B logit gates. Five of eight first-layer comparisons against the FP32 reference failed the strict intermediate gate.
 
 ## Open questions
 

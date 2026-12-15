@@ -85,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-92 claims stand: 12 assumed, 6 reported, 28 checked, 31 computed, 15 derived.
+93 claims stand: 12 assumed, 6 reported, 28 checked, 32 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -179,6 +179,7 @@ Nothing has been refuted yet.
 - [C-0090](claims/C-0090.md) · computation, computed · On 15 December 2026 no legal fixed-policy P1 configuration attained all three simulated timing minima.
 - [C-0091](claims/C-0091.md) · computation, computed · On 15 December 2026 two of the 224 legal C-0090 provisions attained each of three simulated timing minima in separate operating profiles.
 - [C-0092](claims/C-0092.md) · computation, computed · On 15 December 2026 the specified online P1 attention mapping fit four whole FP32 KV positions within 4 MiB.
+- [C-0093](claims/C-0093.md) · computation, computed · On 15 December 2026 FP16 backing storage for P1 keys and values preserved all four greedy IDs and passed all four registered Qwen3-4B logit gates.
 
 ## What is open, and who has to move it
 

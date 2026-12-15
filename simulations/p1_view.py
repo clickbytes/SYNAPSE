@@ -23,6 +23,10 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <section id="summary"></section>
 <main><table><thead><tr><th>PC<th>Instruction<th>Start<th>Cycles<th>Weights B<th>KV B<th>Local B</thead><tbody id="rows"></tbody></table></main>
 <p>Cycles restart at each position. The second buffer overlaps DMA and compute within a matrix. Traffic is logical payload. Probe copies, host I/O, cache lines, control wiring and silicon costs are excluded.</p>
+<h2>KV capacity and numerical quality</h2>
+<p>Designs 137 and 167, 4 MiB SRAM. The long sequences test one synthetic attention layer. Only four positions were checked on the full Qwen model.</p>
+<label>Positions <select id="length"></select></label>
+<section id="cache"></section>
 <h2>Installed resources and active schedules</h2>
 <p>Choose a legal allocation. Each row optimizes a separate invocation. The first and last finish targets use two simultaneous requests. The single request includes three prompt positions and one feedback step.</p>
 <label>Design <select id="design"></select></label>
@@ -50,7 +54,7 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <label>Method and seed <select id="trial"></select></label>
 <section id="coverage"></section><main id="history"></main>
 <script>
-const [check,timing,events,names,ports,search,groups,pair,dispatch,composition,profiles]=DATA;
+const [check,timing,events,names,ports,search,groups,pair,dispatch,composition,profiles,residency,precision,half]=DATA;
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
 check.tokens.forEach((id,i)=>$('pos').add(new Option(i+' / ID '+id,i)));
 names.forEach(n=>$('filter').add(new Option(n)));
@@ -110,7 +114,18 @@ function allocationView(){
  view('First','first',pairPolicy(p.first_policy)),view('Last','last',pairPolicy(p.last_policy))])+
  '<p>All three minima in separate profiles: '+summary.common.map(x=>'#'+x).join(', ')+'. Fixed-policy Pareto membership for this design: '+(d.pareto?'yes':'no')+'.</p>';
 }
-document.onchange=()=>{draw();historyView();reuseView();queueView();allocationView()};document.onchange()
+residency.ledger.forEach((v,i)=>$('length').add(new Option(fmt(v.length),i)));
+$('length').value=6;
+function cacheView(){
+ const i=Number($('length').value),v=residency.ledger[i],n=v.length;
+ const capacity=precision.capacity;
+ const halfBytes=precision.position_bytes*(Math.max(0,n-capacity)+Number(n>capacity));
+ $('cache').innerHTML=grid(['Backing','Local positions','External KV B, last step','Attention max error'],[
+ ['FP32',Math.min(n,residency.capacity),v.external_last_read+v.external_last_write,residency.checks[i].max_abs.toExponential(3)],
+ ['FP16',Math.min(n,capacity),halfBytes,precision.checks[i].max_abs.toExponential(3)]])+
+ '<p>Modeled prefix retention. Both modes use '+fmt(residency.scratch)+' B scratch. FP16 passed all four logit checks. Strict FP32 comparisons failed for '+half.strict_failures.join(', ')+'.</p>';
+}
+document.onchange=()=>{cacheView();draw();historyView();reuseView();queueView();allocationView()};document.onchange()
 </script>"""
 
 
@@ -138,6 +153,9 @@ def render(folder):
             json.loads((folder.parent / "contexts/dispatch.json").read_text()),
             json.loads((folder.parent / "composition.json").read_text()),
             json.loads((folder.parent / "profiles.json").read_text()),
+            json.loads((folder.parent / "residency.json").read_text()),
+            json.loads((folder.parent / "precision.json").read_text()),
+            json.loads((folder.parent / "half/check.json").read_text()),
         ],
         separators=(",", ":"),
     ).replace("<", r"\u003c")

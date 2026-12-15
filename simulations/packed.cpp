@@ -1,6 +1,8 @@
 #include "blocks.hpp"
 #include "online.hpp"
 #include <algorithm>
+#include <bit>
+#include <cstdint>
 #include <fstream>
 #include <iostream>
 #include <map>
@@ -16,6 +18,39 @@ static long long weight_bytes = 0;
 struct Tensor {
   long long offset;
   int rows, width, bytes;
+};
+struct Binary16 {
+  unsigned char data[2];
+  Binary16(float value) {
+    auto bits = bit_cast<uint32_t>(value);
+    unsigned e = (bits >> 23) & 255;
+    check(e <= 142);
+    unsigned h = 0;
+    if (e >= 102) {
+      unsigned shift = e >= 113 ? 13 : 126 - e;
+      unsigned m = (bits & 0x7fffff) | 0x800000;
+      unsigned rounded =
+          (m + ((1u << (shift - 1)) - 1) + ((m >> shift) & 1)) >> shift;
+      h = rounded + (e >= 113 ? (e - 113) << 10 : 0);
+      check(h < 0x7c00);
+    }
+    h |= (bits >> 16) & 0x8000;
+    data[0] = h & 255;
+    data[1] = h >> 8;
+  }
+  operator float() const { return packed::half_value(data); }
+};
+struct HalfCache {
+  static_assert(sizeof(Binary16) == 2);
+  vector<vector<Binary16>> keys, values;
+  void append(const V &k, const V &v, int pos) {
+    check(keys.size() == size_t(pos));
+    keys.emplace_back(k.begin(), k.end());
+    values.emplace_back(v.begin(), v.end());
+    for (auto *row : {&keys.back(), &values.back()})
+      for (auto x : *row)
+        check(isfinite(float(x)));
+  }
 };
 struct Cache {
   vector<V> keys, values;
@@ -109,8 +144,9 @@ V attend(const V &q, const Cache &c, int pos) {
 int main(int argc, char **argv) try {
   check(argc >= 4 && argc <= 9);
   bool streaming = argc == 9;
+  bool half = streaming && string(argv[8]) == "fp16";
   if (streaming)
-    check(string(argv[8]) == "online");
+    check(half || string(argv[8]) == "online");
   ofstream log;
   if (argc >= 5)
     log.open(argv[4]);
@@ -134,6 +170,7 @@ int main(int argc, char **argv) try {
   check(split >= 0 && (!split || contexts == 2));
   vector<int> predictions(contexts, -1);
   vector<map<int, Cache>> histories(contexts);
+  vector<map<int, HalfCache>> narrow(contexts);
   vector<int> tokens;
   int input;
   while (cin >> input) {
@@ -215,6 +252,12 @@ int main(int argc, char **argv) try {
               y = rotate_heads(x, pos);
               break;
             case 5: {
+              if (half) {
+                check(x.size() == 1024 && r.at(b).size() == 1024);
+                narrow[index % contexts][id].append(x, r.at(b), pos);
+                record(0, 2 * (x.size() + r.at(b).size()));
+                continue;
+              }
               auto &c = caches[id];
               check(x.size() == 1024 && r.at(b).size() == 1024 &&
                     c.keys.size() == size_t(pos));
@@ -224,8 +267,11 @@ int main(int argc, char **argv) try {
               continue;
             }
             case 6:
-              y = streaming ? online::attend(x, caches.at(id), pos)
-                            : attend(x, caches.at(id), pos);
+              if (half)
+                y = online::attend(x, narrow[index % contexts].at(id), pos);
+              else
+                y = streaming ? online::attend(x, caches.at(id), pos)
+                              : attend(x, caches.at(id), pos);
               break;
             case 7:
             case 8: {
@@ -253,10 +299,8 @@ int main(int argc, char **argv) try {
           }
           for (float v : y)
             check(isfinite(v));
-          record(y.size(), op == 6 ? 4 * size_t(pos + 1) *
-                                         (caches.at(id).keys.front().size() +
-                                          caches.at(id).values.front().size())
-                                   : 0);
+          record(y.size(),
+                 op == 6 ? size_t(pos + 1) * 2048 * (half ? 2 : 4) : 0);
           r[d] = move(y);
         }
         if (!op) {
