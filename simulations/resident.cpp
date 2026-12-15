@@ -19,7 +19,7 @@ int main() {
     istringstream input(line);
     if (!(input >> tiles >> width >> bytes >> r >> path >> bus >> stalled >> joint))
       throw runtime_error("invalid case");
-    int release=0, src=0, issue=0, out=0, compact=0, extra=0, turnover=0;
+    int release=0, src=0, issue=0, out=0, compact=0, extra=0, mode=0;
     if (input >> release) {
       require(bool(input >> src >> issue >> out));
       input >> ws;
@@ -27,7 +27,7 @@ int main() {
       input >> ws;
       if (!input.eof()) require(bool(input >> extra) && extra>=0 && extra<=8);
       input >> ws;
-      if (!input.eof()) require(bool(input >> turnover) && turnover==1 && extra==0);
+      if (!input.eof()) require(bool(input >> mode) && (mode==1 || mode==2) && extra==0);
       require((release==0 || release==1) && src>=0 && src<7 &&
               issue>=0 && issue<11 && out>=0 && out<9);
     }
@@ -38,6 +38,8 @@ int main() {
     const int dma=bus ? 12+(width/16*bytes+bus-1)/bus : 0;
     int sent=0, captured=0, issued=0, retired=0, loaded=0, committed=0;
     int started=0, available=0, dma_end=0, commit=-1, early=0;
+    const bool turnover=mode==1, ingress=mode==2;
+    bool held=false;
     const int depth=r+extra;
     int drain=0, blocked=0, masked=0, activation=0, weight=0, denied=0;
     bool offer=false, beat=false;
@@ -48,7 +50,7 @@ int main() {
         ++committed;
         commit=-1;
         if (committed==tiles) {
-          require(retired==count && sent==count && issued==count && captured==count &&
+          require(retired==count && !held && sent==count && issued==count && captured==count &&
                   loaded==count/r*parts && !pipe && !beat && available==tiles);
           ++drain;
           require(drain+blocked+masked+activation+weight+issued==t+1);
@@ -99,17 +101,24 @@ int main() {
                       (!stalled || ((t+src)%7!=2 && (t+src)%7!=3)));
       const int group=captured/length*r;
       const int released=group+max(0,captured%length-r);
-      const bool pop=(!beat || take) && (compact ? sent/2>group+captured%r :
-                                         captured/length<sent/length);
-      const bool reuse=turnover && pop && captured%length>=r && sent==2*(released+depth);
-      const bool push=offer && (compact ? sent/2<released+depth || reuse :
-                                sent/length<captured/length+2);
+      // Accepted transfers include the optional ingress slot. Only drained
+      // transfers have reached the packed storage controller.
+      const int stored=sent-int(held);
+      const bool pop=(!beat || take) && (compact ? stored/2>group+captured%r :
+                                         captured/length<stored/length);
+      const bool reuse=turnover && pop && captured%length>=r && stored==2*(released+depth);
+      const bool accept=compact ? stored/2<released+depth || reuse :
+                                 stored/length<captured/length+2;
+      const bool write=(ingress ? held : offer) && accept;
+      const bool push=offer && ((ingress && !held) || accept);
       denied+=offer && !push;
       if (compact) {
         const int read=group+captured%r;
-        require(sent/2>=released && (sent+1)/2<=released+depth);
-        if (push && pop) require((sent/2%depth==read%depth)==reuse);
+        require(stored/2>=released && (stored+1)/2<=released+depth);
+        if (write && pop) require((stored/2%depth==read%depth)==reuse);
       }
+      held=ingress && (push || (held && !write));
+      require(stored+write==sent+push-int(held));
       if (push) {
         require(sent/size<available && (!bus || sent/size<committed+2));
         early+=sent/size>committed;

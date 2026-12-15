@@ -12,9 +12,11 @@ from simulations.row_control import Machine
 DESIGNS = ((4, 128), (8, 64))
 
 
-def build(r, b, mutant, *, ablate=False):
-    source = forward_source(r, b, ablate=ablate)
-    if mutant:
+def build(r, b, mutant, *, ablate=False, ingress=False):
+    source = forward_source(r, b, ablate=ablate, ingress=ingress)
+    if mutant and ingress:
+        source = source.replace("if(in_ready && in_valid) held", "if(in_valid) held")
+    elif mutant:
         source = source.replace(
             "forwarded <= block;",
             "forwarded <= collision ? {block[1679:1024],payload} : block;",
@@ -29,12 +31,12 @@ def build(r, b, mutant, *, ablate=False):
     net["cells"] = {k: c for k, c in net["cells"].items() if c["type"] != "$scopeinfo"}
     m = Machine(net)
     for name in ("rd_half", "wr_part"):
-        m.ports[name] = net["netnames"][name]["bits"]
+        m.ports[name] = net["netnames"][("core." if ingress else "") + name]["bits"]
     return m
 
 
-def replay(r, b, mutant=False, *, ablate=False):
-    m = build(r, b, mutant, ablate=ablate)
+def replay(r, b, mutant=False, *, ablate=False, ingress=False):
+    m = build(r, b, mutant, ablate=ablate, ingress=ingress)
     state = (0,) * len(m.regs)
     sent = loaded = issued = done = collisions = 0
 

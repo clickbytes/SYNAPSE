@@ -8,7 +8,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 128: 12 assumed, 6 reported, 28 checked, 67 computed, 15 derived |
+| Claims | 129: 12 assumed, 6 reported, 28 checked, 68 computed, 15 derived |
 | Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 2: 2 closed |
@@ -150,6 +150,7 @@ Nothing yet.
 - [C-0126](../claims/C-0126.md) · computation, computed · Eight-way buffer trees removed every upper load violation in the C-0125 screen at both output loads. At fixed slew, estimated R8 readiness delays were 596.78 and 610.52 ps versus 144.34 and 207.41 ps for R4. At equal frequency R8 led by 2.3338 to 2.3408 perce…
 - [C-0127](../claims/C-0127.md) · computation, computed · Bottom-up grouping reduced buffer counts by 69.17 percent for R4 and 62.66 percent for R8. R4 now used slightly less mapped subset area, 172869.144 versus 172967.830. At both output loads the maximum modeled arrival at a register D input was 833.53 ps for pac…
 - [C-0128](../claims/C-0128.md) · computation, computed · The maximizing R8 turnover path ended at storage.data[1][0] at both loads. Disabling same-edge refill and remapping reduced the maximum structural D arrival from 1069.32 ps to 859.56 ps at 2 fF and 899.22 ps at 10 fF. R4 stayed at 833.53 ps. Disabling refill…
+- [C-0129](../claims/C-0129.md) · computation, computed · At intermittent DMA128 zero offsets, adding one registered input transfer to non-turnover R8 reduced request cycles from 193843912 to 191289336. Maximum structural D arrival was 893.51 ps at both loads versus 1069.32 ps for turnover R8. Equal-clock throughput…
 
 ## Open questions
 

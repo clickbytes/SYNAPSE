@@ -27,7 +27,14 @@ def library(path):
     return result
 
 
-def forward_source(r, b, *, ablate=False):
+def forward_source(r, b, *, ablate=False, ingress=False):
+    if ingress:
+        if not ablate:
+            raise ValueError("ingress requires non-turnover R8")
+        core = forward_source(r, b, ablate=True).replace(
+            "module forward #", "module backend #"
+        )
+        return core + "\n" + (LOGIC / "ingress.v").read_text()
     if ablate and r != 8:
         raise ValueError("ablation geometry")
     if (r, b) not in ((4, 128), (8, 64)):
@@ -56,8 +63,9 @@ def mapped(
     turnover=False,
     netlist=None,
     ablate=False,
+    ingress=False,
 ):
-    if ablate and top != "forward":
+    if (ablate or ingress) and top != "forward":
         raise ValueError("ablation top")
     if turnover and not compact:
         raise ValueError("turnover geometry")
@@ -79,7 +87,7 @@ def mapped(
         )
         source = "\n".join((LOGIC / (name + ".v")).read_text() for name in names)
         if top == "forward":
-            source = forward_source(r, b, ablate=ablate)
+            source = forward_source(r, b, ablate=ablate, ingress=ingress)
         if turnover:
             source = "`define TURNOVER\n" + source
         params = f"chparam -set R {r} " + (f"-set B {b} " if b else "") + top + ";"
