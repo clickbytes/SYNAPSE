@@ -9,6 +9,7 @@
 #include <fstream>
 #include <stdexcept>
 #include <string>
+#include <vector>
 #pragma comment(lib, "psapi.lib")
 
 using Clock = std::chrono::steady_clock;
@@ -54,6 +55,7 @@ int main(int argc, char **argv) try {
     auto batch = llama_batch_init(512, 0, 1);
     fprintf(stderr, "init_including_load_ms=%.6f kv=f16/f16 offload_kqv=%d\n",
             since(init), int(cp.offload_kqv));
+    std::vector<llama_token> submitted(n+32);
     auto step = [&](int pos, int count, bool output) {
         batch.n_tokens = count;
         for (int j = 0; j < count; ++j) {
@@ -63,6 +65,7 @@ int main(int argc, char **argv) try {
             batch.seq_id[j][0] = 0;
             batch.logits[j] = output && j == count - 1;
         }
+        std::copy_n(batch.token, count, submitted.begin()+pos);
         const auto t = Clock::now();
         const int rc = llama_decode(ctx, batch);
         llama_synchronize(ctx);
@@ -89,6 +92,9 @@ int main(int argc, char **argv) try {
         if (trial < 0) save();
         for (int j = 0; j < 32; ++j) tg[j] = step(n + j, 1, true);
         if (trial < 0) { save(); out.close(); }
+        std::fprintf(stderr, "submitted %d", trial);
+        for (auto id : submitted) std::fprintf(stderr, " %d", int(id));
+        std::fprintf(stderr, "\n");
         PROCESS_MEMORY_COUNTERS ram{};
         if (!GetProcessMemoryInfo(GetCurrentProcess(), &ram, sizeof(ram)))
             throw std::runtime_error("working set unavailable");
