@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 32: 8 assumed, 3 reported, 10 computed, 11 derived |
-| Questions | 6 open or proposed, of 16 |
+| Claims | 36: 8 assumed, 5 reported, 11 computed, 12 derived |
+| Questions | 5 open or proposed, of 16 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 36: 36 extract |
 | Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 10 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 11 neutral |
 
 ## What has been overturned
 
@@ -54,6 +54,10 @@ Nothing yet.
 - [C-0030](../claims/C-0030.md) · computation, computed · In the 48 Q-0013 grid cases evaluated on 2026-12-15, the tested static candidate wins 10 times, ties twice and loses 36 times against the optimal shared scheduler. At g=3/4 the shared makespan is 61/4 abstract time units. The candidate wins with h=0, ties wit…
 - [C-0031](../claims/C-0031.md) · theorem, derived · Under Q-0014, the optimal exclusive-arbitration makespan is 13+s. The selected isolated candidate is strictly faster than both that arrival-compatible shared arbitration policy and the C-0029 shared admission policy exactly if g>2/3+h and s>2+3h.
 - [C-0032](../claims/C-0032.md) · computation, computed · In the 336 Q-0014 cases evaluated on 2026-12-15, the tested static candidate strictly wins in 70 cases versus the optimized contention control alone and in 29 cases when the shared comparator can also use local arbitration. For g=3/4 and h=1/24, the candidate…
+- [C-0033](../claims/C-0033.md) · theorem, derived · Under Q-0016 with g=3/4 and s=4, no shared schedule meets the static candidate's makespan when 0<=h<1/12. For 1/12<=h<=1/8 the earliest shared second prefill subject to that makespan deadline is 11-9h. The proportional static candidate is nondominated against…
+- [C-0034](../claims/C-0034.md) · computation, computed · In the 2026-12-15 Q-0016 witness at h=7/80, the static candidate finishes in 1221/80 abstract time units versus the optimal shared makespan 61/4. The static second prefill finishes at 407/40 units. Any shared schedule completing by the static makespan takes a…
+- [C-0035](../claims/C-0035.md) · observation, reported · In both traces of the Sarathi-Serve Table 4 ablation on Yi-34B, the combined policy lowers P99 time between tokens and increases median TTFT relative to hybrid batching alone.
+- [C-0036](../claims/C-0036.md) · observation, reported · For the reported OPT-175B ShareGPT case, DistServe attributes less than 0.1% of total latency to KV transmission and reports over 95% of requests below 30 ms transmission delay under the evaluated NVLink placement.
 
 ## Open questions
 
@@ -64,7 +68,6 @@ Nothing yet.
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
 | [Q-0015](../questions/Q-0015.md) | Can the local CUDA reference separate realized overlap from scheduling and transfer cost? | proposed | actionable · data | Freeze matched solo, ordered, dependency-separated and concurrent kernel controls with identical inputs and checked outputs. Register a separate local copy control and an independent trace review. Draft method |
-| [Q-0016](../questions/Q-0016.md) | Can a split that loses makespan remain Pareto competitive on first-token timing? | proposed | actionable · data | Derive the earliest attainable shared second first token under the candidate's makespan deadline and independently check each case in the frozen protocol. |
 
 ## Iterations under way
 

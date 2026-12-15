@@ -76,7 +76,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-32 claims stand: 8 assumed, 3 reported, 10 computed, 11 derived.
+36 claims stand: 8 assumed, 5 reported, 11 computed, 12 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -110,12 +110,16 @@ Nothing has been refuted yet.
 - [C-0030](claims/C-0030.md) · computation, computed · In the 48 Q-0013 grid cases evaluated on 2026-12-15, the tested static candidate wins 10 times, ties twice and loses 36 times against the optimal shared scheduler.
 - [C-0031](claims/C-0031.md) · theorem, derived · Under Q-0014, the optimal exclusive-arbitration makespan is 13+s.
 - [C-0032](claims/C-0032.md) · computation, computed · In the 336 Q-0014 cases evaluated on 2026-12-15, the tested static candidate strictly wins in 70 cases versus the optimized contention control alone and in 29 cases when the shared comparator can also use local arbitration.
+- [C-0033](claims/C-0033.md) · theorem, derived · Under Q-0016 with g=3/4 and s=4, no shared schedule meets the static candidate's makespan when 0<=h<1/12.
+- [C-0034](claims/C-0034.md) · computation, computed · In the 2026-12-15 Q-0016 witness at h=7/80, the static candidate finishes in 1221/80 abstract time units versus the optimal shared makespan 61/4.
+- [C-0035](claims/C-0035.md) · observation, reported · In both traces of the Sarathi-Serve Table 4 ablation on Yi-34B, the combined policy lowers P99 time between tokens and increases median TTFT relative to hybrid batching alone.
+- [C-0036](claims/C-0036.md) · observation, reported · For the reported OPT-175B ShareGPT case, DistServe attributes less than 0.1% of total latency to KV transmission and reports over 95% of requests below 30 ms transmission delay under the evaluated NVLink placement.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0015 Can the local CUDA reference separate realized overlap from scheduling and transfer cost?<br>Q-0016 Can a split that loses makespan remain Pareto competitive on first-token timing? |
+| data (the project can do these unaided) | Q-0015 Can the local CUDA reference separate realized overlap from scheduling and transfer cost? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 | author, Q-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?<br>Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU? |
 

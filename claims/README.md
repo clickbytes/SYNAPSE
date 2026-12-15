@@ -38,3 +38,7 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0030](../claims/C-0030.md) | Handoff work reverses the static split ordering at fixed modeled loss | computation | computed | unknown | not compared |
 | [C-0031](../claims/C-0031.md) | Resource arbitration consumes at least one setup on the critical middle path | theorem | derived | unknown | not compared |
 | [C-0032](../claims/C-0032.md) | Local arbitration removes some apparent static wins at fixed contention | computation | computed | unknown | not compared |
+| [C-0033](../claims/C-0033.md) | The fastest second prefill under a fixed makespan deadline | theorem | derived | unknown | not compared |
+| [C-0034](../claims/C-0034.md) | The static witness can lose makespan and remain nondominated | computation | computed | unknown | not compared |
+| [C-0035](../claims/C-0035.md) | Sarathi-Serve ablations trade first-token and inter-token latency | observation | reported | known | found |
+| [C-0036](../claims/C-0036.md) | DistServe reports low KV transfer time under its selected NVLink placement | observation | reported | known | found |
