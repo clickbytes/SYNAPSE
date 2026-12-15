@@ -1,0 +1,87 @@
+{
+  "schema": "synapse-memory-manifest/0.1",
+  "status": "draft",
+  "reference": {
+    "collector_sha256": null,
+    "windows_topology": {
+      "path": "experiments/inventory/host-windows-topology-2026-12-15.json",
+      "sha256": "1bc5cfda1c98884d45ab7eff2dba11fabd069b132d465b57216dbdc7639164c5"
+    }
+  },
+  "budget": {
+    "max_allocation_bytes": 67108864,
+    "max_read_bytes": 603979776,
+    "max_seconds": 10,
+    "max_output_bytes": 65536
+  },
+  "configurations": [
+    {
+      "configuration_id": "small-first",
+      "invocation_id": "slot-1",
+      "operation": "streaming",
+      "boundary": "one separately linked contiguous read and checksum between steady-clock calls",
+      "expected_samples": 9,
+      "read_bytes": 262144,
+      "write_bytes": 0,
+      "position_checks": true,
+      "affinity": {"platform": "windows", "group": 0, "cpu": 2},
+      "provenance": {
+        "kernel": "synapse_memory_read_once, uint64 elements",
+        "device": "local Core i5-12600K class-1 core",
+        "footprint": "256 KiB logical data buffer",
+        "placement": "Windows group 0 logical CPU 2, residency unverified"
+      }
+    },
+    {
+      "configuration_id": "large-second",
+      "invocation_id": "slot-2",
+      "operation": "streaming",
+      "boundary": "one separately linked contiguous read and checksum between steady-clock calls",
+      "expected_samples": 9,
+      "read_bytes": 67108864,
+      "write_bytes": 0,
+      "position_checks": true,
+      "affinity": {"platform": "windows", "group": 0, "cpu": 2},
+      "provenance": {
+        "kernel": "synapse_memory_read_once, uint64 elements",
+        "device": "local Core i5-12600K class-1 core",
+        "footprint": "64 MiB logical data buffer",
+        "placement": "Windows group 0 logical CPU 2, residency unverified"
+      }
+    },
+    {
+      "configuration_id": "large-first",
+      "invocation_id": "slot-3",
+      "operation": "streaming",
+      "boundary": "one separately linked contiguous read and checksum between steady-clock calls",
+      "expected_samples": 9,
+      "read_bytes": 67108864,
+      "write_bytes": 0,
+      "position_checks": true,
+      "affinity": {"platform": "windows", "group": 0, "cpu": 2},
+      "provenance": {
+        "kernel": "synapse_memory_read_once, uint64 elements",
+        "device": "local Core i5-12600K class-1 core",
+        "footprint": "64 MiB logical data buffer",
+        "placement": "Windows group 0 logical CPU 2, residency unverified"
+      }
+    },
+    {
+      "configuration_id": "small-second",
+      "invocation_id": "slot-4",
+      "operation": "streaming",
+      "boundary": "one separately linked contiguous read and checksum between steady-clock calls",
+      "expected_samples": 9,
+      "read_bytes": 262144,
+      "write_bytes": 0,
+      "position_checks": true,
+      "affinity": {"platform": "windows", "group": 0, "cpu": 2},
+      "provenance": {
+        "kernel": "synapse_memory_read_once, uint64 elements",
+        "device": "local Core i5-12600K class-1 core",
+        "footprint": "256 KiB logical data buffer",
+        "placement": "Windows group 0 logical CPU 2, residency unverified"
+      }
+    }
+  ]
+}
