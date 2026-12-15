@@ -1,6 +1,10 @@
 import hashlib
 import json
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 
 from benchmarks.review_nvbandwidth_transfer import review_transfer_output
 
@@ -47,6 +51,22 @@ class TestReviewNvbandwidthTransfer(unittest.TestCase):
         self.case.pop("error")
         self.root["error"] = "failed"
         self.assertEqual(self.review()["status"], "incomplete")
+
+    def test_module_cli_reports_distinct_exit_codes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "transfer.json"
+            path.write_text(json.dumps({"nvbandwidth": self.root}), encoding="utf-8")
+            command = [sys.executable, "-m", "benchmarks.review_nvbandwidth_transfer", str(path),
+                       self.testcase, "--device-index", "1"]
+            for arguments, exit_code, status in ((["--returncode", "0"], 0, "complete"),
+                                                 ([], 1, "incomplete")):
+                result = subprocess.run([*command, *arguments], capture_output=True, check=False)
+                self.assertEqual(result.returncode, exit_code, result.stderr)
+                self.assertEqual(json.loads(result.stdout)["status"], status)
+            path.write_text("{", encoding="utf-8")
+            result = subprocess.run([*command, "--returncode", "0"], capture_output=True, check=False)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertEqual(json.loads(result.stdout)["status"], "invalid")
 
     def test_rejects_malformed_or_ambiguous_evidence(self):
         for value in ("Infinity", "0", "-3", "1e9999", 23.98):

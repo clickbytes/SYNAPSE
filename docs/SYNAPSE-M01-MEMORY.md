@@ -56,6 +56,8 @@ The pinned nvbandwidth v1.0.0 candidate covers tests for same-device copies and 
 
 For the four directional CE and SM cases, `review_transfer_output` checks a retained JSON result against the named case and device column. A clean `Passed` status and successful process exit are both required. A missing, waived or failed case leaves the requested rate unavailable. Preserve the command, output bytes, return code and selected device identity together. Treat an accepted cell as a declared rate. The pinned source's event boundary applies once the run's build identity is independently established. Raw event times and effective SM work still need separate evidence.
 
+Run the offline review with `python -m benchmarks.review_nvbandwidth_transfer OUTPUT.json TESTCASE --device-index N --returncode N`. Supply the collector's actual exit code alongside its retained JSON. The reviewer exits 0 for a reported matching cell from a successful process, 1 for an incomplete result and 2 for invalid input. An omitted exit code leaves process completion unverified.
+
 A read-only `nvidia-smi` query on 2026-12-15 reported current PCIe Gen 1 x16 and maximum Gen 4 x16 for the GPU and system. The theoretical one-direction Gen 4 x16 link rate after line encoding is `16*16*128/130/8`, about 31.5 decimal GB/s before packet and transaction overhead. The current generation came from one observation outside a benchmark. Record the negotiated link during the selected transfer runs, and treat application payload rate as a separate observation. [NVIDIA PCIe fields](https://docs.nvidia.com/deploy/nvidia-smi/index.html#gpu-link-information) [PCI-SIG data rates](https://pcisig.com/sites/default/files/files/PCIe_Specification_Webinar_Rev%206_FINAL_0.pdf#page=4)
 
 ## Dependent-load latency

@@ -1,8 +1,11 @@
 """Review pinned nvbandwidth unidirectional host-device JSON descriptively."""
 
+import argparse
 import hashlib
+import json
 import math
 import re
+from pathlib import Path
 
 from benchmarks.verify_captured_run import _decode_json
 
@@ -91,3 +94,23 @@ def review_transfer_output(raw_bytes, testcase, device_index, *, returncode):
     except (ValueError, TypeError, OverflowError) as exc:
         report["reason"] = str(exc)
     return report
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", help="retained nvbandwidth JSON output")
+    parser.add_argument("testcase", help="unidirectional host-device testcase")
+    parser.add_argument("--device-index", type=int, required=True)
+    parser.add_argument("--returncode", type=int, default=None)
+    args = parser.parse_args(argv)
+    try:
+        raw = Path(args.output).read_bytes()
+    except OSError as exc:
+        parser.error(str(exc))
+    report = review_transfer_output(raw, args.testcase, args.device_index, returncode=args.returncode)
+    print(json.dumps(report, indent=2, allow_nan=False))
+    return {"complete": 0, "incomplete": 1, "invalid": 2}[report["status"]]
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
