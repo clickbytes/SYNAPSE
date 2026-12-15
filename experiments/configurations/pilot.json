@@ -99,5 +99,7 @@
         "placement": "Windows group 0 logical CPU 2, residency unverified"
       }
     }
-  ]
+  ],
+  "iteration_id": "I-0001",
+  "question_id": "Q-0002"
 }
