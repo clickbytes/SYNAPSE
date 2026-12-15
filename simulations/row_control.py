@@ -97,6 +97,25 @@ class Machine:
             else:
                 values[self.ports["idle"][0]] = idle
 
+        names = [
+            "in_ready",
+            "out_valid",
+            "wr_bank",
+            "wr_lane",
+            "wr_part",
+            "rd_bank",
+            "rd_lane",
+            "rd_half",
+        ]
+        if "ack" in self.ports:
+            names.append("ack")
+        if "issue" in self.ports:
+            names.extend(("slot_ready", "issue", "row", "column", "complete", "idle"))
+        return self.evaluate(values, names)
+
+    def evaluate(self, values, names):
+        """Evaluate selected outputs and next register state from driven pins."""
+
         def bit(pin):
             if pin == "x":
                 raise ArithmeticError("consumed undefined netlist bit")
@@ -121,27 +140,7 @@ class Machine:
         def port(name):
             return sum(bit(b) << i for i, b in enumerate(self.ports[name]))
 
-        outputs = tuple(
-            map(
-                port,
-                (
-                    "in_ready",
-                    "out_valid",
-                    "wr_bank",
-                    "wr_lane",
-                    "wr_part",
-                    "rd_bank",
-                    "rd_lane",
-                    "rd_half",
-                ),
-            )
-        )
-        if "ack" in self.ports:
-            outputs += (port("ack"),)
-        if "issue" in self.ports:
-            outputs += tuple(
-                map(port, ("slot_ready", "issue", "row", "column", "complete", "idle"))
-            )
+        outputs = tuple(map(port, names))
         after = tuple(
             0
             if bit(p.get("R", "0"))

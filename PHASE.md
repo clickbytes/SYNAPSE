@@ -381,3 +381,9 @@ Run python -m simulations.p1_view and open dashboard/processor/p1.html#joint. Th
 ### P1 activation store registration
 
 At e2db4e5 synthesize full two-slot activation stores for C-0113 frontier R4/64, R4/128 and R8/64. Each accepts consecutive 64 or 128 byte chunks, supplies one 512-byte vector R times and releases a slot after the final issue. Synchronous reset discards partial and full vectors. Require all output bits and write connections checked after Yosys generic synth -noabc, all reachable binary control transitions against an independent queue including backpressure and reset, and agreement with C-0113 Delivery on uninterrupted source with continuous and paused consumers (cycle modulo 11 in 1,2,3) for widths 2560,4096,9728. Predict 8192 payload registers and 4096 selection muxes for each. Report control overhead and direct fanout separately. Reject a swapped data bit. No routed area, energy or physical frequency claim.
+
+### P1 activation store result (C-0114)
+
+Use the C-0097 environment and run python -m simulations.vector_store and python -m unittest simulations.test_vector_store. The verifier traces both inputs of every synthesized output mux to distinct enabled registers and their corresponding chunk pins. It then evaluates all write enables, bank select and handshakes over the control product states from empty reset. For N chunks and R uses there are two orientations times N empty, NR one-full and R two-full cursor combinations. R4/64, R4/128 and R8/64 covered 704, 384 and 1280 transitions respectively.
+
+Cycles in vector-store.json alternate continuous and paused consumers for widths 2560, 4096 and 9728. At width 2560 continuous delivery took 644, 324 and 328 cycles respectively. The 8192 payload bits correspond to the 1024 bytes already charged in C-0113. Wide output selection and enable distribution remain unpriced physically. Check integrated issue timing before translating standalone service into a request ranking.

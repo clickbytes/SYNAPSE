@@ -1,0 +1,110 @@
+[
+  {
+    "r": 4,
+    "b": 64,
+    "states": 88,
+    "transitions": 704,
+    "cycles": [
+      644,
+      646,
+      1028,
+      1031,
+      2436,
+      2439
+    ],
+    "control_regs": 9,
+    "control_logic": 88,
+    "payload_regs": 8192,
+    "output_muxes": 4096,
+    "payload_fanout": {
+      "select": {
+        "min": 4096,
+        "max": 4096,
+        "signals": 1
+      },
+      "enable": {
+        "min": 512,
+        "max": 512,
+        "signals": 16
+      },
+      "input": {
+        "min": 16,
+        "max": 16,
+        "signals": 512
+      }
+    },
+    "mutation_rejected": true
+  },
+  {
+    "r": 4,
+    "b": 128,
+    "states": 48,
+    "transitions": 384,
+    "cycles": [
+      324,
+      441,
+      516,
+      705,
+      1220,
+      1673
+    ],
+    "control_regs": 8,
+    "control_logic": 61,
+    "payload_regs": 8192,
+    "output_muxes": 4096,
+    "payload_fanout": {
+      "select": {
+        "min": 4096,
+        "max": 4096,
+        "signals": 1
+      },
+      "enable": {
+        "min": 1024,
+        "max": 1024,
+        "signals": 8
+      },
+      "input": {
+        "min": 8,
+        "max": 8,
+        "signals": 1024
+      }
+    },
+    "mutation_rejected": true
+  },
+  {
+    "r": 8,
+    "b": 64,
+    "states": 160,
+    "transitions": 1280,
+    "cycles": [
+      328,
+      448,
+      520,
+      712,
+      1224,
+      1680
+    ],
+    "control_regs": 10,
+    "control_logic": 92,
+    "payload_regs": 8192,
+    "output_muxes": 4096,
+    "payload_fanout": {
+      "select": {
+        "min": 4096,
+        "max": 4096,
+        "signals": 1
+      },
+      "enable": {
+        "min": 512,
+        "max": 512,
+        "signals": 16
+      },
+      "input": {
+        "min": 16,
+        "max": 16,
+        "signals": 512
+      }
+    },
+    "mutation_rejected": true
+  }
+]
