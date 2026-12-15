@@ -344,11 +344,16 @@ class TestBenchmarkRunnerManifest(unittest.TestCase):
                 SimpleNamespace(returncode=0, stdout="", stderr=""),
                 SimpleNamespace(returncode=0, stdout='{"hardware_benchmark":false}', stderr=""),
             ]
-            with patch.object(runner, "ROOT", root), patch.object(
-                runner.subprocess, "run", side_effect=command_results
-            ), patch.object(runner.platform, "platform", return_value="synthetic"):
+            with (patch.object(runner, "ROOT", root),
+                  patch.object(runner.subprocess, "run", side_effect=command_results) as run,
+                  patch.object(runner.platform, "platform", return_value="synthetic"),
+                  patch.object(runner.platform, "processor", return_value="synthetic CPU")):
                 inventory = runner.host_inventory(bench_path)
 
+        self.assertEqual([call.args[0] for call in run.call_args_list],
+                         [["git", "rev-parse", "HEAD"], ["git", "status", "--porcelain"],
+                          [runner.sys.executable, str(root / "synapse.py"), "doctor"]])
+        self.assertEqual(inventory["processor"], "synthetic CPU")
         self.assertEqual(inventory["project_git_commit"], "abc123")
         self.assertTrue(inventory["project_worktree_clean"])
         self.assertEqual(inventory["recorded_host_inventory"]["sha256"], hashlib.sha256(inventory_bytes).hexdigest())
