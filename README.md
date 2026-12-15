@@ -75,6 +75,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0002](questions/Q-0002.md) Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?
   - Decision: Accept the local margin only.
   - Direction of its changes: against
+- Under way: [I-0002](iterations/I-0002.md) Audit the 1152-token discrepancy and delimit what endpoint evidence can resolve · running · on the branch `version/0.1`
 - Recommended next: [Q-0038](questions/Q-0038.md) Does the CUDA route effect follow the primer operator or the scored operator?
   - Needs: data
   - To be worked on the branch `version/0.2`
@@ -171,7 +172,8 @@ Nothing has been refuted yet.
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>T-0008 Design a verifiably capped continuation for the interrupted control study |
+| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>T-0008 Design a verifiably capped continuation for the interrupted control study |
+| active I-0002 | Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy? |
 
 ## Recent versions
 

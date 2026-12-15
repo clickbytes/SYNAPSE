@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 79: 12 assumed, 6 reported, 28 checked, 18 computed, 15 derived |
 | Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
-| Iterations | 1: 1 closed |
+| Iterations | 2: 1 running, 1 closed |
 | Sources | 41: 41 extract |
 | Open tasks | 1, of which 0 are blocked or need outside input |
 | Changes, by the way each cut | 1 against, 0 for, 35 neutral |
@@ -107,11 +107,11 @@ Nothing yet.
 | Id | Question | Status | Needs or iteration | What would close it |
 | --- | --- | --- | --- | --- |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
-| [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
+| [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | active · I-0002 | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
 
 ## Iterations under way
 
-None.
+- [I-0002](../iterations/I-0002.md) · running · Audit the 1152-token discrepancy and delimit what endpoint evidence can resolve · on Q-0040
 
 ## Blocked tasks and tasks needing outside input
 
