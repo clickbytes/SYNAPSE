@@ -155,6 +155,12 @@ def study(split):
         policy = locked["policy"]
         if locked["policy_sha"] != digest(policy):
             raise ValueError("policy drift")
+        if (
+            split == "test"
+            and digest(read("validation"))
+            != "d476be0cc9dd5235bcd80469de35ceb8682a898b49a5431c9cf30ddceba1bfab"
+        ):
+            raise ValueError("validation receipt drift")
         if split == "test" and read("validation")["policy_sha"] != locked["policy_sha"]:
             raise ValueError("validation drift")
     rows = [evaluate(split, case) for case in workloads(split)]
