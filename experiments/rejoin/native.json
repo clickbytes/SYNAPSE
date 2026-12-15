@@ -1,0 +1,228 @@
+{
+  "case": [
+    8,
+    0,
+    17,
+    16
+  ],
+  "model": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "program": "f047b9a9b82e93abde7474e41776fdfaf64af9b51c5f45aee7ebf5c6dccc73fc",
+  "results": {
+    "J": {
+      "schedule": [
+        "0 85 3 1 2 3",
+        "85 161 3 1 2 3",
+        "161 237 3 1 2 3",
+        "237 313 3 1 2 3",
+        "313 389 3 1 2 3",
+        "389 465 3 1 2 3",
+        "465 541 3 1 2 3",
+        "541 617 3 1 2 3",
+        "617 693 3 1 2 3",
+        "693 697 3 1 2 3",
+        "0 85 3 1 2 3",
+        "0 85 1 0",
+        "85 697 4 0 1 2 3",
+        "0 697 3 0 1 2",
+        "0 697 2 0 3"
+      ],
+      "stream": "a49820a1e6da52a54857d1dac320eed0986414469e679d0364a4ddee5f99a2ff",
+      "instructions": 8364,
+      "model_bytes": 10227063408,
+      "kv_bytes": 10616832,
+      "words": 2241024,
+      "hashes": {
+        "q": [
+          "7311d1c904d311fedf212bfc2f85b0b5e8c441596344061d52baa869e455ae0c",
+          "2ed257125977f4d71de842e705d0d307c400494ebebdcb74ce23cffba56ff175",
+          "0e5e9b7cf9d1c0ea4740a1f2a4f010aa7e0a87e255cfcf60c87d2fa0887173fc",
+          "269b03d157b3960ca45d463f6b54ea4eada26e3a1e74859a115f65f922ab53e5"
+        ],
+        "k": [
+          "ec723962e8125d7821e7b2677e50beb48b685da607c7a38ec4b5563f177e0241",
+          "453a42b8732ecfc81cf54ae7980d32c7212f810713e7bc7ba2533ee8920e9b38",
+          "48b30570a7b6f7fa2d995214c67c6a2053b7f52856bee104a3c7b7cde0f16f95",
+          "a3eb594da878c732748ee5a49089f0b0671087abed737bc8d0db9c0f5f2dd516"
+        ],
+        "v": [
+          "c63c17ace27928556701b8f69d61b8c51be221c1f7d98265498f1687b87f2def",
+          "6fb22a0e24771b1aa7dfb3ac3d395167656ec601e15ede0f480be996b1f4694f",
+          "7f174e977a799ad6dced5dec8715d584326934fb26af65121d5eb8f68f1e24fb",
+          "39fdbccbaecd54796e2938994f4770ef332b38c2c78f4749797c9e241c70368e"
+        ],
+        "attention": [
+          "019a637b8d0c7821cc678805be0df772734e626336aa5f3d01e5f15c80ea89bb",
+          "3ed913962144c8bb55653f633d657b07c85bad1b2347c0890f30b9cd88d81813",
+          "80f922a51e0770b3cc939df0c5280e0e45f31e25bd25fa8b58f15fe813c48d05",
+          "9bcff5523d1a7d81e32e734f21d45a8b0cb31dddaedfc7a70e361b43fd70a852"
+        ],
+        "residual": [
+          "c9cdaf5254b6f0a45b185d7e040d777c57f3d87007014263b4386970e6133ef0",
+          "488b86ded7903c833eed073cfb9157a0e481faf90df5db5cec7abd7faf82fb72",
+          "f8464d90d4773da9fadf007b10baab4541ef13cb31111e231795d9cfeb404de1",
+          "4fec78819103426a00462f3c172ee3275e977c14f5b0e5956e34f68a4e6d0950"
+        ],
+        "gate": [
+          "88e388358d21ddefa8c66133cae69db8288ab13b20f7248ef924fd3a7fce56be",
+          "6e45cf1eb1566d078f77ffed5395650aa8da3b0e208807469935b52ee56ce456",
+          "c6da70dde06ba56d8034fc513ea39e3aca040d999906d2c9fe48d8b8c712baed",
+          "df62c119bbfadc512b03312fc5c2d5758d0d1e8d34c5e17c58229fa03a4dd9ea"
+        ],
+        "up": [
+          "47ff8a52c4ae7199c90133d5adc4d89e610ca416ef8a5968973568e59199a328",
+          "c860fb376e8f4702e0fb755f1bcd304604a2e89b6a5a0b04a2de65c99b7c64ac",
+          "6d8a7b3a68bf2a0a59e39e801ff6be42d7a9f257c5f3450fe07023b1ae39ad88",
+          "87f1d71c9a9013c3ccf33c228c71fbe0809ba1e7099659a9b9cd532e52926621"
+        ],
+        "output": [
+          "061f4749cac05dd7d9a7ec04afb368ff366812abdad4b977f2d6451091fd7acc",
+          "311428aeb2e07f5f2ce75820a0ef8792a01c0e6d50394d7d1166409680d87671",
+          "06b9a5b4c9bfd351573e84d84a9cd3adf0ef7670a2ce2fca90f0421858e103ff",
+          "8189baee30dad22763800ba85f0499c7c3a6788f7ef13783c7fae70eebb5aa4c"
+        ],
+        "logits": [
+          "d8d26f059aa30a081aeaa2832d46a4cda0b8374f02fea39837bb832480148251",
+          "8b4a94e8cc29bc517a6820bb86847944886a2b5138f1f122ac0cc4d81d950e19",
+          "ddeccfba3192deb8ee3ef8dc5f9fff783dce18bd4b904a2aac3989be1a447a16",
+          "341b330586a731c0a475f6444d29d11b07f6e63fa0701e6f8f4414d828df5dd9"
+        ]
+      },
+      "failures": [],
+      "choices": [
+        [
+          530,
+          198,
+          32313
+        ],
+        [
+          892,
+          374,
+          537
+        ],
+        [
+          87,
+          29456,
+          488
+        ],
+        [
+          87,
+          84,
+          327
+        ]
+      ],
+      "greedy_match": true
+    },
+    "R": {
+      "schedule": [
+        "0 85 3 1 2 3",
+        "85 161 3 1 2 3",
+        "161 237 3 1 2 3",
+        "237 313 3 1 2 3",
+        "313 389 3 1 2 3",
+        "389 465 3 1 2 3",
+        "465 541 3 1 2 3",
+        "541 617 3 1 2 3",
+        "617 693 3 1 2 3",
+        "693 697 3 1 2 3",
+        "0 85 3 1 2 3",
+        "0 697 1 0",
+        "85 161 3 1 2 3",
+        "161 237 3 1 2 3",
+        "237 313 3 1 2 3",
+        "313 389 3 1 2 3",
+        "389 465 3 1 2 3",
+        "465 541 3 1 2 3",
+        "541 617 3 1 2 3",
+        "617 693 3 1 2 3",
+        "693 697 3 1 2 3",
+        "0 697 3 0 1 2",
+        "0 697 2 0 3"
+      ],
+      "stream": "7350f6ee06e7d43e9fd4129b4145c6f7f713bfa110b795eacf8ceb04eea8965b",
+      "instructions": 8364,
+      "model_bytes": 12462135408,
+      "kv_bytes": 10616832,
+      "words": 2241024,
+      "hashes": {
+        "q": [
+          "7311d1c904d311fedf212bfc2f85b0b5e8c441596344061d52baa869e455ae0c",
+          "2ed257125977f4d71de842e705d0d307c400494ebebdcb74ce23cffba56ff175",
+          "0e5e9b7cf9d1c0ea4740a1f2a4f010aa7e0a87e255cfcf60c87d2fa0887173fc",
+          "269b03d157b3960ca45d463f6b54ea4eada26e3a1e74859a115f65f922ab53e5"
+        ],
+        "k": [
+          "ec723962e8125d7821e7b2677e50beb48b685da607c7a38ec4b5563f177e0241",
+          "453a42b8732ecfc81cf54ae7980d32c7212f810713e7bc7ba2533ee8920e9b38",
+          "48b30570a7b6f7fa2d995214c67c6a2053b7f52856bee104a3c7b7cde0f16f95",
+          "a3eb594da878c732748ee5a49089f0b0671087abed737bc8d0db9c0f5f2dd516"
+        ],
+        "v": [
+          "c63c17ace27928556701b8f69d61b8c51be221c1f7d98265498f1687b87f2def",
+          "6fb22a0e24771b1aa7dfb3ac3d395167656ec601e15ede0f480be996b1f4694f",
+          "7f174e977a799ad6dced5dec8715d584326934fb26af65121d5eb8f68f1e24fb",
+          "39fdbccbaecd54796e2938994f4770ef332b38c2c78f4749797c9e241c70368e"
+        ],
+        "attention": [
+          "019a637b8d0c7821cc678805be0df772734e626336aa5f3d01e5f15c80ea89bb",
+          "3ed913962144c8bb55653f633d657b07c85bad1b2347c0890f30b9cd88d81813",
+          "80f922a51e0770b3cc939df0c5280e0e45f31e25bd25fa8b58f15fe813c48d05",
+          "9bcff5523d1a7d81e32e734f21d45a8b0cb31dddaedfc7a70e361b43fd70a852"
+        ],
+        "residual": [
+          "c9cdaf5254b6f0a45b185d7e040d777c57f3d87007014263b4386970e6133ef0",
+          "488b86ded7903c833eed073cfb9157a0e481faf90df5db5cec7abd7faf82fb72",
+          "f8464d90d4773da9fadf007b10baab4541ef13cb31111e231795d9cfeb404de1",
+          "4fec78819103426a00462f3c172ee3275e977c14f5b0e5956e34f68a4e6d0950"
+        ],
+        "gate": [
+          "88e388358d21ddefa8c66133cae69db8288ab13b20f7248ef924fd3a7fce56be",
+          "6e45cf1eb1566d078f77ffed5395650aa8da3b0e208807469935b52ee56ce456",
+          "c6da70dde06ba56d8034fc513ea39e3aca040d999906d2c9fe48d8b8c712baed",
+          "df62c119bbfadc512b03312fc5c2d5758d0d1e8d34c5e17c58229fa03a4dd9ea"
+        ],
+        "up": [
+          "47ff8a52c4ae7199c90133d5adc4d89e610ca416ef8a5968973568e59199a328",
+          "c860fb376e8f4702e0fb755f1bcd304604a2e89b6a5a0b04a2de65c99b7c64ac",
+          "6d8a7b3a68bf2a0a59e39e801ff6be42d7a9f257c5f3450fe07023b1ae39ad88",
+          "87f1d71c9a9013c3ccf33c228c71fbe0809ba1e7099659a9b9cd532e52926621"
+        ],
+        "output": [
+          "061f4749cac05dd7d9a7ec04afb368ff366812abdad4b977f2d6451091fd7acc",
+          "311428aeb2e07f5f2ce75820a0ef8792a01c0e6d50394d7d1166409680d87671",
+          "06b9a5b4c9bfd351573e84d84a9cd3adf0ef7670a2ce2fca90f0421858e103ff",
+          "8189baee30dad22763800ba85f0499c7c3a6788f7ef13783c7fae70eebb5aa4c"
+        ],
+        "logits": [
+          "d8d26f059aa30a081aeaa2832d46a4cda0b8374f02fea39837bb832480148251",
+          "8b4a94e8cc29bc517a6820bb86847944886a2b5138f1f122ac0cc4d81d950e19",
+          "ddeccfba3192deb8ee3ef8dc5f9fff783dce18bd4b904a2aac3989be1a447a16",
+          "341b330586a731c0a475f6444d29d11b07f6e63fa0701e6f8f4414d828df5dd9"
+        ]
+      },
+      "failures": [],
+      "choices": [
+        [
+          530,
+          198,
+          32313
+        ],
+        [
+          892,
+          374,
+          537
+        ],
+        [
+          87,
+          29456,
+          488
+        ],
+        [
+          87,
+          84,
+          327
+        ]
+      ],
+      "greedy_match": true
+    }
+  }
+}

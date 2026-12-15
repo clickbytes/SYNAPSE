@@ -1,0 +1,1346 @@
+{
+  "numeric": [
+    {
+      "name": "periodic",
+      "n": 997,
+      "route": [
+        0,
+        250,
+        250,
+        249,
+        499,
+        249,
+        748,
+        249
+      ],
+      "original": "3a0c7e486b15342a7e98cf2397ce840a11e039c53f77b713ab2b9f07105612f4",
+      "distributed": "3a0c7e486b15342a7e98cf2397ce840a11e039c53f77b713ab2b9f07105612f4",
+      "unequal": 0,
+      "differences": [],
+      "errors": [
+        [
+          0
+        ],
+        [
+          7.419161396349239e-09
+        ]
+      ]
+    },
+    {
+      "name": "periodic",
+      "n": 998,
+      "route": [
+        0,
+        250,
+        250,
+        250,
+        500,
+        249,
+        749,
+        249
+      ],
+      "original": "9e6f6fd3c902a7b84053ad6bbb6b7325c5c0c7d7da3c81f3d01324ce607e3fdc",
+      "distributed": "9e6f6fd3c902a7b84053ad6bbb6b7325c5c0c7d7da3c81f3d01324ce607e3fdc",
+      "unequal": 0,
+      "differences": [],
+      "errors": [
+        [
+          0
+        ],
+        [
+          6.0505747911943075e-09
+        ]
+      ]
+    },
+    {
+      "name": "periodic",
+      "n": 1152,
+      "route": [
+        0,
+        288,
+        288,
+        288,
+        576,
+        288,
+        864,
+        288
+      ],
+      "original": "d5ec36dbe2c181edfb065e7355ff1f51feee57d217ec7b74b7efc4728487cf81",
+      "distributed": "d5ec36dbe2c181edfb065e7355ff1f51feee57d217ec7b74b7efc4728487cf81",
+      "unequal": 0,
+      "differences": [],
+      "errors": [
+        [
+          0
+        ],
+        [
+          1.0032921327063349e-08
+        ]
+      ]
+    },
+    {
+      "name": "periodic",
+      "n": 4097,
+      "route": [
+        0,
+        1025,
+        1025,
+        1024,
+        2049,
+        1024,
+        3073,
+        1024
+      ],
+      "original": "b916483d9eed3cae22b3f257621d7ee9939c55819f08f059c6199e021964eb7c",
+      "distributed": "b916483d9eed3cae22b3f257621d7ee9939c55819f08f059c6199e021964eb7c",
+      "unequal": 0,
+      "differences": [],
+      "errors": [
+        [
+          0
+        ],
+        [
+          7.056047746090144e-09
+        ]
+      ]
+    },
+    {
+      "name": "periodic",
+      "n": 4098,
+      "route": [
+        0,
+        1025,
+        1025,
+        1025,
+        2050,
+        1024,
+        3074,
+        1024
+      ],
+      "original": "58bd550eca9c73f3b83ad43d05c18366d5f8bf65855c94cb936ef7c4856b9ed2",
+      "distributed": "58bd550eca9c73f3b83ad43d05c18366d5f8bf65855c94cb936ef7c4856b9ed2",
+      "unequal": 0,
+      "differences": [],
+      "errors": [
+        [
+          0
+        ],
+        [
+          4.4211882488376375e-09
+        ]
+      ]
+    },
+    {
+      "name": "periodic",
+      "n": 4099,
+      "route": [
+        0,
+        1025,
+        1025,
+        1025,
+        2050,
+        1025,
+        3075,
+        1024
+      ],
+      "original": "07af221bcdc6797c21da511c5d271204eb8a57d5d401d89a1df50fa7d1f8dd32",
+      "distributed": "07af221bcdc6797c21da511c5d271204eb8a57d5d401d89a1df50fa7d1f8dd32",
+      "unequal": 0,
+      "differences": [],
+      "errors": [
+        [
+          0
+        ],
+        [
+          6.740914659797426e-09
+        ]
+      ]
+    },
+    {
+      "name": "unique",
+      "n": 997,
+      "route": [
+        0,
+        250,
+        250,
+        249,
+        499,
+        249,
+        748,
+        249
+      ],
+      "original": "3a0c7e486b15342a7e98cf2397ce840a11e039c53f77b713ab2b9f07105612f4",
+      "distributed": "3a0c7e486b15342a7e98cf2397ce840a11e039c53f77b713ab2b9f07105612f4",
+      "unequal": 0,
+      "differences": [],
+      "errors": [
+        [
+          0
+        ],
+        [
+          7.419161396349239e-09
+        ]
+      ]
+    },
+    {
+      "name": "unique",
+      "n": 998,
+      "route": [
+        0,
+        250,
+        250,
+        250,
+        500,
+        249,
+        749,
+        249
+      ],
+      "original": "a2eb23f055e4bb5d2652a8101bc491ba1b6f27f12593b07c1693017640f63ea4",
+      "distributed": "a2eb23f055e4bb5d2652a8101bc491ba1b6f27f12593b07c1693017640f63ea4",
+      "unequal": 0,
+      "differences": [],
+      "errors": [
+        [
+          0
+        ],
+        [
+          8.326932754432192e-09
+        ]
+      ]
+    },
+    {
+      "name": "unique",
+      "n": 1152,
+      "route": [
+        0,
+        288,
+        288,
+        288,
+        576,
+        288,
+        864,
+        288
+      ],
+      "original": "4d6061d95b230edd58d2e5e08254ab5957cd20a3c06707896dcce5faec3513d8",
+      "distributed": "4d6061d95b230edd58d2e5e08254ab5957cd20a3c06707896dcce5faec3513d8",
+      "unequal": 0,
+      "differences": [],
+      "errors": [
+        [
+          0
+        ],
+        [
+          6.559851994936139e-09
+        ]
+      ]
+    },
+    {
+      "name": "unique",
+      "n": 4097,
+      "route": [
+        0,
+        1025,
+        1025,
+        1024,
+        2049,
+        1024,
+        3073,
+        1024
+      ],
+      "original": "3a3bc1635a5a61ff433b27a50524c4301b1075afc9084c0db5b8a7dde5ab605f",
+      "distributed": "3a3bc1635a5a61ff433b27a50524c4301b1075afc9084c0db5b8a7dde5ab605f",
+      "unequal": 0,
+      "differences": [],
+      "errors": [
+        [
+          0
+        ],
+        [
+          7.339263863315182e-09
+        ]
+      ]
+    },
+    {
+      "name": "unique",
+      "n": 4098,
+      "route": [
+        0,
+        1025,
+        1025,
+        1025,
+        2050,
+        1024,
+        3074,
+        1024
+      ],
+      "original": "a80f5e0c703bb5622ad2b16051906600efe89123b491c81c30320316d9a78f2f",
+      "distributed": "a80f5e0c703bb5622ad2b16051906600efe89123b491c81c30320316d9a78f2f",
+      "unequal": 0,
+      "differences": [],
+      "errors": [
+        [
+          0
+        ],
+        [
+          6.818234032923698e-09
+        ]
+      ]
+    },
+    {
+      "name": "unique",
+      "n": 4099,
+      "route": [
+        0,
+        1025,
+        1025,
+        1025,
+        2050,
+        1025,
+        3075,
+        1024
+      ],
+      "original": "dc9a3e22cdc2a33ade22dfb6d0b41f8405d99df2092704753608bc9d7270f552",
+      "distributed": "93735d13ce3a5f081e082e0129f4bfb306b672a620032f86a8a3b83908fe75e7",
+      "unequal": 1,
+      "differences": [
+        {
+          "index": 974,
+          "original": 3028599424,
+          "distributed": 3028599423,
+          "absolute": 2.842170943040401e-14,
+          "reference": -2.472843192435903e-07
+        }
+      ],
+      "errors": [
+        [
+          0
+        ],
+        [
+          7.09695940903643e-09
+        ]
+      ]
+    }
+  ],
+  "timing": {
+    "rows": [
+      {
+        "n": 997,
+        "workers_per_owner": 8,
+        "recurrence": 1,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          612060,
+          609620,
+          609620,
+          609620
+        ],
+        "backing": 8167424,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 627217,
+        "baseline": 611023,
+        "passes": false
+      },
+      {
+        "n": 997,
+        "workers_per_owner": 8,
+        "recurrence": 1,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          612060,
+          609620,
+          609620,
+          609620
+        ],
+        "backing": 8167424,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 623725,
+        "baseline": 611023,
+        "passes": false
+      },
+      {
+        "n": 997,
+        "workers_per_owner": 8,
+        "recurrence": 4,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          996060,
+          992084,
+          992084,
+          992084
+        ],
+        "backing": 8167424,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 1011217,
+        "baseline": 993871,
+        "passes": false
+      },
+      {
+        "n": 997,
+        "workers_per_owner": 8,
+        "recurrence": 4,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          996060,
+          992084,
+          992084,
+          992084
+        ],
+        "backing": 8167424,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 1007725,
+        "baseline": 993871,
+        "passes": false
+      },
+      {
+        "n": 997,
+        "workers_per_owner": 32,
+        "recurrence": 1,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          202560,
+          201758,
+          201758,
+          201758
+        ],
+        "backing": 8167424,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 210874,
+        "baseline": 611023,
+        "passes": true
+      },
+      {
+        "n": 997,
+        "workers_per_owner": 32,
+        "recurrence": 1,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          202560,
+          201758,
+          201758,
+          201758
+        ],
+        "backing": 8167424,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 207382,
+        "baseline": 611023,
+        "passes": true
+      },
+      {
+        "n": 997,
+        "workers_per_owner": 32,
+        "recurrence": 4,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          298560,
+          297374,
+          297374,
+          297374
+        ],
+        "backing": 8167424,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 306874,
+        "baseline": 993871,
+        "passes": true
+      },
+      {
+        "n": 997,
+        "workers_per_owner": 32,
+        "recurrence": 4,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          298560,
+          297374,
+          297374,
+          297374
+        ],
+        "backing": 8167424,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 303382,
+        "baseline": 993871,
+        "passes": true
+      },
+      {
+        "n": 998,
+        "workers_per_owner": 8,
+        "recurrence": 1,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          612060,
+          612060,
+          609620,
+          609620
+        ],
+        "backing": 8175616,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 627217,
+        "baseline": 611633,
+        "passes": false
+      },
+      {
+        "n": 998,
+        "workers_per_owner": 8,
+        "recurrence": 1,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          612060,
+          612060,
+          609620,
+          609620
+        ],
+        "backing": 8175616,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 623725,
+        "baseline": 611633,
+        "passes": false
+      },
+      {
+        "n": 998,
+        "workers_per_owner": 8,
+        "recurrence": 4,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          996060,
+          996060,
+          992084,
+          992084
+        ],
+        "backing": 8175616,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 1011217,
+        "baseline": 994865,
+        "passes": false
+      },
+      {
+        "n": 998,
+        "workers_per_owner": 8,
+        "recurrence": 4,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          996060,
+          996060,
+          992084,
+          992084
+        ],
+        "backing": 8175616,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 1007725,
+        "baseline": 994865,
+        "passes": false
+      },
+      {
+        "n": 998,
+        "workers_per_owner": 32,
+        "recurrence": 1,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          202560,
+          202560,
+          201758,
+          201758
+        ],
+        "backing": 8175616,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 210874,
+        "baseline": 611633,
+        "passes": true
+      },
+      {
+        "n": 998,
+        "workers_per_owner": 32,
+        "recurrence": 1,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          202560,
+          202560,
+          201758,
+          201758
+        ],
+        "backing": 8175616,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 207382,
+        "baseline": 611633,
+        "passes": true
+      },
+      {
+        "n": 998,
+        "workers_per_owner": 32,
+        "recurrence": 4,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          298560,
+          298560,
+          297374,
+          297374
+        ],
+        "backing": 8175616,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 306874,
+        "baseline": 994865,
+        "passes": true
+      },
+      {
+        "n": 998,
+        "workers_per_owner": 32,
+        "recurrence": 4,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          298560,
+          298560,
+          297374,
+          297374
+        ],
+        "backing": 8175616,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 303382,
+        "baseline": 994865,
+        "passes": true
+      },
+      {
+        "n": 1152,
+        "workers_per_owner": 8,
+        "recurrence": 1,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          704780,
+          704780,
+          704780,
+          704780
+        ],
+        "backing": 9437184,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 719937,
+        "baseline": 705573,
+        "passes": false
+      },
+      {
+        "n": 1152,
+        "workers_per_owner": 8,
+        "recurrence": 1,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          704780,
+          704780,
+          704780,
+          704780
+        ],
+        "backing": 9437184,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 716445,
+        "baseline": 705573,
+        "passes": false
+      },
+      {
+        "n": 1152,
+        "workers_per_owner": 8,
+        "recurrence": 4,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          1147148,
+          1147148,
+          1147148,
+          1147148
+        ],
+        "backing": 9437184,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 1162305,
+        "baseline": 1147941,
+        "passes": false
+      },
+      {
+        "n": 1152,
+        "workers_per_owner": 8,
+        "recurrence": 4,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          1147148,
+          1147148,
+          1147148,
+          1147148
+        ],
+        "backing": 9437184,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 1158813,
+        "baseline": 1147941,
+        "passes": false
+      },
+      {
+        "n": 1152,
+        "workers_per_owner": 32,
+        "recurrence": 1,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          233036,
+          233036,
+          233036,
+          233036
+        ],
+        "backing": 9437184,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 241350,
+        "baseline": 705573,
+        "passes": true
+      },
+      {
+        "n": 1152,
+        "workers_per_owner": 32,
+        "recurrence": 1,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          233036,
+          233036,
+          233036,
+          233036
+        ],
+        "backing": 9437184,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 237858,
+        "baseline": 705573,
+        "passes": true
+      },
+      {
+        "n": 1152,
+        "workers_per_owner": 32,
+        "recurrence": 4,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          343628,
+          343628,
+          343628,
+          343628
+        ],
+        "backing": 9437184,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 351942,
+        "baseline": 1147941,
+        "passes": true
+      },
+      {
+        "n": 1152,
+        "workers_per_owner": 32,
+        "recurrence": 4,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          343628,
+          343628,
+          343628,
+          343628
+        ],
+        "backing": 9437184,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 348450,
+        "baseline": 1147941,
+        "passes": true
+      },
+      {
+        "n": 4097,
+        "workers_per_owner": 8,
+        "recurrence": 1,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          2503060,
+          2500620,
+          2500620,
+          2500620
+        ],
+        "backing": 33562624,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 2518217,
+        "baseline": 2502023,
+        "passes": false
+      },
+      {
+        "n": 4097,
+        "workers_per_owner": 8,
+        "recurrence": 1,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          2503060,
+          2500620,
+          2500620,
+          2500620
+        ],
+        "backing": 33562624,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 2514725,
+        "baseline": 2502023,
+        "passes": false
+      },
+      {
+        "n": 4097,
+        "workers_per_owner": 8,
+        "recurrence": 4,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          4077460,
+          4073484,
+          4073484,
+          4073484
+        ],
+        "backing": 33562624,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 4092617,
+        "baseline": 4075271,
+        "passes": false
+      },
+      {
+        "n": 4097,
+        "workers_per_owner": 8,
+        "recurrence": 4,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          4077460,
+          4073484,
+          4073484,
+          4073484
+        ],
+        "backing": 33562624,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 4089125,
+        "baseline": 4075271,
+        "passes": false
+      },
+      {
+        "n": 4097,
+        "workers_per_owner": 32,
+        "recurrence": 1,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          824110,
+          823308,
+          823308,
+          823308
+        ],
+        "backing": 33562624,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 832424,
+        "baseline": 2502023,
+        "passes": true
+      },
+      {
+        "n": 4097,
+        "workers_per_owner": 32,
+        "recurrence": 1,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          824110,
+          823308,
+          823308,
+          823308
+        ],
+        "backing": 33562624,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 828932,
+        "baseline": 2502023,
+        "passes": true
+      },
+      {
+        "n": 4097,
+        "workers_per_owner": 32,
+        "recurrence": 4,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          1217710,
+          1216524,
+          1216524,
+          1216524
+        ],
+        "backing": 33562624,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 1226024,
+        "baseline": 4075271,
+        "passes": true
+      },
+      {
+        "n": 4097,
+        "workers_per_owner": 32,
+        "recurrence": 4,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          1217710,
+          1216524,
+          1216524,
+          1216524
+        ],
+        "backing": 33562624,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 1222532,
+        "baseline": 4075271,
+        "passes": true
+      },
+      {
+        "n": 4098,
+        "workers_per_owner": 8,
+        "recurrence": 1,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          2503060,
+          2503060,
+          2500620,
+          2500620
+        ],
+        "backing": 33570816,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 2518217,
+        "baseline": 2502633,
+        "passes": false
+      },
+      {
+        "n": 4098,
+        "workers_per_owner": 8,
+        "recurrence": 1,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          2503060,
+          2503060,
+          2500620,
+          2500620
+        ],
+        "backing": 33570816,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 2514725,
+        "baseline": 2502633,
+        "passes": false
+      },
+      {
+        "n": 4098,
+        "workers_per_owner": 8,
+        "recurrence": 4,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          4077460,
+          4077460,
+          4073484,
+          4073484
+        ],
+        "backing": 33570816,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 4092617,
+        "baseline": 4076265,
+        "passes": false
+      },
+      {
+        "n": 4098,
+        "workers_per_owner": 8,
+        "recurrence": 4,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          4077460,
+          4077460,
+          4073484,
+          4073484
+        ],
+        "backing": 33570816,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 4089125,
+        "baseline": 4076265,
+        "passes": false
+      },
+      {
+        "n": 4098,
+        "workers_per_owner": 32,
+        "recurrence": 1,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          824110,
+          824110,
+          823308,
+          823308
+        ],
+        "backing": 33570816,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 832424,
+        "baseline": 2502633,
+        "passes": true
+      },
+      {
+        "n": 4098,
+        "workers_per_owner": 32,
+        "recurrence": 1,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          824110,
+          824110,
+          823308,
+          823308
+        ],
+        "backing": 33570816,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 828932,
+        "baseline": 2502633,
+        "passes": true
+      },
+      {
+        "n": 4098,
+        "workers_per_owner": 32,
+        "recurrence": 4,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          1217710,
+          1217710,
+          1216524,
+          1216524
+        ],
+        "backing": 33570816,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 1226024,
+        "baseline": 4076265,
+        "passes": true
+      },
+      {
+        "n": 4098,
+        "workers_per_owner": 32,
+        "recurrence": 4,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          1217710,
+          1217710,
+          1216524,
+          1216524
+        ],
+        "backing": 33570816,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 1222532,
+        "baseline": 4076265,
+        "passes": true
+      },
+      {
+        "n": 4099,
+        "workers_per_owner": 8,
+        "recurrence": 1,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          2503060,
+          2503060,
+          2503060,
+          2500620
+        ],
+        "backing": 33579008,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 2518217,
+        "baseline": 2503243,
+        "passes": false
+      },
+      {
+        "n": 4099,
+        "workers_per_owner": 8,
+        "recurrence": 1,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          2503060,
+          2503060,
+          2503060,
+          2500620
+        ],
+        "backing": 33579008,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 2514725,
+        "baseline": 2503243,
+        "passes": false
+      },
+      {
+        "n": 4099,
+        "workers_per_owner": 8,
+        "recurrence": 4,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          4077460,
+          4077460,
+          4077460,
+          4073484
+        ],
+        "backing": 33579008,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 4092617,
+        "baseline": 4077259,
+        "passes": false
+      },
+      {
+        "n": 4099,
+        "workers_per_owner": 8,
+        "recurrence": 4,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          4077460,
+          4077460,
+          4077460,
+          4073484
+        ],
+        "backing": 33579008,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 5028,
+        "division": 4096,
+        "cycles": 4089125,
+        "baseline": 4077259,
+        "passes": false
+      },
+      {
+        "n": 4099,
+        "workers_per_owner": 32,
+        "recurrence": 1,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          824110,
+          824110,
+          824110,
+          823308
+        ],
+        "backing": 33579008,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 832424,
+        "baseline": 2503243,
+        "passes": true
+      },
+      {
+        "n": 4099,
+        "workers_per_owner": 32,
+        "recurrence": 1,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          824110,
+          824110,
+          824110,
+          823308
+        ],
+        "backing": 33579008,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 828932,
+        "baseline": 2503243,
+        "passes": true
+      },
+      {
+        "n": 4099,
+        "workers_per_owner": 32,
+        "recurrence": 4,
+        "link": 32,
+        "local": 4180672,
+        "owners": [
+          1217710,
+          1217710,
+          1217710,
+          1216524
+        ],
+        "backing": 33579008,
+        "internal": 148992,
+        "transfer": 4728,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 1226024,
+        "baseline": 4077259,
+        "passes": true
+      },
+      {
+        "n": 4099,
+        "workers_per_owner": 32,
+        "recurrence": 4,
+        "link": 128,
+        "local": 4180672,
+        "owners": [
+          1217710,
+          1217710,
+          1217710,
+          1216524
+        ],
+        "backing": 33579008,
+        "internal": 148992,
+        "transfer": 1236,
+        "merge": 1257,
+        "division": 1024,
+        "cycles": 1222532,
+        "baseline": 4077259,
+        "passes": true
+      }
+    ],
+    "summary": {
+      "8": {
+        "passes": 0,
+        "worker_parity": 0
+      },
+      "32": {
+        "passes": 12,
+        "worker_parity": 0
+      }
+    }
+  }
+}

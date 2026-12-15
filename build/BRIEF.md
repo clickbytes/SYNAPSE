@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.6.0** · a research programme, not peer reviewed
+**Version 0.7.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 148: 12 assumed, 6 reported, 28 checked, 87 computed, 15 derived |
-| Questions | 3 open or proposed, of 46 |
+| Claims | 153: 12 assumed, 6 reported, 28 checked, 92 computed, 15 derived |
+| Questions | 3 open or proposed, of 48 |
 | Decisions | 2 in force, 0 superseded |
-| Iterations | 7: 7 closed |
+| Iterations | 8: 8 closed |
 | Sources | 41: 41 extract |
 | Open tasks | 2, of which 1 are blocked or need outside input |
-| Changes, by the way each cut | 2 against, 0 for, 51 neutral |
+| Changes, by the way each cut | 2 against, 0 for, 53 neutral |
 
 ## What has been overturned
 
@@ -170,6 +170,11 @@ Nothing yet.
 - [C-0146](../claims/C-0146.md) · computation, computed · Guarded admission reduces makespan and keeps all interactive delays within five percent of isolated priority in 11 of 16 simultaneous scenarios. None of those guarded designs wins with zero allowance.
 - [C-0147](../claims/C-0147.md) · computation, computed · With four-layer polling and nominal switch cost, interruption improves first response with at most five percent makespan growth in 24 of 32 original and 23 of 32 transfer cases.
 - [C-0148](../claims/C-0148.md) · computation, computed · Two scheduled Qwen3-4B plans reproduce private probes, logits and greedy choices with mixed token positions or a suspended background group.
+- [C-0149](../claims/C-0149.md) · computation, computed · Joining a shared suffix passes the primary mechanism gate in 67 of 96 final cases. All 94 actual joins save weight payload against full suspension but deliver a later first response.
+- [C-0150](../claims/C-0150.md) · computation, computed · Under the registered final widths full suspension qualifies 74 of 96 cases versus 68 for a static per-provision policy and 60 for the supervised state table. Epsilon-greedy has median 51.
+- [C-0151](../claims/C-0151.md) · computation, computed · At 4096 retained positions the nearby 32-worker route fails the registered five percent speed criterion on all eight double-buffered comparisons. With a single buffer all eight pass.
+- [C-0152](../claims/C-0152.md) · computation, computed · On the two registered token arrays, online layer-zero attention gives identical FP32 output bits across placements at all eight positions per array, including count 4099.
+- [C-0153](../claims/C-0153.md) · computation, computed · Four distributed KV owners fail the five percent reduction gate in all twelve long matched-worker cases. With four times the workers they pass all twelve, but never reach fourfold speed.
 
 ## Open questions
 
@@ -177,7 +182,7 @@ Nothing yet.
 | --- | --- | --- | --- | --- |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
 | [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
-| [Q-0046](../questions/Q-0046.md) | Can an adaptive interruption policy avoid repeat weight reads without sacrificing interactive service? | proposed | actionable · data | Compare against C-0147 under identical traffic, control and private-history constraints. Include an explicit cost for the policy, fresh arrival patterns and a bounded offline reference. Report regressions independently… |
+| [Q-0048](../questions/Q-0048.md) | Which shared execution resources justify their area and energy costs under matched latency constraints? | proposed | actionable · data | Freeze equal area or an explicit cost ratio, held-out service conditions and interval limits. Measure the minimum activity needed to pay for placement and replication, including the path between the store and arithmetic… |
 
 ## Iterations under way
 
@@ -189,7 +194,7 @@ None.
 
 ## Latest released changes
 
-**0.6.0 (2026-12-15)**
+**0.7.0 (2026-12-15)**
 
-- [neutral] C-0145 and C-0148 verify four private streams under grouping, mixed positions and suspension on the frozen schedules.
-- [neutral] C-0146 and C-0147 separate first-response gains from makespan regressions. Interrupting can cost two extra matrix passes.
+- [neutral] C-0149 and C-0150 show that reduced model traffic can coexist with poor interactive service and that the bounded bandit does not beat suspension.
+- [neutral] C-0151 through C-0153 reject the predicted two-buffer placement gain and matched four-owner speedup. Long layer-zero checks preserve tolerance, with one distributed FP32 word change.

@@ -6,6 +6,11 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.7.0 (2026-12-15)
+
+- [neutral] C-0149 and C-0150 show that reduced model traffic can coexist with poor interactive service and that the bounded bandit does not beat suspension.
+- [neutral] C-0151 through C-0153 reject the predicted two-buffer placement gain and matched four-owner speedup. Long layer-zero checks preserve tolerance, with one distributed FP32 word change.
+
 ## 0.6.0 (2026-12-15)
 
 - [neutral] C-0145 and C-0148 verify four private streams under grouping, mixed positions and suspension on the frozen schedules.

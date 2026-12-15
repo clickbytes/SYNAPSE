@@ -16,11 +16,11 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position.
 
-## Q-0046 · Can an adaptive interruption policy avoid repeat weight reads without sacrificing interactive service?
+## Q-0048 · Which shared execution resources justify their area and energy costs under matched latency constraints?
 
-**Status:** proposed · **Needs:** data · [record](questions/Q-0046.md)
+**Status:** proposed · **Needs:** data · [record](questions/Q-0048.md)
 
-**What would close it.** Compare against C-0147 under identical traffic, control and private-history constraints. Include an explicit cost for the policy, fresh arrival patterns and a bounded offline reference. Report regressions independently from first-response improvements.
+**What would close it.** Freeze equal area or an explicit cost ratio, held-out service conditions and interval limits. Measure the minimum activity needed to pay for placement and replication, including the path between the store and arithmetic. Include central and single-owner controls.
 
 ## Settled
 
@@ -67,3 +67,5 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0043](questions/Q-0043.md) · Can fanout costs reverse the row bus ranking under matched projection resources? · answered by C-0137, C-0138, C-0139, C-0140
 - [Q-0044](questions/Q-0044.md) · Can a balanced FP32 accumulation pipeline improve all-position fidelity at a matched hardware budget? · answered by C-0141, C-0142, C-0143, C-0144
 - [Q-0045](questions/Q-0045.md) · Can shared weight contexts improve service without harming interactive latency under bounded buffering? · answered by C-0145, C-0146, C-0147, C-0148
+- [Q-0046](questions/Q-0046.md) · Can an adaptive interruption policy avoid repeat weight reads without sacrificing interactive service? · answered by C-0149, C-0150, C-0151, C-0152
+- [Q-0047](questions/Q-0047.md) · Can an alternative attention datapath recover service when arithmetic hides KV transfers? · answered by C-0153

@@ -1,6 +1,8 @@
 # Mission handoff • 15 December 2026
 
-**Current direction.** Read [four private streams](SHARING.md). Keep T-0008 binding. Q-0046 asks when adaptive interruption can retain shared weight service.
+**Current direction.** Read [adaptive resumption and KV placement](REJOIN.md). Preserve T-0008. Q-0048 asks when the cost of shared or dedicated arithmetic is justified.
+
+**Previous direction.** Read [four private streams](SHARING.md). Keep T-0008 binding. Q-0046 asks when adaptive interruption can retain shared weight service.
 
 **Previous direction.** Read [all-position fidelity and stack service](POSITIONS.md). Keep T-0008 binding. Q-0045 asks whether sharing model reads can protect interactive latency. Preserve the C-0087 to C-0091 baselines.
 
