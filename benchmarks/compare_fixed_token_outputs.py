@@ -8,6 +8,7 @@ import math
 import sys
 from pathlib import Path
 
+from benchmarks.check_fixed_token_input import check_fixed_token_input
 from benchmarks.run_frozen_matrix import validate_manifest
 
 
@@ -142,13 +143,20 @@ def main(argv=None):
     parser.add_argument("--atol", type=float)
     parser.add_argument("--rtol", type=float)
     parser.add_argument("--manifest")
+    parser.add_argument("--input-file", help="fixed-token schedule whose exact bytes match the manifest")
     args = parser.parse_args(argv)
+    if args.input_file is not None and not args.manifest:
+        parser.error("--input-file requires --manifest")
     if args.manifest and (args.atol is not None or args.rtol is not None):
         parser.error("--manifest cannot be combined with --atol or --rtol")
     if not args.manifest and (args.atol is None or args.rtol is None):
         parser.error("provide --manifest or both --atol and --rtol")
     tolerance_source = "manifest" if args.manifest else "explicit"
     scope_status = "undeclared"
+    input_verification = {"status": "not_applicable" if not args.manifest else "declaration_only",
+                          "backend_consumption": "unverified", "input_sha256": None, "phases": None}
+    if args.input_file is not None:
+        input_verification["status"] = "unverified"
     try:
         raw_cpu = Path(args.cpu).read_bytes()
         raw_cuda = Path(args.cuda).read_bytes()
@@ -164,6 +172,12 @@ def main(argv=None):
             ):
                 raise ValueError("manifest SHA-256 must match both normalized artifacts")
             protocol = manifest["protocol"]
+            if args.input_file is not None:
+                checked = check_fixed_token_input(args.input_file)
+                input_verification.update(input_sha256=checked["input_sha256"], phases=checked["phases"])
+                if checked["input_sha256"] != protocol.get("fixed_token_input_sha256"):
+                    raise ValueError("input file SHA-256 must match the manifest")
+                input_verification["status"] = "artifact_checked"
             for key, expected in (
                 ("model_sha256", manifest["workload"]["model_sha256"]),
                 ("input_sha256", protocol.get("fixed_token_input_sha256")),
@@ -189,6 +203,7 @@ def main(argv=None):
     except (OSError, UnicodeError, ValueError) as exc:
         report = {"status": "inconclusive", "scientific_acceptance": "unverified", "errors": [str(exc)]}
     report["tolerance_source"] = tolerance_source
+    report["input_verification"] = input_verification
     if args.manifest:
         report["scope_status"] = scope_status
         report["scope_limit"] = "Declared configuration and output descriptors only. Execution provenance is unverified."
