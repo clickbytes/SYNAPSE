@@ -123,6 +123,7 @@ def review_cpu_memory_pilot(manifest_path, directories, journal_path=None):
             "identical_stdout": [{"sha256": digest, "slots": group} for digest, group in stdout_slots.items()
                                  if len(group) > 1],
             "limitations": ["A local journal is a declaration, not proof of actual execution or placement.",
+                            "Review reconciles declared collector and Git identities. It does not verify the executable, loaded modules, Git tree, or preregistration chronology.",
                             "Identical stdout warrants provenance review and can occur in distinct executions.",
                             "Only supplied artifacts are reviewed; omitted attempts cannot be ruled out.",
                             "Eligibility does not establish scientific acceptance or cache residency."]}

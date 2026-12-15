@@ -194,6 +194,7 @@ def review_runs(directories):
                                      for (digest, config, invocation), count in identities.items() if count > 1],
             "limitations": ["Each run is reported separately; configurations are not pooled.",
                             "Legacy receipts may lack run IDs or collector arguments; distinct attempts without IDs cannot be established reliably.",
+                            "Collector and Git identities come from the supplied declarations. Review does not inspect the executable, loaded modules, or Git tree.",
                             "Hashes and declared correctness do not establish physical execution or placement."]}
 
 
