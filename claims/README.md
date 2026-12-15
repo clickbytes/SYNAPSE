@@ -105,3 +105,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0097](../claims/C-0097.md) | Aligned P1 packed selectors share selection cost | computation | computed | unknown | not compared |
 | [C-0098](../claims/C-0098.md) | P1 block overlap depends on arithmetic service and DMA bandwidth | computation | computed | unknown | not compared |
 | [C-0099](../claims/C-0099.md) | Early P1 release matches an extra packed slot with one decoded latch | computation | computed | unknown | not compared |
+| [C-0100](../claims/C-0100.md) | P1 direct forwarding gains depend on DMA bandwidth | computation | computed | unknown | not compared |

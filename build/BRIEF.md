@@ -8,7 +8,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 99: 12 assumed, 6 reported, 28 checked, 38 computed, 15 derived |
+| Claims | 100: 12 assumed, 6 reported, 28 checked, 39 computed, 15 derived |
 | Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 2: 2 closed |
@@ -121,6 +121,7 @@ Nothing yet.
 - [C-0097](../claims/C-0097.md) · computation, computed · For the registered P1 packed operand circuits, sixteen aligned outputs use fewer generic combinational cells per output than one arbitrarily indexed output in both formats.
 - [C-0098](../claims/C-0098.md) · computation, computed · In the first P1 token replay with dedicated tile banks and 32 B/cycle MATVEC DMA, adding a second packed block slot reduced modeled step cycles by 18.2759 percent with serial arithmetic and 0.1509 percent at the fused bound. The registered sub-one-percent pre…
 - [C-0099](../claims/C-0099.md) · computation, computed · In all six registered P1 operating points with one decoded block latch, releasing a single packed slot after decode matched two packed slots held through MAC, saving 210 bytes. With two-cycle MAC, doubling both early-release slot counts reduced modeled cycles…
+- [C-0100](../claims/C-0100.md) · computation, computed · At a nominal aggregate interface width of 512 B/cycle, direct registered forwarding reduced simulated first-token cycles relative to separate 256 B/cycle decoded read and write paths by 0.1525 percent at DMA 32 and 49.6910 percent at DMA 128.
 
 ## Open questions
 
