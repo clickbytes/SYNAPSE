@@ -20,6 +20,8 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0045.md)
 
+**Under way in:** I-0007
+
 **What would close it.** Compare identical private KV streams under serialized, lockstep and arrival-aware scheduling with fixed execution resources. Verify independent outputs first. Include waiting time, finite state, traffic, completion time and per-request delay.
 
 ## Settled
