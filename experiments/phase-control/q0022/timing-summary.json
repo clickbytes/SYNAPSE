@@ -1,0 +1,442 @@
+[
+  {
+    "sweep": 0,
+    "loading": "eager",
+    "primer": "compute",
+    "route": "own",
+    "ratios": [
+      1.0628106958905323,
+      0.6267465497172781
+    ],
+    "class": "mixed"
+  },
+  {
+    "sweep": 0,
+    "loading": "eager",
+    "primer": "compute",
+    "route": "swap",
+    "ratios": [
+      2.252485161355737,
+      2.220791107910834
+    ],
+    "class": "slower"
+  },
+  {
+    "sweep": 0,
+    "loading": "eager",
+    "primer": "memory",
+    "route": "own",
+    "ratios": [
+      2.2492711270274905,
+      2.254893361297742
+    ],
+    "class": "slower"
+  },
+  {
+    "sweep": 0,
+    "loading": "eager",
+    "primer": "memory",
+    "route": "swap",
+    "ratios": [
+      0.6278015417182358,
+      0.620816868075527
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 0,
+    "loading": "eager",
+    "primer": "none",
+    "route": "own",
+    "ratios": [
+      0.6304563618431948,
+      0.6235047609805242
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 0,
+    "loading": "lazy",
+    "primer": "compute",
+    "route": "own",
+    "ratios": [
+      0.6342412453653609,
+      0.6415209006866864
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 0,
+    "loading": "lazy",
+    "primer": "compute",
+    "route": "swap",
+    "ratios": [
+      1.1425937430374151,
+      2.2427182582300484
+    ],
+    "class": "slower"
+  },
+  {
+    "sweep": 0,
+    "loading": "lazy",
+    "primer": "memory",
+    "route": "own",
+    "ratios": [
+      2.245819105963895,
+      2.2480469365082683
+    ],
+    "class": "slower"
+  },
+  {
+    "sweep": 0,
+    "loading": "lazy",
+    "primer": "memory",
+    "route": "swap",
+    "ratios": [
+      0.6282306115237624,
+      0.625225601686734
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 0,
+    "loading": "lazy",
+    "primer": "none",
+    "route": "own",
+    "ratios": [
+      0.6274509789519198,
+      0.6279200161046227
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 1,
+    "loading": "eager",
+    "primer": "compute",
+    "route": "own",
+    "ratios": [
+      0.6274850788429986,
+      0.6269841124673248
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 1,
+    "loading": "eager",
+    "primer": "compute",
+    "route": "swap",
+    "ratios": [
+      2.2565986350145764,
+      1.5834501482851913
+    ],
+    "class": "slower"
+  },
+  {
+    "sweep": 1,
+    "loading": "eager",
+    "primer": "memory",
+    "route": "own",
+    "ratios": [
+      2.2514970660055296,
+      2.2488795112082727
+    ],
+    "class": "slower"
+  },
+  {
+    "sweep": 1,
+    "loading": "eager",
+    "primer": "memory",
+    "route": "swap",
+    "ratios": [
+      0.6312069540153041,
+      0.6298459624249649
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 1,
+    "loading": "eager",
+    "primer": "none",
+    "route": "own",
+    "ratios": [
+      0.6294820767508901,
+      0.6346355798243734
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 1,
+    "loading": "lazy",
+    "primer": "compute",
+    "route": "own",
+    "ratios": [
+      0.6285908734091277,
+      0.6260561562513084
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 1,
+    "loading": "lazy",
+    "primer": "compute",
+    "route": "swap",
+    "ratios": [
+      2.2501555996956055,
+      2.2457139952276215
+    ],
+    "class": "slower"
+  },
+  {
+    "sweep": 1,
+    "loading": "lazy",
+    "primer": "memory",
+    "route": "own",
+    "ratios": [
+      2.2609563216258532,
+      1.5100763727086821
+    ],
+    "class": "slower"
+  },
+  {
+    "sweep": 1,
+    "loading": "lazy",
+    "primer": "memory",
+    "route": "swap",
+    "ratios": [
+      0.6272167796038274,
+      0.6207410697138537
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 1,
+    "loading": "lazy",
+    "primer": "none",
+    "route": "own",
+    "ratios": [
+      0.6282306115237624,
+      0.623387884218346
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 2,
+    "loading": "eager",
+    "primer": "compute",
+    "route": "own",
+    "ratios": [
+      0.6337151777155121,
+      0.6317887625719217
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 2,
+    "loading": "eager",
+    "primer": "compute",
+    "route": "swap",
+    "ratios": [
+      2.2504187611653226,
+      2.2419244470989796
+    ],
+    "class": "slower"
+  },
+  {
+    "sweep": 2,
+    "loading": "eager",
+    "primer": "memory",
+    "route": "own",
+    "ratios": [
+      2.2336632910453025,
+      2.244814607974908
+    ],
+    "class": "slower"
+  },
+  {
+    "sweep": 2,
+    "loading": "eager",
+    "primer": "memory",
+    "route": "swap",
+    "ratios": [
+      0.6256591595307328,
+      0.6216900132409067
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 2,
+    "loading": "eager",
+    "primer": "none",
+    "route": "own",
+    "ratios": [
+      0.6208601064156709,
+      0.6262425826193445
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 2,
+    "loading": "lazy",
+    "primer": "compute",
+    "route": "own",
+    "ratios": [
+      0.6222386254011769,
+      0.6253743116990753
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 2,
+    "loading": "lazy",
+    "primer": "compute",
+    "route": "swap",
+    "ratios": [
+      2.2547386926452515,
+      2.250824317157617
+    ],
+    "class": "slower"
+  },
+  {
+    "sweep": 2,
+    "loading": "lazy",
+    "primer": "memory",
+    "route": "own",
+    "ratios": [
+      2.245845829038364,
+      2.250684867976721
+    ],
+    "class": "slower"
+  },
+  {
+    "sweep": 2,
+    "loading": "lazy",
+    "primer": "memory",
+    "route": "swap",
+    "ratios": [
+      0.6254980420310182,
+      0.6251550413419513
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 2,
+    "loading": "lazy",
+    "primer": "none",
+    "route": "own",
+    "ratios": [
+      0.6242544974121171,
+      0.6258876109625813
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 3,
+    "loading": "eager",
+    "primer": "compute",
+    "route": "own",
+    "ratios": [
+      0.6299999939062503,
+      0.6278027408205272
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 3,
+    "loading": "eager",
+    "primer": "compute",
+    "route": "swap",
+    "ratios": [
+      2.247142102396763,
+      2.2457885820214862
+    ],
+    "class": "slower"
+  },
+  {
+    "sweep": 3,
+    "loading": "eager",
+    "primer": "memory",
+    "route": "own",
+    "ratios": [
+      2.2524392900690726,
+      2.231553664074429
+    ],
+    "class": "slower"
+  },
+  {
+    "sweep": 3,
+    "loading": "eager",
+    "primer": "memory",
+    "route": "swap",
+    "ratios": [
+      0.6307367399365493,
+      0.6299246866835477
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 3,
+    "loading": "eager",
+    "primer": "none",
+    "route": "own",
+    "ratios": [
+      0.6250234219003808,
+      0.6242906645458971
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 3,
+    "loading": "lazy",
+    "primer": "compute",
+    "route": "own",
+    "ratios": [
+      0.6274900875984378,
+      0.6244484482396293
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 3,
+    "loading": "lazy",
+    "primer": "compute",
+    "route": "swap",
+    "ratios": [
+      2.248508998707187,
+      2.269398783046733
+    ],
+    "class": "slower"
+  },
+  {
+    "sweep": 3,
+    "loading": "lazy",
+    "primer": "memory",
+    "route": "own",
+    "ratios": [
+      2.249549266125985,
+      2.242555523387684
+    ],
+    "class": "slower"
+  },
+  {
+    "sweep": 3,
+    "loading": "lazy",
+    "primer": "memory",
+    "route": "swap",
+    "ratios": [
+      0.6272455536887747,
+      0.6303158467756432
+    ],
+    "class": "faster"
+  },
+  {
+    "sweep": 3,
+    "loading": "lazy",
+    "primer": "none",
+    "route": "own",
+    "ratios": [
+      0.6236953328551038,
+      0.6314741242636535
+    ],
+    "class": "faster"
+  }
+]

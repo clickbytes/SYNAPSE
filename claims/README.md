@@ -59,3 +59,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0051](../claims/C-0051.md) | A local D2D copy read while the source upload was still active and failed validation | observation | checked | unknown | found in part |
 | [C-0052](../claims/C-0052.md) | Explicit upload completion restored all observed local copy checks | observation | checked | unknown | not compared |
 | [C-0053](../claims/C-0053.md) | The corrected local copy control separated payload cost from an empty event envelope | observation | checked | unknown | not compared |
+| [C-0054](../claims/C-0054.md) | The first active worker stream predicted the persistent CUDA timing regime | observation | checked | unknown | not compared |

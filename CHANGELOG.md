@@ -24,3 +24,4 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 - [neutral] Q-0020 shows that both slow and fast warmed CUDA process orders exhibit positive observed overlap, but its duration differs sharply. Repeat observations motivate a controlled first-schedule test.
 - [neutral] Q-0021 changes the leading interpretation from whole-block order to the first submitted operation. The local copy control also revealed an unsynchronized upload boundary that the next control corrects.
 - [neutral] Q-0023 restores correctness by completing the source upload before the local copy. GPU event increments rise with payload in the observed blocks. The preregistered host-timing positivity claim fails in one block.
+- [neutral] Q-0022 overturns the first-kernel-kind explanation in the swapped-worker controls. The verified CUDA loading intervention does not remove the association with the first worker.
