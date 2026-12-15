@@ -1,0 +1,198 @@
+{
+  "schema": "research-reproduction/1",
+  "commands": [
+    {
+      "name": "phase-split: run",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-split/run.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-split/run.py",
+        "simulations/phase-split/protocol.md"
+      ],
+      "input_sha256": {
+        "simulations/phase-split/run.py": "96fe57f0d99d19ed851a1d6228a6eb3780680d98382628dc23f2e02c7f554f01",
+        "simulations/phase-split/protocol.md": "c4a0029c8e74061cb8336242a03056373f5011fdfcc598303d461c43c5ed6f06"
+      },
+      "outputs": [
+        "simulations/phase-split/results.csv"
+      ],
+      "output_sha256": {
+        "simulations/phase-split/results.csv": "9479ccb8799bf473a894105082af5fc5dac04e3a5bda2c8c59a22a43a0c1070f"
+      }
+    },
+    {
+      "name": "phase-split: check_events",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-split/check_events.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-split/check_events.py",
+        "simulations/phase-split/results.csv"
+      ],
+      "input_sha256": {
+        "simulations/phase-split/check_events.py": "0f3011ac3b254f04e2afc363f347cdb33fc03565cd764f0cb5bbd5658bd1cfea",
+        "simulations/phase-split/results.csv": "9479ccb8799bf473a894105082af5fc5dac04e3a5bda2c8c59a22a43a0c1070f"
+      },
+      "outputs": [],
+      "output_sha256": {}
+    },
+    {
+      "name": "phase-split: summarize",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-split/summarize.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-split/summarize.py",
+        "simulations/phase-split/results.csv"
+      ],
+      "input_sha256": {
+        "simulations/phase-split/summarize.py": "348f3b8ca9518bc7e241f91b4da7cb70874e3e485809e6d9fdfab4d706f0d889",
+        "simulations/phase-split/results.csv": "9479ccb8799bf473a894105082af5fc5dac04e3a5bda2c8c59a22a43a0c1070f"
+      },
+      "outputs": [],
+      "output_sha256": {}
+    },
+    {
+      "name": "phase-priority: run",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-priority/run.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-priority/run.py",
+        "simulations/phase-priority/protocol.md",
+        "simulations/phase-split/results.csv"
+      ],
+      "input_sha256": {
+        "simulations/phase-priority/run.py": "2712b510004908d7fa92693f0e3274dbacf187ee2ae63c407d4dc64279f70bd0",
+        "simulations/phase-priority/protocol.md": "009f9213d134f23ae996ba0847337dfa45d5e4a2bfeeea074f31dba8dc0e0103",
+        "simulations/phase-split/results.csv": "9479ccb8799bf473a894105082af5fc5dac04e3a5bda2c8c59a22a43a0c1070f"
+      },
+      "outputs": [
+        "simulations/phase-priority/results.csv"
+      ],
+      "output_sha256": {
+        "simulations/phase-priority/results.csv": "fb6fb76fb59934a36ffa301269b7312d06d401d337a3570d796fcb5a028c2baf"
+      }
+    },
+    {
+      "name": "phase-priority: check_events",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-priority/check_events.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-priority/check_events.py",
+        "simulations/phase-priority/results.csv"
+      ],
+      "input_sha256": {
+        "simulations/phase-priority/check_events.py": "043460545710cce7556a62396f4e217144a3b0874bd5f891f42297f11c5fb069",
+        "simulations/phase-priority/results.csv": "fb6fb76fb59934a36ffa301269b7312d06d401d337a3570d796fcb5a028c2baf"
+      },
+      "outputs": [],
+      "output_sha256": {}
+    },
+    {
+      "name": "phase-priority: summarize",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-priority/summarize.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-priority/summarize.py",
+        "simulations/phase-priority/results.csv",
+        "simulations/phase-priority/run.py"
+      ],
+      "input_sha256": {
+        "simulations/phase-priority/summarize.py": "e8af554270c313a64eb2165d5d5bf90672b8fbd110b308d62942c2b93a81af64",
+        "simulations/phase-priority/results.csv": "fb6fb76fb59934a36ffa301269b7312d06d401d337a3570d796fcb5a028c2baf",
+        "simulations/phase-priority/run.py": "2712b510004908d7fa92693f0e3274dbacf187ee2ae63c407d4dc64279f70bd0"
+      },
+      "outputs": [],
+      "output_sha256": {}
+    },
+    {
+      "name": "phase-overhead: run",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-overhead/run.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-overhead/run.py",
+        "simulations/phase-overhead/protocol.md",
+        "simulations/phase-priority/run.py"
+      ],
+      "input_sha256": {
+        "simulations/phase-overhead/run.py": "cf8afa310d3355bb47bbf2fd3823bf7d18fc77843b5f8c1f3d1df150de7a878e",
+        "simulations/phase-overhead/protocol.md": "59ba091c0424bb033644e34fa0d86c586927873f92ca51b508102c66c9b22270",
+        "simulations/phase-priority/run.py": "2712b510004908d7fa92693f0e3274dbacf187ee2ae63c407d4dc64279f70bd0"
+      },
+      "outputs": [
+        "simulations/phase-overhead/results.csv"
+      ],
+      "output_sha256": {
+        "simulations/phase-overhead/results.csv": "1e10a922da761fd9773b070ec164d43cd9a3dd6cb5526e0f745a630c51c1930d"
+      }
+    },
+    {
+      "name": "phase-overhead: check_events",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-overhead/check_events.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-overhead/check_events.py",
+        "simulations/phase-overhead/results.csv"
+      ],
+      "input_sha256": {
+        "simulations/phase-overhead/check_events.py": "819fb9ab6dce8c69391d855de3791747a02e0bffdea0ca63fdf2fe481e6a93c5",
+        "simulations/phase-overhead/results.csv": "1e10a922da761fd9773b070ec164d43cd9a3dd6cb5526e0f745a630c51c1930d"
+      },
+      "outputs": [],
+      "output_sha256": {}
+    },
+    {
+      "name": "phase-overhead: summarize",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-overhead/summarize.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-overhead/summarize.py",
+        "simulations/phase-overhead/results.csv",
+        "simulations/phase-priority/results.csv",
+        "simulations/phase-priority/run.py"
+      ],
+      "input_sha256": {
+        "simulations/phase-overhead/summarize.py": "2d25de243d6c1194ba669c33fafb3032aff44b0767a4bb6430f4714737bff67d",
+        "simulations/phase-overhead/results.csv": "1e10a922da761fd9773b070ec164d43cd9a3dd6cb5526e0f745a630c51c1930d",
+        "simulations/phase-priority/results.csv": "fb6fb76fb59934a36ffa301269b7312d06d401d337a3570d796fcb5a028c2baf",
+        "simulations/phase-priority/run.py": "2712b510004908d7fa92693f0e3274dbacf187ee2ae63c407d4dc64279f70bd0"
+      },
+      "outputs": [],
+      "output_sha256": {}
+    }
+  ]
+}
