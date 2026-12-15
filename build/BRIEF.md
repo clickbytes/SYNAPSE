@@ -9,7 +9,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | | |
 | --- | --- |
 | Claims | 15: 6 assumed, 4 computed, 5 derived |
-| Questions | 4 open or proposed, of 8 |
+| Questions | 5 open or proposed, of 9 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 34: 34 extract |
@@ -46,6 +46,7 @@ Nothing yet.
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
+| [Q-0009](../questions/Q-0009.md) | How do coupled resource shares and transfer work limit phase-split throughput? | proposed | actionable · data | Derive necessary and sufficient conditions for a feasible split interval, then verify every case in the frozen grid using an independent allocation construction. |
 
 ## Iterations under way
 
