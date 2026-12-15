@@ -16,13 +16,11 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position.
 
-## Q-0045 · Can shared weight contexts improve service without harming interactive latency under bounded buffering?
+## Q-0046 · Can an adaptive interruption policy avoid repeat weight reads without sacrificing interactive service?
 
-**Status:** proposed · **Needs:** data · [record](questions/Q-0045.md)
+**Status:** proposed · **Needs:** data · [record](questions/Q-0046.md)
 
-**Under way in:** I-0007
-
-**What would close it.** Compare identical private KV streams under serialized, lockstep and arrival-aware scheduling with fixed execution resources. Verify independent outputs first. Include waiting time, finite state, traffic, completion time and per-request delay.
+**What would close it.** Compare against C-0147 under identical traffic, control and private-history constraints. Include an explicit cost for the policy, fresh arrival patterns and a bounded offline reference. Report regressions independently from first-response improvements.
 
 ## Settled
 
@@ -68,3 +66,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0042](questions/Q-0042.md) · Does the row design remain competitive under routed reductions and energy limits? · answered by C-0134, C-0135, C-0136
 - [Q-0043](questions/Q-0043.md) · Can fanout costs reverse the row bus ranking under matched projection resources? · answered by C-0137, C-0138, C-0139, C-0140
 - [Q-0044](questions/Q-0044.md) · Can a balanced FP32 accumulation pipeline improve all-position fidelity at a matched hardware budget? · answered by C-0141, C-0142, C-0143, C-0144
+- [Q-0045](questions/Q-0045.md) · Can shared weight contexts improve service without harming interactive latency under bounded buffering? · answered by C-0145, C-0146, C-0147, C-0148

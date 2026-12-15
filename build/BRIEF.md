@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 144: 12 assumed, 6 reported, 28 checked, 83 computed, 15 derived |
-| Questions | 3 open or proposed, of 45 |
+| Claims | 148: 12 assumed, 6 reported, 28 checked, 87 computed, 15 derived |
+| Questions | 3 open or proposed, of 46 |
 | Decisions | 2 in force, 0 superseded |
-| Iterations | 7: 1 running, 6 closed |
+| Iterations | 7: 7 closed |
 | Sources | 41: 41 extract |
 | Open tasks | 2, of which 1 are blocked or need outside input |
-| Changes, by the way each cut | 2 against, 0 for, 49 neutral |
+| Changes, by the way each cut | 2 against, 0 for, 51 neutral |
 
 ## What has been overturned
 
@@ -166,6 +166,10 @@ Nothing yet.
 - [C-0142](../claims/C-0142.md) · computation, computed · At 224 words, two issue slots and four-cycle addition, parity banking reduces both best cycle counts. The real layer-zero mapping preserves all 1152 tested FP32 words relative to their matching orders.
 - [C-0143](../claims/C-0143.md) · computation, computed · At 224 words, issue two and four-cycle addition, the parity stack reduces cycles times mapped stack area vs a single write port for both arithmetic orders.
 - [C-0144](../claims/C-0144.md) · computation, computed · Both FFN orders pass every fresh logit comparison against FP64 at the frozen tolerance and both preserve the top token. The predicted strict improvement fails on a zero-zero tie.
+- [C-0145](../claims/C-0145.md) · computation, computed · Four three-position Qwen3-4B P1 streams preserve every saved FP32 word and greedy decision while grouped model payload falls by more than 70 percent.
+- [C-0146](../claims/C-0146.md) · computation, computed · Guarded admission reduces makespan and keeps all interactive delays within five percent of isolated priority in 11 of 16 simultaneous scenarios. None of those guarded designs wins with zero allowance.
+- [C-0147](../claims/C-0147.md) · computation, computed · With four-layer polling and nominal switch cost, interruption improves first response with at most five percent makespan growth in 24 of 32 original and 23 of 32 transfer cases.
+- [C-0148](../claims/C-0148.md) · computation, computed · Two scheduled Qwen3-4B plans reproduce private probes, logits and greedy choices with mixed token positions or a suspended background group.
 
 ## Open questions
 
@@ -173,11 +177,11 @@ Nothing yet.
 | --- | --- | --- | --- | --- |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
 | [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
-| [Q-0045](../questions/Q-0045.md) | Can shared weight contexts improve service without harming interactive latency under bounded buffering? | proposed | active · I-0007 | Compare identical private KV streams under serialized, lockstep and arrival-aware scheduling with fixed execution resources. Verify independent outputs first. Include waiting time, finite state, traffic, completion time… |
+| [Q-0046](../questions/Q-0046.md) | Can an adaptive interruption policy avoid repeat weight reads without sacrificing interactive service? | proposed | actionable · data | Compare against C-0147 under identical traffic, control and private-history constraints. Include an explicit cost for the policy, fresh arrival patterns and a bounded offline reference. Report regressions independently… |
 
 ## Iterations under way
 
-- [I-0007](../iterations/I-0007.md) · running · Can shared weight contexts improve service without harming interactive latency under bounded buffering? · on Q-0045
+None.
 
 ## Blocked tasks and tasks needing outside input
 
@@ -185,7 +189,7 @@ Nothing yet.
 
 ## Latest released changes
 
-**0.5.0 (2026-12-15)**
+**0.6.0 (2026-12-15)**
 
-- [neutral] C-0141 through C-0143 show conditional arithmetic rankings and a banked write advantage in isolated service and mapped stack cost.
-- [neutral] C-0144 rejects strictly fewer fresh logit misses despite fewer last hidden misses. Both orders pass the logit tolerance.
+- [neutral] C-0145 and C-0148 verify four private streams under grouping, mixed positions and suspension on the frozen schedules.
+- [neutral] C-0146 and C-0147 separate first-response gains from makespan regressions. Interrupting can cost two extra matrix passes.

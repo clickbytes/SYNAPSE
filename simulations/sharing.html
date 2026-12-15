@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SYNAPSE · Four private streams</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:3vw;background:#f6f5f0;color:#142e38;font:16px/1.5 system-ui,sans-serif}
+header{border-top:5px solid #142e38}h1{font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.05em;line-height:1.04;margin:20px 0}
+a{color:#006956}section{margin:24px 0;background:white;padding:clamp(14px,3vw,30px);border:1px solid #d5dad6;border-radius:12px}
+h2{font-size:1.35rem;letter-spacing:-.02em;margin:0 0 .4em}p{max-width:80ch}small,.eyebrow{font:600 .78rem/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#406068}
+.controls,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px;margin:20px 0}
+select{font:inherit;width:100%;padding:8px;color:inherit;background:#f8faf9;border:1px solid #9aaca7;border-radius:5px}
+.cards div{padding:14px;background:#edf5f2;border-radius:6px}b{display:block;font:600 clamp(1.05rem,2vw,1.42rem) ui-monospace,monospace;margin-top:8px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{text-align:right;padding:8px;border-bottom:1px solid #dae2df}td:first-child,th:first-child{text-align:left}
+.strip{display:flex;height:30px;background:#f3f5f6;position:relative;margin:3px 0}.strip span{position:absolute;height:100%;background:#28609a;border-right:1px solid white}.strip span.i{background:#087761}.strip span.switch{background:#ad5424}.strip .mark{position:absolute;border-left:2px dashed #963e05;height:100%}
+.pass{color:#006956}.fail{color:#a0390e}summary{cursor:pointer}label{font-weight:550}footer{margin:2em 0}
+</style>
+<header><p class="eyebrow">SYNAPSE / 0.6 · Qwen3-4B · 36 layers</p><h1>Who waits when weights are shared?</h1>
+<p>Four requests each process a starting token and two feedback tokens. Sharing a read can finish the group sooner. It can also make the person waiting for a reply wait longer.</p>
+<p id="headline"></p></header>
+<div class="controls">
+<label>External bytes / cycle<select id="bus"><option>8</option><option>16</option><option selected>32</option><option>64</option></select></label>
+<label>Weight sharing<select id="org"><option value="packed">Packed</option><option value="decoded-128">Decoded · 128 B/cycle</option><option value="decoded-512">Decoded · 512 B/cycle</option><option value="decoded-2048">Decoded · 2048 B/cycle</option></select></label>
+</div>
+<small>Simulated cycles · 8 rows · 4 MiB · nominal control costs</small>
+<p id="route"></p>
+<section><h2>One decision per token</h2>
+<div class="controls"><label>Arrivals<select id="pattern"><option value="together">All together</option><option value="stagger">Staggered background</option><option value="late">Interactive at ¼</option><option value="later">Interactive at 1¼</option></select></label>
+<label>Timeline policy<select id="policy"><option value="guard">Guarded</option><option value="greedy">Greedy</option><option value="serial">Isolated priority</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Policy<th>Group cycles<th>First token<th>Next interval<th>Last interval<th>Joint gate</tr></thead><tbody id="results"></tbody></table></div>
+<p id="bound"></p><div id="timeline"></div><p>Green marks work involving the interactive request I. Blue marks background work. The dashed marker shows when I arrives.</p>
+<div class="cards" id="traffic"></div>
+<p>Guarded admission limits the duration of a new pass. It cannot stop one already in progress. The joint gate requires a shorter group time and all three interactive delays within 105% of isolated priority.</p>
+<details><summary>Inspect passes and private positions</summary><div class="scroll"><table><thead><tr><th>Requests<th>Positions<th>Ready<th>Control<th>Start<th>End</tr></thead><tbody id="passes"></tbody></table></div></details>
+</section>
+<section><h2>Interrupting background work</h2>
+<label>Arrival as a fraction of first isolated service<select id="delay"><option value="1/4">¼ · original</option><option value="5/4">1¼ · original</option><option value="5/8">⅝ · transfer</option><option value="13/8">1⅝ · transfer</option></select></label>
+<p>Poll every four layers. Save and restore cost 4,096 cycles each plus descriptor transfers. All paths here include the final logit scan.</p>
+<div class="scroll"><table><thead><tr><th>Policy<th>Group cycles<th>First token<th>Next interval<th>Last interval<th>Model bytes</tr></thead><tbody id="preempt"></tbody></table></div>
+<p id="verdict"></p><div id="events"></div><p id="stop"></p>
+</section>
+<section><h2>What actually ran?</h2><p id="proof"></p><p id="native"></p>
+<p>The timing model assumes separate local interfaces, a fixed service rate and on-chip state. The decoded store width is a provision, not a measured capability. No power, frequency, GPU comparison or A2 selection follows.</p></section>
+<footer><a href="positions.html">Previous experiment</a> · <a href="discovery.html">Architecture explorer</a></footer>
+<script>
+const data=@DATA@;
+const $=id=>document.getElementById(id),fmt=x=>typeof x==='number'?x.toLocaleString('en-US'):x;
+const append=(id,items)=>{let r=$(id).insertRow();items.forEach(x=>r.insertCell().textContent=fmt(x))};
+const label=lanes=>lanes.map(i=>'IBCD'[i]).join(' ');
+function line(id,name,rows,total,arrival){
+ const box=$(id);box.append(document.createTextNode(name));const bar=document.createElement('div');bar.className='strip';box.append(bar);
+ for(const row of rows){
+  const block=document.createElement('span');block.style.left=100*row.start/total+'%';block.style.width=100*row.cycles/total+'%';
+  block.className=row.kind==='execution'?(row.lanes.includes(0)?'i':''):'switch';
+  block.title=(row.kind==='execution'?label(row.lanes):row.kind)+' · '+fmt(row.cycles)+' cycles';bar.append(block)
+ }
+ let mark=document.createElement('i');mark.className='mark';mark.style.left=100*arrival/total+'%';bar.append(mark)
+}
+function show(){
+ const bus=+$('bus').value,org=$('org').value,phase=$('pattern').value;
+ const match=r=>r.bus===bus&&r.organization===org;
+ $('route').textContent=org==='packed'?'Backing memory → packed scratchpad → decode for each lane → private MACs':'Backing memory → packed scratchpad → decode once → local FP32 store → private MACs';
+ for(const id of ['results','traffic','timeline','passes','preempt','events'])$(id).replaceChildren();
+ const selected=data.cases.filter(r=>r.bus===bus&&r.pattern===phase&&(r.policy==='serial'||match(r)));
+ for(const r of selected)append('results',[r.policy,r.makespan,...r.intervals[0],r.policy==='serial'?'Baseline':r.win?'Pass':'Fail']);
+ const r=selected.find(x=>x.policy===$('policy').value);
+ const best=data.bounds.find(match);
+ $('bound').textContent=phase==='together'?'Offline minimum with priority and the delay limit for the selected hardware · '+fmt(best.cycles)+' cycles. The oracle pays base dispatch and omits policy lookups.':'The offline bound covers simultaneous arrivals only.';
+ const runs=r.passes.map(p=>({...p,kind:'execution',cycles:p.end-p.start}));
+ for(let i=0;i<4;i++)line('timeline','IBCD'[i],runs.filter(x=>x.lanes.includes(i)),r.makespan,r.arrivals[0]);
+ for(const p of r.passes)append('passes',[label(p.lanes),p.positions.join(' / '),p.ready,p.control,p.start,p.end]);
+ for(const [name,n] of [['Model bytes',r.totals.model],['KV bytes',r.totals.kv_read+r.totals.kv_write],['Decoded store bytes',r.totals.decoded_bytes],['Control cycles',r.totals.control]]){
+ let box=document.createElement('div');box.textContent=name;let val=document.createElement('b');val.textContent=fmt(n);box.append(val);$('traffic').append(box)}
+ const x=data.late.find(a=>match(a)&&a.delay.join('/')===$('delay').value);
+ for(const [title,a] of [['Isolated',x.isolated],['Guarded',x.baseline],['Interruptible',x]])append('preempt',[title,a.makespan,...a.intervals,a.model]);
+ $('verdict').textContent=(x.win?'Pass':'Fail')+' on earlier first reply with group time at most 105% of guarded. '+(x.protected?'Pass':'Fail')+' on all three delays within 105% of isolated.';
+ $('verdict').className=x.win&&x.protected?'pass':'fail';
+ line('events','Execution order',x.events,x.makespan,x.arrival);
+ $('stop').textContent=(x.suspended===null?'No suspension.':'Resume at instruction '+x.suspended+'.')+' Model byte change relative to guarded · '+fmt(x.model-x.baseline.model)+'.';
+}
+const f=data.functional,g=data.gate;
+$('headline').textContent='Guarded sharing won '+g.wins+' of '+g.count+' simultaneous comparisons at the 5% delay allowance. With zero delay allowance it won '+g.strict+'.';
+$('proof').textContent='Native FP32 execution · '+fmt(f.group.words)+' values checked against private traces, '+fmt(f.unequal_words)+' differing words. Grouped model bytes '+fmt(f.shared_bytes)+' versus '+fmt(f.serial_bytes)+' separately.';
+$('native').textContent=Object.entries(data.fragments.results).map(([k,r])=>k+' · '+fmt(r.instructions)+' instructions, '+r.failures.length+' tensor hash failures, greedy match '+r.greedy_match).join(' / ')+'. Only these two fragment plans were executed.';
+document.querySelectorAll('select').forEach(x=>x.onchange=show);show();
+</script></html>

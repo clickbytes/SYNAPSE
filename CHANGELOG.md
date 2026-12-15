@@ -6,6 +6,11 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.6.0 (2026-12-15)
+
+- [neutral] C-0145 and C-0148 verify four private streams under grouping, mixed positions and suspension on the frozen schedules.
+- [neutral] C-0146 and C-0147 separate first-response gains from makespan regressions. Interrupting can cost two extra matrix passes.
+
 ## 0.5.0 (2026-12-15)
 
 - [neutral] C-0141 through C-0143 show conditional arithmetic rankings and a banked write advantage in isolated service and mapped stack cost.

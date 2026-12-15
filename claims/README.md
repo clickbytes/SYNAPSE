@@ -150,3 +150,7 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0142](../claims/C-0142.md) | Banked result writes change scheduling without changing matching arithmetic | computation | computed | unknown | not compared |
 | [C-0143](../claims/C-0143.md) | Banked stack wins the partial cycle-area comparison | computation | computed | unknown | not compared |
 | [C-0144](../claims/C-0144.md) | All-position FFN order comparison on the frozen Qwen3 prompts | computation | computed | unknown | not compared |
+| [C-0145](../claims/C-0145.md) | Private Qwen3 feedback streams preserve FP32 words under four-way weight sharing | computation | computed | unknown | not compared |
+| [C-0146](../claims/C-0146.md) | Guarded grouping protects simultaneous intervals at a cost and misses late arrivals | computation | computed | unknown | not compared |
+| [C-0147](../claims/C-0147.md) | Layer interruption reduces blocking but can consume two extra matrix passes | computation | computed | unknown | not compared |
+| [C-0148](../claims/C-0148.md) | Mixed and suspended fragment schedules preserve private P1 traces | computation | computed | unknown | not compared |

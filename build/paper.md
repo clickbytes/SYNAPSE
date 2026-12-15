@@ -177,6 +177,10 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0142](../claims/C-0142.md) | Banked result writes change scheduling without changing matching arithmetic | computation | computed | unknown | not compared |
 | [C-0143](../claims/C-0143.md) | Banked stack wins the partial cycle-area comparison | computation | computed | unknown | not compared |
 | [C-0144](../claims/C-0144.md) | All-position FFN order comparison on the frozen Qwen3 prompts | computation | computed | unknown | not compared |
+| [C-0145](../claims/C-0145.md) | Private Qwen3 feedback streams preserve FP32 words under four-way weight sharing | computation | computed | unknown | not compared |
+| [C-0146](../claims/C-0146.md) | Guarded grouping protects simultaneous intervals at a cost and misses late arrivals | computation | computed | unknown | not compared |
+| [C-0147](../claims/C-0147.md) | Layer interruption reduces blocking but can consume two extra matrix passes | computation | computed | unknown | not compared |
+| [C-0148](../claims/C-0148.md) | Mixed and suspended fragment schedules preserve private P1 traces | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -186,4 +190,4 @@ The questions this work has not settled, each with what would close it and what 
 | --- | --- | --- | --- | --- |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
 | [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
-| [Q-0045](../questions/Q-0045.md) | Can shared weight contexts improve service without harming interactive latency under bounded buffering? | proposed | active · I-0007 | Compare identical private KV streams under serialized, lockstep and arrival-aware scheduling with fixed execution resources. Verify independent outputs first. Include waiting time, finite state, traffic, completion time… |
+| [Q-0046](../questions/Q-0046.md) | Can an adaptive interruption policy avoid repeat weight reads without sacrificing interactive service? | proposed | actionable · data | Compare against C-0147 under identical traffic, control and private-history constraints. Include an explicit cost for the policy, fresh arrival patterns and a bounded offline reference. Report regressions independently… |

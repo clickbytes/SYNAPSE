@@ -6,10 +6,11 @@ One row per released version, newest first. Computed from `CHANGELOG.md`, the it
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.6.0 | 2026-12-15 | [I-0007](iterations/I-0007.md) | Q-0045 Can shared weight contexts improve service without harming interactive latency under bounded buffering? | Both primary predictions pass. | no | neutral | [v0.6.0](https://github.com/clickbytes/SYNAPSE/tree/v0.6.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.6.0) |
 | 0.5.0 | 2026-12-15 | [I-0006](iterations/I-0006.md) | Q-0044 Can a balanced FP32 accumulation pipeline improve all-position fidelity at a matched hardware budget? | Reject the joint prediction. | no | neutral | [v0.5.0](https://github.com/clickbytes/SYNAPSE/tree/v0.5.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.5.0) |
 | 0.4.0 | 2026-12-15 | [I-0005](iterations/I-0005.md) | Q-0043 Can fanout costs reverse the row bus ranking under matched projection resources? | Accept the bounded tree and order predictions and the equal-root and local suffix controls. | no | neutral | [v0.4.0](https://github.com/clickbytes/SYNAPSE/tree/v0.4.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.4.0) |
 | 0.3.0 | 2026-12-15 | [I-0004](iterations/I-0004.md) | Q-0042 Does the row design remain competitive under routed reductions and energy limits? | Accept the bounded cycle prediction. | no | neutral | [v0.3.0](https://github.com/clickbytes/SYNAPSE/tree/v0.3.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.3.0) |
 | 0.2.0 | 2026-12-15 | [I-0003](iterations/I-0003.md) | Q-0041 Does costed adaptive placement beat fixed ownership on complete Qwen layers? | Reject the prediction and answer Q-0041 within this screen. | no | against | [v0.2.0](https://github.com/clickbytes/SYNAPSE/tree/v0.2.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.2.0) |
 | 0.1.0 | 2026-12-15 | [I-0001](iterations/I-0001.md) | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | Accept the local margin only. | yes | against | [v0.1.0](https://github.com/clickbytes/SYNAPSE/tree/v0.1.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.1.0) |
 
-In progress: version 0.6.0, on the branch `version/0.6`; not released.
+No version is in progress.
