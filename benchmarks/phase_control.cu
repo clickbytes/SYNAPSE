@@ -77,8 +77,8 @@ void launch_compute(Resources & r, cudaStream_t stream, std::uint32_t rounds) {
     checked(cudaGetLastError(), "compute launch");
     checked(cudaEventRecord(r.compute_done, stream), "compute completion marker");
 }
-void launch_memory(Resources & r, cudaStream_t stream) {
-    phase_control_memory<<<kMemoryBlocks, kMemoryThreads, 0, stream>>>(r.input, r.memory_out, kWords);
+void launch_memory(Resources & r, cudaStream_t stream, std::size_t words) {
+    phase_control_memory<<<kMemoryBlocks, kMemoryThreads, 0, stream>>>(r.input, r.memory_out, words);
     checked(cudaGetLastError(), "memory launch");
     checked(cudaEventRecord(r.memory_done, stream), "memory completion marker");
 }
@@ -86,10 +86,9 @@ void launch_memory(Resources & r, cudaStream_t stream) {
 void trial(Resources & r, const Mode & mode, unsigned iteration, unsigned order_index, int block, bool warmup, bool trace,
            const cudaDeviceProp & prop, const char * bus, int runtime, int driver,
            const std::vector<std::uint32_t> & expected_input, std::vector<std::uint32_t> & host_memory,
-           bool swap_workers = false, bool reverse_waits = false) {
-    const auto rounds = kRounds;
+           std::uint32_t rounds, std::size_t words, bool swap_workers = false, bool reverse_waits = false) {
     checked(cudaMemsetAsync(r.compute_out, 0xa5, kComputeCount * sizeof(std::uint32_t), r.control), "reset compute");
-    checked(cudaMemsetAsync(r.memory_out, 0xa5, kWords * sizeof(std::uint32_t), r.control), "reset memory");
+    checked(cudaMemsetAsync(r.memory_out, 0xa5, words * sizeof(std::uint32_t), r.control), "reset memory");
     checked(cudaStreamSynchronize(r.control), "finish resets");
     const auto host_start = std::chrono::steady_clock::now();
     checked(cudaEventRecord(r.start, r.control), "start marker");
@@ -102,9 +101,9 @@ void trial(Resources & r, const Mode & mode, unsigned iteration, unsigned order_
     if (mode.compute_first) {
         if (mode.compute) launch_compute(r, cs, rounds);
         if (mode.kind == 2) checked(cudaStreamWaitEvent(ms, r.compute_done, 0), "memory dependency");
-        if (mode.memory) launch_memory(r, ms);
+        if (mode.memory) launch_memory(r, ms, words);
     } else {
-        if (mode.memory) launch_memory(r, ms);
+        if (mode.memory) launch_memory(r, ms, words);
         if (mode.kind == 2) checked(cudaStreamWaitEvent(cs, r.memory_done, 0), "compute dependency");
         if (mode.compute) launch_compute(r, cs, rounds);
     }
@@ -129,8 +128,8 @@ void trial(Resources & r, const Mode & mode, unsigned iteration, unsigned order_
         }
     }
     if (mode.memory) {
-        checked(cudaMemcpy(host_memory.data(), r.memory_out, kWords * sizeof(std::uint32_t), cudaMemcpyDeviceToHost), "copy memory result");
-        for (std::size_t i = 0; i < kWords; ++i) {
+        checked(cudaMemcpy(host_memory.data(), r.memory_out, words * sizeof(std::uint32_t), cudaMemcpyDeviceToHost), "copy memory result");
+        for (std::size_t i = 0; i < words; ++i) {
             memory_sum += host_memory[i];
             if (host_memory[i] != ((expected_input[i] ^ 0x5a5a5a5au) + static_cast<std::uint32_t>(i) * 17u)) valid = false;
         }
@@ -139,7 +138,7 @@ void trial(Resources & r, const Mode & mode, unsigned iteration, unsigned order_
     std::printf("{\"schema\":\"synapse-phase-control/0.1\",\"mode\":\"%s\",\"block\":%d,\"order_index\":%u,\"iteration\":%u,\"warmup\":%s,\"trace_only\":%s,\"device_ordinal\":0,\"pci\":\"%s\",\"sm\":\"%d.%d\",\"runtime_version\":%d,\"driver_version\":%d,\"compute_blocks\":%u,\"compute_threads\":%u,\"rounds\":%u,\"memory_blocks\":%u,\"memory_threads\":%u,\"memory_words\":%llu,\"host_ns\":%lld,\"device_envelope_ms\":%.9g,",
                 mode.name, block, order_index, iteration, warmup ? "true" : "false", trace ? "true" : "false", bus, prop.major, prop.minor,
                 runtime, driver, kComputeBlocks, kComputeThreads, rounds, kMemoryBlocks, kMemoryThreads,
-                static_cast<unsigned long long>(kWords), static_cast<long long>(host_ns), envelope);
+                static_cast<unsigned long long>(words), static_cast<long long>(host_ns), envelope);
     if (mode.compute) std::printf("\"compute_completion_ms\":%.9g,\"compute_checksum\":\"%llu\",", compute_ms, static_cast<unsigned long long>(compute_sum));
     else std::printf("\"compute_completion_ms\":null,\"compute_checksum\":null,");
     if (mode.memory) std::printf("\"memory_completion_ms\":%.9g,\"memory_checksum\":\"%llu\",", memory_ms, static_cast<unsigned long long>(memory_sum));
@@ -157,6 +156,8 @@ int main(int argc, char ** argv) {
     const char * primer_name = nullptr;
     bool swap_primer_stream = false;
     bool reverse_worker_creation = false, reverse_primer_waits = false, swap_scored_workers = false;
+    std::uint32_t rounds = kRounds;
+    std::size_t words = kWords;
     for (int i = 1; i < argc; ++i) {
         if (std::strcmp(argv[i], "--trace-only") == 0) trace = true;
         else if (std::strcmp(argv[i], "--block") == 0 && i + 1 < argc &&
@@ -167,6 +168,13 @@ int main(int argc, char ** argv) {
         else if (std::strcmp(argv[i], "--reverse-worker-creation") == 0) reverse_worker_creation = true;
         else if (std::strcmp(argv[i], "--reverse-primer-waits") == 0) reverse_primer_waits = true;
         else if (std::strcmp(argv[i], "--swap-scored-streams") == 0) swap_scored_workers = true;
+        else if (std::strcmp(argv[i], "--compute-rounds") == 0 && i + 1 < argc &&
+                 (std::strcmp(argv[i + 1], "50000") == 0 || std::strcmp(argv[i + 1], "200000") == 0 ||
+                  std::strcmp(argv[i + 1], "400000") == 0)) rounds = static_cast<std::uint32_t>(std::strtoul(argv[++i], nullptr, 10));
+        else if (std::strcmp(argv[i], "--memory-mib") == 0 && i + 1 < argc &&
+                 (std::strcmp(argv[i + 1], "16") == 0 || std::strcmp(argv[i + 1], "32") == 0 ||
+                  std::strcmp(argv[i + 1], "64") == 0))
+            words = static_cast<std::size_t>(std::strtoul(argv[++i], nullptr, 10)) * 1024u * 1024u / sizeof(std::uint32_t);
         else { std::fprintf(stderr, "invalid option; pass --block 0|1|2|3 with a primer or trace selection\n"); return 2; }
     }
     const Mode * selected = nullptr;
@@ -196,8 +204,8 @@ int main(int argc, char ** argv) {
         checked(cudaDeviceGetPCIBusId(bus, sizeof(bus), 0), "PCI identity");
         checked(cudaRuntimeGetVersion(&runtime), "runtime version");
         checked(cudaDriverGetVersion(&driver), "driver version");
-        checked(cudaMalloc(&r.input, kWords * sizeof(std::uint32_t)), "allocate input");
-        checked(cudaMalloc(&r.memory_out, kWords * sizeof(std::uint32_t)), "allocate memory output");
+        checked(cudaMalloc(&r.input, words * sizeof(std::uint32_t)), "allocate input");
+        checked(cudaMalloc(&r.memory_out, words * sizeof(std::uint32_t)), "allocate memory output");
         checked(cudaMalloc(&r.compute_out, kComputeCount * sizeof(std::uint32_t)), "allocate compute output");
         checked(cudaStreamCreateWithFlags(&r.control, cudaStreamNonBlocking), "control stream");
         auto * first_worker = reverse_worker_creation ? &r.memory : &r.compute;
@@ -208,18 +216,18 @@ int main(int argc, char ** argv) {
         checked(cudaEventCreate(&r.compute_done), "compute event");
         checked(cudaEventCreate(&r.memory_done), "memory event");
         checked(cudaEventCreate(&r.stop), "stop event");
-        std::vector<std::uint32_t> input(kWords), output(kWords);
-        for (std::size_t i = 0; i < kWords; ++i) input[i] = static_cast<std::uint32_t>(i) * 31u + 7u;
-        checked(cudaMemcpy(r.input, input.data(), kWords * sizeof(std::uint32_t), cudaMemcpyHostToDevice), "upload input");
+        std::vector<std::uint32_t> input(words), output(words);
+        for (std::size_t i = 0; i < words; ++i) input[i] = static_cast<std::uint32_t>(i) * 31u + 7u;
+        checked(cudaMemcpy(r.input, input.data(), words * sizeof(std::uint32_t), cudaMemcpyHostToDevice), "upload input");
         checked(cudaStreamSynchronize(nullptr), "complete input upload before worker submissions");
         if (trace) {
             trial(r, *selected, 1, 1, block, false, true, prop, bus, runtime, driver, input, output,
-                  swap_scored_workers);
+                  rounds, words, swap_scored_workers);
             return 0;
         }
         if (primer) {
             trial(r, *primer, 0, 0, block, true, false, prop, bus, runtime, driver, input, output,
-                  swap_primer_stream, reverse_primer_waits);
+                  rounds, words, swap_primer_stream, reverse_primer_waits);
         }
         const unsigned total = kWarmup + kSamples;
         for (unsigned iteration = 0; iteration < total; ++iteration) {
@@ -228,7 +236,7 @@ int main(int argc, char ** argv) {
                 const unsigned rotated = (j + (block >= 2 ? count / 2 : 0)) % count;
                 unsigned index = block % 2 == 0 ? rotated : count - 1 - rotated;
                 trial(r, modes[index], iteration + 1, j + 1, block, iteration < kWarmup, false,
-                      prop, bus, runtime, driver, input, output, swap_scored_workers);
+                      prop, bus, runtime, driver, input, output, rounds, words, swap_scored_workers);
             }
         }
     } catch (const std::exception & exc) {
