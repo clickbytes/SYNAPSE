@@ -79,7 +79,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-72 claims stand: 12 assumed, 6 reported, 25 checked, 14 computed, 15 derived.
+75 claims stand: 12 assumed, 6 reported, 27 checked, 15 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -153,12 +153,15 @@ Nothing has been refuted yet.
 - [C-0070](claims/C-0070.md) · observation, checked · On 2026-12-15 logical CPU 2 gave DERIVED small/large useful read ratios 4.452 and 5.401 across two reversed blocks, nine MEASURED times per process.
 - [C-0071](claims/C-0071.md) · assumption, assumed · For screening only, assume dense proxy work and effective phase efficiencies transfer between nearby lengths, and the explicit cost coefficients in simulations/search.py bound a hypothetical design domain.
 - [C-0072](claims/C-0072.md) · observation, checked · On 2026-12-15 the RTX 3070 Ti gave a DERIVED 2.014 large/small ratio of median event time per dependent hop in one unprofiled process.
+- [C-0073](claims/C-0073.md) · observation, checked · On 2026-12-15 logical CPUs 2 and 12 both exceeded the 1.20 small/large useful read margin for 256 KiB versus 64 MiB in the hierarchy sweep.
+- [C-0074](claims/C-0074.md) · computation, computed · On 2026-12-15, at 500 legal evaluations per run across three paired seeds, evolutionary search lowered the SPECULATIVE worst normalized time by less than 0.005 percent relative to random search in each pair.
+- [C-0075](claims/C-0075.md) · observation, checked · On 2026-12-15 Qwen3-4B Q4_K_M at 1152 tokens failed Q-0003 endpoint agreement.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0039 Can a bounded design beat both matched references on unseen shapes?<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
+| data (the project can do these unaided) | Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0039 Can a bounded design beat both matched references on unseen shapes?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 
 ## Recent versions
 

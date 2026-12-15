@@ -78,3 +78,6 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0070](../claims/C-0070.md) | Both pilot blocks exceed the useful read-rate margin | observation | checked | unknown | not compared |
 | [C-0071](../claims/C-0071.md) | A phase roofline and proxy design costs can screen fixed-token inference | assumption | assumed | unknown | not compared |
 | [C-0072](../claims/C-0072.md) | Device dependent hop time more than doubles across the registered footprints | observation | checked | unknown | not compared |
+| [C-0073](../claims/C-0073.md) | Both affinity classes pass the local useful-read contrast despite unstable large-buffer rates | observation | checked | unknown | not compared |
+| [C-0074](../claims/C-0074.md) | Evolution narrowly lowers all three paired screening minima under assumed costs | computation | computed | unknown | not compared |
+| [C-0075](../claims/C-0075.md) | The paired numerical screen fails at 1152 despite matching top logits | observation | checked | unknown | not compared |

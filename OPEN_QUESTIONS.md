@@ -22,6 +22,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Freeze a design before test, compare both phases and evaluate physical and numerical uncertainty. Withhold a positive finding if feasibility or quality is speculative.
 
+## Q-0040 · Does repeating the token sequence explain the 1152-token endpoint discrepancy?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0040.md)
+
+**What would close it.** Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
