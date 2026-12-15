@@ -8,7 +8,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 70: 11 assumed, 6 reported, 24 checked, 14 computed, 15 derived |
+| Claims | 71: 12 assumed, 6 reported, 24 checked, 14 computed, 15 derived |
 | Questions | 4 open or proposed, of 39 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 1: 1 closed |
@@ -92,6 +92,7 @@ Nothing yet.
 - [C-0068](../claims/C-0068.md) · observation, checked · On 2026-12-15 in Q-0037, raising the adverse-route compute stream to the highest available priority improved its completion by less than 10 microseconds in all eight matched block-by-order comparisons. Zero of four blocks in each order met the registered join…
 - [C-0069](../claims/C-0069.md) · assumption, assumed · Fixed teacher-forced tokens can stand in for dense inference phase timing at a matched shape on this model.
 - [C-0070](../claims/C-0070.md) · observation, checked · On 2026-12-15 logical CPU 2 gave DERIVED small/large useful read ratios 4.452 and 5.401 across two reversed blocks, nine MEASURED times per process.
+- [C-0071](../claims/C-0071.md) · assumption, assumed · For screening only, assume dense proxy work and effective phase efficiencies transfer between nearby lengths, and the explicit cost coefficients in simulations/search.py bound a hypothetical design domain.
 
 ## Open questions
 

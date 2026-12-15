@@ -97,6 +97,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0068](../claims/C-0068.md) | The highest stream priority did not recover compute readiness on the adverse route | observation | checked | unknown | not compared |
 | [C-0069](../claims/C-0069.md) | Fixed token replay approximates the selected inference phases | assumption | assumed | unknown | not compared |
 | [C-0070](../claims/C-0070.md) | Both pilot blocks exceed the useful read-rate margin | observation | checked | unknown | not compared |
+| [C-0071](../claims/C-0071.md) | A phase roofline and proxy design costs can screen fixed-token inference | assumption | assumed | unknown | not compared |
 
 ## 3. What is open
 
