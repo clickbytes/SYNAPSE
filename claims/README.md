@@ -118,3 +118,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0110](../claims/C-0110.md) | P1 local enable advantage survives intermittent phase shifts but vanishes with continuous input | computation | computed | unknown | not compared |
 | [C-0111](../claims/C-0111.md) | P1 mixed tile crossover depends on local clock loss | computation | computed | unknown | not compared |
 | [C-0112](../claims/C-0112.md) | P1 request DMA limits local enable gains under intermittent service | computation | computed | unknown | not compared |
+| [C-0113](../claims/C-0113.md) | P1 context count preference reverses with activation bandwidth | computation | computed | unknown | not compared |

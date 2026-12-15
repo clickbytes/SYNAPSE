@@ -371,3 +371,9 @@ DMA overlap removes nearly all intermittent benefit at 32 B/cycle. Preserve the 
 ### P1 joint request registration
 
 At b2a27ca replay C-0112 with R=4,8 and finite C-0103 activation reuse. One separate activation path of 64,128,256 or 512 B/cycle fills two alternating 512-byte registers from tile cycle zero, register released one cycle after Rth issue. Keep both pause patterns, policies and three DMA rates. Require identical work, external bytes, capacity, no premature reuse and R4 path 512 cycle equality against C-0112. Predict at DMA 128 and intermittent elastic service R8 saves over 5% against R4 at path 64 but R4 wins at 128. Predict at DMA 32 the R8 advantage at path 64 stays under 5%. Reject separately. Extract nondominated designs by continuous and intermittent cycles, storage and activation path width per DMA rate. Report ties, no area or policy cost equivalence assumed.
+
+### P1 joint request result (C-0113)
+
+Use the C-0097 environment and run python -m simulations.joint and python -m unittest simulations.test_joint simulations.test_request_enable. Arrays in joint.json list continuous then intermittent cycles. Of 48 designs across three DMA rates, three per rate remain nondominated. They use local enables with four rows at 64 or 128 activation bytes per cycle or eight rows at 64. No equal objective vectors remain on a frontier. Wider paths tie 128 at four rows or 64 at eight rows on cycle counts but cost more width. Extra packed storage for eight rows is 1680 bytes. The counter for external traffic remains 9969432784 bytes.
+
+Run python -m simulations.p1_view and open dashboard/processor/p1.html#joint. The panel shares the preceding request controls. Chrome offline checks at 390 and 1280 pixels exercised both rotation preferences. A fair physical comparison still needs activation routing and enable costs.

@@ -59,6 +59,16 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <p id="requestBytes"></p>
 <small>Injected pauses repeat from each tile boundary. Non-projection service stays fixed. Activation delivery is assumed available. The clock margin assumes pauses fixed in cycles.</small>
 </section>
+<section id="joint">
+<small>SIMULATED REQUEST &nbsp; / &nbsp; C-0113</small>
+<h2>Four or eight row contexts?</h2>
+<p>Use the projection DMA and input pattern above. Here the activation path has a finite width. Each register supplies the same 128 FP32 values to all active rows.</p>
+<label>Activation B/cycle <select id="jointPath"><option>64</option><option>128</option><option>256</option><option>512</option></select></label>
+<label>Control <select id="jointPolicy"><option value="elastic">Local</option><option value="occupied">Global</option></select></label>
+<h3 id="jointLead" aria-live="polite"></h3>
+<div id="jointTable" style="overflow:auto"></div>
+<p id="jointCost"></p>
+<small>Frontier compares both request patterns, storage and activation width at the same DMA rate. It excludes logic cost and clock differences. Activation bytes are internal copies across four positions.</small></section>
 <h2>KV capacity and numerical quality</h2>
 <p>Designs 137 and 167, 4 MiB SRAM. The long sequences test one synthetic attention layer. Only four positions were checked on the full Qwen model.</p>
 <label>Positions <select id="length"></select></label>
@@ -103,7 +113,7 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <label>Method and seed <select id="trial"></select></label>
 <section id="coverage"></section><main id="history"></main>
 <script>
-const [check,timing,events,names,ports,search,groups,pair,dispatch,composition,profiles,residency,precision,half,traffic,service,budget,mix,requestRun]=DATA;
+const [check,timing,events,names,ports,search,groups,pair,dispatch,composition,profiles,residency,precision,half,traffic,service,budget,mix,requestRun,joint]=DATA;
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
 check.tokens.forEach((id,i)=>$('pos').add(new Option(i+' / ID '+id,i)));
 names.forEach(n=>$('filter').add(new Option(n)));
@@ -191,7 +201,16 @@ function costsView(){
  r.central_lanes+' + '+r.remote_lanes,r.cycles,(100*r.saved/base).toFixed(2)+'%',(100*r.area_headroom_ratio).toFixed(2)+'%',r.storage.additional]))+
  '<p>Net link payload saved per offloaded step: '+fmt(rows[1].energy_headroom_link_bytes)+' B. Extra non-link energy must stay below this saving times energy per link byte.</p>';
 }
+function jointView(){
+ const group=joint.rows.filter(x=>x.bus===+$('requestBus').value && x.path===+$('jointPath').value && x.policy===$('jointPolicy').value).sort((a,b)=>a.r-b.r);
+ const i=+$('requestPattern').value,[a,b]=group.map(x=>x.total[i]);
+ $('jointLead').textContent=a===b?'Equal request cycles':(a<b?'Four':'Eight')+' rows save '+(100*(1-Math.min(a,b)/Math.max(a,b))).toFixed(3)+'% of request cycles';
+ $('jointTable').innerHTML=grid(['Rows','Prefill','Decode','Activation B','Frontier'],group.map(x=>[x.r,x.total[i]-x.decode[i],x.decode[i],x.activation_bytes,x.pareto?'Yes':'No']));
+ $('jointCost').textContent='Eight rows add '+fmt(group[1].storage-group[0].storage)+' B of packed storage. External traffic stays at '+fmt(joint.external)+' B.';
+}
+for(const id of ['jointPath','jointPolicy'])$(id).onchange=jointView;
 function requestView(){
+ jointView();
  const r=requestRun.rows.find(x=>x.bus===+$('requestBus').value && Number(x.stalled)===+$('requestPattern').value);
  $('requestSavings').textContent=r.margin===0?'Equal request cycles':(100*r.margin).toFixed(3)+'% fewer request cycles with local control';
  $('requestTable').innerHTML=grid(['Phase','Global cycles','Local cycles','Saved'],['prefill','decode','total'].map(k=>[k,...r[k],r[k][0]-r[k][1]]));
@@ -258,6 +277,7 @@ def render(folder):
             json.loads((folder.parent / "step-budget.json").read_text()),
             json.loads((folder.parent / "mix.json").read_text()),
             json.loads((folder.parent / "request-enable.json").read_text()),
+            json.loads((folder.parent / "joint.json").read_text()),
         ],
         separators=(",", ":"),
     ).replace("<", r"\u003c")

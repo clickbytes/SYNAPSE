@@ -1,0 +1,821 @@
+{
+  "external": 9969432784,
+  "rows": [
+    {
+      "bus": 32,
+      "path": 64,
+      "r": 4,
+      "policy": "occupied",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        317110272,
+        317139292
+      ],
+      "decode": [
+        79298358,
+        79305613
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 64,
+      "path": 64,
+      "r": 4,
+      "policy": "occupied",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        261141708,
+        268683244
+      ],
+      "decode": [
+        65306217,
+        67191601
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 128,
+      "path": 64,
+      "r": 4,
+      "policy": "occupied",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        260842652,
+        268384188
+      ],
+      "decode": [
+        65231453,
+        67116837
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 32,
+      "path": 128,
+      "r": 4,
+      "policy": "occupied",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        316867268,
+        316986388
+      ],
+      "decode": [
+        79237607,
+        79267387
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 64,
+      "path": 128,
+      "r": 4,
+      "policy": "occupied",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        200685068,
+        228659116
+      ],
+      "decode": [
+        50192057,
+        57185569
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 128,
+      "path": 128,
+      "r": 4,
+      "policy": "occupied",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        197097340,
+        228360060
+      ],
+      "decode": [
+        49295125,
+        57110805
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 32,
+      "path": 256,
+      "r": 4,
+      "policy": "occupied",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        316867268,
+        316986388
+      ],
+      "decode": [
+        79237607,
+        79267387
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 64,
+      "path": 256,
+      "r": 4,
+      "policy": "occupied",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        200685068,
+        228659116
+      ],
+      "decode": [
+        50192057,
+        57185569
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 128,
+      "path": 256,
+      "r": 4,
+      "policy": "occupied",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        197097340,
+        228360060
+      ],
+      "decode": [
+        49295125,
+        57110805
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 32,
+      "path": 512,
+      "r": 4,
+      "policy": "occupied",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        316867268,
+        316986388
+      ],
+      "decode": [
+        79237607,
+        79267387
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 64,
+      "path": 512,
+      "r": 4,
+      "policy": "occupied",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        200685068,
+        228659116
+      ],
+      "decode": [
+        50192057,
+        57185569
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 128,
+      "path": 512,
+      "r": 4,
+      "policy": "occupied",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        197097340,
+        228360060
+      ],
+      "decode": [
+        49295125,
+        57110805
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 32,
+      "path": 64,
+      "r": 8,
+      "policy": "occupied",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        316876376,
+        316999544
+      ],
+      "decode": [
+        79239884,
+        79270676
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 64,
+      "path": 64,
+      "r": 8,
+      "policy": "occupied",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        203029568,
+        232747148
+      ],
+      "decode": [
+        50778182,
+        58207577
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 128,
+      "path": 64,
+      "r": 8,
+      "policy": "occupied",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        199927516,
+        232448092
+      ],
+      "decode": [
+        50002669,
+        58132813
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 32,
+      "path": 128,
+      "r": 8,
+      "policy": "occupied",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        316876376,
+        316999544
+      ],
+      "decode": [
+        79239884,
+        79270676
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 64,
+      "path": 128,
+      "r": 8,
+      "policy": "occupied",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        203029568,
+        232747148
+      ],
+      "decode": [
+        50778182,
+        58207577
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 128,
+      "path": 128,
+      "r": 8,
+      "policy": "occupied",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        199927516,
+        232448092
+      ],
+      "decode": [
+        50002669,
+        58132813
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 32,
+      "path": 256,
+      "r": 8,
+      "policy": "occupied",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        316876376,
+        316999544
+      ],
+      "decode": [
+        79239884,
+        79270676
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 64,
+      "path": 256,
+      "r": 8,
+      "policy": "occupied",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        203029568,
+        232747148
+      ],
+      "decode": [
+        50778182,
+        58207577
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 128,
+      "path": 256,
+      "r": 8,
+      "policy": "occupied",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        199927516,
+        232448092
+      ],
+      "decode": [
+        50002669,
+        58132813
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 32,
+      "path": 512,
+      "r": 8,
+      "policy": "occupied",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        316876376,
+        316999544
+      ],
+      "decode": [
+        79239884,
+        79270676
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 64,
+      "path": 512,
+      "r": 8,
+      "policy": "occupied",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        203029568,
+        232747148
+      ],
+      "decode": [
+        50778182,
+        58207577
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 128,
+      "path": 512,
+      "r": 8,
+      "policy": "occupied",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        199927516,
+        232448092
+      ],
+      "decode": [
+        50002669,
+        58132813
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 32,
+      "path": 64,
+      "r": 4,
+      "policy": "elastic",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        317105064,
+        317109260
+      ],
+      "decode": [
+        79297056,
+        79298105
+      ],
+      "pareto": true
+    },
+    {
+      "bus": 64,
+      "path": 64,
+      "r": 4,
+      "policy": "elastic",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        259393164,
+        260827244
+      ],
+      "decode": [
+        64869081,
+        65227601
+      ],
+      "pareto": true
+    },
+    {
+      "bus": 128,
+      "path": 64,
+      "r": 4,
+      "policy": "elastic",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        259094108,
+        260528188
+      ],
+      "decode": [
+        64794317,
+        65152837
+      ],
+      "pareto": true
+    },
+    {
+      "bus": 32,
+      "path": 128,
+      "r": 4,
+      "policy": "elastic",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        316867268,
+        316875204
+      ],
+      "decode": [
+        79237607,
+        79239591
+      ],
+      "pareto": true
+    },
+    {
+      "bus": 64,
+      "path": 128,
+      "r": 4,
+      "policy": "elastic",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        200685068,
+        202108740
+      ],
+      "decode": [
+        50192057,
+        50547975
+      ],
+      "pareto": true
+    },
+    {
+      "bus": 128,
+      "path": 128,
+      "r": 4,
+      "policy": "elastic",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        197097340,
+        198977276
+      ],
+      "decode": [
+        49295125,
+        49765109
+      ],
+      "pareto": true
+    },
+    {
+      "bus": 32,
+      "path": 256,
+      "r": 4,
+      "policy": "elastic",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        316867268,
+        316875204
+      ],
+      "decode": [
+        79237607,
+        79239591
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 64,
+      "path": 256,
+      "r": 4,
+      "policy": "elastic",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        200685068,
+        202108740
+      ],
+      "decode": [
+        50192057,
+        50547975
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 128,
+      "path": 256,
+      "r": 4,
+      "policy": "elastic",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        197097340,
+        198977276
+      ],
+      "decode": [
+        49295125,
+        49765109
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 32,
+      "path": 512,
+      "r": 4,
+      "policy": "elastic",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        316867268,
+        316875204
+      ],
+      "decode": [
+        79237607,
+        79239591
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 64,
+      "path": 512,
+      "r": 4,
+      "policy": "elastic",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        200685068,
+        202108740
+      ],
+      "decode": [
+        50192057,
+        50547975
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 128,
+      "path": 512,
+      "r": 4,
+      "policy": "elastic",
+      "storage": 1651292,
+      "activation_bytes": 16089088000,
+      "total": [
+        197097340,
+        198977276
+      ],
+      "decode": [
+        49295125,
+        49765109
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 32,
+      "path": 64,
+      "r": 8,
+      "policy": "elastic",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        316876376,
+        316885484
+      ],
+      "decode": [
+        79239884,
+        79242161
+      ],
+      "pareto": true
+    },
+    {
+      "bus": 64,
+      "path": 64,
+      "r": 8,
+      "policy": "elastic",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        203029568,
+        205374068
+      ],
+      "decode": [
+        50778182,
+        51364307
+      ],
+      "pareto": true
+    },
+    {
+      "bus": 128,
+      "path": 64,
+      "r": 8,
+      "policy": "elastic",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        199927516,
+        202757692
+      ],
+      "decode": [
+        50002669,
+        50710213
+      ],
+      "pareto": true
+    },
+    {
+      "bus": 32,
+      "path": 128,
+      "r": 8,
+      "policy": "elastic",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        316876376,
+        316885484
+      ],
+      "decode": [
+        79239884,
+        79242161
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 64,
+      "path": 128,
+      "r": 8,
+      "policy": "elastic",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        203029568,
+        205374068
+      ],
+      "decode": [
+        50778182,
+        51364307
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 128,
+      "path": 128,
+      "r": 8,
+      "policy": "elastic",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        199927516,
+        202757692
+      ],
+      "decode": [
+        50002669,
+        50710213
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 32,
+      "path": 256,
+      "r": 8,
+      "policy": "elastic",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        316876376,
+        316885484
+      ],
+      "decode": [
+        79239884,
+        79242161
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 64,
+      "path": 256,
+      "r": 8,
+      "policy": "elastic",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        203029568,
+        205374068
+      ],
+      "decode": [
+        50778182,
+        51364307
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 128,
+      "path": 256,
+      "r": 8,
+      "policy": "elastic",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        199927516,
+        202757692
+      ],
+      "decode": [
+        50002669,
+        50710213
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 32,
+      "path": 512,
+      "r": 8,
+      "policy": "elastic",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        316876376,
+        316885484
+      ],
+      "decode": [
+        79239884,
+        79242161
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 64,
+      "path": 512,
+      "r": 8,
+      "policy": "elastic",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        203029568,
+        205374068
+      ],
+      "decode": [
+        50778182,
+        51364307
+      ],
+      "pareto": false
+    },
+    {
+      "bus": 128,
+      "path": 512,
+      "r": 8,
+      "policy": "elastic",
+      "storage": 1652972,
+      "activation_bytes": 8044544000,
+      "total": [
+        199927516,
+        202757692
+      ],
+      "decode": [
+        50002669,
+        50710213
+      ],
+      "pareto": false
+    }
+  ]
+}
