@@ -13,3 +13,4 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 - [neutral] Q-0009 replaces independently selectable shares with a coupling constraint and charges split-only memory work. C-0017 gives the minimum interval and C-0018 shows that coupling alone can reverse the ordering at fixed transfer work.
 - [neutral] Q-0010 shows why matching isolated phase times cannot validate a split policy. C-0019 and C-0020 identify what idealized extra timing probes recover and what remains underdetermined.
 - [neutral] Q-0011 replaces point-valued probe times with bounded errors. C-0024 identifies exact certificates and C-0025 shows that increasing the width can remove every strict gain certificate in the tested grid.
+- [neutral] Q-0012 shows that static separation is unnecessary for the modeled capacity gain over serial execution. C-0026 constructs a shared control that attains the same limit and C-0027 verifies that it can finish a small burst earlier.

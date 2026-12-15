@@ -433,6 +433,65 @@
       },
       "outputs": [],
       "output_sha256": {}
+    },
+    {
+      "name": "phase-elastic: run",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-elastic/run.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-elastic/run.py"
+      ],
+      "input_sha256": {
+        "simulations/phase-elastic/run.py": "bea51bb0e717691471bff80ff17e8ac2a6b3c3681cc5aee6f0d01a0f43d1f19f"
+      },
+      "outputs": [
+        "simulations/phase-elastic/results.csv"
+      ],
+      "output_sha256": {
+        "simulations/phase-elastic/results.csv": "73433ae14ed47fbdc349b40e7a1570bc0297a018cd56f81bddadae075081d1d3"
+      }
+    },
+    {
+      "name": "phase-elastic: check_events",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-elastic/check_events.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-elastic/check_events.py",
+        "simulations/phase-elastic/results.csv"
+      ],
+      "input_sha256": {
+        "simulations/phase-elastic/check_events.py": "8e22fefff216046d375e08731c9de13fa5f494d3b347490da59a27dc1002f314",
+        "simulations/phase-elastic/results.csv": "73433ae14ed47fbdc349b40e7a1570bc0297a018cd56f81bddadae075081d1d3"
+      },
+      "outputs": [],
+      "output_sha256": {}
+    },
+    {
+      "name": "phase-elastic: summarize",
+      "trusted": true,
+      "command": [
+        "python",
+        "simulations/phase-elastic/summarize.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "simulations/phase-elastic/summarize.py",
+        "simulations/phase-elastic/results.csv"
+      ],
+      "input_sha256": {
+        "simulations/phase-elastic/summarize.py": "50cbe9c9310e22eb75da355dce98a60a5f6d5531f0d3d5bf339742d47e9e4eb0",
+        "simulations/phase-elastic/results.csv": "73433ae14ed47fbdc349b40e7a1570bc0297a018cd56f81bddadae075081d1d3"
+      },
+      "outputs": [],
+      "output_sha256": {}
     }
   ]
 }

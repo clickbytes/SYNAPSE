@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 25: 7 assumed, 3 reported, 7 computed, 8 derived |
-| Questions | 5 open or proposed, of 12 |
+| Claims | 27: 7 assumed, 3 reported, 8 computed, 9 derived |
+| Questions | 4 open or proposed, of 12 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 36: 36 extract |
 | Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 7 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 8 neutral |
 
 ## What has been overturned
 
@@ -47,6 +47,8 @@ Nothing yet.
 - [C-0023](../claims/C-0023.md) · observation, reported · NVIDIA documents default SM clock control, cache flushing between replay passes and launch serialization in Nsight Compute, with dedicated replay modes providing exceptions to serialization. It describes Range Replay for measuring ranges whose kernels must ru…
 - [C-0024](../claims/C-0024.md) · theorem, derived · Under Q-0011, each phase's feasible work is the union of at most two closed axis-aligned line segments. On each product of a prefill and decode segment, the C-0017 cycle reaches its minimum and maximum at the coordinatewise least and greatest corners. Compari…
 - [C-0025](../claims/C-0025.md) · computation, computed · In the 2026-12-15 Q-0011 grid of 81 synthetic workloads per cell, exact r=4 probes certify 6 gains and 75 non-gains. With width e=1, they certify 6 gains and 61 non-gains and leave 14 unresolved. With e=4 they certify zero gains and 57 non-gains, leaving 24 u…
+- [C-0026](../claims/C-0026.md) · theorem, derived · Under Q-0012, sharing idle reserved capacity while always guaranteeing both heads their own resource rates makes each FIFO phase finish no later than its static counterpart at the same shares. With proportional shares, the elastic policy attains the same asym…
+- [C-0027](../claims/C-0027.md) · computation, computed · In the 2026-12-15 Q-0012 grid, the elastic policy finishes the final request earlier than static splitting at matched shares in all 2430 cases. For the proportional complementary two-request witness, makespans are 13 elastic, 15 static and 16 serial abstract…
 
 ## Open questions
 
@@ -56,7 +58,6 @@ Nothing yet.
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0012](../questions/Q-0012.md) | Does elastic shared phase execution capture the resource complementarity attributed to a static split? | proposed | actionable · data | Prove or refute phase-by-phase dominance at the same shares, check the exact burst witnesses, and independently verify the full frozen grid. |
 
 ## Iterations under way
 

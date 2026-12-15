@@ -31,3 +31,5 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0023](../claims/C-0023.md) | Standard Nsight Compute measurements may serialize and replay work | observation | reported | known | found |
 | [C-0024](../claims/C-0024.md) | Exact baseline and bounded probes determine phase faces | theorem | derived | unknown | not compared |
 | [C-0025](../claims/C-0025.md) | Wider timing bounds can erase every certified split win in the frozen grid | computation | computed | unknown | not compared |
+| [C-0026](../claims/C-0026.md) | Idle resource lending preserves or improves each phase completion | theorem | derived | unknown | not compared |
+| [C-0027](../claims/C-0027.md) | Elastic shared execution captures the finite-burst complementarity witness | computation | computed | unknown | not compared |
