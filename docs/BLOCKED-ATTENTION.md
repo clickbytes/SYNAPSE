@@ -38,3 +38,5 @@ Preserve CC, widened CC and NN; NC is a useful weight-local ablation. Do not sel
 Uncompressed raw SHA-256: `68e203d4605019abaf737311540418b7196312a72d6c1e59b0544d524886a0a6`. Reproduce the analytical receipt with `python -m simulations.blocked_study --check`. T-0008 binding, no GPU use.
 
 Independent raw-row review: exact grouped backing/causal counts, appends, capacity, offsets and link counts on 48 fixed and 96 tuned rows; all 480 endpoint sensitivity records and equal-energy/area formulas independently recomputed. Raw and five source hashes agree. The widened CC is specifically trained against NN, not against each individual placement; CN/NC comparisons to it are controls, not their minimum-width alternatives.
+
+Second independent review checks 1,200 deterministic additional irregular chunk schedules and all 960 archived fixed/tuned variant rows, including 384 all-logits variants. No causal/count/capacity defect found. All-logits means computation and scan, not priced retention or host transport of every vector. No broader numerical equivalence follows.
