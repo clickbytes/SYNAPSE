@@ -149,6 +149,7 @@ flowchart TD
   V["T-0005 · independent review of inference capture"]
   M["M02 · analytical bounds using accepted reference evidence"]
   H --> P
+  H -->|if Q-0003 is selected| B
   C -->|if selected| P
   B --> F
   F -->|if selected| P
