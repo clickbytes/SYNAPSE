@@ -66,3 +66,5 @@ The energy envelope in the receipt is illustrative at 1 GHz, 25 W equal baseline
 - T-0008 binding. No GPU launches, no GGUF numerical run, no RTL synthesis or new physical timings. Scope remains offline analytical. Current iteration remains open for discriminating follow-ups.
 
 **Follow-up:** [Grouped causal attention and endpoint results](BLOCKED-ATTENTION.md) now resolve the blocked-query and all-logit scheduling limitations within the model. The wider central comparator remains undefeated against NN on both decode grids.
+
+**Resource follow-up:** [rate targets and resource floors](RESOURCE-FLOOR.md) distinguish numerical CPU/GPU rate targets from a matched physical comparison.
