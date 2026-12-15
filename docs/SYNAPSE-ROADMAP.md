@@ -22,4 +22,15 @@ Milestones below are planning labels, not reserved ResearchGraph IDs or promises
 
 M06 and M07 are experiments rather than mandatory implementation paths. RL may lose. At M03 register calibration targets (e.g. latency median relative error <=10%, energy <=20% where measured) and held-out selection before fitting. Treat thresholds as proposals until approved. Do not extrapolate calibrated error to unseen architectures. Use wall time and number of high-fidelity evaluations as separate search budgets. Reserve compute and disk budgets before running.
 
+## Candidate tool boundaries
+
+| Candidate | Reproduction or integration question | Evidence needed before use for SYNAPSE |
+|---|---|---|
+| LLMCompass | Can the external decode figure and its full result grid be reproduced? | Pinned dependencies, resource budget and expected numerical or figure comparison. Match the simulator's workload and target to a separately measured reference before local calibration. [S-0010](../sources/S-0010.md) |
+| Timeloop and Accelergy | Can one mapping exercise reproduce execution and access accounting and compare modeled energy inputs? | Compatible simulator and plugin versions, pinned mapping search budget and independently checked outputs. [S-0011](../sources/S-0011.md) |
+| Ramulator | Can the DRAM command sequence for a controlled case meet the registered timing rules? | Suitable request stream, memory technology and validation target. A local bandwidth observation alone cannot identify the model's address mapping or queue behavior. [S-0012](../sources/S-0012.md) |
+| Accel-Sim | Can one GPU trace and its matching configuration reproduce a kernel-level result? | Exact trace, binary, target configuration and toolchain. Evaluate the available Linux trace environment and distinguish the RTX 3070 example from the workstation's RTX 3070 Ti. [S-0013](../sources/S-0013.md) |
+| ArchGym | Does a common interface improve a comparison of search methods enough to justify integration? | First establish a cost model, legal space and independently counted evaluation budget. Verify the consumed trace and preserve raw history and optimizer overhead. [S-0014](../sources/S-0014.md) |
+| gem5 | Will CPU or memory-hierarchy timing detail change a decision after analytical and physical checks? | Start with a pinned integration case, then justify the CPU and memory model and calibrate it on held-out workloads. The documented AMD GPU configuration does not establish a model of the local NVIDIA GPU. [S-0015](../sources/S-0015.md) |
+
 For each iteration: question -> prediction and falsifier -> commit preregistration -> run -> retain raw data -> independent review -> record claims and decision -> regenerate and validate -> author release approval. If local GPU/NPU or wall power measurement is unavailable, mark the capability missing rather than fabricating a baseline.
