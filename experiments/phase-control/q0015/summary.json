@@ -1,0 +1,64 @@
+{
+  "status": "resolved_timing",
+  "scope": "unprofiled paired envelopes only; separate trace review required",
+  "orders": {
+    "cm": {
+      "serial_block_medians_ms": [
+        0.515168011,
+        0.517087996,
+        0.516192019,
+        0.516704023
+      ],
+      "serial_relative_span": 0.0037176732641599434,
+      "common_device_ratios_by_block": [
+        0.6260498956148314,
+        2.242480718114301,
+        0.6284224247037556,
+        0.6210317450321781
+      ],
+      "common_device_median_ratio": 0.6272361601592935,
+      "dependency_device_ratios_by_block": [
+        1.0060271513505288,
+        1.007148137230946,
+        1.0013638141894634,
+        0.9979538380297761
+      ],
+      "common_host_ratios_by_block": [
+        0.6657672243209211,
+        2.1675026872088856,
+        0.6845431563741423,
+        0.5989805984873396
+      ],
+      "meets_device_threshold": true
+    },
+    "mc": {
+      "serial_block_medians_ms": [
+        0.521376014,
+        0.515071988,
+        0.515071988,
+        0.515968025
+      ],
+      "serial_relative_span": 0.012228479827193705,
+      "common_device_ratios_by_block": [
+        0.6186092116619696,
+        2.2465387153004066,
+        0.627427822982594,
+        0.6203916609632263
+      ],
+      "common_device_median_ratio": 0.6239097419729102,
+      "dependency_device_ratios_by_block": [
+        1.0037897479293711,
+        1.0035537633027352,
+        1.0142251567291904,
+        1.0056437315083622
+      ],
+      "common_host_ratios_by_block": [
+        0.6414768806073153,
+        2.129722921914358,
+        0.65643952907599,
+        0.6200142450142451
+      ],
+      "meets_device_threshold": true
+    }
+  }
+}

@@ -76,7 +76,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-45 claims stand: 10 assumed, 6 reported, 14 computed, 15 derived.
+47 claims stand: 10 assumed, 6 reported, 2 checked, 14 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -123,6 +123,8 @@ Nothing has been refuted yet.
 - [C-0043](claims/C-0043.md) · assumption, assumed · Under Q-0019 the baseline phase timing is exact.
 - [C-0044](claims/C-0044.md) · theorem, derived · Under Q-0019, a consistent orthogonal inverse cannot certify a nonexistent gain under the monotone C-0017 comparison, because its feasible set contains a work vector coordinatewise at least as large as true work.
 - [C-0045](claims/C-0045.md) · computation, computed · Among 2025 exact Q-0019 cases computed on 2026-12-15, the orthogonal inverse certifies 27 false non-gains.
+- [C-0046](claims/C-0046.md) · observation, checked · In the 2026-12-15 Q-0015 pilot on the local RTX 3070 Ti, the median common-event-to-serial device-envelope ratios across four unprofiled processes were 0.627 and 0.624 for the two submission orders.
+- [C-0047](claims/C-0047.md) · observation, checked · In six successful one-pair Nsight Systems captures on the local RTX 3070 Ti on 2026-12-15, the recorded kernel interval intersection was 0 ns in both serial controls, both cross-stream dependency controls and both common-event variants.
 
 ## What is open, and who has to move it
 

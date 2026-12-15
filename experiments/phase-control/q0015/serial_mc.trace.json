@@ -1,0 +1,48 @@
+{
+  "status": "eligible",
+  "schedule": "serial-mc",
+  "envelope_ns": 740186,
+  "summed_kernel_ns": 729243,
+  "overlap_ns": 0,
+  "gap_ns": 10943,
+  "events": [
+    {
+      "start_ns": 793391199,
+      "end_ns": 793928068,
+      "device": 0,
+      "context": 1,
+      "stream": 14,
+      "process": 281843941244928,
+      "kernel": "phase_control_memory",
+      "correlation": 144
+    },
+    {
+      "start_ns": 793939011,
+      "end_ns": 794131385,
+      "device": 0,
+      "context": 1,
+      "stream": 14,
+      "process": 281843941244928,
+      "kernel": "phase_control_compute",
+      "correlation": 149
+    }
+  ],
+  "launches": [
+    {
+      "correlation": 144,
+      "start_ns": 792677354,
+      "end_ns": 793228720,
+      "thread": 281843941356604,
+      "api": "cudaLaunchKernel_v7000"
+    },
+    {
+      "correlation": 149,
+      "start_ns": 793242006,
+      "end_ns": 793254696,
+      "thread": 281843941356604,
+      "api": "cudaLaunchKernel_v7000"
+    }
+  ],
+  "sha256": "902071aa6be535537afeea6c5358b22b6139343d7c876db25db3765899df1e14",
+  "application_stdout_binding": "ANALYSIS_FILE and CUPTI kernel same globalPid"
+}

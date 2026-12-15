@@ -51,3 +51,5 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0043](../claims/C-0043.md) | Rate probes have exact target effects and bounded one-sided cross-effects | assumption | assumed | known | not compared |
 | [C-0044](../claims/C-0044.md) | Consistent orthogonal probes can falsely reject a gain under cross-effects | theorem | derived | unknown | not compared |
 | [C-0045](../claims/C-0045.md) | Bounded cross-effect inversion preserves uncertainty in false rejections | computation | computed | unknown | not compared |
+| [C-0046](../claims/C-0046.md) | Unprofiled CUDA common-event envelopes improved in aggregate but reversed in one process | observation | checked | unknown | not compared |
+| [C-0047](../claims/C-0047.md) | Single-pair CUDA profile captures showed zero overlap in all six observed schedules | observation | checked | unknown | not compared |

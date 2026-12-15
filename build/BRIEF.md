@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 45: 10 assumed, 6 reported, 14 computed, 15 derived |
+| Claims | 47: 10 assumed, 6 reported, 2 checked, 14 computed, 15 derived |
 | Questions | 6 open or proposed, of 20 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 37: 37 extract |
 | Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 14 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 15 neutral |
 
 ## What has been overturned
 
@@ -67,6 +67,8 @@ Nothing yet.
 - [C-0043](../claims/C-0043.md) · assumption, assumed · Under Q-0019 the baseline phase timing is exact. Each ideal-target probe increases the targeted resource's service time by the exact known factor r. The other resource can slow by an independent multiplier in [1,k]. Work and both nominal base rates are fixed…
 - [C-0044](../claims/C-0044.md) · theorem, derived · Under Q-0019, a consistent orthogonal inverse cannot certify a nonexistent gain under the monotone C-0017 comparison, because its feasible set contains a work vector coordinatewise at least as large as true work. It can certify a nonexistent non-gain. If k<r,…
 - [C-0045](../claims/C-0045.md) · computation, computed · Among 2025 exact Q-0019 cases computed on 2026-12-15, the orthogonal inverse certifies 27 false non-gains. With the known cross-effect caps instead, 326 cases are unresolved and no decisive label contradicts the generating work. None of these counts describes…
+- [C-0046](../claims/C-0046.md) · observation, checked · In the 2026-12-15 Q-0015 pilot on the local RTX 3070 Ti, the median common-event-to-serial device-envelope ratios across four unprofiled processes were 0.627 and 0.624 for the two submission orders. Each process contributed five measured paired rounds per ord…
+- [C-0047](../claims/C-0047.md) · observation, checked · In six successful one-pair Nsight Systems captures on the local RTX 3070 Ti on 2026-12-15, the recorded kernel interval intersection was 0 ns in both serial controls, both cross-stream dependency controls and both common-event variants. All captures passed fu…
 
 ## Open questions
 
