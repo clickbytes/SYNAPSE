@@ -1,0 +1,1192 @@
+{
+  "schema": "synapse-phase-worker-transitions/0.1",
+  "first_cycle_criterion": true,
+  "groups": {
+    "AB": {
+      "epochs": 8,
+      "matching_first_cycle": 8,
+      "matching_second_cycle": 8,
+      "common_moves_as_predicted": 8,
+      "median_after_before": {
+        "common": {
+          "cm": 4.2103013606419015,
+          "mc": 5.378875450569182
+        },
+        "serial": {
+          "cm": 1.002873325660584,
+          "mc": 1.002939280938549
+        }
+      }
+    },
+    "BA": {
+      "epochs": 8,
+      "matching_first_cycle": 7,
+      "matching_second_cycle": 7,
+      "common_moves_as_predicted": 6,
+      "median_after_before": {
+        "common": {
+          "cm": 0.2818893163865303,
+          "mc": 0.2828256851930812
+        },
+        "serial": {
+          "cm": 1.0027233260109574,
+          "mc": 1.0068435921783336
+        }
+      }
+    },
+    "AA": {
+      "epochs": 8,
+      "matching_first_cycle": 8,
+      "matching_second_cycle": 8,
+      "common_moves_as_predicted": null,
+      "median_after_before": {
+        "common": {
+          "cm": 1.003042984379399,
+          "mc": 1.005914688547778
+        },
+        "serial": {
+          "cm": 1.0019569624847355,
+          "mc": 1.005211113447114
+        }
+      }
+    },
+    "BB": {
+      "epochs": 8,
+      "matching_first_cycle": 8,
+      "matching_second_cycle": 8,
+      "common_moves_as_predicted": null,
+      "median_after_before": {
+        "common": {
+          "cm": 1.002708721835276,
+          "mc": 1.456896371027064
+        },
+        "serial": {
+          "cm": 1.0056418752821321,
+          "mc": 1.0008256773627333
+        }
+      }
+    }
+  },
+  "epochs": [
+    {
+      "block": 0,
+      "path": "AAA",
+      "epoch": 2,
+      "direction": "AA",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 0.6380259156797206,
+            "mc": 0.6292887867339085
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 0.6302911563994389,
+            "mc": 0.6359863407821394
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 0.9988425835259275,
+          "mc": 1.006895151228401
+        },
+        "serial": {
+          "cm": 1.0019569624847355,
+          "mc": 1.0019569624847355
+        }
+      },
+      "common_moves_as_predicted": null
+    },
+    {
+      "block": 0,
+      "path": "AAA",
+      "epoch": 3,
+      "direction": "AA",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 0.6391789893233045,
+            "mc": 0.630865905750271
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 0.6258072484469531,
+            "mc": 0.6346540908078144
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 1.8076477104953563,
+          "mc": 10.157407350446842
+        },
+        "serial": {
+          "cm": 3.392578036103397,
+          "mc": 2.038757442548289
+        }
+      },
+      "common_moves_as_predicted": null
+    },
+    {
+      "block": 0,
+      "path": "ABA",
+      "epoch": 2,
+      "direction": "AB",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 2.2548167684566858,
+            "mc": 2.2407045204071765
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 2.263261481960525,
+            "mc": 2.260784483060157
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 3.5703369701620984,
+          "mc": 3.552469301176954
+        },
+        "serial": {
+          "cm": 1.003369903097101,
+          "mc": 1.0019569624847355
+        }
+      },
+      "common_moves_as_predicted": true
+    },
+    {
+      "block": 0,
+      "path": "ABA",
+      "epoch": 3,
+      "direction": "BA",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 0.6341552994425875,
+            "mc": 0.6284046240468737
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 0.8944775563215202,
+            "mc": 0.9369781469620531
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 2.9829551126278657,
+          "mc": 3.0243265615414274
+        },
+        "serial": {
+          "cm": 7.874938884695623,
+          "mc": 7.9648434790894385
+        }
+      },
+      "common_moves_as_predicted": false
+    },
+    {
+      "block": 0,
+      "path": "BAB",
+      "epoch": 2,
+      "direction": "BA",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 0.45161290291653,
+            "mc": 0.6310245793855488
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 0.6385069087723184,
+            "mc": 0.6356835858137461
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 0.28134347511532476,
+          "mc": 0.282038731335014
+        },
+        "serial": {
+          "cm": 1.0034858523257337,
+          "mc": 1.0039215993923623
+        }
+      },
+      "common_moves_as_predicted": true
+    },
+    {
+      "block": 0,
+      "path": "BAB",
+      "epoch": 3,
+      "direction": "AB",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 2.2449652197465313,
+            "mc": 3.9200096801616144
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 3.0898438703343274,
+            "mc": 2.2341819066336095
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 4.850265751121704,
+          "mc": 7.276374071206025
+        },
+        "serial": {
+          "cm": 1.002376748224067,
+          "mc": 1.0019531383551659
+        }
+      },
+      "common_moves_as_predicted": true
+    },
+    {
+      "block": 0,
+      "path": "BBB",
+      "epoch": 2,
+      "direction": "BB",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 2.26467356454299,
+            "mc": 2.2595778266389472
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 2.2480313024866874,
+            "mc": 2.250137452411107
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 1.0016847825657749,
+          "mc": 1.0031249914285414
+        },
+        "serial": {
+          "cm": 1.0057817845412458,
+          "mc": 0.9980468597374855
+        }
+      },
+      "common_moves_as_predicted": null
+    },
+    {
+      "block": 0,
+      "path": "BBB",
+      "epoch": 3,
+      "direction": "BB",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 2.2513742876971716,
+            "mc": 2.2493394652381657
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 2.2607632673886786,
+            "mc": 1.439077661066997
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 1.0017904871092567,
+          "mc": 2.135066916648603
+        },
+        "serial": {
+          "cm": 1.0019569624847355,
+          "mc": 1.0017123995065809
+        }
+      },
+      "common_moves_as_predicted": null
+    },
+    {
+      "block": 1,
+      "path": "AAA",
+      "epoch": 2,
+      "direction": "AA",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 0.6398727180857485,
+            "mc": 0.6345776048019249
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 0.6363859355467492,
+            "mc": 0.6299828677938847
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 1.010764127664138,
+          "mc": 1.0005789965617973
+        },
+        "serial": {
+          "cm": 0.9967629804324143,
+          "mc": 1.0045282709386378
+        }
+      },
+      "common_moves_as_predicted": null
+    },
+    {
+      "block": 1,
+      "path": "AAA",
+      "epoch": 3,
+      "direction": "AA",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 0.6372549246195882,
+            "mc": 0.6342773430524393
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 0.634765628118068,
+            "mc": 0.6361789372364092
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 10.60117046016373,
+          "mc": 10.617283812937002
+        },
+        "serial": {
+          "cm": 7.900000601830596,
+          "mc": 7.707601946565828
+        }
+      },
+      "common_moves_as_predicted": null
+    },
+    {
+      "block": 1,
+      "path": "ABA",
+      "epoch": 2,
+      "direction": "AB",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 2.25233980809155,
+            "mc": 2.231540980257976
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 2.2516491217038292,
+            "mc": 2.2583333685502205
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 3.554398072436784,
+          "mc": 3.565217345944168
+        },
+        "serial": {
+          "cm": 0.9985372874651723,
+          "mc": 1.0039215993923623
+        }
+      },
+      "common_moves_as_predicted": true
+    },
+    {
+      "block": 1,
+      "path": "ABA",
+      "epoch": 3,
+      "direction": "BA",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 0.6321411106722662,
+            "mc": 0.6340388884586529
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 0.07288629440254724,
+            "mc": 0.6335282597748203
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 2.862042844606587,
+          "mc": 2.832752657196341
+        },
+        "serial": {
+          "cm": 7.9492183646187184,
+          "mc": 7.744140944946557
+        }
+      },
+      "common_moves_as_predicted": false
+    },
+    {
+      "block": 1,
+      "path": "BAB",
+      "epoch": 2,
+      "direction": "BA",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 0.6333149731238364,
+            "mc": 0.6301370105171253
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 0.6332968073184556,
+            "mc": 0.6417762731473019
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 0.2798959869596248,
+          "mc": 0.28130425071532356
+        },
+        "serial": {
+          "cm": 1.0,
+          "mc": 0.9982300090756034
+        }
+      },
+      "common_moves_as_predicted": true
+    },
+    {
+      "block": 1,
+      "path": "BAB",
+      "epoch": 3,
+      "direction": "AB",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 2.24981682252849,
+            "mc": 2.2370858205742206
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 2.2392156825725085,
+            "mc": 2.247081557295831
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 17.142415698578496,
+          "mc": 17.542912486911465
+        },
+        "serial": {
+          "cm": 7.537255013276148,
+          "mc": 7.6287369558194795
+        }
+      },
+      "common_moves_as_predicted": true
+    },
+    {
+      "block": 1,
+      "path": "BBB",
+      "epoch": 2,
+      "direction": "BB",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 2.2618727294627967,
+            "mc": 2.2517735412066604
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 1.27200121322347,
+            "mc": 2.2519463671063917
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 1.0028018993838257,
+          "mc": 0.9976393892202705
+        },
+        "serial": {
+          "cm": 1.0019569624847355,
+          "mc": 0.999938955218886
+        }
+      },
+      "common_moves_as_predicted": null
+    },
+    {
+      "block": 1,
+      "path": "BBB",
+      "epoch": 3,
+      "direction": "BB",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 2.2644609154714987,
+            "mc": 2.2536903056189077
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 2.25165119378528,
+            "mc": 2.2541948293018983
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 4.401909742502518,
+          "mc": 4.21322868708475
+        },
+        "serial": {
+          "cm": 7.248047060485929,
+          "mc": 7.226562513783574
+        }
+      },
+      "common_moves_as_predicted": null
+    },
+    {
+      "block": 2,
+      "path": "AAA",
+      "epoch": 2,
+      "direction": "AA",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 0.637098735145755,
+            "mc": 0.6276795946025245
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 0.6357652363633786,
+            "mc": 0.6301370105171253
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 1.0030959995599118,
+          "mc": 1.002610963082831
+        },
+        "serial": {
+          "cm": 1.0019569624847355,
+          "mc": 1.0000610690495042
+        }
+      },
+      "common_moves_as_predicted": null
+    },
+    {
+      "block": 2,
+      "path": "AAA",
+      "epoch": 3,
+      "direction": "AA",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 0.6318371364545556,
+            "mc": 0.6379151610069635
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 0.6335282597748203,
+            "mc": 0.6303501644863694
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 1.0029899691988866,
+          "mc": 1.0
+        },
+        "serial": {
+          "cm": 0.9980468597374855,
+          "mc": 0.9982905277927833
+        }
+      },
+      "common_moves_as_predicted": null
+    },
+    {
+      "block": 2,
+      "path": "ABA",
+      "epoch": 2,
+      "direction": "AB",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 3.8413259255279875,
+            "mc": 2.246161524166533
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 1.6467236000757268,
+            "mc": 1.5743801291709176
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 3.5440724341562992,
+          "mc": 3.542208131036286
+        },
+        "serial": {
+          "cm": 1.001960799696181,
+          "mc": 0.9941633805814398
+        }
+      },
+      "common_moves_as_predicted": true
+    },
+    {
+      "block": 2,
+      "path": "ABA",
+      "epoch": 3,
+      "direction": "BA",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 0.351409979454512,
+            "mc": 0.35209259762019024
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 0.34451708370811,
+            "mc": 0.6338148254202559
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 0.2815096281647158,
+          "mc": 0.28347826129046544
+        },
+        "serial": {
+          "cm": 1.0019569624847355,
+          "mc": 1.0019569624847355
+        }
+      },
+      "common_moves_as_predicted": true
+    },
+    {
+      "block": 2,
+      "path": "BAB",
+      "epoch": 2,
+      "direction": "BA",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 0.6333333252272262,
+            "mc": 0.46922098815848967
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 0.6307485335829272,
+            "mc": 0.6312989421815575
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 0.2802200729660705,
+          "mc": 0.282173109095697
+        },
+        "serial": {
+          "cm": 1.001960799696181,
+          "mc": 1.0
+        }
+      },
+      "common_moves_as_predicted": true
+    },
+    {
+      "block": 2,
+      "path": "BAB",
+      "epoch": 3,
+      "direction": "AB",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 1.675872163994368,
+            "mc": 2.2510695743022002
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 2.267886885616033,
+            "mc": 2.259286315388173
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 7.292001014556508,
+          "mc": 7.192533555194196
+        },
+        "serial": {
+          "cm": 2.0234833243092396,
+          "mc": 7.4403133924038745
+        }
+      },
+      "common_moves_as_predicted": true
+    },
+    {
+      "block": 2,
+      "path": "BBB",
+      "epoch": 2,
+      "direction": "BB",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 2.2541585706018896,
+            "mc": 2.234292889645819
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 2.23931738141388,
+            "mc": 2.2509804845792516
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 1.0026155442867262,
+          "mc": 1.0017376363860493
+        },
+        "serial": {
+          "cm": 0.9995106097561339,
+          "mc": 0.99798580932233
+        }
+      },
+      "common_moves_as_predicted": null
+    },
+    {
+      "block": 2,
+      "path": "BBB",
+      "epoch": 3,
+      "direction": "BB",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 2.7176298868281354,
+            "mc": 2.2657479715658924
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 2.2512841897427642,
+            "mc": 2.261296826138147
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 1.9191304198591095,
+          "mc": 1.9106677506255865
+        },
+        "serial": {
+          "cm": 1.9467531300348644,
+          "mc": 1.9003119711816243
+        }
+      },
+      "common_moves_as_predicted": null
+    },
+    {
+      "block": 3,
+      "path": "AAA",
+      "epoch": 2,
+      "direction": "AA",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 0.6337003341791061,
+            "mc": 0.6330697364755435
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 0.6305542118655285,
+            "mc": 0.6311289889698283
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 1.0006737096704816,
+          "mc": 1.0049342258671554
+        },
+        "serial": {
+          "cm": 0.998354706915461,
+          "mc": 1.0058939559555902
+        }
+      },
+      "common_moves_as_predicted": null
+    },
+    {
+      "block": 3,
+      "path": "AAA",
+      "epoch": 3,
+      "direction": "AA",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 0.6386718514226377,
+            "mc": 0.360719278321844
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 0.6314827217955987,
+            "mc": 0.6333333252272262
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 0.9965374357618199,
+          "mc": 1.6143255666435679
+        },
+        "serial": {
+          "cm": 1.3671874530166386,
+          "mc": 1.7651367469122634
+        }
+      },
+      "common_moves_as_predicted": null
+    },
+    {
+      "block": 3,
+      "path": "ABA",
+      "epoch": 2,
+      "direction": "AB",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 2.2536621708939784,
+            "mc": 1.2562704923840275
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 1.4537429404448292,
+            "mc": 2.2459920343206785
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 3.55179069931526,
+          "mc": 3.5631096307420465
+        },
+        "serial": {
+          "cm": 1.0019569624847355,
+          "mc": 1.0019569624847355
+        }
+      },
+      "common_moves_as_predicted": true
+    },
+    {
+      "block": 3,
+      "path": "ABA",
+      "epoch": 3,
+      "direction": "BA",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 1.1621093581430613,
+            "mc": 1.034231749223984
+          },
+          "matches": false
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 1.0429305998241336,
+            "mc": 0.6338062578435671
+          },
+          "matches": false
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 0.49176061210223443,
+          "mc": 0.494362489566853
+        },
+        "serial": {
+          "cm": 1.7165527910548262,
+          "mc": 1.7128905977495013
+        }
+      },
+      "common_moves_as_predicted": true
+    },
+    {
+      "block": 3,
+      "path": "BAB",
+      "epoch": 2,
+      "direction": "BA",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 0.3580404271901249,
+            "mc": 0.6355277578049973
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 0.6368492485288847,
+            "mc": 0.35275762111055764
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 0.2822690046083448,
+          "mc": 0.27969151112057344
+        },
+        "serial": {
+          "cm": 0.9961013360124876,
+          "mc": 1.009765584964305
+        }
+      },
+      "common_moves_as_predicted": true
+    },
+    {
+      "block": 3,
+      "path": "BAB",
+      "epoch": 3,
+      "direction": "AB",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 4.017647189606316,
+            "mc": 3.9833696586227294
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 4.176711524523974,
+            "mc": 3.2257217953368906
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 10.886208046425756,
+          "mc": 8.804953959686742
+        },
+        "serial": {
+          "cm": 3.5616439159865676,
+          "mc": 1.646155727180976
+        }
+      },
+      "common_moves_as_predicted": true
+    },
+    {
+      "block": 3,
+      "path": "BBB",
+      "epoch": 2,
+      "direction": "BB",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 3.176599418167298,
+            "mc": 3.4998775079567257
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 2.255737404357409,
+            "mc": 6.986240316314829
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 1.0020652003549966,
+          "mc": 1.000865800902403
+        },
+        "serial": {
+          "cm": 1.0055019660230184,
+          "mc": 0.9986592077925095
+        }
+      },
+      "common_moves_as_predicted": null
+    },
+    {
+      "block": 3,
+      "path": "BBB",
+      "epoch": 3,
+      "direction": "BB",
+      "warmups": [
+        {
+          "cycle": 1,
+          "ratios": {
+            "cm": 2.2644157244055876,
+            "mc": 2.2442320770879194
+          },
+          "matches": true
+        },
+        {
+          "cycle": 2,
+          "ratios": {
+            "cm": 3.4359821974647757,
+            "mc": 2.2605896847347333
+          },
+          "matches": true
+        }
+      ],
+      "after_before": {
+        "common": {
+          "cm": 4.66775152989282,
+          "mc": 6.1288931360536205
+        },
+        "serial": {
+          "cm": 7.447470714021861,
+          "mc": 7.194434290854083
+        }
+      },
+      "common_moves_as_predicted": null
+    }
+  ]
+}
