@@ -89,3 +89,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0081](../claims/C-0081.md) | Equal matrix utilization reverses 22 of 45 prefill pairs in the fixed-size A1 diagnostic | computation | computed | unknown | not compared |
 | [C-0082](../claims/C-0082.md) | Two packed tile buffers reduce modeled P1 cycles on the four-position smoke stream | computation | computed | unknown | not compared |
 | [C-0083](../claims/C-0083.md) | Early release removes the second P1 buffer advantage under serialized packed access | computation | computed | unknown | not compared |
+| [C-0084](../claims/C-0084.md) | All six budgeted P1 searches miss at least two exhaustive frontier triples | computation | computed | unknown | not compared |

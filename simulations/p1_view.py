@@ -23,8 +23,17 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <section id="summary"></section>
 <main><table><thead><tr><th>PC<th>Instruction<th>Start<th>Cycles<th>Weights B<th>KV B<th>Local B</thead><tbody id="rows"></tbody></table></main>
 <p>Cycles restart at each position. The second buffer overlaps DMA and compute within a matrix. Traffic is logical payload. Probe copies, host I/O, cache lines, control wiring and silicon costs are excluded.</p>
+<h2>Does a second buffer help?</h2>
+<p>Four positions combined. These controls charge an extra compute latch in every configuration. The shared port blocks DMA until the previous packed read completes.</p>
+<section id="controls"></section>
+<h2>Exhaustive frontier</h2>
+<p>56 configurations · 12 exceed capacity. Each row represents a distinct trade-off. The optimizer minimizes cycles, allocated bytes and packed ports.</p>
+<main id="frontier"></main>
+<h2>Budgeted searches</h2>
+<label>Method and seed <select id="trial"></select></label>
+<section id="coverage"></section><main id="history"></main>
 <script>
-const [check,timing,events,names]=DATA;
+const [check,timing,events,names,ports,search]=DATA;
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
 check.tokens.forEach((id,i)=>$('pos').add(new Option(i+' / ID '+id,i)));
 names.forEach(n=>$('filter').add(new Option(n)));
@@ -35,7 +44,22 @@ function draw(){
  'Allocated '+fmt(run.allocated)+' B · Weights '+fmt(t.weights)+' B · KV read/write '+fmt(t.kv_read)+' / '+fmt(t.kv_write)+' B<br>Next ID '+check.argmax[i]+' · Logit RMSE '+check.endpoints[i].rmse.toExponential(3);
  $('rows').innerHTML=events[m][i].filter(r=>f==='All'||names[r[1]]===f).map(([pc,op,a,b,w,k,l])=>'<tr>'+[pc,names[op],a,b-a,w,k,l].map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>').join('');
 }
-document.onchange=draw;draw()
+function grid(labels,rows){
+ return '<table><thead><tr>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+$('controls').innerHTML=grid(['Ports','Release','One slot','Two slots','Cycles saved'],ports.filter((_,i)=>!(i%2)).map((r,i)=>{
+ const b=ports[i*2+1];return [r.shared?'Shared':'Separate',r.early?'After read':'After writeback',r.total,b.total,r.total-b.total]
+}));
+function describe(g){return [g[0],g[1]?'Shared':'Separate',g[2]?'Early':'Late',g[3]]}
+const labels=['Slots','Mode','Release','Rows','Cycles','Bytes','Ports'];
+$('frontier').innerHTML=grid(labels,search.verified.map(([v,g])=>[...describe(g),...v]));
+search.runs.forEach((r,i)=>$('trial').add(new Option(r.method+' / '+r.seed,i)));
+function historyView(){
+ const r=search.runs[+$('trial').value];
+ $('coverage').textContent=r.covered+' / '+search.verified.length+' frontier points · '+r.invalid+' invalid · '+r.duplicates+' repeated · '+r.seconds.toFixed(3)+' host seconds';
+ $('history').innerHTML=grid(['Step',...labels],r.history.map(([g,v],i)=>[i+1,...describe(g),...(v||['Overflow','—','—'])]));
+}
+document.onchange=()=>{draw();historyView()};draw();historyView()
 </script>"""
 
 
@@ -50,9 +74,17 @@ def render(folder):
     events = [[[] for _ in check["tokens"]] for _ in range(2)]
     for i, (pos, pc, op, *rest) in enumerate(rows):
         events[i // size][pos].append([pc, names.index(op), *rest])
-    data = json.dumps([check, timing, events, names], separators=(",", ":")).replace(
-        "<", r"\u003c"
-    )
+    data = json.dumps(
+        [
+            check,
+            timing,
+            events,
+            names,
+            json.loads((folder / "ports.json").read_text()),
+            json.loads((folder / "search.json").read_text()),
+        ],
+        separators=(",", ":"),
+    ).replace("<", r"\u003c")
     return PAGE.replace("=DATA;", "=" + data + ";")
 
 

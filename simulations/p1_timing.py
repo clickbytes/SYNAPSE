@@ -125,7 +125,7 @@ def validate(data, tensors, tokens):
         yield pos, pc, op, d, a, b, weight, out, kv
 
 
-def simulate(stream, h, events=None, *, policy=None):
+def simulate(stream, h, events=None, *, policy=None, explicit=False):
     slots = {}
     peak = 0
     for _, _, op, d, a, b, w, n, kv in stream:
@@ -164,7 +164,11 @@ def simulate(stream, h, events=None, *, policy=None):
             local = 4 * (width + n) + 2 * w
             r["macs"] += width * n
             r["tiles"] += ceil(n, h.rows)
-            done = matrix_cycles(n, width, w // n, h, policy)
+            if explicit:
+                for *_, done in tiles(n, width, w // n, h, policy):
+                    pass
+            else:
+                done = matrix_cycles(n, width, w // n, h, policy)
             cycles += done
         elif op == "KV_WRITE":
             r["kv_write"] += kv
