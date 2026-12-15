@@ -9,7 +9,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | | |
 | --- | --- |
 | Claims | 45: 10 assumed, 6 reported, 14 computed, 15 derived |
-| Questions | 5 open or proposed, of 19 |
+| Questions | 6 open or proposed, of 20 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 37: 37 extract |
@@ -77,6 +77,7 @@ Nothing yet.
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
 | [Q-0015](../questions/Q-0015.md) | Can the local CUDA reference separate realized overlap from scheduling and transfer cost? | proposed | actionable · data | Freeze matched solo, ordered, dependency-separated and concurrent kernel controls with identical inputs and checked outputs. Register a separate local copy control and an independent trace review. Draft method |
+| [Q-0020](../questions/Q-0020.md) | Does the local CUDA overlap outcome persist across orders and matched process profiles? | proposed | actionable · data | Repeat the fixed order and profiling matrix in the protocol. Test repeatability of order 1 and whether the matched profile observes overlap while its dependency controls remain ordered. |
 
 ## Iterations under way
 

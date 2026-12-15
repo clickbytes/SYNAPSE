@@ -42,6 +42,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Freeze matched solo, ordered, dependency-separated and concurrent kernel controls with identical inputs and checked outputs. Register a separate local copy control and an independent trace review. Draft method
 
+## Q-0020 · Does the local CUDA overlap outcome persist across orders and matched process profiles?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0020.md)
+
+**What would close it.** Repeat the fixed order and profiling matrix in the protocol. Test repeatability of order 1 and whether the matched profile observes overlap while its dependency controls remain ordered.
+
 ## Settled
 
 - [Q-0005](questions/Q-0005.md) · Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget? · answered by C-0004, C-0005
