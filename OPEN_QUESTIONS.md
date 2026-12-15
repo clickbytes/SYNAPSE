@@ -8,7 +8,7 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **Status:** proposed · **Needs:** author · [record](questions/Q-0001.md)
 
-**Blocks:** Q-0002, Q-0003
+**Blocks:** Q-0002, Q-0003, Q-0004
 
 **What would close it.** A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by naming that decision in `answered_by`.
 
@@ -27,6 +27,14 @@ Generated from the question records in `questions/`: where the thinking forks, w
 **Blocked by:** Q-0001
 
 **What would close it.** Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and backend. A reproducible protocol incompatibility or verified failure of a predeclared correctness, residency or resource constraint counts against feasibility for that configuration. Missing data, merely requested offload or unverified input equivalence leave the comparison inconclusive.
+
+## Q-0004 · Does a larger device-resident chain increase dependent-load latency on the reference GPU?
+
+**Status:** proposed · **Needs:** author, data · [record](questions/Q-0004.md)
+
+**Blocked by:** Q-0001
+
+**What would close it.** After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio rule. Use matched unprofiled runs to evaluate the ratio. An eligible contrast at or below the predeclared factor counts against the prediction within these conditions. Failure to establish the actual work, boundary or comparable conditions leaves the contrast inconclusive. Keep profiler diagnostics separate and retain replay, cache and clock settings. A latency contrast alone leaves cache residency, translation effects and DRAM traffic unresolved.
 
 ## Settled
 
