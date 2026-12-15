@@ -116,3 +116,7 @@ Use 7494813 C-0085 streams. Cross sequential versus three prompt lanes and exter
 ### C-0086 request accounting
 
 Run python -m simulations.p1_groups and python -m unittest simulations.test_p1_groups. The replay reconciles C-0085 reads, charges every lane its arithmetic and uses C-0082 nonmatrix events. The biggest actual matrix input replaces the previous largest-output latch bound. The independent reviewer confirmed cycle and capacity arithmetic. A single feedback step is dominated by weights. Test sharing across independent requests with private histories next.
+
+### P1 context isolation registration
+
+Run two independent requests on the C-0085 model with single-token prompts 1000 and 1001 and one greedy feedback step each. Compare separate runs to lockstep two-context execution with private position, prediction and FP32 KV state per context and shared packed MATVEC reads. Require identical binary probes and logits per context, actual feedback IDs from its own prior argmax, and identical per-context KV payload. Reject on any mismatch. Predict at least 45 percent lower aggregate model payload during feedback than separate runs, under 4 MiB modeled local capacity with external KV and the C-0086 latch assumptions. Report synchronized service cycles separately from request latency including queueing, which remains unavailable. Lead implements and tests, independent review checks routing and bytes.
