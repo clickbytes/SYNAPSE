@@ -9,3 +9,5 @@ Completed S2. C-0076 supports short fixed-token pairs. C-0077 records missed val
 Start with python -m analysis.replay and the [research report](../experiments/mission/report.md). The next scientific fork is Q-0040. First inspect the saved top-two logits and the repeated-ID boundary offline. If a truly capped backend becomes available, register new matched controls before measuring. Do not silently mix new caps with the historical workstation regime. Q-0038 remains independent prior work.
 
 The next stage is registered in [the iteration roadmap](SYNAPSE-NEXT-STAGE.md). I-0002 starts with an offline audit for Q-0040.
+
+2026-12-15. I-0002 closed with C-0080. Use the continuation protocol for the next physical work after T-0008.

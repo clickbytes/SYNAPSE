@@ -53,3 +53,5 @@ Run `python -m benchmarks.replay_cuda_evidence` from the repository root to veri
 
 
 C-0079 uses simulations/control.py on controls.zip. The command python -m simulations.control ../controls replays saved forecasts and reports incomplete coverage.
+
+2026-12-15. C-0080 uses the original pair archives. Run python -m analysis.replay then python -m analysis.endpoint_audit to regenerate the endpoint ledger.

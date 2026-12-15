@@ -14,3 +14,5 @@ The A1 experiment rejected robust dominance and the reference model missed its h
 Rows after I-0002 are queued proposals. Allocate native IDs, commit predictions and freeze configurations before new collection. Hardware stages depend on verified capacity controls. The owner permits at most eight CPU cores at 75% aggregate and GPU use at most 75%. Preserve partial runs and their budgets. Keep offline analysis available during hardware waits.
 
 [Handoff](SYNAPSE-MISSION-STATE.md) · [Original comparison](../experiments/mission/report.md) · [Resource task](../tasks/T-0008.md)
+
+The [capped continuation protocol](SYNAPSE-CAPPED-CONTINUATION.md) records the current hardware dependency and the matched input design.

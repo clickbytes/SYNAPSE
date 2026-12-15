@@ -71,11 +71,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## What is happening now
 
-- Last closed iteration: [I-0001](iterations/I-0001.md) Test fixed-affinity footprint sensitivity before architecture comparison
-  - Question: [Q-0002](questions/Q-0002.md) Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?
-  - Decision: Accept the local margin only.
+- Last closed iteration: [I-0002](iterations/I-0002.md) Audit the 1152-token discrepancy and delimit what endpoint evidence can resolve
+  - Question: [Q-0040](questions/Q-0040.md) Does repeating the token sequence explain the 1152-token endpoint discrepancy?
+  - Decision: The directional signature passed.
   - Direction of its changes: against
-- Under way: [I-0002](iterations/I-0002.md) Audit the 1152-token discrepancy and delimit what endpoint evidence can resolve · running · on the branch `version/0.1`
 - Recommended next: [Q-0038](questions/Q-0038.md) Does the CUDA route effect follow the primer operator or the scored operator?
   - Needs: data
   - To be worked on the branch `version/0.2`
@@ -86,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-79 claims stand: 12 assumed, 6 reported, 28 checked, 18 computed, 15 derived.
+80 claims stand: 12 assumed, 6 reported, 28 checked, 19 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -167,13 +166,13 @@ Nothing has been refuted yet.
 - [C-0077](claims/C-0077.md) · computation, computed · On 2026-12-15 the frozen reference model missed the 35 percent p90 absolute time error gate for all four phase and device groups in validation and again in test.
 - [C-0078](claims/C-0078.md) · computation, computed · On 2026-12-15 the frozen A1 under 0.70 service lost three of six phase-rate comparisons with observed GPU medians on S2 test shapes.
 - [C-0079](claims/C-0079.md) · computation, computed · On 2026-12-15 only two of the three S3 shapes completed.
+- [C-0080](claims/C-0080.md) · computation, computed · For the 15 December 2026 fixed-token captures, 1152-token endpoint RMSE exceeded the largest of ten eligible shorter contexts by 0.25106 logit after prefill and by 0.10450 after decode.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>T-0008 Design a verifiably capped continuation for the interrupted control study |
-| active I-0002 | Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy? |
+| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>T-0008 Design a verifiably capped continuation for the interrupted control study |
 
 ## Recent versions
 

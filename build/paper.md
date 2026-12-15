@@ -112,6 +112,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0077](../claims/C-0077.md) | All four reference phase models miss the held-out tail target | computation | computed | unknown | not compared |
 | [C-0078](../claims/C-0078.md) | The frozen specialist fails to dominate under adverse service assumptions | computation | computed | unknown | not compared |
 | [C-0079](../claims/C-0079.md) | A current-rate correction has only two complete follow-up pairs | computation | computed | unknown | not compared |
+| [C-0080](../claims/C-0080.md) | The 1152-token endpoint error exceeds the short-context envelope most after prefill | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -120,4 +121,4 @@ The questions this work has not settled, each with what would close it and what 
 | Id | Question | Status | Needs or iteration | What would close it |
 | --- | --- | --- | --- | --- |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
-| [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | active · I-0002 | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
+| [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |

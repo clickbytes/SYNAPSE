@@ -85,3 +85,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0077](../claims/C-0077.md) | All four reference phase models miss the held-out tail target | computation | computed | unknown | not compared |
 | [C-0078](../claims/C-0078.md) | The frozen specialist fails to dominate under adverse service assumptions | computation | computed | unknown | not compared |
 | [C-0079](../claims/C-0079.md) | A current-rate correction has only two complete follow-up pairs | computation | computed | unknown | not compared |
+| [C-0080](../claims/C-0080.md) | The 1152-token endpoint error exceeds the short-context envelope most after prefill | computation | computed | unknown | not compared |
