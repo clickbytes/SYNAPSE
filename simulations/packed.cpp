@@ -11,6 +11,7 @@ void check(bool ok) {
   if (!ok)
     throw runtime_error("invalid program, tensor or value");
 }
+static long long weight_bytes = 0;
 struct Tensor {
   long long offset;
   int rows, width, bytes;
@@ -35,6 +36,7 @@ V project(ifstream &f, Tensor t, const V &x, int token) {
   vector<unsigned char> data(stride);
   for (int i = 0; i < (embed ? 1 : t.rows); i++) {
     check(bool(f.read((char *)data.data(), stride)));
+    weight_bytes += stride;
     for (int j = 0; j < t.width; j += 256)
       (t.bytes == 144 ? packed::q4 : packed::q6)(
           data.data() + j / 256 * t.bytes, w.data() + j);
@@ -50,6 +52,7 @@ V norm(ifstream &f, Tensor t, V x) {
   V gain(t.width);
   f.seekg(t.offset);
   check(bool(f.read((char *)gain.data(), 4 * t.width)));
+  weight_bytes += 4 * t.width;
   for (size_t p = 0; p < x.size(); p += t.width) {
     auto v = x.data() + p;
     double div = sqrt(dot(v, v, t.width) / t.width + 1e-6);
@@ -93,7 +96,10 @@ V attend(const V &q, const Cache &c, int pos) {
 }
 // P1 descriptor stream. Registers reset per token, cache persists per layer.
 int main(int argc, char **argv) try {
-  check(argc == 4);
+  check(argc == 4 || argc == 5);
+  ofstream log;
+  if (argc == 5)
+    log.open(argv[4]);
   ifstream f(argv[1], ios::binary), program(argv[2], ios::binary);
   ofstream trace(argv[3], ios::binary);
   map<int, Tensor> tensors;
@@ -115,12 +121,22 @@ int main(int argc, char **argv) try {
     program.seekg(0);
     check(program.get() == 'P' && program.get() == 1);
     map<int, V> r;
+    int pc = 0;
     while (true) {
       unsigned char ins[6];
       check(bool(program.read((char *)ins, 6)));
       auto [op, d, a, b, l, h] = ins;
       int id = l + 256 * h;
+      weight_bytes = 0;
+      auto record = [&](size_t size, size_t kv = 0) {
+        if (argc == 5)
+          check(bool(log << pos << " " << token << " " << pc++ << " " << int(op)
+                         << " " << int(d) << " " << int(a) << " " << int(b)
+                         << " " << id << " " << weight_bytes << " " << size
+                         << " " << kv << "\n"));
+      };
       if (!op) {
+        record(0);
         check(program.peek() == EOF);
         break;
       }
@@ -145,6 +161,7 @@ int main(int argc, char **argv) try {
                 c.keys.size() == size_t(pos));
           c.keys.push_back(x);
           c.values.push_back(r.at(b));
+          record(0, 4 * (x.size() + r.at(b).size()));
           continue;
         }
         case 6:
@@ -168,6 +185,7 @@ int main(int argc, char **argv) try {
           if (x.size() == 151936)
             predicted = max_element(x.begin(), x.end()) - x.begin();
           check(bool(trace.write((const char *)x.data(), 4 * x.size())));
+          record(0);
           continue;
         default:
           check(false);
@@ -175,11 +193,19 @@ int main(int argc, char **argv) try {
       }
       for (float v : y)
         check(isfinite(v));
+      record(y.size(), op == 6 ? 4 * caches.at(id).keys.size() *
+                                     (caches.at(id).keys.front().size() +
+                                      caches.at(id).values.front().size())
+                               : 0);
       r[d] = move(y);
     }
     pos++;
   }
   check(pos > 0 && cin.eof());
+  if (argc == 5) {
+    log.close();
+    check(bool(log));
+  }
   trace.close();
   check(bool(trace));
 } catch (const exception &e) {

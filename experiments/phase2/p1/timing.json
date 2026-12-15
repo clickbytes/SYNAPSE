@@ -1,0 +1,104 @@
+{
+  "single": {
+    "hardware": {
+      "buffers": 1,
+      "capacity": 4194304,
+      "rows": 16,
+      "bus": 32,
+      "latency": 12,
+      "local": 128,
+      "decode": 128,
+      "mac": 128
+    },
+    "allocated": 1519296,
+    "tokens": [
+      {
+        "cycles": 161400772,
+        "weights": 2491326004,
+        "kv_read": 294912,
+        "kv_write": 294912,
+        "local_bytes": 5007262312,
+        "tiles": 78616,
+        "macs": 4022566912
+      },
+      {
+        "cycles": 161414632,
+        "weights": 2491326004,
+        "kv_read": 589824,
+        "kv_write": 294912,
+        "local_bytes": 5007852136,
+        "tiles": 78616,
+        "macs": 4022861824
+      },
+      {
+        "cycles": 161428492,
+        "weights": 2491326004,
+        "kv_read": 884736,
+        "kv_write": 294912,
+        "local_bytes": 5008441960,
+        "tiles": 78616,
+        "macs": 4023156736
+      },
+      {
+        "cycles": 161442352,
+        "weights": 2491326004,
+        "kv_read": 1179648,
+        "kv_write": 294912,
+        "local_bytes": 5009031784,
+        "tiles": 78616,
+        "macs": 4023451648
+      }
+    ]
+  },
+  "double": {
+    "hardware": {
+      "buffers": 2,
+      "capacity": 4194304,
+      "rows": 16,
+      "bus": 32,
+      "latency": 12,
+      "local": 128,
+      "decode": 128,
+      "mac": 128
+    },
+    "allocated": 1646976,
+    "tokens": [
+      {
+        "cycles": 86243770,
+        "weights": 2491326004,
+        "kv_read": 294912,
+        "kv_write": 294912,
+        "local_bytes": 5007262312,
+        "tiles": 78616,
+        "macs": 4022566912
+      },
+      {
+        "cycles": 86257630,
+        "weights": 2491326004,
+        "kv_read": 589824,
+        "kv_write": 294912,
+        "local_bytes": 5007852136,
+        "tiles": 78616,
+        "macs": 4022861824
+      },
+      {
+        "cycles": 86271490,
+        "weights": 2491326004,
+        "kv_read": 884736,
+        "kv_write": 294912,
+        "local_bytes": 5008441960,
+        "tiles": 78616,
+        "macs": 4023156736
+      },
+      {
+        "cycles": 86285350,
+        "weights": 2491326004,
+        "kv_read": 1179648,
+        "kv_write": 294912,
+        "local_bytes": 5009031784,
+        "tiles": 78616,
+        "macs": 4023451648
+      }
+    ]
+  }
+}

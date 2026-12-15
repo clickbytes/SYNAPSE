@@ -76,7 +76,7 @@ def compile_program(tensors, layers):
     ), instructions
 
 
-def execute(model, tensors, tokens, layers, folder):
+def execute(model, tensors, tokens, layers, folder, receipt=None):
     code, ops = compile_program(tensors, layers)
     program = folder / "program.bin"
     program.write_bytes(code)
@@ -101,7 +101,7 @@ def execute(model, tensors, tokens, layers, folder):
         )
     trace = folder / "trace.f32"
     subprocess.run(
-        [exe, model, program, trace],
+        [exe, model, program, trace] + ([receipt] if receipt else []),
         input=("\n".join(lines + list(map(str, tokens))) + "\n").encode(),
         check=True,
     )
@@ -122,6 +122,9 @@ def main():
     parser.add_argument(
         "--generate", type=int, default=0, help="additional greedy feedback steps"
     )
+    parser.add_argument(
+        "--receipt", type=Path, help="new directory for P1 functional instruction log"
+    )
     args = parser.parse_args()
     if (
         args.generate < 0
@@ -137,8 +140,17 @@ def main():
         raise ValueError("model hash mismatch")
     tensors = {t.name: t for t in GGUFReader(args.model).tensors}
     layers = 36 if args.full else 1
+    if args.receipt:
+        args.receipt.mkdir()
     with tempfile.TemporaryDirectory() as tmp:
-        actual, ops = execute(args.model, tensors, sequence, layers, Path(tmp))
+        actual, ops = execute(
+            args.model,
+            tensors,
+            sequence,
+            layers,
+            Path(tmp),
+            args.receipt / "stream.txt" if args.receipt else None,
+        )
     emb = tensors["token_embd.weight"]
     if args.generate:
         sequence[len(args.tokens) :] = (
@@ -190,6 +202,8 @@ def main():
                 and a.argmax() == b.argmax()
             ):
                 raise ValueError(metrics)
+    if args.receipt:
+        (args.receipt / "check.json").write_text(json.dumps(result, indent=2))
     print(json.dumps(result, indent=2))
 
 

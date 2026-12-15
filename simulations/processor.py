@@ -244,5 +244,7 @@ if __name__ == "__main__":
     (folder / "layer.asm").write_text(PROGRAM)
     (folder / "layer.bin").write_bytes(assemble(PROGRAM))
     (folder / "trace.json").write_text(json.dumps(report, indent=2, allow_nan=False))
-    (folder / "index.html").write_text(render(report), encoding="utf8")
+    (folder / "index.html").write_text(
+        render(report, linked=(folder / "p1.html").exists()), encoding="utf8"
+    )
     print(error, {k: v for k, v in timing.items() if k != "events"})

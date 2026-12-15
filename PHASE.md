@@ -65,3 +65,16 @@ Next connect P1 to explicit tiled memory events with packed byte counts, SRAM ad
 ### P1 timing verification packet, T-0009
 
 Use the 079c9f2 P1 smoke workload (IDs 1000, 1001, 1002, one feedback step). Reject a mapping if weight reads differ from actual descriptor reads, KV payload differs from the FP32 cache footprint, a tile cannot fit or outputs differ from the conformance gate. Compare one and two dedicated packed tile buffers on the same 4 MiB SRAM budget with 16 rows per tile, 32 B/cycle external service, 12 cycles startup per tile, 128 B/cycle per local bank, 128 packed elements decoded and 128 MACs per cycle. Predict strictly fewer modeled cycles with two buffers at unchanged payload, reject on any tie or reversal. This is a pipeline sanity check, with no silicon or calibration inference. Lead owns interpreter instrumentation and replay. Independent read-only review checks totals and scheduling.
+
+### Reproducing C-0082
+
+With the P1 dependencies above, use a fresh directory name. The local model stays outside Git.
+
+    python -m simulations.packed --full --generate 1 --receipt dist/new-p1
+    python -m simulations.p1_timing dist/new-p1
+    python -m unittest simulations.test_p1_timing simulations.test_packed
+    python -m simulations.p1_view
+
+The last command rebuilds the dashboard from the archived experiments/phase2/p1 receipt. Compare decompressed JSON, not gzip headers. Stream columns are position, token, PC, opcode, destination, sources A/B, descriptor, actual model bytes read, output elements and logical KV bytes. Events contain position, PC, operation, start and exclusive end cycles relative to this position, weight, KV and local byte counts. Single-buffer events precede double-buffer events. Probe output and host traffic are excluded. Both mappings use the same validated functional outputs. The hardware does not execute them twice.
+
+Each instruction costs one issue cycle. Blocking weight DMA feeds a tile bank. Packed reads, decode, MAC and output writeback are serial within a tile. With two separate banks the next DMA may overlap that service. One input latch broadcasts the activation. Static vector slots, latch, tile slots and KV staging must fit. KV is externally resident with a logical read per position and layer, shared by four grouped queries. Vector functions use scalar work proxies, with no calibrated clock or special-function latency. No host duration is promoted to simulated time. C-0082 records this bounded diagnostic. Next vary shared bank ports and early slot release under equal capacity before optimizing any configuration.

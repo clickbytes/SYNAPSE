@@ -3,12 +3,14 @@
 import json
 
 
-def render(report):
+def render(report, *, linked=False):
     """Embed the exact run, including failed proposals, as inert JSON."""
     data = json.dumps(report, allow_nan=False, ensure_ascii=True)
-    return PAGE.replace("@REPORT@", data.replace("<", r"\u003c"))
+    page = PAGE if linked else PAGE.replace(P1_LINK, "")
+    return page.replace("@REPORT@", data.replace("<", r"\u003c"))
 
 
+P1_LINK = '<a style="color:#7ee9cc" href="p1.html">Open Qwen3-4B P1 replay</a>'
 PAGE = r"""<!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -44,7 +46,7 @@ th{position:sticky;top:0;background:#182c3f}
 @media(max-width:740px){.split{display:block}.split>*{margin-bottom:20px}}
 </style>
 <small>SYNAPSE &nbsp; / &nbsp; PHASE II &nbsp; / &nbsp; SYNTHETIC FIXTURE</small>
-<h1>Trace explorer</h1>
+<h1>Trace explorer</h1><a style="color:#7ee9cc" href="p1.html">Open Qwen3-4B P1 replay</a>
 <p>Functional output · Simulated cycles · Uncalibrated hardware assumptions</p>
 <section class="flex" id="stats"></section>
 <section>
