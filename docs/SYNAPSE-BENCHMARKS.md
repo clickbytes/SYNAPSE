@@ -61,6 +61,12 @@ Keep matched unprofiled phase timing and separately retained diagnostic traces. 
 
 `benchmarks.time_attribution.summarize_phase_intervals` accounts for half-open integer-nanosecond intervals inside a declared phase. Concurrent intervals of the same category count once for that category. It reports per-category coverage, time exclusive to each category, cross-category overlap, supported time with no named event, and time outside the declared observation support. These exclusive, overlap, unattributed and unknown durations partition the phase. Summing per-category coverage counts overlapping time more than once. A gap can contain unobserved work. Event occupancy cannot by itself establish the cause of delay or which operation lies on the critical path.
 
+## Request latency candidate
+
+Separate the operator or backend phase boundary from time observed by a requesting client. Client TTFT can include queuing, request and response transport, prompt processing and first-token generation. Register the start and observation points, token counting, handling of reasoning content, stream and context constraints. NVIDIA's AIPerf documentation distinguishes a first qualifying delivered chunk from internal generation and chunk-arrival gaps from aggregate token-normalized cadence. [AIPerf streaming metrics](https://docs.nvidia.com/aiperf/reference/ai-perf-metrics-reference#streaming-metrics)
+
+`benchmarks.token_timing.summarize_token_timing` describes one ordered observation stream on a common nanosecond clock. It reports elapsed time to the first qualifying token delivery and gaps between observed chunks. Individual intervals are available when each observed event carries exactly one verified token. Multi-token chunks leave their internal token times missing. Equal timestamps record a tie at the observation resolution. Interrupted delivery keeps its observed prefix and partial status. Generation-only tokens per second or inverse aggregate throughput does not recover the distribution of individual observed intervals.
+
 ## Calibration
 
 Split measured workloads into calibration and frozen holdout by shape/context or family. Fit only calibration data. Record residuals and prediction intervals; compare with analytical lower/upper bounds. Establish an independent reference for novel memory/interconnect parameters. Do not claim validation of novel silicon from a GPU fit.
