@@ -138,6 +138,7 @@ def run_cpu_memory(manifest_path, collector_path, configuration_id, invocation_i
                "manifest_sha256": digest, "collector_sha256": expected_hash, "project_git_commit": head.stdout.strip(),
                "configuration_id": configuration_id, "invocation_id": invocation_id, "argv": argv,
                "limitations": ["Output is buffered in process memory until exit; output cap does not bound peak memory.",
+                               "The allocation and read caps cover the data buffer and declared timed kernel reads.",
                                "Capture does not prove placement or build provenance."]}
     if topology is not None:
         summary["windows_topology"] = topology
