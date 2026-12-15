@@ -2,16 +2,16 @@
 
 # Brief
 
-**Version 0.2.0** · a research programme, not peer reviewed
+**Version 0.3.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
 | Claims | 133: 12 assumed, 6 reported, 28 checked, 72 computed, 15 derived |
-| Questions | 2 open or proposed, of 41 |
+| Questions | 3 open or proposed, of 42 |
 | Decisions | 2 in force, 0 superseded |
-| Iterations | 3: 3 closed |
+| Iterations | 4: 1 running, 3 closed |
 | Sources | 41: 41 extract |
 | Open tasks | 2, of which 1 are blocked or need outside input |
 | Changes, by the way each cut | 2 against, 0 for, 42 neutral |
@@ -162,10 +162,11 @@ Nothing yet.
 | --- | --- | --- | --- | --- |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
 | [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
+| [Q-0042](../questions/Q-0042.md) | Does the row design remain competitive under routed reductions and energy limits? | proposed | active · I-0004 | Enumerate the locked space, test the selected design on new cases, isolate last-layer error and audit energy feasibility. |
 
 ## Iterations under way
 
-None.
+- [I-0004](../iterations/I-0004.md) · running · Does the row design remain competitive under routed reductions and energy limits? · on Q-0042
 
 ## Blocked tasks and tasks needing outside input
 

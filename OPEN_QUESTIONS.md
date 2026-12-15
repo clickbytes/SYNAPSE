@@ -16,6 +16,14 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position.
 
+## Q-0042 · Does the row design remain competitive under routed reductions and energy limits?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0042.md)
+
+**Under way in:** I-0004
+
+**What would close it.** Enumerate the locked space, test the selected design on new cases, isolate last-layer error and audit energy feasibility.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
