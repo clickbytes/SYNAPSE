@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from benchmarks.check_fixed_token_input import check_fixed_token_input
-from benchmarks.run_frozen_matrix import validate_manifest
+from benchmarks.run_frozen_matrix import sha256_file, validate_manifest
 
 
 def _pairs(pairs):
@@ -144,6 +144,8 @@ def main(argv=None):
     parser.add_argument("--rtol", type=float)
     parser.add_argument("--manifest")
     parser.add_argument("--input-file", help="fixed-token schedule whose exact bytes match the manifest")
+    parser.add_argument("--cpu-raw", help="retained raw CPU output")
+    parser.add_argument("--cuda-raw", help="retained raw CUDA output")
     args = parser.parse_args(argv)
     if args.input_file is not None and not args.manifest:
         parser.error("--input-file requires --manifest")
@@ -155,6 +157,10 @@ def main(argv=None):
     scope_status = "undeclared"
     input_verification = {"status": "not_applicable" if not args.manifest else "declaration_only",
                           "backend_consumption": "unverified", "input_sha256": None, "phases": None}
+    check_raw = args.cpu_raw is not None or args.cuda_raw is not None
+    raw_verification = {"status": "unverified" if check_raw else "declaration_only",
+                        "cpu_sha256": None, "cuda_sha256": None,
+                        "limit": "Hashes bind supplied bytes to artifact declarations; normalization and execution remain unverified."}
     if args.input_file is not None:
         input_verification["status"] = "unverified"
     try:
@@ -162,6 +168,17 @@ def main(argv=None):
         raw_cuda = Path(args.cuda).read_bytes()
         cpu = json.loads(raw_cpu.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_constant)
         cuda = json.loads(raw_cuda.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_constant)
+        if check_raw:
+            if args.cpu_raw is None or args.cuda_raw is None:
+                raise ValueError("both --cpu-raw and --cuda-raw are required")
+            cpu_raw_hash = sha256_file(Path(args.cpu_raw))
+            cuda_raw_hash = sha256_file(Path(args.cuda_raw))
+            raw_verification.update(cpu_sha256=cpu_raw_hash, cuda_sha256=cuda_raw_hash)
+            if (not isinstance(cpu, dict) or not isinstance(cuda, dict)
+                    or cpu.get("raw_output_sha256") != cpu_raw_hash or cuda.get("raw_output_sha256") != cuda_raw_hash):
+                raw_verification["status"] = "mismatch"
+                raise ValueError("raw output SHA-256 differs from normalized artifact")
+            raw_verification["status"] = "checked"
         if args.manifest:
             raw_manifest = Path(args.manifest).read_bytes()
             manifest = validate_manifest(json.loads(
@@ -204,6 +221,7 @@ def main(argv=None):
         report = {"status": "inconclusive", "scientific_acceptance": "unverified", "errors": [str(exc)]}
     report["tolerance_source"] = tolerance_source
     report["input_verification"] = input_verification
+    report["raw_output_verification"] = raw_verification
     if args.manifest:
         report["scope_status"] = scope_status
         report["scope_limit"] = "Declared configuration and output descriptors only. Execution provenance is unverified."

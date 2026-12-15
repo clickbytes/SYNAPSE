@@ -11,6 +11,36 @@ from tests.test_fixed_token_comparison import artifact
 
 
 class TestRegisteredScope(unittest.TestCase):
+    def test_paired_raw_artifacts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            outputs = [root / "cpu.json", root / "cuda.json"]
+            raw_paths = [root / "cpu.raw", root / "cuda.raw"]
+            for path, contents in zip(raw_paths, (b"cpu-data", b"cuda-data")):
+                path.write_bytes(contents)
+            for path, raw, backend in zip(outputs, raw_paths, ("cpu", "cuda")):
+                path.write_text(json.dumps(artifact(backend, [0, 0]) |
+                                           {"raw_output_sha256": hashlib.sha256(raw.read_bytes()).hexdigest()}))
+            command = [sys.executable, "-m", "benchmarks.compare_fixed_token_outputs", *(str(p) for p in outputs),
+                       "--atol", "0", "--rtol", "0"]
+            def invoke(extra):
+                result = subprocess.run(command + extra, capture_output=True, text=True, timeout=10)
+                return result.returncode, json.loads(result.stdout)
+            self.assertEqual(invoke([])[1]["raw_output_verification"]["status"], "declaration_only")
+            args = ["--cpu-raw", str(raw_paths[0]), "--cuda-raw", str(raw_paths[1])]
+            code, report = invoke(args)
+            self.assertEqual((code, report["raw_output_verification"]["status"]), (0, "checked"))
+            self.assertEqual(report["raw_output_verification"]["cpu_sha256"], hashlib.sha256(b"cpu-data").hexdigest())
+            self.assertEqual(invoke(["--cpu-raw", str(raw_paths[0])])[0], 2)
+            self.assertEqual(invoke(["--cpu-raw", str(raw_paths[1]), "--cuda-raw", str(raw_paths[0])])[1]
+                             ["raw_output_verification"]["status"], "mismatch")
+            raw_paths[0].write_bytes(b"changed")
+            code, report = invoke(args)
+            self.assertEqual((code, report["status"], report["raw_output_verification"]["status"]),
+                             (2, "inconclusive", "mismatch"))
+            raw_paths[0].unlink()
+            self.assertEqual(invoke(args)[0], 2)
+
     def test_manifest_scope_and_legacy(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

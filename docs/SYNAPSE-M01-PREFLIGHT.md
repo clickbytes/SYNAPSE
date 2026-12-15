@@ -46,6 +46,8 @@ Compare two retained artifacts with `python -m benchmarks.compare_fixed_token_ou
 
 Add `--input-file INPUT.json` in manifest mode to validate the schedule and check its exact digest against the manifest. The report includes the per-phase counts for the checked file. A missing, malformed or changed supplied file leaves the comparison inconclusive. A comparison without the file uses the declared digests. Both modes leave actual backend consumption unverified.
 
+Supply both `--cpu-raw CPU_RAW` and `--cuda-raw CUDA_RAW` to check the retained output bytes against the corresponding normalized artifacts' declared raw hashes. Missing or mismatched files make the comparison inconclusive. Reproduce the normalization separately from those raw artifacts and record the extractor identity. Matching hashes confirm which files were submitted for review.
+
 Declare `protocol.fixed_token_scopes` as a list with one object per required `configuration_id`, plus `quantity`, `dtype` and the ordered `positions` and `components` for that configuration. The normalizer uses the schema's fixed position/component axis order. The comparator checks that both artifacts match the same registered scope. This catches a case where CPU and CUDA report identical data for the wrong quantity or positions. For a registered preflight, require `scope_status: matched` as well as comparison success. A legacy manifest without scopes may still yield a descriptive comparison with `scope_status: undeclared`.
 
 A scope ID names a preflight configuration. The protocol must state which benchmark cells it covers and why the numerical gate transfers to them. A matching scope alone does not link a preflight run to a performance cell.
