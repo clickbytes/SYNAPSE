@@ -139,3 +139,6 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0131](../claims/C-0131.md) | Held-out service reverses projection order and leaves A2 unselected | computation | computed | unknown | not compared |
 | [C-0132](../claims/C-0132.md) | Complete layer replay agrees across ownership modes but misses FP32 at depth 36 | computation | computed | unknown | not compared |
 | [C-0133](../claims/C-0133.md) | Fixed rows match the free layout oracle on the locked complete-layer screen | computation | computed | unknown | not compared |
+| [C-0134](../claims/C-0134.md) | Common residuals leave final layer disagreement sensitive to both feed-forward branches | computation | computed | unknown | not compared |
+| [C-0135](../claims/C-0135.md) | Row multicast retains the cycle minimum across four routed service grids | computation | computed | unknown | not compared |
+| [C-0136](../claims/C-0136.md) | Energy bounds expose a bus versus tree break-even without establishing power | computation | computed | unknown | not compared |

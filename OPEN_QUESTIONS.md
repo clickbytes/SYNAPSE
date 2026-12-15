@@ -57,3 +57,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0037](questions/Q-0037.md) · Can the CUDA stream priority hint recover operator readiness without slowing the pair? · answered by C-0068
 - [Q-0039](questions/Q-0039.md) · Can a bounded design beat both matched references on unseen shapes? · answered by C-0077, C-0078
 - [Q-0041](questions/Q-0041.md) · Does costed adaptive placement beat fixed ownership on complete Qwen layers? · answered by C-0132, C-0133
+- [Q-0042](questions/Q-0042.md) · Does the row design remain competitive under routed reductions and energy limits? · answered by C-0134, C-0135, C-0136

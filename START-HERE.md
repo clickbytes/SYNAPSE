@@ -5,7 +5,11 @@ Independent AI Hardware Architecture Discovery Laboratory.
 
 This checkout is an initialized research project. Start with the [research brief](build/BRIEF.md), [claims and evidence](claims/README.md) and [open questions](OPEN_QUESTIONS.md). Run `python research.py handoff` for the live queue. The original ResearchGraph example is excluded from SYNAPSE evidence.
 
-## Current work | Architecture Discovery III
+## Current work | Routed projections
+
+Read [the four-stage report](docs/ROUTES.md) for controlled numerical substitutions, 1152 designs, five optimizers and energy thresholds. The interactive explorer below covers the earlier eight-bit space.
+
+## Previous work | Architecture Discovery III
 
 Open the [36-layer explorer](dashboard/processor/layers.html) offline and read the [results and replay instructions](docs/DISCOVERY-III.md). Fixed rows tied the free oracle. FP32 verification failed at the last layer. No A2 was selected.
 

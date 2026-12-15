@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.2.0** · a research programme, not peer reviewed
+**Version 0.3.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 133: 12 assumed, 6 reported, 28 checked, 72 computed, 15 derived |
-| Questions | 2 open or proposed, of 41 |
+| Claims | 136: 12 assumed, 6 reported, 28 checked, 75 computed, 15 derived |
+| Questions | 2 open or proposed, of 42 |
 | Decisions | 2 in force, 0 superseded |
-| Iterations | 3: 3 closed |
+| Iterations | 4: 4 closed |
 | Sources | 41: 41 extract |
 | Open tasks | 2, of which 1 are blocked or need outside input |
-| Changes, by the way each cut | 2 against, 0 for, 42 neutral |
+| Changes, by the way each cut | 2 against, 0 for, 45 neutral |
 
 ## What has been overturned
 
@@ -155,6 +155,9 @@ Nothing yet.
 - [C-0131](../claims/C-0131.md) · computation, computed · On the frozen two-request 1152-position service grid at least one shortlisted genome remained nondominated in every case. Neither minimized cycles throughout. Column placement was nondominated in 20 cases and row placement in 13. Both native projections passe…
 - [C-0132](../claims/C-0132.md) · computation, computed · On four Qwen3-4B positions the two FP64 ownership decompositions agree within tolerance across all 36 layers. Both fail the separate FP32 gate at the last layer.
 - [C-0133](../claims/C-0133.md) · computation, computed · On the locked simulated 36-layer sequence fixed rows on 11011011 tie the free placement oracle. All charged variants lose, rejecting the I-0003 prediction.
+- [C-0134](../claims/C-0134.md) · computation, computed · In the four-position layer 35 replay, forcing the same FP32 residual leaves 17 output misses per decomposition. Forcing both activated gate and up after the common norm removes final misses.
+- [C-0135](../claims/C-0135.md) · computation, computed · 11011011000 minimizes summed simulated cycles in all four two-workload validation grids of 1152 designs.
+- [C-0136](../claims/C-0136.md) · computation, computed · On the two validation cases, row tree projection traffic is 149/56 times the row bus traffic in byte-hops. The bus can lose its communication energy advantage if transmission costs differ.
 
 ## Open questions
 
@@ -173,7 +176,8 @@ None.
 
 ## Latest released changes
 
-**0.2.0 (2026-12-15)**
+**0.3.0 (2026-12-15)**
 
-- [against] C-0133 rejects paid adaptive layout selection on the locked 36-layer sequence. Even the free oracle ties fixed rows.
-- [neutral] C-0132 verifies row and column agreement on four positions but records 16 last-layer misses per comparison against FP32.
+- [neutral] C-0134 narrows the final layer discrepancy to a sensitivity involving both feed-forward branches.
+- [neutral] C-0135 finds the same row multicast minimum on routed validation. Q-learning missed the training optimum in five trials.
+- [neutral] C-0136 bounds projection energy without establishing a physical advantage.
