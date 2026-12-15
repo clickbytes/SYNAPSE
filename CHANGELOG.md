@@ -10,6 +10,8 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 - [neutral] C-0157–C-0159 bound shared head capability, demonstrate causal grouped prefill and remove apparent near gains, including feasible separately tuned all-logit schedules.
 - [neutral] C-0161 and C-0163 bound scaled service, resource Pareto vectors and conditional pipeline joint numeric rate targets; no calibrated silicon superiority or A2 selection.
 
+- [neutral] C-0164 establishes bitwise synthetic scalar direct packed-coefficient projection, not physical avoidance of decoded transport.
+
 ## 0.7.0 (2026-12-15)
 
 - [neutral] C-0149 and C-0150 show that reduced model traffic can coexist with poor interactive service and that the bounded bandit does not beat suspension.

@@ -197,6 +197,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0161](../claims/C-0161.md) | The registered scaled architecture misses two historical GPU rate targets despite higher resources | computation | computed | unknown | not compared |
 | [C-0162](../claims/C-0162.md) | Independent decoder and decoded SRAM port service are added resources in the pipeline | assumption | assumed | unknown | not compared |
 | [C-0163](../claims/C-0163.md) | Only the optimistic provisioned stream pipeline meets the three historical numeric targets jointly | computation | computed | unknown | not compared |
+| [C-0164](../claims/C-0164.md) | Direct packed coefficients reproduce synthetic ordered projection without an expanded row | computation | computed | unknown | not compared |
 
 ## 3. What is open
 

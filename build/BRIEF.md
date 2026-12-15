@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 163: 15 assumed, 6 reported, 28 checked, 99 computed, 15 derived |
+| Claims | 164: 15 assumed, 6 reported, 28 checked, 100 computed, 15 derived |
 | Questions | 5 open or proposed, of 50 |
 | Decisions | 3 in force, 0 superseded |
 | Iterations | 9: 1 running, 8 closed |
 | Sources | 41: 41 extract |
 | Open tasks | 3, of which 2 are blocked or need outside input |
-| Changes, by the way each cut | 3 against, 0 for, 55 neutral |
+| Changes, by the way each cut | 3 against, 0 for, 56 neutral |
 
 ## What has been overturned
 
@@ -185,6 +185,7 @@ Nothing yet.
 - [C-0161](../claims/C-0161.md) · computation, computed · In 5376 matched analytical CC/NN rows at nominal 1 GHz, neither placement reaches historical numerical targets 118.309 and 106.270 tok/s at H320 and H512; at H832 75.342 is reached by 1/336 CC and 5/336 penalty-NN vectors for r1 (1 and 2 for r4). Maximum CC r…
 - [C-0162](../claims/C-0162.md) · assumption, assumed · Assume independent packed DMA, decoder and MAC stages with two packed and two conservatively charged decoded banks, separate read/write service S and independent unpack/commit ports, no cross-matrix overlap. In stream-port mode each decode/write and read/MAC…
 - [C-0163](../claims/C-0163.md) · computation, computed · Among 1764 rows and 7056 conditional schedules, joint historical rate target gate passes for one CC and two NN vectors only with stream-port mode and r1. Serial-port and r4 joint pass count zero. At fixed maximum other resources the minimum passing NN link is…
+- [C-0164](../claims/C-0164.md) · computation, computed · On 2026-12-15, a C++ synthetic direct Q4_K/Q6_K coefficient producer matches all 1,118,208 individually decoded coefficients, 672 FP64 ordered sums and 672 FP32 outputs bitwise over 96 registered cases; no nonfinite result. A logical expanded-row array is not…
 
 ## Open questions
 

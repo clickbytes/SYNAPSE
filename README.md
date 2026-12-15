@@ -86,7 +86,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-163 claims stand: 15 assumed, 6 reported, 28 checked, 99 computed, 15 derived.
+164 claims stand: 15 assumed, 6 reported, 28 checked, 100 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -251,6 +251,7 @@ Nothing has been refuted yet.
 - [C-0161](claims/C-0161.md) · computation, computed · In 5376 matched analytical CC/NN rows at nominal 1 GHz, neither placement reaches historical numerical targets 118.309 and 106.270 tok/s at H320 and H512; at H832 75.342 is reached by 1/336 CC and 5/336 penalty-NN vectors for r1 (1 and 2 f…
 - [C-0162](claims/C-0162.md) · assumption, assumed · Assume independent packed DMA, decoder and MAC stages with two packed and two conservatively charged decoded banks, separate read/write service S and independent unpack/commit ports, no cross-matrix overlap.
 - [C-0163](claims/C-0163.md) · computation, computed · Among 1764 rows and 7056 conditional schedules, joint historical rate target gate passes for one CC and two NN vectors only with stream-port mode and r1.
+- [C-0164](claims/C-0164.md) · computation, computed · On 2026-12-15, a C++ synthetic direct Q4_K/Q6_K coefficient producer matches all 1,118,208 individually decoded coefficients, 672 FP64 ordered sums and 672 FP32 outputs bitwise over 96 registered cases; no nonfinite result.
 
 ## What is open, and who has to move it
 

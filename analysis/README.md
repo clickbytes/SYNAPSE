@@ -66,3 +66,5 @@ C-0079 uses simulations/control.py on controls.zip. The command python -m simula
 | C-0162–C-0163 | experiments/cost/pipeline-summary.json and pipeline.json.gz | python -m simulations.projection_pipeline --check |
 
 See docs/COST.md and linked preregistrations. All commands are deterministic CPU-only shape/event replay; T-0008 remains binding. No new native model timing or GPU launch. Prior FP16-KV CPU/GPU timings are numeric targets, not matched performance observations of these FP32-KV simulations.
+
+C-0164: compile and execute packed_bypass_probe.cpp using the exact command in docs/PACKED-BYPASS.md, compare stdout with experiments/cost/bypass-native.json. This tests scalar synthetic accuracy, not performance or physical traffic.
