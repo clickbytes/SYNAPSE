@@ -16,6 +16,14 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position.
 
+## Q-0043 · Can fanout costs reverse the row bus ranking under matched projection resources?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0043.md)
+
+**Under way in:** I-0005
+
+**What would close it.** Report exact break-even intervals, matched capacity and per-link scenarios, independent packet checks and controlled feed-forward comparisons. Do not equate switched bits to energy.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002

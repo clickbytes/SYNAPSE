@@ -10,4 +10,4 @@ One row per released version, newest first. Computed from `CHANGELOG.md`, the it
 | 0.2.0 | 2026-12-15 | [I-0003](iterations/I-0003.md) | Q-0041 Does costed adaptive placement beat fixed ownership on complete Qwen layers? | Reject the prediction and answer Q-0041 within this screen. | no | against | [v0.2.0](https://github.com/clickbytes/SYNAPSE/tree/v0.2.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.2.0) |
 | 0.1.0 | 2026-12-15 | [I-0001](iterations/I-0001.md) | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | Accept the local margin only. | yes | against | [v0.1.0](https://github.com/clickbytes/SYNAPSE/tree/v0.1.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.1.0) |
 
-No version is in progress.
+In progress: version 0.4.0, on the branch `version/0.4`; not released.
