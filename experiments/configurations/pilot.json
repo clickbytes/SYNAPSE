@@ -5,7 +5,7 @@
     "collector_sha256": "e28fc71e63a8b54ac2f6f29fc20b960f08237b61d939a49339dd311a11669702",
     "windows_topology": {
       "path": "experiments/inventory/host-windows-topology-2026-12-15.json",
-      "sha256": "1bc5cfda1c98884d45ab7eff2dba11fabd069b132d465b57216dbdc7639164c5"
+      "sha256": "7292a0437fe74611e98a6f75bb798eb02f1002136095f4f4ecd3514fe7ba3da1"
     }
   },
   "budget": {
