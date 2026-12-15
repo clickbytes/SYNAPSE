@@ -34,6 +34,19 @@ def fixture(root):
 
 
 class TestRunCpuMemory(unittest.TestCase):
+    def test_bad_position_policy_never_starts_collector(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            manifest, executable = fixture(root)
+            document = json.loads(manifest.read_bytes())
+            document["configurations"][0]["position_checks"] = "true"
+            manifest.write_text(json.dumps(document))
+            with patch.object(launcher.subprocess, "run") as process:
+                with self.assertRaisesRegex(ValueError, "position_checks declaration must be boolean"):
+                    launcher.run_cpu_memory(manifest, executable, "small", "one", root / "dist" / "synapse")
+            process.assert_not_called()
+            self.assertFalse((root / "dist").exists())
+
     def test_manifest_mismatch_aborts_before_process(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

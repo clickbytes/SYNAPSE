@@ -37,6 +37,30 @@ def _expected_checksum(count):
     return result
 
 
+def validate_position_checks(entry, document):
+    """Check declared final-buffer probes against the registered CPU read pattern."""
+    required = entry.get("position_checks", False)
+    if type(required) is not bool:
+        raise ValueError("position_checks declaration must be boolean")
+    if "position_checks" not in document:
+        if required:
+            raise ValueError("required position checks missing")
+        return
+    read_bytes = entry.get("read_bytes")
+    if entry.get("operation") != "streaming" or type(read_bytes) is not int or read_bytes < 8 or read_bytes % 8:
+        raise ValueError("position checks require a CPU streaming footprint in uint64 elements")
+    elements = read_bytes // 8
+    indices = sorted({0, (elements - 1) // 2, elements - 1})
+    checks = document["position_checks"]
+    if not isinstance(checks, list) or len(checks) != len(indices):
+        raise ValueError("invalid position checks")
+    for check, index in zip(checks, indices):
+        if (not isinstance(check, dict) or set(check) != {"index", "value"}
+                or type(check["index"]) is not int or check["index"] != index
+                or check["value"] != str(index ^ 0x9e3779b97f4a7c15)):
+            raise ValueError("invalid position checks")
+
+
 def normalize_cpu_capture(manifest_path, raw_path, configuration_id, invocation_id, *, returncode):
     """Bind declared collector output to manifest; raises ValueError on structural mismatch."""
     manifest_raw = Path(manifest_path).read_bytes()
@@ -91,6 +115,7 @@ def normalize_cpu_capture(manifest_path, raw_path, configuration_id, invocation_
             or type(raw.get("declared_read_bytes_per_sample")) is not int or raw["declared_read_bytes_per_sample"] != read_bytes
             or type(raw.get("requested_samples")) is not int or raw["requested_samples"] != expected):
         raise ValueError("collector work or requested samples differ from manifest")
+    validate_position_checks(entry, raw)
     if returncode is not None and type(returncode) is not int:
         raise ValueError("returncode must be an integer or null")
     expected_checksum = _expected_checksum(raw["elements"])
@@ -128,4 +153,6 @@ def normalize_cpu_capture(manifest_path, raw_path, configuration_id, invocation_
             "normalization_limit": "Manifest provenance and collector bytes are declarations, not proof of execution or placement."}
     if observed_affinity is not None:
         trial["affinity"] = observed_affinity
+    if "position_checks" in raw:
+        trial["position_checks"] = raw["position_checks"]
     return trial

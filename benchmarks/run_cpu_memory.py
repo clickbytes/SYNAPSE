@@ -102,6 +102,8 @@ def run_cpu_memory(manifest_path, collector_path, configuration_id, invocation_i
                                                    for k in ("kernel", "device", "footprint", "placement")):
             raise ValueError("configuration provenance declarations required")
         declared_cpu_affinity(entry)
+        if type(entry.get("position_checks", False)) is not bool:
+            raise ValueError("position_checks declaration must be boolean")
     selected = [entry for entry in entries if entry["configuration_id"] == configuration_id and entry["invocation_id"] == invocation_id]
     if len(selected) != 1:
         raise ValueError("selected configuration/invocation not found")

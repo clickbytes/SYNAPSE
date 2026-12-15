@@ -4,6 +4,7 @@ import hashlib
 from pathlib import Path
 
 from benchmarks.analyze_memory_trial import analyze_memory_trial
+from benchmarks.normalize_cpu_memory_capture import validate_position_checks
 from benchmarks.verify_captured_run import _decode_json
 
 
@@ -70,6 +71,7 @@ def verify_memory_trial(manifest_path, trial_path):
     fields += ["read_bytes", "write_bytes"] if entry["operation"] == "streaming" else ["hops"]
     if any(field not in trial or not _same(trial[field], entry[field]) for field in fields):
         raise ValueError("trial configuration differs from manifest")
+    validate_position_checks(entry, trial)
     analysis = analyze_memory_trial(trial)
     return {"schema": "synapse-memory-trial-verification/0.1", "status": analysis["status"],
             "scientific_acceptance": "unverified", "manifest_sha256": digest,

@@ -7,6 +7,7 @@
 #include <exception>
 #include <iostream>
 #include <limits>
+#include <utility>
 #include <vector>
 #include "memory_cpu_affinity.h"
 
@@ -48,8 +49,12 @@ int main(int argc, char** argv) {
         std::uint64_t data[] = {UINT64_C(0x9e3779b97f4a7c15), UINT64_C(0x9e3779b97f4a7c14),
                                 UINT64_C(0x9e3779b97f4a7c17), UINT64_C(0x9e3779b97f4a7c16)};
         const bool initial = synapse_memory_read_once(data, 4) == expected_checksum(4);
+        std::swap(data[0], data[1]);
+        const bool position_check = synapse_memory_read_once(data, 4) == expected_checksum(4)
+                                    && data[0] != UINT64_C(0x9e3779b97f4a7c15);
+        std::swap(data[0], data[1]);
         data[1] ^= 1;
-        const bool ok = initial && synapse_memory_read_once(data, 4) != expected_checksum(4)
+        const bool ok = initial && position_check && synapse_memory_read_once(data, 4) != expected_checksum(4)
                         && synapse_memory_read_once(data, 0) == expected_checksum(0);
         std::cout << "{\"self_test\":\"" << (ok ? "pass" : "fail") << "\"}\n";
         return ok ? 0 : 1;
@@ -111,6 +116,15 @@ int main(int argc, char** argv) {
             results.push_back({seconds, checksum});
             if (checksum != expected || !(seconds > 0)) { valid = false; break; }
         }
+        // These bounded reads occur after all timed samples, not between them.
+        const std::size_t candidates[] = {0, (data.size() - 1) / 2, data.size() - 1};
+        std::vector<std::pair<std::size_t, std::uint64_t>> positions;
+        for (const auto index : candidates) {
+            if (!positions.empty() && positions.back().first == index) continue;
+            const auto value = data[index];
+            positions.emplace_back(index, value);
+            if (value != (static_cast<std::uint64_t>(index) ^ UINT64_C(0x9e3779b97f4a7c15))) valid = false;
+        }
         const bool affinity_after = !seen_cpu || synapse_affinity::verify(group, cpu);
         if (!affinity_after) valid = false;
         std::cout.precision(std::numeric_limits<double>::max_digits10);
@@ -123,6 +137,11 @@ int main(int argc, char** argv) {
             std::cout << "{\"index\":" << i + 1 << ",\"elapsed_seconds\":" << results[i].seconds
                       << ",\"checksum\":\"" << results[i].checksum << "\",\"checksum_matches\":"
                       << (results[i].checksum == expected ? "true" : "false") << '}';
+        }
+        std::cout << "],\"position_checks\":[";
+        for (std::size_t i = 0; i < positions.size(); ++i) {
+            if (i) std::cout << ',';
+            std::cout << "{\"index\":" << positions[i].first << ",\"value\":\"" << positions[i].second << "\"}";
         }
         std::cout << ']';
         if (seen_cpu) {
