@@ -41,6 +41,12 @@ Factor architecture into composable, compatible dimensions: scalar/vector/tensor
 
 Search objectives: latency (TTFT, TPOT and tail latency), throughput, joules/token at consistent measurement boundary, cost including NRE amortization and yield assumptions, volume, acoustic/thermal limits, memory capacity, quality and flexibility. Use hard constraints for correctness, capacity and physical feasibility before scalar rewards. Pareto comparisons must use uncertainty intervals and a fixed workload mix.
 
+## Architecture and workload controls
+
+The CENT study provides a PIM/near-memory and CXL design to examine. Its modeled internal bank bandwidth and its physical A100 reference's external memory bandwidth describe different interfaces. A fair comparison must account for the selected operation, batch and precision as well as local bank activity, host work and inter-device communication. A targeted test could hold the model and quality fixed while reducing bytes across one chosen interface. If the reduced traffic does not improve the preregistered latency or energy objective after synchronization, communication and control costs, the proposed movement advantage remains unsupported for that workload. CENT's full published artifact workflow exceeds the current short working block. [S-0026](../sources/S-0026.md)
+
+The draft reference workload includes a dense grouped-query candidate. Preserve a model of state size and access pattern that can later express other choices. Latent attention can store a compressed KV representation plus a positional key, changing the per-token state slope. A selective state space recurrence can update fixed-size state at fixed model dimensions without accessing a growing table of past keys and values. Treat these as separate model families. Compare hardware within each family at matched model dimensions, precision, workload and measurement boundaries, with verified model quality. Use a held-out family to test whether a finding survives a change in state layout before generalizing it. [Grouped-query attention](../sources/S-0017.md) [Latent attention](../sources/S-0027.md) [Selective state spaces](../sources/S-0028.md)
+
 ## Fidelity ladder
 
 L0 analytical bounds; L1 discrete-event/trace model; L2 detailed memory/network/cycle simulation; L3 RTL/synthesis/area/timing/power estimates; L4 physical FPGA component validation. Label every output with fidelity and evidence type. FPGA does not by itself establish ASIC cost or power.
