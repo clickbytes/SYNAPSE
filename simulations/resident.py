@@ -6,7 +6,7 @@ from pathlib import Path
 import json
 import subprocess
 import tempfile
-from simulations.request_enable import ROOT, load, simulate, Hardware, ceil
+from simulations.cell_area import ROOT
 
 DESIGNS = ((4, 64), (4, 128), (8, 64))
 
@@ -35,6 +35,8 @@ def evaluate(cases, *, account=False):
 
 
 def workload():
+    from simulations.request_enable import load, simulate, Hardware, ceil
+
     stream, events, _ = load()
     h = Hardware()
     baseline = simulate(stream, h)
@@ -70,6 +72,8 @@ def workload():
 
 
 def run():
+    from simulations.request_enable import Hardware
+
     work, fixed, base = workload()
     prior = json.loads((ROOT / "continuous.json").read_text())
     controls = {

@@ -1,3 +1,4 @@
+import shutil
 import json
 import unittest
 from simulations.depth import DESIGNS, ROOT, evaluate
@@ -22,6 +23,7 @@ class DepthTest(unittest.TestCase):
                 if not row["stalled"]:
                     self.assertEqual(x["masked"], 0)
 
+    @unittest.skipUnless(shutil.which("g++"), "requires g++")
     def test_wrap(self):
         base = (5, 256, 144, 8, 64, 128, 1, 1, 0, 0, 0, 0, 1)
         cases = [base, *(base + (i,) for i in range(9))]

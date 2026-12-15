@@ -1,9 +1,13 @@
+import shutil
 import json
 import unittest
 from simulations.compact import ROOT, synthesize, verify
 
 
 class RollingTest(unittest.TestCase):
+    @unittest.skipUnless(
+        shutil.which("yosys") or shutil.which("yowasp-yosys"), "requires Yosys"
+    )
     def test_control(self):
         self.assertEqual(verify(synthesize(8, compact=True)), 144)
         with self.assertRaises(ArithmeticError):

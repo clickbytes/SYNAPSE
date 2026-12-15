@@ -1,7 +1,11 @@
+import shutil
 import unittest
 from simulations.turnover import collisions, verify, synthesize
 
 
+@unittest.skipUnless(
+    shutil.which("yosys") or shutil.which("yowasp-yosys"), "requires Yosys"
+)
 class TurnoverTest(unittest.TestCase):
     def test_control(self):
         net = synthesize(8, compact=True, turnover=True)
