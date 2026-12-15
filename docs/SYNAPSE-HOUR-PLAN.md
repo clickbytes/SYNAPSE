@@ -77,6 +77,13 @@ If the author selects the inference reference, decide whether the first result s
 
 Matched host-thread settings isolate a design choice within each pair. A conclusion about optimized CPU and GPU references requires a separate tuning protocol. Let each backend use its own eligible configuration under equal tuning budgets, keep the same workload and quality requirements, and evaluate the frozen selections on held-out executions. The initial paired comparison has a narrower feasibility target.
 
+| Status | Evidence at handoff |
+| --- | --- |
+| GREEN | ResearchGraph validation passed at 15 records, with 8 source extracts. The validator and tools suite ran 282 tests with 3 skips. The CUDA metadata probe and Windows timing-free CPU checks passed. |
+| YELLOW | The author has yet to select the hypothesis and first question. Model, exact workload build, placement, numerical gate and resource budget remain open. Linux CPU affinity has synthetic coverage for command mapping; the native backend was not exercised locally. |
+| GRAY | Physical CPU and GPU throughput, latency, controlled energy and alternative architectures remain unmeasured. |
+| RED | No architecture family or scientific hypothesis was rejected in this working block. |
+
 ### Starting status
 
 - **GREEN:** project initialization, synthetic smoke check, ResearchGraph validation and benchmark-runner manifest checks passed in their tested conditions.
