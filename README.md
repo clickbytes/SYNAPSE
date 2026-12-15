@@ -65,8 +65,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## What is happening now
 
-- No iteration has been closed yet.
-- Under way: [I-0001](iterations/I-0001.md) Test fixed-affinity footprint sensitivity before architecture comparison · running · on the branch `version/0.1`
+- Last closed iteration: [I-0001](iterations/I-0001.md) Test fixed-affinity footprint sensitivity before architecture comparison
+  - Question: [Q-0002](questions/Q-0002.md) Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?
+  - Decision: Accept the local margin only.
+  - Direction of its changes: neutral
 - Recommended next: [Q-0003](questions/Q-0003.md) Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?
   - Needs: data
   - To be worked on the branch `version/0.2`
@@ -77,7 +79,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-69 claims stand: 11 assumed, 6 reported, 23 checked, 14 computed, 15 derived.
+70 claims stand: 11 assumed, 6 reported, 24 checked, 14 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -148,13 +150,13 @@ Nothing has been refuted yet.
 - [C-0067](claims/C-0067.md) · observation, checked · On 2026-12-15 in Q-0036, the shared CUDA runner reproduced the strong primer-route timing classes in the native recurrence but neither timing class in any of eight SGEMM processes.
 - [C-0068](claims/C-0068.md) · observation, checked · On 2026-12-15 in Q-0037, raising the adverse-route compute stream to the highest available priority improved its completion by less than 10 microseconds in all eight matched block-by-order comparisons.
 - [C-0069](claims/C-0069.md) · assumption, assumed · Fixed teacher-forced tokens can stand in for dense inference phase timing at a matched shape on this model.
+- [C-0070](claims/C-0070.md) · observation, checked · On 2026-12-15 logical CPU 2 gave DERIVED small/large useful read ratios 4.452 and 5.401 across two reversed blocks, nine MEASURED times per process.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU?<br>Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
-| active I-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? |
+| data (the project can do these unaided) | Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU?<br>Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0039 Can a bounded design beat both matched references on unseen shapes?<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 
 ## Recent versions
 

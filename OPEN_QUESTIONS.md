@@ -4,14 +4,6 @@
 
 Generated from the question records in `questions/`: where the thinking forks, what would close each fork, and what it needs.
 
-## Q-0002 · Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0002.md)
-
-**Under way in:** I-0001
-
-**What would close it.** After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small sequence. Both complete block ratios must exceed the registered factor to support the prediction within these conditions. A complete block at or below it counts against that prediction. Missing passes, incompatible builds or unknown order leave the comparison inconclusive. The two blocks give limited repeatability evidence and do not establish cache residency or DRAM bandwidth.
-
 ## Q-0003 · Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0003.md)
@@ -30,9 +22,16 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes.
 
+## Q-0039 · Can a bounded design beat both matched references on unseen shapes?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0039.md)
+
+**What would close it.** Freeze a design before test, compare both phases and evaluate physical and numerical uncertainty. Withhold a positive finding if feasibility or quality is speculative.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
+- [Q-0002](questions/Q-0002.md) · Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? · answered by C-0070
 - [Q-0005](questions/Q-0005.md) · Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget? · answered by C-0004, C-0005
 - [Q-0006](questions/Q-0006.md) · Does bounded decode blocking erase the static split first-token advantage against a shared phase-aware scheduler? · answered by C-0007, C-0008
 - [Q-0007](questions/Q-0007.md) · How does decode fragment overhead change the shared-first guarantee and individual first-token times? · answered by C-0010, C-0011, C-0012

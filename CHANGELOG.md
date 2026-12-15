@@ -6,6 +6,8 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+- [neutral] I-0001 replaces an untested CPU footprint prediction with two passing blocks (C-0070). No DRAM attribution.
+
 - [neutral] Q-0037 rejects the registered readiness recovery for the adverse recurrence route under the verified highest compute stream priority. C-0068 retains both priority directions and completion vectors.
 
 - [neutral] Q-0036 reproduces the strong recurrence and weak SGEMM route contrasts within the same runner at similar solo envelope scales. C-0067 leaves the operator-specific intervention mechanism open.
