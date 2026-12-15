@@ -86,15 +86,17 @@ void launch_memory(Resources & r, cudaStream_t stream) {
 void trial(Resources & r, const Mode & mode, unsigned iteration, unsigned order_index, int block, bool warmup, bool trace,
            const cudaDeviceProp & prop, const char * bus, int runtime, int driver,
            const std::vector<std::uint32_t> & expected_input, std::vector<std::uint32_t> & host_memory,
-           bool swap_workers = false) {
+           bool swap_workers = false, bool reverse_waits = false) {
     const auto rounds = kRounds;
     checked(cudaMemsetAsync(r.compute_out, 0xa5, kComputeCount * sizeof(std::uint32_t), r.control), "reset compute");
     checked(cudaMemsetAsync(r.memory_out, 0xa5, kWords * sizeof(std::uint32_t), r.control), "reset memory");
     checked(cudaStreamSynchronize(r.control), "finish resets");
     const auto host_start = std::chrono::steady_clock::now();
     checked(cudaEventRecord(r.start, r.control), "start marker");
-    checked(cudaStreamWaitEvent(r.compute, r.start, 0), "compute start wait");
-    checked(cudaStreamWaitEvent(r.memory, r.start, 0), "memory start wait");
+    const cudaStream_t first_wait = reverse_waits ? r.memory : r.compute;
+    const cudaStream_t second_wait = reverse_waits ? r.compute : r.memory;
+    checked(cudaStreamWaitEvent(first_wait, r.start, 0), "first worker start wait");
+    checked(cudaStreamWaitEvent(second_wait, r.start, 0), "second worker start wait");
     cudaStream_t cs = swap_workers ? r.memory : r.compute;
     cudaStream_t ms = mode.kind == 1 ? cs : swap_workers ? r.compute : r.memory;
     if (mode.compute_first) {
@@ -154,6 +156,7 @@ int main(int argc, char ** argv) {
     const char * selected_mode = nullptr;
     const char * primer_name = nullptr;
     bool swap_primer_stream = false;
+    bool reverse_worker_creation = false, reverse_primer_waits = false;
     for (int i = 1; i < argc; ++i) {
         if (std::strcmp(argv[i], "--trace-only") == 0) trace = true;
         else if (std::strcmp(argv[i], "--block") == 0 && i + 1 < argc &&
@@ -161,7 +164,9 @@ int main(int argc, char ** argv) {
         else if (std::strcmp(argv[i], "--mode") == 0 && i + 1 < argc) selected_mode = argv[++i];
         else if (std::strcmp(argv[i], "--prime") == 0 && i + 1 < argc) primer_name = argv[++i];
         else if (std::strcmp(argv[i], "--swap-prime-stream") == 0) swap_primer_stream = true;
-        else { std::fprintf(stderr, "usage: phase_control --block 0|1|2|3 [--prime MODE | --trace-only --mode PAIRED_MODE]\n"); return 2; }
+        else if (std::strcmp(argv[i], "--reverse-worker-creation") == 0) reverse_worker_creation = true;
+        else if (std::strcmp(argv[i], "--reverse-primer-waits") == 0) reverse_primer_waits = true;
+        else { std::fprintf(stderr, "invalid option; pass --block 0|1|2|3 with a primer or trace selection\n"); return 2; }
     }
     const Mode * selected = nullptr;
     if (selected_mode) for (const auto & mode : modes) {
@@ -172,7 +177,8 @@ int main(int argc, char ** argv) {
         if (std::strcmp(primer_name, mode.name) == 0) primer = &mode;
     }
     if (block < 0 || (trace && (!selected || primer_name)) || (!trace && selected_mode) ||
-        (primer_name && !primer) || (swap_primer_stream && (!primer || primer->kind != 0))) {
+        (primer_name && !primer) || (swap_primer_stream && (!primer || primer->kind != 0)) ||
+        (reverse_primer_waits && !primer)) {
         std::fprintf(stderr, "invalid block, trace or primer options\n"); return 2;
     }
     try {
@@ -193,8 +199,10 @@ int main(int argc, char ** argv) {
         checked(cudaMalloc(&r.memory_out, kWords * sizeof(std::uint32_t)), "allocate memory output");
         checked(cudaMalloc(&r.compute_out, kComputeCount * sizeof(std::uint32_t)), "allocate compute output");
         checked(cudaStreamCreateWithFlags(&r.control, cudaStreamNonBlocking), "control stream");
-        checked(cudaStreamCreateWithFlags(&r.compute, cudaStreamNonBlocking), "compute stream");
-        checked(cudaStreamCreateWithFlags(&r.memory, cudaStreamNonBlocking), "memory stream");
+        auto * first_worker = reverse_worker_creation ? &r.memory : &r.compute;
+        auto * second_worker = reverse_worker_creation ? &r.compute : &r.memory;
+        checked(cudaStreamCreateWithFlags(first_worker, cudaStreamNonBlocking), "first worker stream");
+        checked(cudaStreamCreateWithFlags(second_worker, cudaStreamNonBlocking), "second worker stream");
         checked(cudaEventCreate(&r.start), "start event");
         checked(cudaEventCreate(&r.compute_done), "compute event");
         checked(cudaEventCreate(&r.memory_done), "memory event");
@@ -208,7 +216,8 @@ int main(int argc, char ** argv) {
             return 0;
         }
         if (primer) {
-            trial(r, *primer, 0, 0, block, true, false, prop, bus, runtime, driver, input, output, swap_primer_stream);
+            trial(r, *primer, 0, 0, block, true, false, prop, bus, runtime, driver, input, output,
+                  swap_primer_stream, reverse_primer_waits);
         }
         const unsigned total = kWarmup + kSamples;
         for (unsigned iteration = 0; iteration < total; ++iteration) {
