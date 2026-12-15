@@ -27,3 +27,4 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 - [neutral] Q-0022 overturns the first-kernel-kind explanation in the swapped-worker controls. The verified CUDA loading intervention does not remove the association with the first worker.
 - [neutral] Q-0024 finds stable device copy increments across host wait policies, but neither policy yields consistently positive subtracted host medians in the observed blocks.
 - [neutral] Q-0025 finds that the first-worker timing regime follows logical role across the tested creation and wait orders, weakening those two alternatives.
+- [neutral] Q-0026 confirms that the relation between the primer and later compute stream determines the observed fast/slow regime at requested eight connections, and that requesting one suppresses the recorded intersections.

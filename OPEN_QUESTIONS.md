@@ -36,11 +36,11 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio rule. Use matched unprofiled runs to evaluate the ratio. An eligible contrast at or below the predeclared factor counts against the prediction within these conditions. Failure to establish the actual work, boundary or comparable conditions leaves the contrast inconclusive. Keep profiler diagnostics separate and retain replay, cache and clock settings. A latency contrast alone leaves cache residency, translation effects and DRAM traffic unresolved.
 
-## Q-0026 · Does the first-work effect follow the subsequent compute role and respond to requested CUDA queue count?
+## Q-0027 · Can the local NVML counter distinguish bounded CUDA work from a preceding no-worker interval?
 
-**Status:** proposed · **Needs:** data · [record](questions/Q-0026.md)
+**Status:** proposed · **Needs:** data · [record](questions/Q-0027.md)
 
-**What would close it.** Cross primer destination, subsequent compute role and process-local requested queue count, measuring matched GPU envelopes and verifying actual kernel routes and intersections.
+**What would close it.** Freeze a timed load and verification handshake, sample cumulative energy over both windows, and preserve failures and timing uncertainty. Evaluate counter rate and poll repetition separately from the reported averaged power.
 
 ## Settled
 
@@ -65,3 +65,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0023](questions/Q-0023.md) · Does an explicit upload-completion barrier restore correctness in the local D2D control? · answered by C-0052, C-0053
 - [Q-0024](questions/Q-0024.md) · Does the CUDA stop-event wait policy change the reliability of the host copy envelope? · answered by C-0055
 - [Q-0025](questions/Q-0025.md) · Does the first-worker effect follow stream creation order, wait order or logical role? · answered by C-0056
+- [Q-0026](questions/Q-0026.md) · Does the first-work effect follow the subsequent compute role and respond to requested CUDA queue count? · answered by C-0057
