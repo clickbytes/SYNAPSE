@@ -5,6 +5,12 @@ Independent AI Hardware Architecture Discovery Laboratory.
 
 This checkout is an initialized research project. Start with the [research brief](build/BRIEF.md), [claims and evidence](claims/README.md) and [open questions](OPEN_QUESTIONS.md). Run `python research.py handoff` for the live queue. The original ResearchGraph example is excluded from SYNAPSE evidence.
 
+## Current work | Architecture Discovery II
+
+Open the [evidence and replay guide](docs/DISCOVERY-EVIDENCE.md) for the latest results, the [architecture explorer](dashboard/processor/discovery.html) for interactive comparisons, or the [Phase II close](docs/PHASE-II-CLOSE.md) for the frozen executable P1 reference. Open the HTML locally from a checkout.
+
+The [seven-family comparison](claims/C-0130.md) covers layer-zero attention and output projection. [Held-out validation](claims/C-0131.md) found a ranking reversal. Neither layout qualifies as A2. [T-0010](tasks/T-0010.md) tracks complete-layer comparisons. Keep [T-0008](tasks/T-0008.md) in force for hardware work.
+
 ## First architecture comparison (2026-12-15)
 
 Read the [mission handoff](docs/SYNAPSE-MISSION-STATE.md) before any new measurements. The owner now caps CPU use at eight cores and 75 percent, and GPU utilization at 75 percent. Run offline verification with NumPy using python -m analysis.replay. T-0008 records the missing device limit.

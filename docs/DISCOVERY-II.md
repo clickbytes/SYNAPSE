@@ -1,5 +1,7 @@
 # Architecture Discovery II
 
+For a [read-only replay and evidence index](DISCOVERY-EVIDENCE.md), use the archived results at 6d56628. The [interactive view](../dashboard/processor/discovery.html) includes both the selection grid and the separate validation grid.
+
 The owner closed the [P1 campaign](PHASE-II-CLOSE.md) at d8638ba. Preserve A1 and both P1 variants. T-0010 leads. Do not spend another experiment on a P1 component unless the outcome could change the choice among families or resolve a correctness or reproduction issue.
 
 ## Milestones
