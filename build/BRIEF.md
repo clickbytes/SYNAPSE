@@ -8,7 +8,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 108: 12 assumed, 6 reported, 28 checked, 47 computed, 15 derived |
+| Claims | 109: 12 assumed, 6 reported, 28 checked, 48 computed, 15 derived |
 | Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 2: 2 closed |
@@ -130,6 +130,7 @@ Nothing yet.
 - [C-0106](../claims/C-0106.md) · computation, computed · In two Qwen3-4B layer-zero Q/V/Q tile sequences, the synthesized P1 controller switched four to eight to four rows at drained boundaries. All 96 behavioral FP32 row results matched direct tree replay bitwise.
 - [C-0107](../claims/C-0107.md) · computation, computed · P1 synthesized issue control matched the C-0106 reference across 2458 replay cycles with internal activation indices and a fixed 12-cycle retirement tracker. All six tile receipts were unchanged.
 - [C-0108](../claims/C-0108.md) · computation, computed · In 18 P1 Q/V/Q tile replays, global arithmetic holds preserved the behavioral FP32 outputs and packed byte counts. Blocking the final retirement for 17 cycles delayed each affected acknowledgement by exactly 17 cycles.
+- [C-0109](../claims/C-0109.md) · computation, computed · Under the tested periodic retirement pauses, local P1 arithmetic backpressure tied occupancy-aware global control with continuous input and issue. With intermittent input and issue it reduced simulated cycles by 13.06 percent on Q and 12.61 percent on V relat…
 
 ## Open questions
 

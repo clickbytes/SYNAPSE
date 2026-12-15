@@ -85,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-108 claims stand: 12 assumed, 6 reported, 28 checked, 47 computed, 15 derived.
+109 claims stand: 12 assumed, 6 reported, 28 checked, 48 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -195,6 +195,7 @@ Nothing has been refuted yet.
 - [C-0106](claims/C-0106.md) · computation, computed · In two Qwen3-4B layer-zero Q/V/Q tile sequences, the synthesized P1 controller switched four to eight to four rows at drained boundaries.
 - [C-0107](claims/C-0107.md) · computation, computed · P1 synthesized issue control matched the C-0106 reference across 2458 replay cycles with internal activation indices and a fixed 12-cycle retirement tracker.
 - [C-0108](claims/C-0108.md) · computation, computed · In 18 P1 Q/V/Q tile replays, global arithmetic holds preserved the behavioral FP32 outputs and packed byte counts.
+- [C-0109](claims/C-0109.md) · computation, computed · Under the tested periodic retirement pauses, local P1 arithmetic backpressure tied occupancy-aware global control with continuous input and issue.
 
 ## What is open, and who has to move it
 
