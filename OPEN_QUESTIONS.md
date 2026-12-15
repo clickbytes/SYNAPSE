@@ -36,17 +36,17 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio rule. Use matched unprofiled runs to evaluate the ratio. An eligible contrast at or below the predeclared factor counts against the prediction within these conditions. Failure to establish the actual work, boundary or comparable conditions leaves the contrast inconclusive. Keep profiler diagnostics separate and retain replay, cache and clock settings. A latency contrast alone leaves cache residency, translation effects and DRAM traffic unresolved.
 
-## Q-0029 · Can desktop variation imitate a board-energy load step with no project workload?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0029.md)
-
-**What would close it.** Compare the 6 and 15 second no-worker placebo windows using the same trimmed counter slope as Q-0027. Score the preregistered preceding gate separately.
-
 ## Q-0030 · Does a compute-specific penalty predict the adverse stream regime on new workload shapes?
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0030.md)
 
 **What would close it.** Fit comparable one-parameter alternatives using the existing adverse Q-0028 shape grid. Commit the prediction on a disjoint grid and score paired errors without refitting.
+
+## Q-0031 · Does the local overlap sensitivity transfer to a cuBLAS GEMM and streaming pair?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0031.md)
+
+**What would close it.** Freeze a matched cuBLAS/streaming experiment with exact output checks and separate host and device envelopes. Compare own and other primer routes at each requested connection count.
 
 ## Settled
 
@@ -74,3 +74,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0026](questions/Q-0026.md) · Does the first-work effect follow the subsequent compute role and respond to requested CUDA queue count? · answered by C-0057
 - [Q-0027](questions/Q-0027.md) · Can the local NVML counter distinguish bounded CUDA work from a preceding no-worker interval? · answered by C-0058
 - [Q-0028](questions/Q-0028.md) · Do simple calibrated timing envelopes generalize across held-out CUDA workload shapes? · answered by C-0059
+- [Q-0029](questions/Q-0029.md) · Can desktop variation imitate a board-energy load step with no project workload? · answered by C-0060
