@@ -105,7 +105,7 @@ V attend(const V &q, const Cache &c, int pos) {
 }
 // P1 descriptor stream. Registers reset per token, cache persists per layer.
 int main(int argc, char **argv) try {
-  check(argc >= 4 && argc <= 7);
+  check(argc >= 4 && argc <= 8);
   ofstream log;
   if (argc >= 5)
     log.open(argv[4]);
@@ -123,8 +123,10 @@ int main(int argc, char **argv) try {
 
   int group = argc >= 6 ? stoi(argv[5]) : 1;
   check(group >= 1 && group <= 128);
-  int contexts = argc == 7 ? stoi(argv[6]) : 1;
+  int contexts = argc >= 7 ? stoi(argv[6]) : 1;
   check(contexts == 1 || contexts == group);
+  int split = argc == 8 ? stoi(argv[7]) : 0;
+  check(split >= 0 && (!split || contexts == 2));
   vector<int> predictions(contexts, -1);
   vector<map<int, Cache>> histories(contexts);
   vector<int> tokens;
@@ -156,102 +158,114 @@ int main(int argc, char **argv) try {
     program.seekg(0);
     check(program.get() == 'P' && program.get() == 1);
 
-    int pc = 0;
-    while (true) {
-      unsigned char ins[6];
-      check(bool(program.read((char *)ins, 6)));
-      auto [op, d, a, b, l, h] = ins;
-      int id = l + 256 * h;
-      vector<V> remaining;
-      for (size_t lane = 0; lane < batch; lane++) {
-        int index = int(base + lane), pos = index / contexts,
-            token = tokens[index];
-        auto &caches = histories[index % contexts];
-        int &predicted = predictions[index % contexts];
-        auto &r = registers[lane];
-        weight_bytes = 0;
-        auto record = [&](size_t size, size_t kv = 0) {
-          if (argc >= 5)
-            check(bool(log << index << " " << token << " " << pc << " "
-                           << int(op) << " " << int(d) << " " << int(a) << " "
-                           << int(b) << " " << id << " " << weight_bytes << " "
-                           << size << " " << kv << "\n"));
-        };
-        if (!op) {
-          record(0);
-          continue;
-        }
-        V y;
-        if (op == 1)
-          y = project(f, tensors.at(id), {}, token);
-        else {
-          const V &x = r.at(a);
-          switch (op) {
-          case 2:
-            if (lane == 0) {
-              vector<const V *> other;
-              for (size_t j = 1; j < batch; j++)
-                other.push_back(&registers[j].at(a));
-              y = project(f, tensors.at(id), x, -1, other, &remaining);
-            } else
-              y = move(remaining.at(lane - 1));
-            break;
-          case 3:
-            y = norm(f, tensors.at(id), x);
-            break;
-          case 4:
-            y = rotate_heads(x, pos);
-            break;
-          case 5: {
-            auto &c = caches[id];
-            check(x.size() == 1024 && r.at(b).size() == 1024 &&
-                  c.keys.size() == size_t(pos));
-            c.keys.push_back(x);
-            c.values.push_back(r.at(b));
-            record(0, 4 * (x.size() + r.at(b).size()));
-            continue;
-          }
-          case 6:
-            y = attend(x, caches.at(id), pos);
-            break;
-          case 7:
-          case 8: {
-            auto &z = r.at(b);
-            check(x.size() == z.size());
-            y = x;
-            for (size_t j = 0; j < x.size(); j++)
-              y[j] = op == 7 ? x[j] + z[j] : x[j] * z[j];
-            break;
-          }
-          case 9:
-            y = x;
-            for (auto &v : y)
-              v = v / (1 + exp(-double(v)));
-            break;
-          case 10:
-            if (x.size() == 151936)
-              predicted = max_element(x.begin(), x.end()) - x.begin();
-            probes[lane].insert(probes[lane].end(), x.begin(), x.end());
+    auto segment = [&](size_t first, size_t stop, int pc, int end) {
+      program.clear();
+      program.seekg(2 + 6LL * pc);
+
+      while (true) {
+        if (pc == end)
+          return;
+        unsigned char ins[6];
+        check(bool(program.read((char *)ins, 6)));
+        auto [op, d, a, b, l, h] = ins;
+        int id = l + 256 * h;
+        vector<V> remaining;
+        for (size_t lane = first; lane < stop; lane++) {
+          int index = int(base + lane), pos = index / contexts,
+              token = tokens[index];
+          auto &caches = histories[index % contexts];
+          int &predicted = predictions[index % contexts];
+          auto &r = registers[lane];
+          weight_bytes = 0;
+          auto record = [&](size_t size, size_t kv = 0) {
+            if (argc >= 5)
+              check(bool(log << index << " " << token << " " << pc << " "
+                             << int(op) << " " << int(d) << " " << int(a) << " "
+                             << int(b) << " " << id << " " << weight_bytes
+                             << " " << size << " " << kv << "\n"));
+          };
+          if (!op) {
             record(0);
             continue;
-          default:
-            check(false);
           }
+          V y;
+          if (op == 1)
+            y = project(f, tensors.at(id), {}, token);
+          else {
+            const V &x = r.at(a);
+            switch (op) {
+            case 2:
+              if (lane == first) {
+                vector<const V *> other;
+                for (size_t j = first + 1; j < stop; j++)
+                  other.push_back(&registers[j].at(a));
+                y = project(f, tensors.at(id), x, -1, other, &remaining);
+              } else
+                y = move(remaining.at(lane - first - 1));
+              break;
+            case 3:
+              y = norm(f, tensors.at(id), x);
+              break;
+            case 4:
+              y = rotate_heads(x, pos);
+              break;
+            case 5: {
+              auto &c = caches[id];
+              check(x.size() == 1024 && r.at(b).size() == 1024 &&
+                    c.keys.size() == size_t(pos));
+              c.keys.push_back(x);
+              c.values.push_back(r.at(b));
+              record(0, 4 * (x.size() + r.at(b).size()));
+              continue;
+            }
+            case 6:
+              y = attend(x, caches.at(id), pos);
+              break;
+            case 7:
+            case 8: {
+              auto &z = r.at(b);
+              check(x.size() == z.size());
+              y = x;
+              for (size_t j = 0; j < x.size(); j++)
+                y[j] = op == 7 ? x[j] + z[j] : x[j] * z[j];
+              break;
+            }
+            case 9:
+              y = x;
+              for (auto &v : y)
+                v = v / (1 + exp(-double(v)));
+              break;
+            case 10:
+              if (x.size() == 151936)
+                predicted = max_element(x.begin(), x.end()) - x.begin();
+              probes[lane].insert(probes[lane].end(), x.begin(), x.end());
+              record(0);
+              continue;
+            default:
+              check(false);
+            }
+          }
+          for (float v : y)
+            check(isfinite(v));
+          record(y.size(), op == 6 ? 4 * size_t(pos + 1) *
+                                         (caches.at(id).keys.front().size() +
+                                          caches.at(id).values.front().size())
+                                   : 0);
+          r[d] = move(y);
         }
-        for (float v : y)
-          check(isfinite(v));
-        record(y.size(), op == 6 ? 4 * size_t(pos + 1) *
-                                       (caches.at(id).keys.front().size() +
-                                        caches.at(id).values.front().size())
-                                 : 0);
-        r[d] = move(y);
+        if (!op) {
+          check(end < 0 && program.peek() == EOF);
+          break;
+        }
+        pc++;
       }
-      if (!op) {
-        check(program.peek() == EOF);
-        break;
-      }
-      pc++;
-    }
+    };
+    if (split && base > 0) {
+      segment(0, 1, 0, split);
+      segment(1, 2, 0, split);
+      segment(0, 2, split, -1);
+    } else
+      segment(0, batch, 0, -1);
     for (auto &row : probes)
       check(bool(trace.write((const char *)row.data(), 4 * row.size())));
     base += batch;

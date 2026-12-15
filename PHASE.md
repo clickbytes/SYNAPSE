@@ -140,3 +140,7 @@ Use 128bb1a C-0088 ten two-request gaps and zero dispatch overhead. For two posi
 ### C-0089 boundary model
 
 Run python -m simulations.rendezvous and python -m unittest simulations.test_rendezvous. The two prefixes are serialized through the same feed-forward residual. Pair cost minus the shared prefix gives suffix service. The extra layer-zero output probe stays in the prefix. All 36 boundaries have edge tests. The independent reviewer reproduced zero-switch totals from archived events. A separate functional test must still verify private registers and KV continuity at split points.
+
+### P1 split execution engineering check
+
+Run python -m simulations.p1_split dist/new-split7 --collect in the P1 environment. The interpreter runs the prompt in lockstep, pauses feedback context A after the seventh feed-forward residual, executes B through the same instruction, then resumes both at PC 142. Each register file, probe buffer, KV state and prediction remains private. The archived split7 counters match both prefixes and the entire common suffix. Reassembled FP32 probe and logit hashes match both C-0087 isolated requests. Feedback model reads were 2,924,988,008 bytes. This checks one split functionally. It does not measure hardware switching time or validate all boundaries. The scheduler uses modeled arrival times, not host timestamps.

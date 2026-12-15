@@ -30,3 +30,20 @@ class Rendezvous(unittest.TestCase):
             [join(g, 0, points)["last"] for g in (1, 14767239, 57896054)],
             [116119320, 124602760, 152484446],
         )
+
+    def test_functional_receipt(self):
+        import gzip
+        from simulations.p1_split import expected, COST
+
+        receipt = json.loads((ROOT / "split7.json").read_text())
+        rows = [
+            list(map(int, line.split()))
+            for line in gzip.decompress((ROOT / "split7.gz").read_bytes()).splitlines()
+        ]
+        point = boundaries()[6]
+        self.assertEqual(receipt["next_pc"], point["next_pc"])
+        self.assertEqual(rows, expected(point["next_pc"]))
+        self.assertEqual(receipt["sha256"], [r["sha256"] for r in COST["requests"]])
+        self.assertEqual(
+            receipt["feedback_bytes"], join(14767239, 0, boundaries())["model_bytes"]
+        )

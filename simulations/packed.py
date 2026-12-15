@@ -77,13 +77,31 @@ def compile_program(tensors, layers):
 
 
 def execute(
-    model, tensors, tokens, layers, folder, receipt=None, *, group=1, contexts=1
+    model,
+    tensors,
+    tokens,
+    layers,
+    folder,
+    receipt=None,
+    *,
+    group=1,
+    contexts=1,
+    split=0,
 ):
     if contexts not in (1, group) or not 1 <= group <= 128 or len(tokens) % contexts:
         raise ValueError("invalid batch")
     if group != 1 and receipt is None:
         raise ValueError("grouped execution requires a receipt")
     code, ops = compile_program(tensors, layers)
+    if split:
+        boundaries = set()
+        for pc, inst in enumerate(ops):
+            if inst[:4] == ("ADD", 0, 0, 9):
+                next_pc = pc + 1 + int(ops[pc + 1][0] == "TRACE")
+                if ops[next_pc][:3] == ("NORM", 1, 0):
+                    boundaries.add(next_pc)
+        if contexts != 2 or split not in boundaries:
+            raise ValueError("invalid P1 layer boundary")
     program = folder / "program.bin"
     program.write_bytes(code)
     exe = folder / "packed.exe"
@@ -108,7 +126,7 @@ def execute(
     trace = folder / "trace.f32"
     subprocess.run(
         [exe, model, program, trace]
-        + ([receipt, str(group), str(contexts)] if receipt else []),
+        + ([receipt, str(group), str(contexts), str(split)] if receipt else []),
         input=("\n".join(lines + list(map(str, tokens))) + "\n").encode(),
         check=True,
     )
