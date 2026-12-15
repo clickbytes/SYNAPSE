@@ -133,3 +133,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0125](../claims/C-0125.md) | Unbuffered P1 mappings exceed characterized loads and block a clock comparison | computation | computed | unknown | not compared |
 | [C-0126](../claims/C-0126.md) | Bounded fanout restores mapped load coverage but R8 readiness remains slower | computation | computed | unknown | not compared |
 | [C-0127](../claims/C-0127.md) | Packing P1 buffer trees reverses the area order while R8 has later register arrivals | computation | computed | unknown | not compared |
+| [C-0128](../claims/C-0128.md) | Removing same-edge refill shifts the limiting R8 register and cuts modeled arrival time | computation | computed | unknown | not compared |

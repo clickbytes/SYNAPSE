@@ -33,7 +33,12 @@ class SlewTest(unittest.TestCase):
 
         delay = {q: table(0.01, 0.01), z: table(0, 0.1)}
         ramp = {q: table(0.06, 0.06), z: table(0.04, 0.04)}
-        result = propagate(net, (caps, delay), ramp, 2)
+        net["netnames"] = {"clk": dict(bits=[1]), "state": dict(bits=[2])}
+        trace = {}
+        result = propagate(net, (caps, delay), ramp, 2, trace=trace)
+        self.assertEqual(trace["target"], ["state[0]"])
+        self.assertEqual(trace["root"], ["clk[0]"])
+        self.assertEqual([x["cell"] for x in trace["steps"]], ["DFF_X1", "BUF_X1"])
         self.assertAlmostEqual(result["d_ps"], 70)
         self.assertEqual(result["ready_ps"], result["d_ps"])
         self.assertFalse(result["clamped"])

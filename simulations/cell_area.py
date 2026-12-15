@@ -27,7 +27,9 @@ def library(path):
     return result
 
 
-def forward_source(r, b):
+def forward_source(r, b, *, ablate=False):
+    if ablate and r != 8:
+        raise ValueError("ablation geometry")
     if (r, b) not in ((4, 128), (8, 64)):
         raise ValueError("forward geometry")
     names = (
@@ -38,12 +40,25 @@ def forward_source(r, b):
         "packed_store",
         "forward",
     )
-    return ("`define TURNOVER\n" if r == 8 else "") + "\n".join(
+    return ("`define TURNOVER\n" if r == 8 and not ablate else "") + "\n".join(
         (LOGIC / (name + ".v")).read_text() for name in names
     )
 
 
-def mapped(lib, areas, top, r=0, b=0, *, compact=False, turnover=False, netlist=None):
+def mapped(
+    lib,
+    areas,
+    top,
+    r=0,
+    b=0,
+    *,
+    compact=False,
+    turnover=False,
+    netlist=None,
+    ablate=False,
+):
+    if ablate and top != "forward":
+        raise ValueError("ablation top")
     if turnover and not compact:
         raise ValueError("turnover geometry")
     if compact and (top, r, b) != ("joined", 8, 64):
@@ -64,7 +79,7 @@ def mapped(lib, areas, top, r=0, b=0, *, compact=False, turnover=False, netlist=
         )
         source = "\n".join((LOGIC / (name + ".v")).read_text() for name in names)
         if top == "forward":
-            source = forward_source(r, b)
+            source = forward_source(r, b, ablate=ablate)
         if turnover:
             source = "`define TURNOVER\n" + source
         params = f"chparam -set R {r} " + (f"-set B {b} " if b else "") + top + ";"

@@ -12,8 +12,8 @@ from simulations.row_control import Machine
 DESIGNS = ((4, 128), (8, 64))
 
 
-def build(r, b, mutant):
-    source = forward_source(r, b)
+def build(r, b, mutant, *, ablate=False):
+    source = forward_source(r, b, ablate=ablate)
     if mutant:
         source = source.replace(
             "forwarded <= block;",
@@ -33,8 +33,8 @@ def build(r, b, mutant):
     return m
 
 
-def replay(r, b, mutant=False):
-    m = build(r, b, mutant)
+def replay(r, b, mutant=False, *, ablate=False):
+    m = build(r, b, mutant, ablate=ablate)
     state = (0,) * len(m.regs)
     sent = loaded = issued = done = collisions = 0
 
@@ -92,7 +92,7 @@ def replay(r, b, mutant=False):
                 sent != 64
                 or issued != 64
                 or loaded != 64
-                or (r == 8 and not collisions)
+                or ((r == 8 and not ablate) != bool(collisions))
             ):
                 raise ArithmeticError("coverage")
             return dict(
