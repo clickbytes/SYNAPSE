@@ -6,6 +6,8 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+- [neutral] Q-0031 rejects transfer of the strong worker-route signature from the recurrence case to both tested cuBLAS SGEMM sizes. C-0063 preserves the smaller envelope differences under both requested-eight routes.
+
 - [neutral] Q-0032 locates the adverse paired trace delta in the increased compute span. C-0062 establishes a timestamp relationship with no physical stall attribution.
 
 - [neutral] Q-0030 finds that the frozen compute-duration penalty predicts six held-out adverse cells while the memory and pooled penalties fail the registered gate. C-0061 limits the result to this CUDA workload family.

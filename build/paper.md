@@ -88,6 +88,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0060](../claims/C-0060.md) | No-worker NVML placebo windows could imitate the registered load-step signal | observation | checked | unknown | not compared |
 | [C-0061](../claims/C-0061.md) | Compute-duration penalty predicted the local adverse stream envelope on six held-out shapes | observation | checked | unknown | not compared |
 | [C-0062](../claims/C-0062.md) | Longer traced compute spans accompanied the adverse local envelope | observation | checked | unknown | not compared |
+| [C-0063](../claims/C-0063.md) | The strong worker-route signature did not transfer to the tested cuBLAS pair | observation | checked | unknown | not compared |
 
 ## 3. What is open
 
@@ -99,5 +100,4 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0031](../questions/Q-0031.md) | Does the local overlap sensitivity transfer to a cuBLAS GEMM and streaming pair? | proposed | actionable · data | Freeze a matched cuBLAS/streaming experiment with exact output checks and separate host and device envelopes. Compare own and other primer routes at each requested connection count. |
 | [Q-0033](../questions/Q-0033.md) | Does the local timing regime follow stream roles when they change inside a warm process? | proposed | actionable · data | Compare both reversal paths with matched fixed-role controls across three epochs and four process blocks. Require fast and slow classifications to alternate with the requested roles in both directions. |

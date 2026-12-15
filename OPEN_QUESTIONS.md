@@ -36,12 +36,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio rule. Use matched unprofiled runs to evaluate the ratio. An eligible contrast at or below the predeclared factor counts against the prediction within these conditions. Failure to establish the actual work, boundary or comparable conditions leaves the contrast inconclusive. Keep profiler diagnostics separate and retain replay, cache and clock settings. A latency contrast alone leaves cache residency, translation effects and DRAM traffic unresolved.
 
-## Q-0031 · Does the local overlap sensitivity transfer to a cuBLAS GEMM and streaming pair?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0031.md)
-
-**What would close it.** Freeze a matched cuBLAS/streaming experiment with exact output checks and separate host and device envelopes. Compare own and other primer routes at each requested connection count.
-
 ## Q-0033 · Does the local timing regime follow stream roles when they change inside a warm process?
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0033.md)
@@ -76,4 +70,5 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0028](questions/Q-0028.md) · Do simple calibrated timing envelopes generalize across held-out CUDA workload shapes? · answered by C-0059
 - [Q-0029](questions/Q-0029.md) · Can desktop variation imitate a board-energy load step with no project workload? · answered by C-0060
 - [Q-0030](questions/Q-0030.md) · Does a compute-specific penalty predict the adverse stream regime on new workload shapes? · answered by C-0061
+- [Q-0031](questions/Q-0031.md) · Does the local overlap sensitivity transfer to a cuBLAS GEMM and streaming pair? · answered by C-0063
 - [Q-0032](questions/Q-0032.md) · Which observed kernel span explains the adverse paired trace envelope? · answered by C-0062

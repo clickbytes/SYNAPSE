@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 62: 10 assumed, 6 reported, 17 checked, 14 computed, 15 derived |
-| Questions | 6 open or proposed, of 33 |
+| Claims | 63: 10 assumed, 6 reported, 18 checked, 14 computed, 15 derived |
+| Questions | 5 open or proposed, of 33 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 41: 41 extract |
 | Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 27 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 28 neutral |
 
 ## What has been overturned
 
@@ -84,6 +84,7 @@ Nothing yet.
 - [C-0060](../claims/C-0060.md) · observation, checked · In Q-0029 on 2026-12-15, two of twelve eligible paired no-worker windows on the local GPU produced a later-minus-preceding NVML rate increase above 10 W. The fixed preceding-window gate admitted four pairs, none above 10 W. The two positive placebo cases occu…
 - [C-0061](../claims/C-0061.md) · observation, checked · On 2026-12-15 in Q-0030, the frozen compute-duration penalty predicted the CUDA event envelope within 10% in both orders on all six held-out shapes of the local adverse worker regime. The memory-duration and pooled penalties passed one and two shapes, respect…
 - [C-0062](../claims/C-0062.md) · observation, checked · In the retrospective Q-0032 calculation on 2026-12-15, the common-mode compute span lengthened by more than the absolute change in memory span in all 39 positive common-minus-serial kernel envelope pairs from the two previously identified adverse trace groups…
+- [C-0063](../claims/C-0063.md) · observation, checked · On 2026-12-15 in Q-0031, none of 32 verified cuBLAS SGEMM and streaming processes met either two-order 5% timing threshold. The two requested-eight predictions for the own and other primer routes failed for both n=512 and n=1024. The requested-one no-faster p…
 
 ## Open questions
 
@@ -93,7 +94,6 @@ Nothing yet.
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0031](../questions/Q-0031.md) | Does the local overlap sensitivity transfer to a cuBLAS GEMM and streaming pair? | proposed | actionable · data | Freeze a matched cuBLAS/streaming experiment with exact output checks and separate host and device envelopes. Compare own and other primer routes at each requested connection count. |
 | [Q-0033](../questions/Q-0033.md) | Does the local timing regime follow stream roles when they change inside a warm process? | proposed | actionable · data | Compare both reversal paths with matched fixed-role controls across three epochs and four process blocks. Require fast and slow classifications to alternate with the requested roles in both directions. |
 
 ## Iterations under way
