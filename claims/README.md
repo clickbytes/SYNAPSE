@@ -11,3 +11,6 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0003](../claims/C-0003.md) | The phase split worksheet observes first token at prefill completion | assumption | assumed | known | not compared |
 | [C-0004](../claims/C-0004.md) | Static separation cannot advance completion relative to shared whole-request FIFO under the linear service model | theorem | derived | reformulation | not compared |
 | [C-0005](../claims/C-0005.md) | Static separation advances some first tokens while delaying completion in the preregistered synthetic burst | computation | computed | reformulation | not compared |
+| [C-0006](../claims/C-0006.md) | Shared phase priority bounds nonpreemptive decode blocking by one operation | assumption | assumed | known | not compared |
+| [C-0007](../claims/C-0007.md) | One decode quantum bounds shared prefill delay and gives a sufficient condition for matching static-split first-token times | theorem | derived | unknown | not compared |
+| [C-0008](../claims/C-0008.md) | The phase-aware synthetic comparison separates first-token dominance from completion ordering | computation | computed | unknown | not compared |

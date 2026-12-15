@@ -66,9 +66,8 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 ## What is happening now
 
 - No iteration has been closed yet.
-- Recommended next: [Q-0006](questions/Q-0006.md) Does bounded decode blocking erase the static split first-token advantage against a shared phase-aware scheduler?
-  - Needs: data
-  - To be worked on the branch `version/0.1`
+- No additional question is ready for the project to take up unaided.
+- Choose the first question for the branch `version/0.1` with the author.
 
 ## What has been overturned
 
@@ -76,19 +75,21 @@ Nothing has been refuted yet.
 
 ## What stands
 
-5 claims stand: 3 assumed, 1 computed, 1 derived.
+8 claims stand: 4 assumed, 2 computed, 2 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
 - [C-0003](claims/C-0003.md) · assumption, assumed · In both policies the first-token observation occurs exactly at prefill completion, before split handoff, with zero delivery overhead.
 - [C-0004](claims/C-0004.md) · theorem, derived · For every finite arrival trace satisfying C-0001 and C-0002, the completion of every request under static separation is at or after its completion under shared whole-request FIFO.
 - [C-0005](claims/C-0005.md) · computation, computed · In the Q-0005 burst with six simultaneous (1,4) requests, equal prefill and decode shares and no handoff work, the split advances first token for five of six paired requests and delays completion for all six.
+- [C-0006](claims/C-0006.md) · assumption, assumed · The Q-0006 shared policy uses one unit-rate resource, nonpreemptive FIFO prefills, and FIFO decode sliced into operations of at most q full-resource work units.
+- [C-0007](claims/C-0007.md) · theorem, derived · Under C-0001, C-0003 and C-0006 with common FIFO arrivals, shared prefill completion is at most q time units later than a unit-rate prefill-only FIFO reference.
+- [C-0008](claims/C-0008.md) · computation, computed · In the preregistered Q-0006 grid on 2026-12-15, static separation advances no first token in the 948 paired requests satisfying the sufficient bound out of 1440 total.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0006 Does bounded decode blocking erase the static split first-token advantage against a shared phase-aware scheduler? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 | author, Q-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?<br>Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU? |
 

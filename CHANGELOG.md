@@ -7,3 +7,4 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 ## Unreleased
 
 - [neutral] Q-0005 separates first-token timing from completion in a conserved linear FIFO model. C-0004 and C-0005 bound the comparison and motivate a shared phase-aware control. The synthetic result does not adjudicate the hardware hypothesis.
+- [neutral] Q-0006 replaces the shared whole-request FIFO control with prefill priority at decode-operation boundaries. C-0007 gives a sufficient first-token bound. C-0008 shows the new control can lose on request completion even while advancing first token.

@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 5: 3 assumed, 1 computed, 1 derived |
-| Questions | 5 open or proposed, of 6 |
+| Claims | 8: 4 assumed, 2 computed, 2 derived |
+| Questions | 4 open or proposed, of 6 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 34: 34 extract |
 | Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 1 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 2 neutral |
 
 ## What has been overturned
 
@@ -27,6 +27,9 @@ Nothing yet.
 - [C-0003](../claims/C-0003.md) · assumption, assumed · In both policies the first-token observation occurs exactly at prefill completion, before split handoff, with zero delivery overhead.
 - [C-0004](../claims/C-0004.md) · theorem, derived · For every finite arrival trace satisfying C-0001 and C-0002, the completion of every request under static separation is at or after its completion under shared whole-request FIFO.
 - [C-0005](../claims/C-0005.md) · computation, computed · In the Q-0005 burst with six simultaneous (1,4) requests, equal prefill and decode shares and no handoff work, the split advances first token for five of six paired requests and delays completion for all six. With otherwise identical spacing of 10 abstract ti…
+- [C-0006](../claims/C-0006.md) · assumption, assumed · The Q-0006 shared policy uses one unit-rate resource, nonpreemptive FIFO prefills, and FIFO decode sliced into operations of at most q full-resource work units. It admits arrivals before same-time dispatch, gives queued prefill strict priority, and charges ze…
+- [C-0007](../claims/C-0007.md) · theorem, derived · Under C-0001, C-0003 and C-0006 with common FIFO arrivals, shared prefill completion is at most q time units later than a unit-rate prefill-only FIFO reference. For any request with prefill work P_i and split prefill allocation x, q <= P_i(1/x-1) suffices for…
+- [C-0008](../claims/C-0008.md) · computation, computed · In the preregistered Q-0006 grid on 2026-12-15, static separation advances no first token in the 948 paired requests satisfying the sufficient bound out of 1440 total. In the designated spacing-3 decode-heavy case outside the bound it advances 3 of 6 first to…
 
 ## Open questions
 
@@ -36,7 +39,6 @@ Nothing yet.
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0006](../questions/Q-0006.md) | Does bounded decode blocking erase the static split first-token advantage against a shared phase-aware scheduler? | proposed | actionable · data | Derive the bound in the stipulated model and challenge it on the frozen grid. Compare completion by request as a separate outcome. Protocol |
 
 ## Iterations under way
 
