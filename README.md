@@ -86,7 +86,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-153 claims stand: 12 assumed, 6 reported, 28 checked, 92 computed, 15 derived.
+163 claims stand: 15 assumed, 6 reported, 28 checked, 99 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -241,14 +241,26 @@ Nothing has been refuted yet.
 - [C-0151](claims/C-0151.md) · computation, computed · At 4096 retained positions the nearby 32-worker route fails the registered five percent speed criterion on all eight double-buffered comparisons.
 - [C-0152](claims/C-0152.md) · computation, computed · On the two registered token arrays, online layer-zero attention gives identical FP32 output bits across placements at all eight positions per array, including count 4099.
 - [C-0153](claims/C-0153.md) · computation, computed · Four distributed KV owners fail the five percent reduction gate in all twelve long matched-worker cases.
+- [C-0154](claims/C-0154.md) · assumption, assumed · Assume one Qwen3-4B P1 stream, exact traced work, FP32 KV, 4 MiB aggregate scratch, 8 GiB backing, 128 projection lanes, 32 online FP64 head workers, 64 B/cycle backing, 128 B/cycle local store and separately paid serial link packets.
+- [C-0155](claims/C-0155.md) · computation, computed · On 2026-12-15 72 held-out three-step analytical decode cases, CN vs CC has median gain −0.00634%, only 6/72 gain >=5%, and worst loss 0.0229%.
+- [C-0156](claims/C-0156.md) · computation, computed · At fixed narrow links NN median gain is 6.754% on 72 original decode pairs.
+- [C-0157](claims/C-0157.md) · computation, computed · In the conditional shared model 32 effective FP64 workers and 512-cycle crossings pass 105% latency in 72/72 cases for each placement, worst slowdown below 0.044%.
+- [C-0158](claims/C-0158.md) · computation, computed · For the 48 fixed causal prefill shapes, eight-query grouping retains 12.671–14.805% of serial KV backing reads.
+- [C-0159](claims/C-0159.md) · computation, computed · Of 48 grouped fixed pairs 0 achieve >=5% CN gain.
+- [C-0160](claims/C-0160.md) · assumption, assumed · Assume 128–2048 projection lanes, 64–512 B/cycle backing, 128–512 aggregate local and externally bounded link, 1–8 attention owners with 32 head workers each.
+- [C-0161](claims/C-0161.md) · computation, computed · In 5376 matched analytical CC/NN rows at nominal 1 GHz, neither placement reaches historical numerical targets 118.309 and 106.270 tok/s at H320 and H512; at H832 75.342 is reached by 1/336 CC and 5/336 penalty-NN vectors for r1 (1 and 2 f…
+- [C-0162](claims/C-0162.md) · assumption, assumed · Assume independent packed DMA, decoder and MAC stages with two packed and two conservatively charged decoded banks, separate read/write service S and independent unpack/commit ports, no cross-matrix overlap.
+- [C-0163](claims/C-0163.md) · computation, computed · Among 1764 rows and 7056 conditional schedules, joint historical rate target gate passes for one CC and two NN vectors only with stream-port mode and r1.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>T-0010 Compare computational organizations in Architecture Discovery II |
+| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>Q-0049 Can packed-weight streaming bypass the full decoded SRAM without losing ordered projection accuracy or service?<br>T-0010 Compare computational organizations in Architecture Discovery II |
 | active I-0009 | Q-0048 Which shared execution resources justify their area and energy costs under matched latency constraints? |
+| author | T-0011 Choose hardware scope and authorize mapping after v0.8 review |
 | blocked | T-0008 Design a verifiably capped continuation for the interrupted control study |
+| laboratory, Q-0049 | Q-0050 Can matched-rate central and memory-local designs be physically mapped and calibrated within a lower cost envelope? |
 
 ## Recent versions
 

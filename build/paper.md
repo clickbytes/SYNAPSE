@@ -26,6 +26,7 @@ C-0074 separates optimizer performance from candidate validity. C-0075 and C-007
 | --- | --- | --- |
 | [D-0001](../decisions/D-0001.md) | The project is kept as a research compendium of records, with one validator and generated views | 2026-12-14 |
 | [D-0002](../decisions/D-0002.md) | Adopt H-SYNAPSE-001 and authorize the bounded reference campaign | 2026-12-15 |
+| [D-0003](../decisions/D-0003.md) | Retain strong central and memory-local controls; prioritize paid packed streaming, not an A2 nomination | 2026-12-15 |
 
 ## 2. Claims and their evidence
 
@@ -186,6 +187,16 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0151](../claims/C-0151.md) | Moving online attention near KV fails the double-buffer throughput gate | computation | computed | unknown | not compared |
 | [C-0152](../claims/C-0152.md) | Long real-weight Qwen3 attention agrees across placements at selected positions | computation | computed | unknown | not compared |
 | [C-0153](../claims/C-0153.md) | Distributed KV improves isolated service only with replicated workers in the tested controls | computation | computed | unknown | not compared |
+| [C-0154](../claims/C-0154.md) | Single-session service is a conditional resource model, not measured silicon | assumption | assumed | unknown | not compared |
+| [C-0155](../claims/C-0155.md) | Near KV alone fails the registered double-buffer single-session median gate | computation | computed | unknown | not compared |
+| [C-0156](../claims/C-0156.md) | Weight-local decode saves link traffic but calibrated wider central service is a necessary comparator | computation | computed | unknown | not compared |
+| [C-0157](../claims/C-0157.md) | Shared projection and attention service needs almost full effective head-worker capability | computation | computed | unknown | not compared |
+| [C-0158](../claims/C-0158.md) | Causal grouping shares fetched KV without changing the tested per-query recurrence | computation | computed | unknown | not compared |
+| [C-0159](../claims/C-0159.md) | Strong grouped central prefill removes the tested five percent near-placement gains | computation | computed | unknown | not compared |
+| [C-0160](../claims/C-0160.md) | Scaled projection lanes and replicated full-head owners assume independent service and paid merge | assumption | assumed | unknown | not compared |
+| [C-0161](../claims/C-0161.md) | The registered scaled architecture misses two historical GPU rate targets despite higher resources | computation | computed | unknown | not compared |
+| [C-0162](../claims/C-0162.md) | Independent decoder and decoded SRAM port service are added resources in the pipeline | assumption | assumed | unknown | not compared |
+| [C-0163](../claims/C-0163.md) | Only the optimistic provisioned stream pipeline meets the three historical numeric targets jointly | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -195,4 +206,6 @@ The questions this work has not settled, each with what would close it and what 
 | --- | --- | --- | --- | --- |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
 | [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
-| [Q-0048](../questions/Q-0048.md) | Which shared execution resources justify their area and energy costs under matched latency constraints? | proposed | active · I-0009 | Freeze equal area or an explicit cost ratio, held-out service conditions and interval limits. Measure the minimum activity needed to pay for placement and replication, including the path between the store and arithmetic… |
+| [Q-0048](../questions/Q-0048.md) | Which shared execution resources justify their area and energy costs under matched latency constraints? | open | active · I-0009 | Freeze equal area or an explicit cost ratio, held-out service conditions and interval limits. Measure the minimum activity needed to pay for placement and replication, including the path between the store and arithmetic… |
+| [Q-0049](../questions/Q-0049.md) | Can packed-weight streaming bypass the full decoded SRAM without losing ordered projection accuracy or service? | proposed | actionable · data | Freeze bitwise reference (or explicit tolerances against original ordered P1) for synthetic Q4_K/Q6_K blocks, mixed tails and lane configurations; show no missing/reordered terms, no illegal bank reuse, and state actual… |
+| [Q-0050](../questions/Q-0050.md) | Can matched-rate central and memory-local designs be physically mapped and calibrated within a lower cost envelope? | proposed | blocked · laboratory, Q-0049 | After bypass investigation freeze target workload, resources, energy domains and matched output tolerance. Produce genuine synthesis/STA and memory/PHY cost evidence, disjoint power/activity calibration, uncertainty bou… |

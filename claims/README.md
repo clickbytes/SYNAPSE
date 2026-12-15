@@ -159,3 +159,13 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0151](../claims/C-0151.md) | Moving online attention near KV fails the double-buffer throughput gate | computation | computed | unknown | not compared |
 | [C-0152](../claims/C-0152.md) | Long real-weight Qwen3 attention agrees across placements at selected positions | computation | computed | unknown | not compared |
 | [C-0153](../claims/C-0153.md) | Distributed KV improves isolated service only with replicated workers in the tested controls | computation | computed | unknown | not compared |
+| [C-0154](../claims/C-0154.md) | Single-session service is a conditional resource model, not measured silicon | assumption | assumed | unknown | not compared |
+| [C-0155](../claims/C-0155.md) | Near KV alone fails the registered double-buffer single-session median gate | computation | computed | unknown | not compared |
+| [C-0156](../claims/C-0156.md) | Weight-local decode saves link traffic but calibrated wider central service is a necessary comparator | computation | computed | unknown | not compared |
+| [C-0157](../claims/C-0157.md) | Shared projection and attention service needs almost full effective head-worker capability | computation | computed | unknown | not compared |
+| [C-0158](../claims/C-0158.md) | Causal grouping shares fetched KV without changing the tested per-query recurrence | computation | computed | unknown | not compared |
+| [C-0159](../claims/C-0159.md) | Strong grouped central prefill removes the tested five percent near-placement gains | computation | computed | unknown | not compared |
+| [C-0160](../claims/C-0160.md) | Scaled projection lanes and replicated full-head owners assume independent service and paid merge | assumption | assumed | unknown | not compared |
+| [C-0161](../claims/C-0161.md) | The registered scaled architecture misses two historical GPU rate targets despite higher resources | computation | computed | unknown | not compared |
+| [C-0162](../claims/C-0162.md) | Independent decoder and decoded SRAM port service are added resources in the pipeline | assumption | assumed | unknown | not compared |
+| [C-0163](../claims/C-0163.md) | Only the optimistic provisioned stream pipeline meets the three historical numeric targets jointly | computation | computed | unknown | not compared |

@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+- [against] C-0155 rejects the registered near-KV median gain with two buffers; C-0156 shows weight-local link savings but wider central wins all fresh decode pairs in the analytical model.
+- [neutral] C-0157–C-0159 bound shared head capability, demonstrate causal grouped prefill and remove apparent near gains, including feasible separately tuned all-logit schedules.
+- [neutral] C-0161 and C-0163 bound scaled service, resource Pareto vectors and conditional pipeline joint numeric rate targets; no calibrated silicon superiority or A2 selection.
+
 ## 0.7.0 (2026-12-15)
 
 - [neutral] C-0149 and C-0150 show that reduced model traffic can coexist with poor interactive service and that the bounded bandit does not beat suspension.

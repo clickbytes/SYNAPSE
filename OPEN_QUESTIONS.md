@@ -18,11 +18,27 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 ## Q-0048 · Which shared execution resources justify their area and energy costs under matched latency constraints?
 
-**Status:** proposed · **Needs:** data · [record](questions/Q-0048.md)
+**Status:** open · **Needs:** data · [record](questions/Q-0048.md)
 
 **Under way in:** I-0009
 
 **What would close it.** Freeze equal area or an explicit cost ratio, held-out service conditions and interval limits. Measure the minimum activity needed to pay for placement and replication, including the path between the store and arithmetic. Include central and single-owner controls.
+
+## Q-0049 · Can packed-weight streaming bypass the full decoded SRAM without losing ordered projection accuracy or service?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0049.md)
+
+**Blocks:** Q-0050
+
+**What would close it.** Freeze bitwise reference (or explicit tolerances against original ordered P1) for synthetic Q4_K/Q6_K blocks, mixed tails and lane configurations; show no missing/reordered terms, no illegal bank reuse, and state actual register/FIFO traffic/capacity. Compare packing/decode/MAC resource vector and explicit event simulation to the 0.8 serial and streamed controls. Falsify with any accuracy or work conservation failure, or if latency/area-energy envelope cannot support its claimed improvement. Then seek actual mapped digital-cell/memory/port costs; never assign fictitious pJ/B as measured.
+
+## Q-0050 · Can matched-rate central and memory-local designs be physically mapped and calibrated within a lower cost envelope?
+
+**Status:** proposed · **Needs:** data, laboratory · [record](questions/Q-0050.md)
+
+**Blocked by:** Q-0049
+
+**What would close it.** After bypass investigation freeze target workload, resources, energy domains and matched output tolerance. Produce genuine synthesis/STA and memory/PHY cost evidence, disjoint power/activity calibration, uncertainty bounds and same-workload physical CPU/GPU baseline (only when T-0008 author permits). Require receipt, measured intervals and conservative latency/energy/area break-even. Reject any unsupported throughput or total-board power claim.
 
 ## Settled
 

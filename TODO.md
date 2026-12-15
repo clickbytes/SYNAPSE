@@ -6,7 +6,7 @@ Generated from the task records in `tasks/`. A task is made with `python researc
 
 ## Needs a decision
 
-Nothing.
+- [T-0011](tasks/T-0011.md) · Choose hardware scope and authorize mapping after v0.8 review · needs author · raised in 0.8.0
 
 ## Work the project can do unaided
 
