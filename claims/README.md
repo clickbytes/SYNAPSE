@@ -111,3 +111,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0103](../claims/C-0103.md) | P1 activation reuse shifts the preferred context count with delivery width | computation | computed | unknown | not compared |
 | [C-0104](../claims/C-0104.md) | P1 rotated FP32 projections match serial tree outputs on four Qwen positions | computation | computed | unknown | not compared |
 | [C-0105](../claims/C-0105.md) | Selectable P1 bank control preserves FIFO order across reachable stalls | computation | computed | unknown | not compared |
+| [C-0106](../claims/C-0106.md) | P1 drained switching preserves packed Q and V tile outputs under stalls | computation | computed | unknown | not compared |

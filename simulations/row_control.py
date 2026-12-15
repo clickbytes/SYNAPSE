@@ -11,11 +11,15 @@ import tempfile
 SOURCE = Path(__file__).with_name("logic") / "row_control.v"
 
 
-def synthesize(rows, mutation=False):
+def synthesize(rows, mutation=False, *, drain=False, ignore_idle=False):
     tool = shutil.which("yowasp-yosys") or shutil.which("yosys")
     if not tool:
         raise RuntimeError("missing Yosys")
     source = SOURCE.read_text()
+    if drain:
+        source = "`define DRAIN\n" + source
+    if ignore_idle:
+        source = source.replace("request && idle &&", "request &&")
     if mutation:
         source = source.replace("out_valid && out_ready", "out_valid")
     with tempfile.TemporaryDirectory() as tmp:
@@ -41,7 +45,7 @@ class Machine:
             else:
                 self.gates[pins["Y"]] = (kind, pins)
 
-    def step(self, state, reset, eight, valid, ready):
+    def step(self, state, reset, eight, valid, ready, request=0, idle=0):
         values = {"0": 0, "1": 1}
         for p, v in zip(self.regs, state, strict=True):
             values[p["Q"]] = v
@@ -49,6 +53,10 @@ class Machine:
             ("reset", "eight", "in_valid", "out_ready"), (reset, eight, valid, ready)
         ):
             values[self.ports[name][0]] = value
+
+        if "ack" in self.ports:
+            values[self.ports["request"][0]] = request
+            values[self.ports["idle"][0]] = idle
 
         def bit(pin):
             if pin not in values:
@@ -87,6 +95,8 @@ class Machine:
                 ),
             )
         )
+        if "ack" in self.ports:
+            outputs += (port("ack"),)
         after = tuple(
             0
             if bit(p.get("R", "0"))

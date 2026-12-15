@@ -8,7 +8,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 105: 12 assumed, 6 reported, 28 checked, 44 computed, 15 derived |
+| Claims | 106: 12 assumed, 6 reported, 28 checked, 45 computed, 15 derived |
 | Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 2: 2 closed |
@@ -127,6 +127,7 @@ Nothing yet.
 - [C-0103](../claims/C-0103.md) · computation, computed · With two alternating single-port packed banks and 128 B/cycle DMA, the fastest tested P1 rotation with activation reuse used four rows at 128 B/cycle activation delivery and eight rows at 64 B/cycle.
 - [C-0104](../claims/C-0104.md) · computation, computed · On fixed Qwen3-4B positions 1000, 1001, 1002 and 88, four-row and eight-row C++ P1 rotations each matched all 5031424 serial FP32 tree projection outputs bitwise and reproduced the C-0101 trace digest.
 - [C-0105](../claims/C-0105.md) · computation, computed · The P1 selectable packed bank address controller matched the FIFO monitor on all 11776 reachable post-reset binary transitions. Its 83 generic cells were fewer than the 158 combined cells of the fixed four-row and eight-row controllers.
+- [C-0106](../claims/C-0106.md) · computation, computed · In two Qwen3-4B layer-zero Q/V/Q tile sequences, the synthesized P1 controller switched four to eight to four rows at drained boundaries. All 96 behavioral FP32 row results matched direct tree replay bitwise.
 
 ## Open questions
 

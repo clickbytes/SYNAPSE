@@ -4,6 +4,10 @@ module row_control #(parameter ROWS=0)(
     output wire in_ready, out_valid,
     output reg wr_bank, rd_bank,
     output wire [2:0] wr_lane, rd_lane,
+`ifdef DRAIN
+    input wire request, idle,
+    output wire ack,
+`endif
     output wire wr_part, rd_half
 );
     reg mode;
@@ -11,7 +15,15 @@ module row_control #(parameter ROWS=0)(
     reg [1:0] full;
     wire wide = ROWS == 0 ? mode : ROWS == 8;
     wire [3:0] last = {wide,3'b111};
+`ifdef DRAIN
+    // Request is held from the tile boundary until the switch edge.
+    assign ack = !reset && request && idle && (full == 0) && (w == 0);
+    wire initialize = reset || ack;
+    assign in_ready = !reset && !request && !full[wr_bank];
+`else
+    wire initialize = reset;
     assign in_ready = !reset && !full[wr_bank];
+`endif
     assign out_valid = !reset && full[rd_bank];
     assign wr_lane = w[3:1];
     assign wr_part = w[0];
@@ -20,7 +32,7 @@ module row_control #(parameter ROWS=0)(
     wire push = in_ready && in_valid;
     wire pop = out_valid && out_ready;
     always @(posedge clk) begin
-        if (reset) begin
+        if (initialize) begin
             mode <= eight;
             full <= 0;
             wr_bank <= 0;
