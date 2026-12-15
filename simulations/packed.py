@@ -89,10 +89,15 @@ def execute(
     split=0,
     streaming=False,
     half=False,
+    placement=None,
 ):
     if contexts not in (1, group) or not 1 <= group <= 128 or len(tokens) % contexts:
         raise ValueError("invalid batch")
-    if (half or streaming or group != 1) and receipt is None:
+    if placement and (
+        half or streaming or placement not in ("central", "nearby", "pinned")
+    ):
+        raise ValueError("incompatible KV placement")
+    if (placement or half or streaming or group != 1) and receipt is None:
         raise ValueError("grouped execution requires a receipt")
     code, ops = compile_program(tensors, layers)
     if split:
@@ -129,7 +134,15 @@ def execute(
     subprocess.run(
         [exe, model, program, trace]
         + ([receipt, str(group), str(contexts), str(split)] if receipt else [])
-        + (["fp16"] if half else ["online"] if streaming else []),
+        + (
+            [placement]
+            if placement
+            else ["fp16"]
+            if half
+            else ["online"]
+            if streaming
+            else []
+        ),
         input=("\n".join(lines + list(map(str, tokens))) + "\n").encode(),
         check=True,
     )
@@ -166,7 +179,10 @@ def main():
         action="store_true",
         help="experimental binary16 KV, online attention",
     )
+    parser.add_argument("--placement", choices=("central", "nearby", "pinned"))
     args = parser.parse_args()
+    if args.placement and (not args.receipt or args.fp16_kv or args.online):
+        parser.error("placement needs a receipt and uses online FP32 KV")
     if args.fp16_kv and not (args.receipt and args.full):
         parser.error("--fp16-kv needs --receipt and --full")
     if not 1 <= args.group <= 128 or (args.group > 1 and not args.receipt):
@@ -198,6 +214,7 @@ def main():
             group=args.group,
             streaming=args.online,
             half=args.fp16_kv,
+            placement=args.placement,
         )
         digest = sha(Path(tmp) / "trace.f32")
         if args.receipt:

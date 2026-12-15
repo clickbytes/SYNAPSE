@@ -126,6 +126,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0091](../claims/C-0091.md) | Two P1 provisions reach the three timing minima in separate operating profiles | computation | computed | unknown | not compared |
 | [C-0092](../claims/C-0092.md) | P1 streaming attention bounds scratch but four local FP32 positions barely reduce long KV traffic | computation | computed | unknown | not compared |
 | [C-0093](../claims/C-0093.md) | FP16 P1 cache passes four logit checks but fails five strict intermediate comparisons | computation | computed | unknown | not compared |
+| [C-0094](../claims/C-0094.md) | Near-memory attention reduces P1 link bytes above four external positions without reducing backing reads | computation | computed | unknown | not compared |
 
 ## 3. What is open
 

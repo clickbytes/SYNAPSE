@@ -1,4 +1,5 @@
 #include "blocks.hpp"
+#include "memory_side.hpp"
 #include "online.hpp"
 #include <algorithm>
 #include <bit>
@@ -145,8 +146,17 @@ int main(int argc, char **argv) try {
   check(argc >= 4 && argc <= 9);
   bool streaming = argc == 9;
   bool half = streaming && string(argv[8]) == "fp16";
+  string mode = streaming ? argv[8] : "";
+  bool placed = mode == "nearby" || mode == "central" || mode == "pinned";
+  using memory_side::Route;
+  Route route = mode == "nearby"   ? Route::nearby
+                : mode == "pinned" ? Route::pinned
+                                   : Route::central;
   if (streaming)
-    check(half || string(argv[8]) == "online");
+    check(placed || half || mode == "online");
+  ofstream traffic;
+  if (placed)
+    traffic.open(string(argv[4]) + ".traffic");
   ofstream log;
   if (argc >= 5)
     log.open(argv[4]);
@@ -171,6 +181,7 @@ int main(int argc, char **argv) try {
   vector<int> predictions(contexts, -1);
   vector<map<int, Cache>> histories(contexts);
   vector<map<int, HalfCache>> narrow(contexts);
+  vector<map<int, memory_side::History>> placed_kv(contexts);
   vector<int> tokens;
   int input;
   while (cin >> input) {
@@ -216,6 +227,16 @@ int main(int argc, char **argv) try {
           int index = int(base + lane), pos = index / contexts,
               token = tokens[index];
           auto &caches = histories[index % contexts];
+          auto &banks = placed_kv[index % contexts];
+          auto report = [&](auto &store) {
+            auto &t = store.traffic;
+            check(bool(traffic << index << " " << pc << " " << id << " "
+                               << t.local_write << " " << t.local_read << " "
+                               << t.backing_write << " " << t.backing_read
+                               << " " << t.to_memory << " " << t.to_processor
+                               << "\n"));
+            t = {};
+          };
           int &predicted = predictions[index % contexts];
           auto &r = registers[lane];
           weight_bytes = 0;
@@ -252,6 +273,13 @@ int main(int argc, char **argv) try {
               y = rotate_heads(x, pos);
               break;
             case 5: {
+              if (placed) {
+                auto &store = banks.try_emplace(id, route).first->second;
+                store.append(x, r.at(b), pos);
+                report(store);
+                record(0, sizeof(online::Position));
+                continue;
+              }
               if (half) {
                 check(x.size() == 1024 && r.at(b).size() == 1024);
                 narrow[index % contexts][id].append(x, r.at(b), pos);
@@ -267,7 +295,11 @@ int main(int argc, char **argv) try {
               continue;
             }
             case 6:
-              if (half)
+              if (placed) {
+                auto &store = banks.at(id);
+                y = store.attend(x, pos);
+                report(store);
+              } else if (half)
                 y = online::attend(x, narrow[index % contexts].at(id), pos);
               else
                 y = streaming ? online::attend(x, caches.at(id), pos)
@@ -323,6 +355,10 @@ int main(int argc, char **argv) try {
   if (argc >= 5) {
     log.close();
     check(bool(log));
+  }
+  if (placed) {
+    traffic.close();
+    check(bool(traffic));
   }
   trace.close();
   check(bool(trace));
