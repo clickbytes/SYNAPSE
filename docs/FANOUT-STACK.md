@@ -1,0 +1,5 @@
+# I-0005 propagation check
+
+After opening both four-position suffixes, the balanced FP32 variant improves the local FP64 comparison. These cases are observed. Test transfer to the complete stack on the original sequence [1000,1001,1002,88], with no further selection. Use the same hash-locked model. Keep the FFN-only intervention. At all 36 layers recompute FP32 attention from each trajectory's own state. Compare forward and balanced 256-element reductions in gate, up and down, each propagating its own outputs. Require an unmodified projection control to reproduce golden.reference exactly on the same input. Retain the independent incremental row FP64 trajectory and the FP32 full-prefix reference.
+
+Use final RMSNorm and the tied 151936-row token embedding head at the last position. Compare full logits and per-layer outputs at 2e-5 absolute and relative tolerances. Report top-1 separately. Predict fewer final logit misses against FP64 with balanced than forward. A tie rejects. Keep any incompatible FP32 result and distinguish an unchanged top token from numerical equivalence. No generalization, timing or physical claims.
