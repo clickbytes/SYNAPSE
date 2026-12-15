@@ -155,6 +155,7 @@ int main(int argc, char ** argv) {
     const char * selected_mode = nullptr;
     const char * primer_name = nullptr;
     const char * worker_epochs = nullptr;
+    const char * worker_priority = nullptr;
     bool swap_primer_stream = false;
     bool reverse_worker_creation = false, reverse_primer_waits = false, swap_scored_workers = false;
     std::uint32_t rounds = kRounds;
@@ -173,6 +174,9 @@ int main(int argc, char ** argv) {
                  (std::strcmp(argv[i + 1], "AAA") == 0 || std::strcmp(argv[i + 1], "ABA") == 0 ||
                   std::strcmp(argv[i + 1], "BAB") == 0 || std::strcmp(argv[i + 1], "BBB") == 0))
             worker_epochs = argv[++i];
+        else if (std::strcmp(argv[i], "--worker-priority") == 0 && i + 1 < argc && !worker_priority &&
+                 (std::strcmp(argv[i + 1], "equal") == 0 || std::strcmp(argv[i + 1], "compute-high") == 0 ||
+                  std::strcmp(argv[i + 1], "memory-high") == 0)) worker_priority = argv[++i];
         else if (std::strcmp(argv[i], "--compute-rounds") == 0 && i + 1 < argc &&
                  (std::strcmp(argv[i + 1], "50000") == 0 || std::strcmp(argv[i + 1], "75000") == 0 ||
                   std::strcmp(argv[i + 1], "125000") == 0 || std::strcmp(argv[i + 1], "200000") == 0 ||
@@ -196,6 +200,8 @@ int main(int argc, char ** argv) {
     if (block < 0 || (trace && (!selected || primer_name)) || (!trace && selected_mode) ||
         (primer_name && !primer) || (swap_primer_stream && (!primer || primer->kind != 0)) ||
         (reverse_primer_waits && !primer) ||
+        (worker_priority && (trace || worker_epochs || swap_scored_workers || reverse_worker_creation ||
+                             reverse_primer_waits || !primer_name || std::strcmp(primer_name, "compute") != 0)) ||
         (worker_epochs && (trace || swap_scored_workers || swap_primer_stream || reverse_worker_creation ||
                            reverse_primer_waits || !primer_name || std::strcmp(primer_name, "compute") != 0))) {
         std::fprintf(stderr, "invalid block, trace or primer options\n"); return 2;
@@ -220,8 +226,29 @@ int main(int argc, char ** argv) {
         checked(cudaStreamCreateWithFlags(&r.control, cudaStreamNonBlocking), "control stream");
         auto * first_worker = reverse_worker_creation ? &r.memory : &r.compute;
         auto * second_worker = reverse_worker_creation ? &r.compute : &r.memory;
-        checked(cudaStreamCreateWithFlags(first_worker, cudaStreamNonBlocking), "first worker stream");
-        checked(cudaStreamCreateWithFlags(second_worker, cudaStreamNonBlocking), "second worker stream");
+        if (worker_priority) {
+            int least = 0, greatest = 0, compute_priority = 0, memory_priority = 0;
+            checked(cudaDeviceGetStreamPriorityRange(&least, &greatest), "stream priority range");
+            if (least == greatest) throw std::runtime_error("stream priority range collapsed");
+            if (std::strcmp(worker_priority, "compute-high") == 0) {
+                compute_priority = greatest; memory_priority = least;
+            } else if (std::strcmp(worker_priority, "memory-high") == 0) {
+                compute_priority = least; memory_priority = greatest;
+            }
+            checked(cudaStreamCreateWithPriority(&r.compute, cudaStreamNonBlocking, compute_priority), "compute priority stream");
+            checked(cudaStreamCreateWithPriority(&r.memory, cudaStreamNonBlocking, memory_priority), "memory priority stream");
+            int actual_compute = 0, actual_memory = 0;
+            checked(cudaStreamGetPriority(r.compute, &actual_compute), "compute priority readback");
+            checked(cudaStreamGetPriority(r.memory, &actual_memory), "memory priority readback");
+            std::fprintf(stderr, "worker_priority=%s least=%d greatest=%d compute=%d memory=%d\n",
+                         worker_priority, least, greatest, actual_compute, actual_memory);
+            if (actual_compute != compute_priority || actual_memory != memory_priority) {
+                throw std::runtime_error("worker priority readback mismatch");
+            }
+        } else {
+            checked(cudaStreamCreateWithFlags(first_worker, cudaStreamNonBlocking), "first worker stream");
+            checked(cudaStreamCreateWithFlags(second_worker, cudaStreamNonBlocking), "second worker stream");
+        }
         checked(cudaEventCreate(&r.start), "start event");
         checked(cudaEventCreate(&r.compute_done), "compute event");
         checked(cudaEventCreate(&r.memory_done), "memory event");
