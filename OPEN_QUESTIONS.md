@@ -8,7 +8,25 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **Status:** proposed · **Needs:** author · [record](questions/Q-0001.md)
 
+**Blocks:** Q-0002, Q-0003
+
 **What would close it.** A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by naming that decision in `answered_by`.
+
+## Q-0002 · Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?
+
+**Status:** proposed · **Needs:** author, data · [record](questions/Q-0002.md)
+
+**Blocked by:** Q-0001
+
+**What would close it.** After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small sequence. Both complete block ratios must exceed the registered factor to support the prediction within these conditions. A complete block at or below it counts against that prediction. Missing passes, incompatible builds or unknown order leave the comparison inconclusive. The two blocks give limited repeatability evidence and do not establish cache residency or DRAM bandwidth.
+
+## Q-0003 · Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?
+
+**Status:** proposed · **Needs:** author, data · [record](questions/Q-0003.md)
+
+**Blocked by:** Q-0001
+
+**What would close it.** Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and backend. A reproducible protocol incompatibility or verified failure of a predeclared correctness, residency or resource constraint counts against feasibility for that configuration. Missing data, merely requested offload or unverified input equivalence leave the comparison inconclusive.
 
 ## Settled
 

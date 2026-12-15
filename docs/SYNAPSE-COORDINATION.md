@@ -135,3 +135,30 @@ The device-only `benchmarks/memory_cuda_chase_once.cu` candidate compiled with `
 - **GRAY** Calibrated simulation, device energy and architecture ranking await evidence. No architecture family has been excluded by this work.
 
 The next dependency check is to distinguish CPU/GPU executable and workload identity from separate in-process placement and numerical checks. Keep work on synthetic and metadata paths while author decisions are pending. Prefer a small preregistered reference with a clear falsifier over expanding the benchmark matrix first.
+
+```mermaid
+flowchart TD
+  H["Q-0001 and T-0001 · author adopts formulation and selects first question"]
+  C["Q-0002 · CPU footprint pilot · synthetic replay checked"]
+  B["T-0002 · author selects inference model, build and budget"]
+  F["Q-0003 · fixed-token, placement and quality preflight · draft"]
+  P["Commit prediction separately and freeze selected executable and manifest"]
+  G["Run registered quality and placement checks"]
+  R["Collect the selected physical reference and retain failures"]
+  A["Verify CPU pilot raw captures, order and protocol"]
+  V["T-0005 · independent review of inference capture"]
+  M["M02 · analytical bounds using accepted reference evidence"]
+  H --> P
+  C -->|if selected| P
+  B --> F
+  F -->|if selected| P
+  P -->|CPU memory| R
+  P -->|inference| G
+  G -->|registered gates pass| R
+  R -->|inference| V
+  R -->|CPU memory| A
+  A --> M
+  V --> M
+```
+
+CPU memory evidence can constrain only the corresponding L0 memory inputs. It leaves phase-level inference and energy parameters unresolved. Later experiments can add those inputs without widening the scope of the initial pilot.
