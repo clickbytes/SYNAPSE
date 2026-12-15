@@ -30,8 +30,11 @@ def review_runs(directories):
             seen.add(root)
             manifest_path, run_path = _direct_file(root, "manifest.json"), _direct_file(root, "run.json")
             manifest_bytes, run_bytes = manifest_path.read_bytes(), run_path.read_bytes()
+            item["receipt_sha256"] = hashlib.sha256(run_bytes).hexdigest()
             manifest = _decode_json(manifest_bytes, "manifest")
             run = _decode_json(run_bytes, "run")
+            if isinstance(run, dict):
+                item["project_git_commit"] = run.get("project_git_commit")
             if (not isinstance(manifest, dict) or manifest.get("schema") != "synapse-memory-manifest/0.1"
                     or manifest.get("status") != "preregistered" or not isinstance(run, dict)
                     or run.get("schema") != "synapse-cpu-memory-run/0.1"):
@@ -155,6 +158,8 @@ def review_runs(directories):
                 seen_run_ids.add(run_id)
             item["classification"] = status
             item["analysis"] = analysis
+            if "stdout" in streams:
+                item["stdout_sha256"] = run["stdout"]["sha256"]
         except (OSError, ValueError, TypeError, KeyError) as exc:
             item["reason"] = str(exc)
     counts = Counter(item["classification"] for item in reports)
