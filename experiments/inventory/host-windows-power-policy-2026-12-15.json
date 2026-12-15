@@ -1,0 +1,24 @@
+{
+  "schema": "synapse-host-windows-power-policy/0.1",
+  "evidence_class": "inventory",
+  "captured_date": "2026-12-15",
+  "methods": [
+    "powercfg /getactivescheme",
+    "powercfg /query SCHEME_CURRENT SUB_PROCESSOR",
+    "Kernel32.GetSystemPowerStatus via Python ctypes"
+  ],
+  "scheme": {
+    "guid": "3ff9831b-6f80-4830-8178-736cd4229e7b",
+    "name": "Revision - Ultra Performance"
+  },
+  "processor_settings": {
+    "PROCTHROTTLEMIN": {"ac_index": 100, "dc_index": 5, "units": "percent"},
+    "PROCTHROTTLEMAX": {"ac_index": 100, "dc_index": 100, "units": "percent"},
+    "SYSCOOLPOL": {"ac_index": 1, "dc_index": 0, "0": "Passive", "1": "Active"}
+  },
+  "system_power_status": {"ACLineStatus": 1, "BatteryFlag": 128},
+  "limits": [
+    "These are selected reported operating-system policy settings and a contemporaneous power-source snapshot.",
+    "Requested processor-state percentages do not establish realized frequency, thermal state, power or throttling."
+  ]
+}
