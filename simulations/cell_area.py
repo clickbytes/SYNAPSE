@@ -43,7 +43,7 @@ def forward_source(r, b):
     )
 
 
-def mapped(lib, areas, top, r=0, b=0, *, compact=False, turnover=False):
+def mapped(lib, areas, top, r=0, b=0, *, compact=False, turnover=False, netlist=None):
     if turnover and not compact:
         raise ValueError("turnover geometry")
     if compact and (top, r, b) != ("joined", 8, 64):
@@ -73,11 +73,15 @@ def mapped(lib, areas, top, r=0, b=0, *, compact=False, turnover=False):
         shutil.copyfile(lib, path / "cells.lib")
         (path / "design.v").write_text(source)
         script = f"read_verilog design.v; {params} synth -flatten -top {top} -noabc; dfflibmap -liberty cells.lib; abc -liberty cells.lib; tee -o result.json stat -json -liberty cells.lib"
+        if netlist is not None:
+            script += "; write_json net.json"
         p = subprocess.run(
             [tool, "-q", "-p", script], cwd=path, capture_output=True, timeout=300
         )
         if p.returncode:
             raise RuntimeError(p.stderr[-800:])
+        if netlist is not None:
+            shutil.copyfile(path / "net.json", netlist)
         report = json.loads((path / "result.json").read_text())
     if report["creator"].split(" (")[0] != "Yosys 0.71":
         raise ValueError("unregistered Yosys version")

@@ -157,6 +157,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0122](../claims/C-0122.md) | Read-before-write turnover recovers intermittent R8 efficiency with eight slots | computation | computed | unknown | not compared |
 | [C-0123](../claims/C-0123.md) | Turnover tolerates a modeled half-percent clock loss across periodic DMA 128 phases | computation | computed | unknown | not compared |
 | [C-0124](../claims/C-0124.md) | Integrated P1 forwarding preserves packed blocks through same-address refill | computation | computed | unknown | not compared |
+| [C-0125](../claims/C-0125.md) | Unbuffered P1 mappings exceed characterized loads and block a clock comparison | computation | computed | unknown | not compared |
 
 ## 3. What is open
 

@@ -1,0 +1,82 @@
+[
+  {
+    "r": 4,
+    "load_ff": 2,
+    "drivers": 59365,
+    "over": {
+      "NAND2_X1": 22,
+      "AND2_X1": 2,
+      "OR2_X1": 1,
+      "NOR3_X1": 6,
+      "NOR2_X1": 1,
+      "NOR4_X1": 1,
+      "DFF_X1": 1
+    },
+    "worst_cell": "NOR4_X1",
+    "worst_ff": 2657.4969749999386,
+    "limit_ff": 10.4713,
+    "ready_ps": 144.33825149620262,
+    "first_overloaded_ready_driver": null
+  },
+  {
+    "r": 4,
+    "load_ff": 10,
+    "drivers": 59365,
+    "over": {
+      "NAND2_X1": 22,
+      "AND2_X1": 2,
+      "OR2_X1": 1,
+      "NOR3_X1": 6,
+      "NOR2_X1": 1,
+      "NOR4_X1": 1,
+      "DFF_X1": 1
+    },
+    "worst_cell": "NOR4_X1",
+    "worst_ff": 2657.4969749999386,
+    "limit_ff": 10.4713,
+    "ready_ps": 207.40657107567733,
+    "first_overloaded_ready_driver": null
+  },
+  {
+    "r": 8,
+    "load_ff": 2,
+    "drivers": 59416,
+    "over": {
+      "NAND2_X1": 31,
+      "AND2_X1": 2,
+      "NOR3_X1": 7,
+      "NOR4_X1": 1,
+      "DFF_X1": 1
+    },
+    "worst_cell": "NOR4_X1",
+    "worst_ff": 2867.2064749999413,
+    "limit_ff": 10.4713,
+    "ready_ps": null,
+    "first_overloaded_ready_driver": {
+      "cell": "DFF_X1",
+      "load_ff": 7871.071399000862,
+      "limit_ff": 60.73
+    }
+  },
+  {
+    "r": 8,
+    "load_ff": 10,
+    "drivers": 59416,
+    "over": {
+      "NAND2_X1": 31,
+      "AND2_X1": 2,
+      "NOR3_X1": 7,
+      "NOR4_X1": 1,
+      "DFF_X1": 1
+    },
+    "worst_cell": "NOR4_X1",
+    "worst_ff": 2867.2064749999413,
+    "limit_ff": 10.4713,
+    "ready_ps": null,
+    "first_overloaded_ready_driver": {
+      "cell": "DFF_X1",
+      "load_ff": 7871.071399000862,
+      "limit_ff": 60.73
+    }
+  }
+]

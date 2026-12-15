@@ -85,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-124 claims stand: 12 assumed, 6 reported, 28 checked, 63 computed, 15 derived.
+125 claims stand: 12 assumed, 6 reported, 28 checked, 64 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -211,6 +211,7 @@ Nothing has been refuted yet.
 - [C-0122](claims/C-0122.md) · computation, computed · At zero offsets with intermittent DMA 128, accepting a first write on the last read edge reduced simulated R8/64 cycles from 193843912 to 190738732 with eight packed slots.
 - [C-0123](claims/C-0123.md) · computation, computed · In all 693 projection-reset periodic phase combinations at intermittent DMA 128, eight-slot R8 turnover exceeded R4 throughput per mapped subset area at equal frequency and after a modeled 0.5 percent frequency loss at fixed cycles.
 - [C-0124](claims/C-0124.md) · computation, computed · In the registered 32-block stream both generic synthesized tops issued the expected packed block, half and activation on all 64 issues.
+- [C-0125](claims/C-0125.md) · computation, computed · At both 2 and 10 fF output loads, 34 driven outputs in the R4 mapping and 42 in R8 exceeded the upper capacitance bound of at least one library delay table.
 
 ## What is open, and who has to move it
 
