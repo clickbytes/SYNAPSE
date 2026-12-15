@@ -52,6 +52,8 @@ Declare `protocol.fixed_token_scopes` as a list with one object per required `co
 
 A scope ID names a preflight configuration. The protocol must state which benchmark cells it covers and why the numerical gate transfers to them. A matching scope alone does not link a preflight run to a performance cell.
 
+For a selected fixed-input helper, capture submitted tokens, positions, phase and sequence at the API boundary. Retain each call's result and distinguish submission, successful return and synchronized completion. Record the initial context or the hash and covered positions of a restored state. Bind the records to manifest, model, input and helper bytes and preserve requested output indices and raw data for replaying normalization. This proposal depends on the selected API and build. Logging the intended schedule alone cannot show whether the helper submitted an altered buffer or whether a failed call completed any work.
+
 This is a proposed interchange shape, not an implemented parser or a claim that the selected build exposes these quantities. Freeze the concrete extraction and serialization rules before running. Retain raw outputs separately; normalization must be reproducible from them. Each artifact identifies one backend, configuration and independent subprocess invocation:
 
 ```json
