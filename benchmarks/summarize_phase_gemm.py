@@ -13,8 +13,7 @@ MODES = ("gemm", "stream", "serial_cm", "serial_mc", "common_cm", "common_mc")
 EXECUTABLE_SHA256 = "bfabc9c8f250d466bec735778d42b441df4d69bbdf411c0739c5bb562572f777"
 
 
-def score_capture(raw, stem, n, block, route, identity, stream_checksum, compute_kernel=None):
-    compute_checksum = "6593691321856" if compute_kernel == "recurrence" else str(n ** 3 * 25 // 4)
+def score_capture(raw, stem, n, block, route, identity, stream_checksum, compute_kernel=None, primer_kernel=None):
     lines = raw.splitlines()
     if len(lines) != 43 or any(not line.strip() for line in lines):
         raise ValueError(f"{stem}: incomplete JSONL")
@@ -24,6 +23,8 @@ def score_capture(raw, stem, n, block, route, identity, stream_checksum, compute
         if not isinstance(row, dict):
             raise ValueError(f"{stem}: invalid record")
         j = i - 1
+        operator = compute_kernel if i or primer_kernel is None else primer_kernel
+        compute_checksum = "6593691321856" if operator == "recurrence" else str(n ** 3 * 25 // 4)
         rotated = (j % 6 + (3 if block >= 2 else 0)) % 6
         mode = "gemm" if i == 0 else MODES[rotated if block % 2 == 0 else 5 - rotated]
         expected = {"schema": "synapse-phase-gemm-probe/0.1", "mode": mode, "n": n,
@@ -31,8 +32,8 @@ def score_capture(raw, stem, n, block, route, identity, stream_checksum, compute
                     "order_index": 0 if i == 0 else j % 6 + 1,
                     "warmup": True if i == 0 else j // 6 < 2, "device_ordinal": 0,
                     "module_loading": "EAGER", "memory_words": 16777216, "correct": True}
-        if compute_kernel is not None:
-            expected["compute_kernel"] = compute_kernel
+        if operator is not None:
+            expected["compute_kernel"] = operator
         if any(type(row.get(k)) is not type(v) or row.get(k) != v for k, v in expected.items()):
             raise ValueError(f"{stem}: invalid metadata or correctness at row {i + 1}")
         ident = tuple(row.get(k) for k in ("pci", "sm", "runtime_version", "driver_version", "cublas_version"))
