@@ -85,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-96 claims stand: 12 assumed, 6 reported, 28 checked, 35 computed, 15 derived.
+97 claims stand: 12 assumed, 6 reported, 28 checked, 36 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -183,6 +183,7 @@ Nothing has been refuted yet.
 - [C-0094](claims/C-0094.md) · computation, computed · On 15 December 2026 the P1 memory-side FP32 kernel transferred 40,960 link payload bytes for a single layer's last step at each tested synthetic length.
 - [C-0095](claims/C-0095.md) · computation, computed · At 4,096 positions on 15 December 2026, the registered blocking model with a 32 B/cycle link and 128 B/cycle backing required 2,286,200 central attention cycles versus 2,406,032, 1,619,600 and 1,226,384 memory-side cycles with 32, 64 and 1…
 - [C-0096](claims/C-0096.md) · computation, computed · At 4,096 positions in the 15 December 2026 P1 step model, adding 64 memory-side lanes to 128 central lanes reduced simulated cycles in both service modes.
+- [C-0097](claims/C-0097.md) · computation, computed · For the registered P1 packed operand circuits, sixteen aligned outputs use fewer generic combinational cells per output than one arbitrarily indexed output in both formats.
 
 ## What is open, and who has to move it
 
