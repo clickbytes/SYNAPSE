@@ -20,6 +20,8 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0048.md)
 
+**Under way in:** I-0009
+
 **What would close it.** Freeze equal area or an explicit cost ratio, held-out service conditions and interval limits. Measure the minimum activity needed to pay for placement and replication, including the path between the store and arithmetic. Include central and single-owner controls.
 
 ## Settled

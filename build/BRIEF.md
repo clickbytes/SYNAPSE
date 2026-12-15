@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.7.0** · a research programme, not peer reviewed
+**Version 0.8.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 153: 12 assumed, 6 reported, 28 checked, 92 computed, 15 derived |
 | Questions | 3 open or proposed, of 48 |
 | Decisions | 2 in force, 0 superseded |
-| Iterations | 8: 8 closed |
+| Iterations | 9: 1 running, 8 closed |
 | Sources | 41: 41 extract |
 | Open tasks | 2, of which 1 are blocked or need outside input |
 | Changes, by the way each cut | 2 against, 0 for, 53 neutral |
@@ -182,11 +182,11 @@ Nothing yet.
 | --- | --- | --- | --- | --- |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
 | [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
-| [Q-0048](../questions/Q-0048.md) | Which shared execution resources justify their area and energy costs under matched latency constraints? | proposed | actionable · data | Freeze equal area or an explicit cost ratio, held-out service conditions and interval limits. Measure the minimum activity needed to pay for placement and replication, including the path between the store and arithmetic… |
+| [Q-0048](../questions/Q-0048.md) | Which shared execution resources justify their area and energy costs under matched latency constraints? | proposed | active · I-0009 | Freeze equal area or an explicit cost ratio, held-out service conditions and interval limits. Measure the minimum activity needed to pay for placement and replication, including the path between the store and arithmetic… |
 
 ## Iterations under way
 
-None.
+- [I-0009](../iterations/I-0009.md) · running · Which shared execution resources justify their area and energy costs under matched latency constraints? · on Q-0048
 
 ## Blocked tasks and tasks needing outside input
 

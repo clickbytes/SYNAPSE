@@ -67,7 +67,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.7.0**, released 2026-12-15.
+**Version 0.8.0**, in progress, draft: this is not a release. The last released version is 0.7.0, on 2026-12-15.
 
 ## What is happening now
 
@@ -75,9 +75,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0046](questions/Q-0046.md) Can an adaptive interruption policy avoid repeat weight reads without sacrificing interactive service?
   - Decision: Keep full suspension for the strongest final fixed-script qualification count and shared suffixes as a traffic option.
   - Direction of its changes: neutral
+- Under way: [I-0009](iterations/I-0009.md) Which shared execution resources justify their area and energy costs under matched latency constraints? · running · on the branch `version/0.8`
 - Recommended next: [Q-0038](questions/Q-0038.md) Does the CUDA route effect follow the primer operator or the scored operator?
   - Needs: data
-  - To be worked on the branch `version/0.8`
+  - To be worked on the branch `version/0.9`
 
 ## What has been overturned
 
@@ -245,7 +246,8 @@ Nothing has been refuted yet.
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>Q-0048 Which shared execution resources justify their area and energy costs under matched latency constraints?<br>T-0010 Compare computational organizations in Architecture Discovery II |
+| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>T-0010 Compare computational organizations in Architecture Discovery II |
+| active I-0009 | Q-0048 Which shared execution resources justify their area and energy costs under matched latency constraints? |
 | blocked | T-0008 Design a verifiably capped continuation for the interrupted control study |
 
 ## Recent versions
