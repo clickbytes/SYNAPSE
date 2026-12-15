@@ -66,7 +66,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 ## What is happening now
 
 - No iteration has been closed yet.
-- Recommended next: [Q-0024](questions/Q-0024.md) Does the CUDA stop-event wait policy change the reliability of the host copy envelope?
+- Recommended next: [Q-0025](questions/Q-0025.md) Does the first-worker effect follow stream creation order, wait order or logical role?
   - Needs: data
   - To be worked on the branch `version/0.1`
 
@@ -76,7 +76,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-54 claims stand: 10 assumed, 6 reported, 9 checked, 14 computed, 15 derived.
+55 claims stand: 10 assumed, 6 reported, 10 checked, 14 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -132,12 +132,13 @@ Nothing has been refuted yet.
 - [C-0052](claims/C-0052.md) · observation, checked · For Q-0023 on 2026-12-15 eight fresh unprofiled processes each passed all 28 output checks, including both formerly failing first 64 MiB warmups at block order 1.
 - [C-0053](claims/C-0053.md) · observation, checked · In the eight corrected process blocks on 2026-12-15 all paired median GPU event increments were positive and larger for 64 MiB than 4 MiB.
 - [C-0054](claims/C-0054.md) · observation, checked · In corrected Q-0022 on 2026-12-15, the common-event path was faster in both submission orders in 15 of 16 processes primed on the later compute-role stream, and slower in both orders in all 16 processes primed on the later memory-role stre…
+- [C-0055](claims/C-0055.md) · observation, checked · In Q-0024 on 2026-12-15, all matched device copy-minus-empty block medians were positive.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0024 Does the CUDA stop-event wait policy change the reliability of the host copy envelope?<br>Q-0025 Does the first-worker effect follow stream creation order, wait order or logical role? |
+| data (the project can do these unaided) | Q-0025 Does the first-worker effect follow stream creation order, wait order or logical role? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 | author, Q-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?<br>Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU? |
 

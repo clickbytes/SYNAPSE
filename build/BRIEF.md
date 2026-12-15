@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 54: 10 assumed, 6 reported, 9 checked, 14 computed, 15 derived |
-| Questions | 6 open or proposed, of 25 |
+| Claims | 55: 10 assumed, 6 reported, 10 checked, 14 computed, 15 derived |
+| Questions | 5 open or proposed, of 25 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 39: 39 extract |
 | Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 19 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 20 neutral |
 
 ## What has been overturned
 
@@ -76,6 +76,7 @@ Nothing yet.
 - [C-0052](../claims/C-0052.md) · observation, checked · For Q-0023 on 2026-12-15 eight fresh unprofiled processes each passed all 28 output checks, including both formerly failing first 64 MiB warmups at block order 1. Both profiles passed elementwise validation and showed zero overlap between source upload and de…
 - [C-0053](../claims/C-0053.md) · observation, checked · In the eight corrected process blocks on 2026-12-15 all paired median GPU event increments were positive and larger for 64 MiB than 4 MiB. Across processes the 4 MiB increments ranged from 15.424 to 17.440 microseconds and 64 MiB from 245.760 to 247.936 micro…
 - [C-0054](../claims/C-0054.md) · observation, checked · In corrected Q-0022 on 2026-12-15, the common-event path was faster in both submission orders in 15 of 16 processes primed on the later compute-role stream, and slower in both orders in all 16 processes primed on the later memory-role stream. The registered f…
+- [C-0055](../claims/C-0055.md) · observation, checked · In Q-0024 on 2026-12-15, all matched device copy-minus-empty block medians were positive. Default and blocking device cohort medians were 16.064 and 16.384 microseconds at 4 MiB, and 247.104 and 247.296 microseconds at 64 MiB. Every wait-mode and size combina…
 
 ## Open questions
 
@@ -85,7 +86,6 @@ Nothing yet.
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0024](../questions/Q-0024.md) | Does the CUDA stop-event wait policy change the reliability of the host copy envelope? | proposed | actionable · data | Cross stop-event wait mode with the fixed corrected copy matrix. Apply the registered parity and reliability rules to host and device boundaries. |
 | [Q-0025](../questions/Q-0025.md) | Does the first-worker effect follow stream creation order, wait order or logical role? | proposed | actionable · data | Cross first primer route, worker creation order and primer wait-call order holding the later schedule fixed. Compare each observed signature with the competing predictions. |
 
 ## Iterations under way
