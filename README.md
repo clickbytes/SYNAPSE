@@ -66,7 +66,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 ## What is happening now
 
 - No iteration has been closed yet.
-- Recommended next: [Q-0025](questions/Q-0025.md) Does the first-worker effect follow stream creation order, wait order or logical role?
+- Recommended next: [Q-0026](questions/Q-0026.md) Does the first-work effect follow the subsequent compute role and respond to requested CUDA queue count?
   - Needs: data
   - To be worked on the branch `version/0.1`
 
@@ -76,7 +76,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-55 claims stand: 10 assumed, 6 reported, 10 checked, 14 computed, 15 derived.
+56 claims stand: 10 assumed, 6 reported, 11 checked, 14 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -133,12 +133,13 @@ Nothing has been refuted yet.
 - [C-0053](claims/C-0053.md) · observation, checked · In the eight corrected process blocks on 2026-12-15 all paired median GPU event increments were positive and larger for 64 MiB than 4 MiB.
 - [C-0054](claims/C-0054.md) · observation, checked · In corrected Q-0022 on 2026-12-15, the common-event path was faster in both submission orders in 15 of 16 processes primed on the later compute-role stream, and slower in both orders in all 16 processes primed on the later memory-role stre…
 - [C-0055](claims/C-0055.md) · observation, checked · In Q-0024 on 2026-12-15, all matched device copy-minus-empty block medians were positive.
+- [C-0056](claims/C-0056.md) · observation, checked · In Q-0025 on 2026-12-15 all four matched creation/wait settings had at least three of four faster processes when the compute-only primer used the later compute stream and all four slower processes when it used the other worker.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0025 Does the first-worker effect follow stream creation order, wait order or logical role? |
+| data (the project can do these unaided) | Q-0026 Does the first-work effect follow the subsequent compute role and respond to requested CUDA queue count? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 | author, Q-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?<br>Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU? |
 

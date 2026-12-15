@@ -61,3 +61,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0053](../claims/C-0053.md) | The corrected local copy control separated payload cost from an empty event envelope | observation | checked | unknown | not compared |
 | [C-0054](../claims/C-0054.md) | The first active worker stream predicted the persistent CUDA timing regime | observation | checked | unknown | not compared |
 | [C-0055](../claims/C-0055.md) | Both stop-event wait policies failed the matched host-proxy criterion | observation | checked | unknown | not compared |
+| [C-0056](../claims/C-0056.md) | The first-work effect survived changes in worker creation and primer wait order | observation | checked | unknown | not compared |

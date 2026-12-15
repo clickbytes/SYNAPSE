@@ -1,0 +1,660 @@
+{
+  "schema": "synapse-phase-worker-order-summary/0.1",
+  "status": "complete",
+  "design": "role",
+  "cell_fields": [
+    "creation",
+    "warmup",
+    "stream"
+  ],
+  "identity": {
+    "device_ordinal": 0,
+    "pci": "0000:01:00.0",
+    "sm": "8.6",
+    "runtime_version": 13020,
+    "driver_version": 13020,
+    "compute_blocks": 24,
+    "compute_threads": 128,
+    "rounds": 200000,
+    "memory_blocks": 96,
+    "memory_threads": 256,
+    "memory_words": 16777216
+  },
+  "checksums": {
+    "compute": "6593691321856",
+    "memory": "25005873763975168"
+  },
+  "processes": [
+    {
+      "cell": [
+        0,
+        0,
+        "own"
+      ],
+      "sweep": 0,
+      "ratios": {
+        "cm": 0.6306535776898045,
+        "mc": 0.6245058962960782
+      },
+      "classification": "faster",
+      "stdout_sha256": "891e247efdf9aad5be036eee49a76fe3bde038a09b381abf5bce4a3c6f550a5d"
+    },
+    {
+      "cell": [
+        0,
+        0,
+        "own"
+      ],
+      "sweep": 1,
+      "ratios": {
+        "cm": 0.6251317883860781,
+        "mc": 0.6294820767508901
+      },
+      "classification": "faster",
+      "stdout_sha256": "6df01a01c4e55d69f4ebfc785a4de75d0a63a36f848a34224ad59e64f4e16bd4"
+    },
+    {
+      "cell": [
+        0,
+        0,
+        "own"
+      ],
+      "sweep": 2,
+      "ratios": {
+        "cm": 0.6264261155011945,
+        "mc": 0.6285554008603804
+      },
+      "classification": "faster",
+      "stdout_sha256": "9c5c0b294a9d269f3f073c21ec326a02a91318ad57eea24b99bcdc3efc6b1d63"
+    },
+    {
+      "cell": [
+        0,
+        0,
+        "own"
+      ],
+      "sweep": 3,
+      "ratios": {
+        "cm": 1.0690334798916032,
+        "mc": 0.6262425826193445
+      },
+      "classification": "mixed",
+      "stdout_sha256": "d1966c64344cbebbf0ceed754841accdd0bffd87c66e712a5e120e0ed10916b1"
+    },
+    {
+      "cell": [
+        0,
+        0,
+        "swap"
+      ],
+      "sweep": 0,
+      "ratios": {
+        "cm": 2.246031763439606,
+        "mc": 2.255394420847241
+      },
+      "classification": "slower",
+      "stdout_sha256": "de4b7632ffcf721fc1a7371f70b798b6f9fe8c77d1ae0056ff55c130d4f86a83"
+    },
+    {
+      "cell": [
+        0,
+        0,
+        "swap"
+      ],
+      "sweep": 1,
+      "ratios": {
+        "cm": 2.2488195960678024,
+        "mc": 2.256431183444999
+      },
+      "classification": "slower",
+      "stdout_sha256": "3338ac981f01d17d337778fd3788c8d6e8292be52def627eec4e539adb608179"
+    },
+    {
+      "cell": [
+        0,
+        0,
+        "swap"
+      ],
+      "sweep": 2,
+      "ratios": {
+        "cm": 2.2529881354654875,
+        "mc": 2.248508998707187
+      },
+      "classification": "slower",
+      "stdout_sha256": "27f5a95b3ff22974fa7e4d45693e03f6e22fbc87b6f0da5542b6511f86c6326c"
+    },
+    {
+      "cell": [
+        0,
+        0,
+        "swap"
+      ],
+      "sweep": 3,
+      "ratios": {
+        "cm": 2.257815464929655,
+        "mc": 2.2452256343410966
+      },
+      "classification": "slower",
+      "stdout_sha256": "18a5ae41b633fc888c42c406080638a10a68d460ca776ff41e24b3c0d622d724"
+    },
+    {
+      "cell": [
+        0,
+        1,
+        "own"
+      ],
+      "sweep": 0,
+      "ratios": {
+        "cm": 0.6336529111543245,
+        "mc": 0.6294820767508901
+      },
+      "classification": "faster",
+      "stdout_sha256": "a36699e26c9339c5c91c393a6add0473b56b225a8182550e68e321f8d7f9088c"
+    },
+    {
+      "cell": [
+        0,
+        1,
+        "own"
+      ],
+      "sweep": 1,
+      "ratios": {
+        "cm": 0.6256249902050786,
+        "mc": 0.6348782628807995
+      },
+      "classification": "faster",
+      "stdout_sha256": "a32e73c2a414b40e3ef01b6d040237e83f640255a8fb83b6c771b3160f910264"
+    },
+    {
+      "cell": [
+        0,
+        1,
+        "own"
+      ],
+      "sweep": 2,
+      "ratios": {
+        "cm": 0.6314741242636535,
+        "mc": 0.6254980420310182
+      },
+      "classification": "faster",
+      "stdout_sha256": "b9b747143b3bee4af09890b69487b5cd62945e3ce876181d491d63d6c48ca102"
+    },
+    {
+      "cell": [
+        0,
+        1,
+        "own"
+      ],
+      "sweep": 3,
+      "ratios": {
+        "cm": 0.6287425714509446,
+        "mc": 0.628672852678071
+      },
+      "classification": "faster",
+      "stdout_sha256": "3722a87d68fdbc1b49de206c5750297dbe31e72834f23218e87e09fd2065cdbe"
+    },
+    {
+      "cell": [
+        0,
+        1,
+        "swap"
+      ],
+      "sweep": 0,
+      "ratios": {
+        "cm": 2.246031763439606,
+        "mc": 2.246031763439606
+      },
+      "classification": "slower",
+      "stdout_sha256": "f6b7ba10e78a3035d20ea36bd3658168893fbd38112ce03c304540e2b9832757"
+    },
+    {
+      "cell": [
+        0,
+        1,
+        "swap"
+      ],
+      "sweep": 1,
+      "ratios": {
+        "cm": 2.6540756862126234,
+        "mc": 2.2569722188189516
+      },
+      "classification": "slower",
+      "stdout_sha256": "d039429a385e118e38552e6ce48ece9de61356cb94370a680580d97e69ca4d04"
+    },
+    {
+      "cell": [
+        0,
+        1,
+        "swap"
+      ],
+      "sweep": 2,
+      "ratios": {
+        "cm": 2.2529881354654875,
+        "mc": 2.2435643584192113
+      },
+      "classification": "slower",
+      "stdout_sha256": "e899d5c4571c529ecd310d7ab92cdb147322db648e4716dd1556cb07710024f6"
+    },
+    {
+      "cell": [
+        0,
+        1,
+        "swap"
+      ],
+      "sweep": 3,
+      "ratios": {
+        "cm": 2.2504970703240805,
+        "mc": 2.2561037338734002
+      },
+      "classification": "slower",
+      "stdout_sha256": "5cde4004932729c20fe029ff76eae4075dfa59935c01a1a15ed76f1b99865182"
+    },
+    {
+      "cell": [
+        1,
+        0,
+        "own"
+      ],
+      "sweep": 0,
+      "ratios": {
+        "cm": 0.6283318005720644,
+        "mc": 0.6268016889320721
+      },
+      "classification": "faster",
+      "stdout_sha256": "961cad10cbf939b0bfcb241f5cf855bd35732dda711f4e1d105e9fbc0edf0652"
+    },
+    {
+      "cell": [
+        1,
+        0,
+        "own"
+      ],
+      "sweep": 1,
+      "ratios": {
+        "cm": 0.6282306115237624,
+        "mc": 0.6238010058156523
+      },
+      "classification": "faster",
+      "stdout_sha256": "3338077fe33bb21c022630c0f2613213df8961f05cf4789d6cc019e7a1aa3189"
+    },
+    {
+      "cell": [
+        1,
+        0,
+        "own"
+      ],
+      "sweep": 2,
+      "ratios": {
+        "cm": 0.6257760097053945,
+        "mc": 0.6278635682995973
+      },
+      "classification": "faster",
+      "stdout_sha256": "a11baace379f4fbdff8b0903666ed9b337857ff44207985b1fa151ad5f08ee0d"
+    },
+    {
+      "cell": [
+        1,
+        0,
+        "own"
+      ],
+      "sweep": 3,
+      "ratios": {
+        "cm": 0.6293828486239644,
+        "mc": 0.623713253682455
+      },
+      "classification": "faster",
+      "stdout_sha256": "cb3190befa7badd74d30841d1599b3869a1fe0e88249bbbab469309b5125774a"
+    },
+    {
+      "cell": [
+        1,
+        0,
+        "swap"
+      ],
+      "sweep": 0,
+      "ratios": {
+        "cm": 2.2514970660055296,
+        "mc": 2.25063693113688
+      },
+      "classification": "slower",
+      "stdout_sha256": "c59710278854325155767620c48f7836b6cd7f04ccf8d227f9f4e4b7b09e3ca2"
+    },
+    {
+      "cell": [
+        1,
+        0,
+        "swap"
+      ],
+      "sweep": 1,
+      "ratios": {
+        "cm": 1.9022347024003445,
+        "mc": 2.251136250195867
+      },
+      "classification": "slower",
+      "stdout_sha256": "7e19ebde77a00daa8d60dc3041b27152502e3934d131ca2780caae49325a9246"
+    },
+    {
+      "cell": [
+        1,
+        0,
+        "swap"
+      ],
+      "sweep": 2,
+      "ratios": {
+        "cm": 2.2549483763136418,
+        "mc": 2.2508373645919852
+      },
+      "classification": "slower",
+      "stdout_sha256": "8b97429ebebca9ad37cace3831badad5ca594f8c4c27bd43192367a3a462ffbd"
+    },
+    {
+      "cell": [
+        1,
+        0,
+        "swap"
+      ],
+      "sweep": 3,
+      "ratios": {
+        "cm": 2.242544725612219,
+        "mc": 2.2502011446629746
+      },
+      "classification": "slower",
+      "stdout_sha256": "d4a56041fcbd7ea827b9d50c3d0c390c82054d2fa1267ce0356221cf1e2e0a19"
+    },
+    {
+      "cell": [
+        1,
+        1,
+        "own"
+      ],
+      "sweep": 0,
+      "ratios": {
+        "cm": 0.6272189235138538,
+        "mc": 0.6266292631480298
+      },
+      "classification": "faster",
+      "stdout_sha256": "290c1aad9ab10df4525437b9f9d93c4cb94e0dd4c22e5a3df0fe8a08871462f5"
+    },
+    {
+      "cell": [
+        1,
+        1,
+        "own"
+      ],
+      "sweep": 1,
+      "ratios": {
+        "cm": 0.6276608668961875,
+        "mc": 0.6269841124673248
+      },
+      "classification": "faster",
+      "stdout_sha256": "03d0df22b40d655f2c48e1eef233422391018982e52e218a0fb4e6e00d8a03b1"
+    },
+    {
+      "cell": [
+        1,
+        1,
+        "own"
+      ],
+      "sweep": 2,
+      "ratios": {
+        "cm": 0.6307385366570384,
+        "mc": 0.6259211138157613
+      },
+      "classification": "faster",
+      "stdout_sha256": "77537d68dc5be626170fb133dbae5eac99d43e27a0d04b2ad19307d030310335"
+    },
+    {
+      "cell": [
+        1,
+        1,
+        "own"
+      ],
+      "sweep": 3,
+      "ratios": {
+        "cm": 0.5354150068878429,
+        "mc": 0.6333292501006527
+      },
+      "classification": "faster",
+      "stdout_sha256": "acf10b123f275e113cd952c170411780641ef0413d3a01b38fd444ec27d5d0c3"
+    },
+    {
+      "cell": [
+        1,
+        1,
+        "swap"
+      ],
+      "sweep": 0,
+      "ratios": {
+        "cm": 2.2440476364401016,
+        "mc": 2.249066419831083
+      },
+      "classification": "slower",
+      "stdout_sha256": "03799486977b9492e2869176a7b142a5508082648d279f858c1b5655bc243c30"
+    },
+    {
+      "cell": [
+        1,
+        1,
+        "swap"
+      ],
+      "sweep": 1,
+      "ratios": {
+        "cm": 2.244802059523499,
+        "mc": 2.2524388300884914
+      },
+      "classification": "slower",
+      "stdout_sha256": "b570b7954a9cc3f5660ef50615b412ee6e3edf27324ae78ab851b7c321c009b5"
+    },
+    {
+      "cell": [
+        1,
+        1,
+        "swap"
+      ],
+      "sweep": 2,
+      "ratios": {
+        "cm": 2.248434245557606,
+        "mc": 2.254802934910802
+      },
+      "classification": "slower",
+      "stdout_sha256": "c87f5097fddaee9f3c9ba4cbfd7dfc19fe90e00e7b79b600bc5cccf9f2f9acc8"
+    },
+    {
+      "cell": [
+        1,
+        1,
+        "swap"
+      ],
+      "sweep": 3,
+      "ratios": {
+        "cm": 2.2610672038670097,
+        "mc": 2.242063490064356
+      },
+      "classification": "slower",
+      "stdout_sha256": "61f2a879bf05fd3cf3f4dba829b56351ac0aed4a55662a97758c778ea1ade39c"
+    }
+  ],
+  "cells": [
+    {
+      "cell": [
+        0,
+        0,
+        "own"
+      ],
+      "counts": {
+        "faster": 3,
+        "slower": 0,
+        "mixed": 1
+      },
+      "ratio_ranges": {
+        "cm": [
+          0.6251317883860781,
+          1.0690334798916032
+        ],
+        "mc": [
+          0.6245058962960782,
+          0.6294820767508901
+        ]
+      }
+    },
+    {
+      "cell": [
+        0,
+        0,
+        "swap"
+      ],
+      "counts": {
+        "faster": 0,
+        "slower": 4,
+        "mixed": 0
+      },
+      "ratio_ranges": {
+        "cm": [
+          2.246031763439606,
+          2.257815464929655
+        ],
+        "mc": [
+          2.2452256343410966,
+          2.256431183444999
+        ]
+      }
+    },
+    {
+      "cell": [
+        0,
+        1,
+        "own"
+      ],
+      "counts": {
+        "faster": 4,
+        "slower": 0,
+        "mixed": 0
+      },
+      "ratio_ranges": {
+        "cm": [
+          0.6256249902050786,
+          0.6336529111543245
+        ],
+        "mc": [
+          0.6254980420310182,
+          0.6348782628807995
+        ]
+      }
+    },
+    {
+      "cell": [
+        0,
+        1,
+        "swap"
+      ],
+      "counts": {
+        "faster": 0,
+        "slower": 4,
+        "mixed": 0
+      },
+      "ratio_ranges": {
+        "cm": [
+          2.246031763439606,
+          2.6540756862126234
+        ],
+        "mc": [
+          2.2435643584192113,
+          2.2569722188189516
+        ]
+      }
+    },
+    {
+      "cell": [
+        1,
+        0,
+        "own"
+      ],
+      "counts": {
+        "faster": 4,
+        "slower": 0,
+        "mixed": 0
+      },
+      "ratio_ranges": {
+        "cm": [
+          0.6257760097053945,
+          0.6293828486239644
+        ],
+        "mc": [
+          0.623713253682455,
+          0.6278635682995973
+        ]
+      }
+    },
+    {
+      "cell": [
+        1,
+        0,
+        "swap"
+      ],
+      "counts": {
+        "faster": 0,
+        "slower": 4,
+        "mixed": 0
+      },
+      "ratio_ranges": {
+        "cm": [
+          1.9022347024003445,
+          2.2549483763136418
+        ],
+        "mc": [
+          2.2502011446629746,
+          2.251136250195867
+        ]
+      }
+    },
+    {
+      "cell": [
+        1,
+        1,
+        "own"
+      ],
+      "counts": {
+        "faster": 4,
+        "slower": 0,
+        "mixed": 0
+      },
+      "ratio_ranges": {
+        "cm": [
+          0.5354150068878429,
+          0.6307385366570384
+        ],
+        "mc": [
+          0.6259211138157613,
+          0.6333292501006527
+        ]
+      }
+    },
+    {
+      "cell": [
+        1,
+        1,
+        "swap"
+      ],
+      "counts": {
+        "faster": 0,
+        "slower": 4,
+        "mixed": 0
+      },
+      "ratio_ranges": {
+        "cm": [
+          2.2440476364401016,
+          2.2610672038670097
+        ],
+        "mc": [
+          2.242063490064356,
+          2.254802934910802
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Collector correctness and process receipts are self-reported.",
+    "Ratios are descriptive medians of five paired rounds; primer excluded.",
+    "Stream assignment is declared by process arguments, not proven by this summary."
+  ]
+}

@@ -81,6 +81,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0053](../claims/C-0053.md) | The corrected local copy control separated payload cost from an empty event envelope | observation | checked | unknown | not compared |
 | [C-0054](../claims/C-0054.md) | The first active worker stream predicted the persistent CUDA timing regime | observation | checked | unknown | not compared |
 | [C-0055](../claims/C-0055.md) | Both stop-event wait policies failed the matched host-proxy criterion | observation | checked | unknown | not compared |
+| [C-0056](../claims/C-0056.md) | The first-work effect survived changes in worker creation and primer wait order | observation | checked | unknown | not compared |
 
 ## 3. What is open
 
@@ -92,4 +93,4 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0025](../questions/Q-0025.md) | Does the first-worker effect follow stream creation order, wait order or logical role? | proposed | actionable · data | Cross first primer route, worker creation order and primer wait-call order holding the later schedule fixed. Compare each observed signature with the competing predictions. |
+| [Q-0026](../questions/Q-0026.md) | Does the first-work effect follow the subsequent compute role and respond to requested CUDA queue count? | proposed | actionable · data | Cross primer destination, subsequent compute role and process-local requested queue count, measuring matched GPU envelopes and verifying actual kernel routes and intersections. |
