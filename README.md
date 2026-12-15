@@ -85,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-98 claims stand: 12 assumed, 6 reported, 28 checked, 37 computed, 15 derived.
+99 claims stand: 12 assumed, 6 reported, 28 checked, 38 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -185,6 +185,7 @@ Nothing has been refuted yet.
 - [C-0096](claims/C-0096.md) · computation, computed · At 4,096 positions in the 15 December 2026 P1 step model, adding 64 memory-side lanes to 128 central lanes reduced simulated cycles in both service modes.
 - [C-0097](claims/C-0097.md) · computation, computed · For the registered P1 packed operand circuits, sixteen aligned outputs use fewer generic combinational cells per output than one arbitrarily indexed output in both formats.
 - [C-0098](claims/C-0098.md) · computation, computed · In the first P1 token replay with dedicated tile banks and 32 B/cycle MATVEC DMA, adding a second packed block slot reduced modeled step cycles by 18.2759 percent with serial arithmetic and 0.1509 percent at the fused bound.
+- [C-0099](claims/C-0099.md) · computation, computed · In all six registered P1 operating points with one decoded block latch, releasing a single packed slot after decode matched two packed slots held through MAC, saving 210 bytes.
 
 ## What is open, and who has to move it
 

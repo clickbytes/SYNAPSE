@@ -104,3 +104,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0096](../claims/C-0096.md) | A fixed 64 plus 64 P1 split loses at 4096 positions where an added 64-lane engine wins | computation | computed | unknown | not compared |
 | [C-0097](../claims/C-0097.md) | Aligned P1 packed selectors share selection cost | computation | computed | unknown | not compared |
 | [C-0098](../claims/C-0098.md) | P1 block overlap depends on arithmetic service and DMA bandwidth | computation | computed | unknown | not compared |
+| [C-0099](../claims/C-0099.md) | Early P1 release matches an extra packed slot with one decoded latch | computation | computed | unknown | not compared |

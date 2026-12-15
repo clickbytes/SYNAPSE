@@ -47,7 +47,7 @@ def matrix(n, width, size, bus, slots, fused, shared):
     return duration
 
 
-def run():
+def workload():
     stream = [r for r in load()[0] if r[0] == 0]
     events = []
     baseline = simulate(stream, Hardware(), events)
@@ -72,6 +72,11 @@ def run():
         or sum(counts.values()) * 256 + 2 * 4096 * 36 != token["macs"]
     ):
         raise ValueError("work mismatch")
+    return shapes, counts, fixed, baseline["allocated"]
+
+
+def run():
+    shapes, counts, fixed, base = workload()
     rows = []
     for bus, fused, shared in product((32, 64, 128), (False, True), (False, True)):
         cycles = []
@@ -92,7 +97,7 @@ def run():
                 saving_pct=round(100 * (1 - cycles[1] / cycles[0]), 4),
             )
         )
-    allocated = [baseline["allocated"] + s * 210 for s in (1, 2)]
+    allocated = [base + s * 210 for s in (1, 2)]
     if max(allocated) > Hardware().capacity:
         raise ValueError("storage")
     return dict(

@@ -1,0 +1,426 @@
+{
+  "base_bytes": 1622400,
+  "fp_bytes_each_direction": 16089088000,
+  "rows": [
+    {
+      "bus": 32,
+      "mac": 2,
+      "cases": [
+        {
+          "packed": 1,
+          "decoded": 1,
+          "early": false,
+          "slot_bytes": 1234,
+          "cycles": 96973897,
+          "pareto": false
+        },
+        {
+          "packed": 1,
+          "decoded": 1,
+          "early": true,
+          "slot_bytes": 1234,
+          "cycles": 79251067,
+          "pareto": true
+        },
+        {
+          "packed": 1,
+          "decoded": 2,
+          "early": false,
+          "slot_bytes": 2258,
+          "cycles": 96973897,
+          "pareto": false
+        },
+        {
+          "packed": 1,
+          "decoded": 2,
+          "early": true,
+          "slot_bytes": 2258,
+          "cycles": 79251067,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 1,
+          "early": false,
+          "slot_bytes": 1444,
+          "cycles": 79251067,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 1,
+          "early": true,
+          "slot_bytes": 1444,
+          "cycles": 79251067,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 2,
+          "early": false,
+          "slot_bytes": 2468,
+          "cycles": 79191003,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 2,
+          "early": true,
+          "slot_bytes": 2468,
+          "cycles": 79131445,
+          "pareto": true
+        }
+      ]
+    },
+    {
+      "bus": 32,
+      "mac": 4,
+      "cases": [
+        {
+          "packed": 1,
+          "decoded": 1,
+          "early": false,
+          "slot_bytes": 1234,
+          "cycles": 126314082,
+          "pareto": false
+        },
+        {
+          "packed": 1,
+          "decoded": 1,
+          "early": true,
+          "slot_bytes": 1234,
+          "cycles": 97104147,
+          "pareto": true
+        },
+        {
+          "packed": 1,
+          "decoded": 2,
+          "early": false,
+          "slot_bytes": 2258,
+          "cycles": 126314082,
+          "pareto": false
+        },
+        {
+          "packed": 1,
+          "decoded": 2,
+          "early": true,
+          "slot_bytes": 2258,
+          "cycles": 79251573,
+          "pareto": true
+        },
+        {
+          "packed": 2,
+          "decoded": 1,
+          "early": false,
+          "slot_bytes": 1444,
+          "cycles": 97104147,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 1,
+          "early": true,
+          "slot_bytes": 1444,
+          "cycles": 97104147,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 2,
+          "early": false,
+          "slot_bytes": 2468,
+          "cycles": 79251573,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 2,
+          "early": true,
+          "slot_bytes": 2468,
+          "cycles": 79251573,
+          "pareto": false
+        }
+      ]
+    },
+    {
+      "bus": 64,
+      "mac": 2,
+      "cases": [
+        {
+          "packed": 1,
+          "decoded": 1,
+          "early": false,
+          "slot_bytes": 1234,
+          "cycles": 94740517,
+          "pareto": false
+        },
+        {
+          "packed": 1,
+          "decoded": 1,
+          "early": true,
+          "slot_bytes": 1234,
+          "cycles": 63473749,
+          "pareto": true
+        },
+        {
+          "packed": 1,
+          "decoded": 2,
+          "early": false,
+          "slot_bytes": 2258,
+          "cycles": 94740517,
+          "pareto": false
+        },
+        {
+          "packed": 1,
+          "decoded": 2,
+          "early": true,
+          "slot_bytes": 2258,
+          "cycles": 63473749,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 1,
+          "early": false,
+          "slot_bytes": 1444,
+          "cycles": 63473749,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 1,
+          "early": true,
+          "slot_bytes": 1444,
+          "cycles": 63473749,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 2,
+          "early": false,
+          "slot_bytes": 2468,
+          "cycles": 48850875,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 2,
+          "early": true,
+          "slot_bytes": 2468,
+          "cycles": 40216765,
+          "pareto": true
+        }
+      ]
+    },
+    {
+      "bus": 64,
+      "mac": 4,
+      "cases": [
+        {
+          "packed": 1,
+          "decoded": 1,
+          "early": false,
+          "slot_bytes": 1234,
+          "cycles": 126164517,
+          "pareto": false
+        },
+        {
+          "packed": 1,
+          "decoded": 1,
+          "early": true,
+          "slot_bytes": 1234,
+          "cycles": 94897749,
+          "pareto": true
+        },
+        {
+          "packed": 1,
+          "decoded": 2,
+          "early": false,
+          "slot_bytes": 2258,
+          "cycles": 126164517,
+          "pareto": false
+        },
+        {
+          "packed": 1,
+          "decoded": 2,
+          "early": true,
+          "slot_bytes": 2258,
+          "cycles": 63630981,
+          "pareto": true
+        },
+        {
+          "packed": 2,
+          "decoded": 1,
+          "early": false,
+          "slot_bytes": 1444,
+          "cycles": 94897749,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 1,
+          "early": true,
+          "slot_bytes": 1444,
+          "cycles": 94897749,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 2,
+          "early": false,
+          "slot_bytes": 2468,
+          "cycles": 63630981,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 2,
+          "early": true,
+          "slot_bytes": 2468,
+          "cycles": 63630981,
+          "pareto": false
+        }
+      ]
+    },
+    {
+      "bus": 128,
+      "mac": 2,
+      "cases": [
+        {
+          "packed": 1,
+          "decoded": 1,
+          "early": false,
+          "slot_bytes": 1234,
+          "cycles": 94665753,
+          "pareto": false
+        },
+        {
+          "packed": 1,
+          "decoded": 1,
+          "early": true,
+          "slot_bytes": 1234,
+          "cycles": 63398985,
+          "pareto": true
+        },
+        {
+          "packed": 1,
+          "decoded": 2,
+          "early": false,
+          "slot_bytes": 2258,
+          "cycles": 94665753,
+          "pareto": false
+        },
+        {
+          "packed": 1,
+          "decoded": 2,
+          "early": true,
+          "slot_bytes": 2258,
+          "cycles": 63398985,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 1,
+          "early": false,
+          "slot_bytes": 1444,
+          "cycles": 63398985,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 1,
+          "early": true,
+          "slot_bytes": 1444,
+          "cycles": 63398985,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 2,
+          "early": false,
+          "slot_bytes": 2468,
+          "cycles": 47686985,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 2,
+          "early": true,
+          "slot_bytes": 2468,
+          "cycles": 32132217,
+          "pareto": true
+        }
+      ]
+    },
+    {
+      "bus": 128,
+      "mac": 4,
+      "cases": [
+        {
+          "packed": 1,
+          "decoded": 1,
+          "early": false,
+          "slot_bytes": 1234,
+          "cycles": 126089753,
+          "pareto": false
+        },
+        {
+          "packed": 1,
+          "decoded": 1,
+          "early": true,
+          "slot_bytes": 1234,
+          "cycles": 94822985,
+          "pareto": true
+        },
+        {
+          "packed": 1,
+          "decoded": 2,
+          "early": false,
+          "slot_bytes": 2258,
+          "cycles": 126089753,
+          "pareto": false
+        },
+        {
+          "packed": 1,
+          "decoded": 2,
+          "early": true,
+          "slot_bytes": 2258,
+          "cycles": 63556217,
+          "pareto": true
+        },
+        {
+          "packed": 2,
+          "decoded": 1,
+          "early": false,
+          "slot_bytes": 1444,
+          "cycles": 94822985,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 1,
+          "early": true,
+          "slot_bytes": 1444,
+          "cycles": 94822985,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 2,
+          "early": false,
+          "slot_bytes": 2468,
+          "cycles": 63556217,
+          "pareto": false
+        },
+        {
+          "packed": 2,
+          "decoded": 2,
+          "early": true,
+          "slot_bytes": 2468,
+          "cycles": 63556217,
+          "pareto": false
+        }
+      ]
+    }
+  ]
+}
