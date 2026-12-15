@@ -421,3 +421,9 @@ All six DMA 32 pairs tied. With intermittent service at DMA 128, joint prefetch 
 ### P1 request rank registration
 
 At e0fb1dc compare R4/128 and R8/64 joint prefetch on the C-0117 request. Release each of two DMA slots after result commit or on the cycle after its final packed beat is accepted into the separate packed banks. Keep two independent result slots and verify no third live result tile. Sweep DMA 32 and 128. For intermittent service test phase zero, all individual offsets of source (7), issue (11), sink (9) holding others at zero, plus 32 joint offsets (k modulo 7,11,9 for k=1..32), deduplicated. For continuous service sweep all nine sink offsets. Add offsets to t after matrix reset. Require C-0117 phase-zero agreement under commit release. Predict R8 faster in every tested intermittent DMA 128 case for both releases, and under 1% absolute difference relative to R4 at DMA 32 in both patterns. Report ties, ranges and negative cases. No random workload or clock evidence.
+
+### P1 request rank result (C-0118)
+
+Use the C-0117 environment, python -m simulations.rank and python -m unittest simulations.test_rank simulations.test_resident. The archive orders each pair R4/128 then R8/64. Release 0 retains staging through output commit and release 1 permits DMA reuse after the last accepted packed transfer. Both retain separate result slots. Offsets are source, issue and retirement in that order. Minimum and maximum are fractions of R4 cycles saved by R8.
+
+All predictions held. The two release policies gave identical totals for every offset and design. At DMA 32 the largest absolute difference was about 0.00303 percent. Keep the simpler commit lifetime as baseline. At DMA 128 with intermittent input the narrow R8 lead remains sensitive to clock and routing. No general architectural winner follows.

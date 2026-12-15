@@ -85,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-117 claims stand: 12 assumed, 6 reported, 28 checked, 56 computed, 15 derived.
+118 claims stand: 12 assumed, 6 reported, 28 checked, 57 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -204,6 +204,7 @@ Nothing has been refuted yet.
 - [C-0115](claims/C-0115.md) · computation, computed · The three fixed P1 frontier designs with joined synthesized controls reproduced all 18 registered tile service counts and the corresponding 18 modeled serial request totals without extra service cycles.
 - [C-0116](claims/C-0116.md) · computation, computed · For four consecutive resident 2560-wide P1 tiles with continuous input and issue and periodic retirement pauses, joint weight and activation prefetch saved 2.20 to 4.17 percent of service cycles versus waiting for each tile to retire.
 - [C-0117](claims/C-0117.md) · computation, computed · All six P1 request comparisons at 32 B/cycle projection DMA tied under joint prefetch and drain.
+- [C-0118](claims/C-0118.md) · computation, computed · In 264 paired P1 serial request replays, R8/64 beat R4/128 only for intermittent service at 128 B/cycle projection DMA.
 
 ## What is open, and who has to move it
 

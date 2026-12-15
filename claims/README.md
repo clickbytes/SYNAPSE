@@ -123,3 +123,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0115](../claims/C-0115.md) | Joined P1 bank and activation controls reproduce frontier service cycles | computation | computed | unknown | not compared |
 | [C-0116](../claims/C-0116.md) | Joint prefetch reduces isolated P1 tile handoff cycles | computation | computed | unknown | not compared |
 | [C-0117](../claims/C-0117.md) | P1 early tile delivery gains vanish at the narrowest tested DMA rate | computation | computed | unknown | not compared |
+| [C-0118](../claims/C-0118.md) | P1 R8 leads only under high DMA and intermittent input in the tested phase sweep | computation | computed | unknown | not compared |

@@ -1,6 +1,8 @@
 // Cycle replay of the C-0115 FIFO protocol, including serialized tile DMA.
 // Times denote start edges, except the returned elapsed cycle count.
 #include <bit>
+#include <sstream>
+#include <string>
 #include <iostream>
 #include <stdexcept>
 #include <algorithm>
@@ -12,7 +14,17 @@ static void require(bool ok) {
 
 int main() {
   int tiles, width, bytes, r, path, bus, stalled, joint;
-  while (cin >> tiles >> width >> bytes >> r >> path >> bus >> stalled >> joint) {
+  string line;
+  while (getline(cin,line)) {
+    istringstream input(line);
+    if (!(input >> tiles >> width >> bytes >> r >> path >> bus >> stalled >> joint))
+      throw runtime_error("invalid case");
+    int release=0, src=0, issue=0, out=0;
+    if (input >> release) {
+      require(bool(input >> src >> issue >> out));
+      require((release==0 || release==1) && src>=0 && src<7 &&
+              issue>=0 && issue<11 && out>=0 && out<9);
+    }
     require(tiles>0 && tiles<=10000 && width>0 && width<=9728 && width%256==0 &&
             (bytes==144 || bytes==210) && (path==64 || path==128) &&
             (r==4 || r==8) && (bus==0 || bus==32 || bus==64 || bus==128));
@@ -36,25 +48,34 @@ int main() {
       }
       if (!bus) available=tiles;
       else {
-        if (started>available && t==dma_end) ++available;
-        if (started==available && started<tiles && started<committed+2) {
+        if (started>available && t==dma_end) {
+          ++available;
+#ifdef P1_TRACE_BOUNDARIES
+          cerr << "arrival " << t << '\n';
+#endif
+        }
+        // sent counts transfers already accepted before this edge.
+        const int freed = release ? sent/size : committed;
+        require(freed>=committed && freed<=available);
+        if (started==available && started<tiles && started<freed+2) {
           ++started;
           dma_end=t+dma;
         }
-        require(available<=started && started<=committed+2);
+        require(available<=started && started<=freed+2);
       }
       const int limit=joint ? count : (committed+1)*size;
-      const bool sink=t%9<2 || t%9>4;
+      const bool sink=(t+out)%9<2 || (t+out)%9>4;
       const bool finish=sink && (pipe&2048u);
       // A blocked accumulator freezes the suffix through the last occupied
       // reduction stage. Upstream stages can still fill empty entries.
       const unsigned move=sink || !(pipe&2048u) ? 4095u :
           (1u<<bit_width((~pipe)&255u))-1;
-      const bool take=beat && (move&1u) && (!stalled || t%11==0 || t%11>3)
+      const bool take=beat && (move&1u) && (!stalled || (t+issue)%11==0 || (t+issue)%11>3)
                       && loaded/parts>issued/r;
+      if (take) require(issued/size<committed+2);
       const bool load=loaded<limit/r*parts && loaded/parts<issued/r+2;
       offer=offer || (sent<limit && sent/size<available &&
-                      (!stalled || (t%7!=2 && t%7!=3)));
+                      (!stalled || ((t+src)%7!=2 && (t+src)%7!=3)));
       const bool push=offer && sent/length<captured/length+2;
       const bool pop=(!beat || take) && captured/length<sent/length;
       if (push) {
@@ -72,6 +93,9 @@ int main() {
       require(issued-retired==popcount(pipe) && captured==issued+beat);
       if (finish && retired%size==0) {
         require(commit==-1 && retired/size==committed+1);
+#ifdef P1_TRACE_BOUNDARIES
+        cerr << "retire " << t << '\n';
+#endif
         commit=t+1+int(bus!=0);
       }
     }
