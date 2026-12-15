@@ -1,0 +1,5214 @@
+{
+  "checks": {
+    "explicit": 3080,
+    "one_query": 440
+  },
+  "raw": {
+    "bytes": 2288454,
+    "endpoint_rows": 40,
+    "fixed_rows": 48,
+    "path": "blocked.json.gz",
+    "sha256": "68e203d4605019abaf737311540418b7196312a72d6c1e59b0544d524886a0a6",
+    "tuned_rows": 96
+  },
+  "source_sha": {
+    "docs/BLOCKED-ATTENTION-PROTOCOL.md": "8801f7f7de7c702c823945d000454fc627c5b82c78d727492652e0d1f5aebeb3",
+    "simulations/blocked_attention.py": "405a63927583fea2d7f821888861902e01e3010ce8400a3012637e64251bc513",
+    "simulations/blocked_study.py": "272add20fb0b83d0331d6f3c99843871590c3a930585773df7ec78ab9deb15d5",
+    "simulations/cost_engine.py": "76494c2fa2d8d4341dbb271972bead7dcce0aa0de99246ddfe1ff620f06e1fca",
+    "simulations/cost_study.py": "dde5752fbb78bd9b236e8ac760660fed64d7bd1835ac72ce671b2012bae51a38"
+  },
+  "summary": {
+    "endpoint": {
+      "penalties": {
+        "CN/128/1": {
+          "defined": 40,
+          "equal_link_pj_per_byte_max": 32405.49703321975,
+          "equal_link_pj_per_byte_min": 0.13445435553711318,
+          "same_link": {
+            "at_least_5": 6,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": 22.57701356454359,
+            "median_pct": -0.006329694855059409,
+            "min_area_ceiling": 0.999696802499423,
+            "min_pct": -0.030328945718230773
+          },
+          "wider": {
+            "at_least_5": 0,
+            "cases": 40,
+            "latency_eligible": 13,
+            "max_pct": -0.0039263809189176305,
+            "median_pct": -22.48311762383421,
+            "min_area_ceiling": 0.3281433987718103,
+            "min_pct": -204.74481697417787
+          }
+        },
+        "CN/128/2": {
+          "defined": 40,
+          "equal_link_pj_per_byte_max": 32407.031905518375,
+          "equal_link_pj_per_byte_min": 0.17785954471428966,
+          "same_link": {
+            "at_least_5": 6,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": 22.575954426522955,
+            "median_pct": -0.0083730768007028,
+            "min_area_ceiling": 0.9995989621057739,
+            "min_pct": -0.040119879014406154
+          },
+          "wider": {
+            "at_least_5": 0,
+            "cases": 40,
+            "latency_eligible": 13,
+            "max_pct": -0.005193913725024709,
+            "median_pct": -22.49253115865627,
+            "min_area_ceiling": 0.328132956860464,
+            "min_pct": -204.754514623547
+          }
+        },
+        "CN/64/1": {
+          "defined": 40,
+          "equal_link_pj_per_byte_max": 32407.031905518375,
+          "equal_link_pj_per_byte_min": 0.17785954471428966,
+          "same_link": {
+            "at_least_5": 6,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": 22.575954426522955,
+            "median_pct": -0.0083730768007028,
+            "min_area_ceiling": 0.9995989621057739,
+            "min_pct": -0.040119879014406154
+          },
+          "wider": {
+            "at_least_5": 0,
+            "cases": 40,
+            "latency_eligible": 13,
+            "max_pct": -0.005193913725024709,
+            "median_pct": -22.49253115865627,
+            "min_area_ceiling": 0.328132956860464,
+            "min_pct": -204.754514623547
+          }
+        },
+        "CN/64/2": {
+          "defined": 40,
+          "equal_link_pj_per_byte_max": 32410.101650115626,
+          "equal_link_pj_per_byte_min": 0.26466992306864273,
+          "same_link": {
+            "at_least_5": 6,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": 22.573836150481682,
+            "median_pct": -0.012459840691989582,
+            "min_area_ceiling": 0.9994033387611074,
+            "min_pct": -0.059701745606756916
+          },
+          "wider": {
+            "at_least_5": 0,
+            "cases": 40,
+            "latency_eligible": 13,
+            "max_pct": -0.007728979337238867,
+            "median_pct": -22.511358228300384,
+            "min_area_ceiling": 0.3281120750312884,
+            "min_pct": -204.77390992228527
+          }
+        },
+        "NC/128/1": {
+          "defined": 40,
+          "equal_link_pj_per_byte_max": 1982.5563513029967,
+          "equal_link_pj_per_byte_min": 0.977791514080875,
+          "same_link": {
+            "at_least_5": 27,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": 65.81119870636608,
+            "median_pct": 18.252138098706872,
+            "min_area_ceiling": 0.9976553992368259,
+            "min_pct": -0.2350110834831003
+          },
+          "wider": {
+            "at_least_5": 0,
+            "cases": 40,
+            "latency_eligible": 32,
+            "max_pct": -0.01334299535448568,
+            "median_pct": -0.123680280533782,
+            "min_area_ceiling": 0.7088369615335584,
+            "min_pct": -41.07616479768701
+          }
+        },
+        "NC/128/2": {
+          "defined": 40,
+          "equal_link_pj_per_byte_max": 1983.2548745519134,
+          "equal_link_pj_per_byte_min": 1.6763147629977306,
+          "same_link": {
+            "at_least_5": 27,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": 65.78770369365353,
+            "median_pct": 18.194310381282257,
+            "min_area_ceiling": 0.9969227307391144,
+            "min_pct": -0.30867680774056566
+          },
+          "wider": {
+            "at_least_5": 0,
+            "cases": 40,
+            "latency_eligible": 32,
+            "max_pct": -0.02287508100984037,
+            "median_pct": -0.16996864382160934,
+            "min_area_ceiling": 0.7087642516628352,
+            "min_pct": -41.09063735281446
+          }
+        },
+        "NC/64/1": {
+          "defined": 40,
+          "equal_link_pj_per_byte_max": 1983.2548745519134,
+          "equal_link_pj_per_byte_min": 1.6763147629977306,
+          "same_link": {
+            "at_least_5": 27,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": 65.78770369365353,
+            "median_pct": 18.194310381282257,
+            "min_area_ceiling": 0.9969227307391144,
+            "min_pct": -0.30867680774056566
+          },
+          "wider": {
+            "at_least_5": 0,
+            "cases": 40,
+            "latency_eligible": 32,
+            "max_pct": -0.02287508100984037,
+            "median_pct": -0.16996864382160934,
+            "min_area_ceiling": 0.7087642516628352,
+            "min_pct": -41.09063735281446
+          }
+        },
+        "NC/64/2": {
+          "defined": 40,
+          "equal_link_pj_per_byte_max": 1984.6519210497472,
+          "equal_link_pj_per_byte_min": 3.073361260831442,
+          "same_link": {
+            "at_least_5": 27,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": 65.7407136682284,
+            "median_pct": 18.07865494643303,
+            "min_area_ceiling": 0.9954606173968982,
+            "min_pct": -0.45600825625549646
+          },
+          "wider": {
+            "at_least_5": 0,
+            "cases": 40,
+            "latency_eligible": 32,
+            "max_pct": -0.04193925232054976,
+            "median_pct": -0.28166281821956035,
+            "min_area_ceiling": 0.7086188766620659,
+            "min_pct": -41.11958246306938
+          }
+        },
+        "NN/128/1": {
+          "defined": 40,
+          "equal_link_pj_per_byte_max": 5.601791352459368,
+          "equal_link_pj_per_byte_min": 0.40300855088237325,
+          "same_link": {
+            "at_least_5": 27,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": 67.6806644072443,
+            "median_pct": 18.228359848357712,
+            "min_area_ceiling": 0.9973536216091816,
+            "min_pct": -0.2653400292013311
+          },
+          "wider": {
+            "at_least_5": 0,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": -0.01726250539494534,
+            "median_pct": -0.12572025712069335,
+            "min_area_ceiling": 0.9937973800218872,
+            "min_pct": -0.6241332592340063
+          }
+        },
+        "NN/128/2": {
+          "defined": 40,
+          "equal_link_pj_per_byte_max": 6.348017983159747,
+          "equal_link_pj_per_byte_min": 0.6551207693600494,
+          "same_link": {
+            "at_least_5": 27,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": 67.65404666541204,
+            "median_pct": 18.162846231830343,
+            "min_area_ceiling": 0.9965241567585134,
+            "min_pct": -0.34879668675497183
+          },
+          "wider": {
+            "at_least_5": 0,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": -0.028061503386610228,
+            "median_pct": -0.15973054731637304,
+            "min_area_ceiling": 0.9929769186437849,
+            "min_pct": -0.7072753882141872
+          }
+        },
+        "NN/64/1": {
+          "defined": 40,
+          "equal_link_pj_per_byte_max": 6.348017983159747,
+          "equal_link_pj_per_byte_min": 0.6551207693600494,
+          "same_link": {
+            "at_least_5": 27,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": 67.65404666541204,
+            "median_pct": 18.162846231830343,
+            "min_area_ceiling": 0.9965241567585134,
+            "min_pct": -0.34879668675497183
+          },
+          "wider": {
+            "at_least_5": 0,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": -0.028061503386610228,
+            "median_pct": -0.15973054731637304,
+            "min_area_ceiling": 0.9929769186437849,
+            "min_pct": -0.7072753882141872
+          }
+        },
+        "NN/64/2": {
+          "defined": 40,
+          "equal_link_pj_per_byte_max": 7.840471244560507,
+          "equal_link_pj_per_byte_min": 1.1593452063154017,
+          "same_link": {
+            "at_least_5": 27,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": 67.60081118174753,
+            "median_pct": 18.0318189987756,
+            "min_area_ceiling": 0.9948693592090958,
+            "min_pct": -0.5157100018622534
+          },
+          "wider": {
+            "at_least_5": 0,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": -0.04965949936994,
+            "median_pct": -0.23959229090594097,
+            "min_area_ceiling": 0.9913400533376768,
+            "min_pct": -0.8735596461745492
+          }
+        }
+      },
+      "unpenalized": {
+        "CN": {
+          "defined": 40,
+          "equal_link_pj_per_byte_max": 32403.962160921124,
+          "equal_link_pj_per_byte_min": 0.09104916635993666,
+          "same_link": {
+            "at_least_5": 6,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": 22.578072702564228,
+            "median_pct": -0.004286312909416019,
+            "min_area_ceiling": 0.9997946620481135,
+            "min_pct": -0.020538012422055392
+          },
+          "wider": {
+            "at_least_5": 0,
+            "cases": 40,
+            "latency_eligible": 13,
+            "max_pct": -0.002658848112810552,
+            "median_pct": -22.473704089012156,
+            "min_area_ceiling": 0.3281538413477469,
+            "min_pct": -204.73511932480875
+          }
+        },
+        "NC": {
+          "defined": 40,
+          "equal_link_pj_per_byte_max": 1981.8578280540796,
+          "equal_link_pj_per_byte_min": 0.27926826516401904,
+          "same_link": {
+            "at_least_5": 27,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": 65.83469371907866,
+            "median_pct": 18.309965816131488,
+            "min_area_ceiling": 0.9983891454468091,
+            "min_pct": -0.16134535922563492
+          },
+          "wider": {
+            "at_least_5": 0,
+            "cases": 40,
+            "latency_eligible": 32,
+            "max_pct": -0.0038109096991309887,
+            "median_pct": -0.0957229515410947,
+            "min_area_ceiling": 0.7089096863239609,
+            "min_pct": -41.061692242559545
+          }
+        },
+        "NN": {
+          "defined": 40,
+          "equal_link_pj_per_byte_max": 4.855564721758988,
+          "equal_link_pj_per_byte_min": 0.15089633240469702,
+          "same_link": {
+            "at_least_5": 27,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": 67.70728214907655,
+            "median_pct": 18.29387346488509,
+            "min_area_ceiling": 0.9981844684335495,
+            "min_pct": -0.1818833716476903
+          },
+          "wider": {
+            "at_least_5": 0,
+            "cases": 40,
+            "latency_eligible": 40,
+            "max_pct": -0.006463507403280457,
+            "median_pct": -0.0884650277615576,
+            "min_area_ceiling": 0.9946191983570865,
+            "min_pct": -0.5409911302538253
+          }
+        }
+      }
+    },
+    "fixed": {
+      "KV_read_fraction_max": 0.14804964539007093,
+      "KV_read_fraction_min": 0.12670639187852648,
+      "central_reuse": {
+        "at_least_5": 2,
+        "cases": 48,
+        "latency_eligible": 48,
+        "max_pct": 11.247787791407669,
+        "median_pct": 0.07043630816098499,
+        "min_area_ceiling": 1.0002149654365304,
+        "min_pct": 0.02149192363229894
+      },
+      "grouped_placement": {
+        "at_least_5": 0,
+        "cases": 48,
+        "latency_eligible": 48,
+        "max_pct": -0.023523064543822095,
+        "median_pct": -0.07361643017483332,
+        "min_area_ceiling": 0.9982714982359909,
+        "min_pct": -0.17314946555756147
+      },
+      "near_reuse": {
+        "at_least_5": 0,
+        "cases": 48,
+        "latency_eligible": 48,
+        "max_pct": 0.022465720805057984,
+        "median_pct": 0.021900000693707025,
+        "min_area_ceiling": 1.0001687261518786,
+        "min_pct": 0.016869768816681917
+      },
+      "passed": true,
+      "read_gate": 48,
+      "serial_placement": {
+        "at_least_5": 2,
+        "cases": 48,
+        "latency_eligible": 48,
+        "max_pct": 11.11800870765305,
+        "median_pct": -0.021989788855065695,
+        "min_area_ceiling": 0.9997112919473767,
+        "min_pct": -0.02887914290343648
+      }
+    },
+    "tuned": {
+      "all": {
+        "group_choices": {
+          "CC": {
+            "1": 0,
+            "16": 0,
+            "2": 0,
+            "4": 48,
+            "8": 0
+          },
+          "CN": {
+            "1": 0,
+            "16": 0,
+            "2": 0,
+            "4": 48,
+            "8": 0
+          },
+          "NC": {
+            "1": 0,
+            "16": 0,
+            "2": 48,
+            "4": 0,
+            "8": 0
+          },
+          "NN": {
+            "1": 0,
+            "16": 0,
+            "2": 48,
+            "4": 0,
+            "8": 0
+          }
+        },
+        "placement": {
+          "CN": {
+            "at_least_5": 0,
+            "cases": 48,
+            "latency_eligible": 48,
+            "max_pct": -0.021105423174195424,
+            "median_pct": -0.06044568476056126,
+            "min_area_ceiling": 0.9986923372938953,
+            "min_pct": -0.13093749268649327
+          },
+          "NC": {
+            "at_least_5": 0,
+            "cases": 48,
+            "latency_eligible": 48,
+            "max_pct": 3.8752931133003,
+            "median_pct": -0.28956532579384137,
+            "min_area_ceiling": 0.9924731713141661,
+            "min_pct": -0.7583911488375403
+          },
+          "NN": {
+            "at_least_5": 0,
+            "cases": 48,
+            "latency_eligible": 48,
+            "max_pct": 3.795590590154358,
+            "median_pct": -0.31827029596652046,
+            "min_area_ceiling": 0.9918229178409925,
+            "min_pct": -0.8244498097308963
+          }
+        },
+        "reuse": {
+          "CC": {
+            "at_least_5": 2,
+            "cases": 48,
+            "latency_eligible": 48,
+            "max_pct": 10.067028431568092,
+            "median_pct": 0.055055042508189225,
+            "min_area_ceiling": 1.00016992171644,
+            "min_pct": 0.01698928479555081
+          },
+          "CN": {
+            "at_least_5": 0,
+            "cases": 48,
+            "latency_eligible": 48,
+            "max_pct": 0.01728268774872941,
+            "median_pct": 0.016412198501665497,
+            "min_area_ceiling": 1.000129512225533,
+            "min_pct": 0.012949545428854636
+          },
+          "NC": {
+            "at_least_5": 2,
+            "cases": 48,
+            "latency_eligible": 48,
+            "max_pct": 10.250307926668627,
+            "median_pct": 0.03648401053223009,
+            "min_area_ceiling": 1.000113055468232,
+            "min_pct": 0.01130426881380703
+          },
+          "NN": {
+            "at_least_5": 0,
+            "cases": 48,
+            "latency_eligible": 48,
+            "max_pct": 0.011464120113651345,
+            "median_pct": 0.011032377035535862,
+            "min_area_ceiling": 1.0000882047798978,
+            "min_pct": 0.008819700050072328
+          }
+        },
+        "strata": {
+          "12/1": {
+            "CN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.07588023206851573,
+              "median_pct": -0.09116838110772546,
+              "min_area_ceiling": 0.99906510685811,
+              "min_pct": -0.09357679849615277
+            },
+            "NC": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.534009884780465,
+              "median_pct": -0.7380442053792348,
+              "min_area_ceiling": 0.9924731713141661,
+              "min_pct": -0.7583911488375403
+            },
+            "NN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.595285006790066,
+              "median_pct": -0.8040751800137889,
+              "min_area_ceiling": 0.9918229178409925,
+              "min_pct": -0.8244498097308963
+            }
+          },
+          "12/4": {
+            "CN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.0710431056109153,
+              "median_pct": -0.08912841757256501,
+              "min_area_ceiling": 0.9990688032283801,
+              "min_pct": -0.09320647072662977
+            },
+            "NC": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.5046850314775145,
+              "median_pct": -0.7226894403308259,
+              "min_area_ceiling": 0.9926135035724453,
+              "min_pct": -0.7441462765689251
+            },
+            "NN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.5653920901339198,
+              "median_pct": -0.790509488591498,
+              "min_area_ceiling": 0.9919290329075228,
+              "min_pct": -0.8136637627008241
+            }
+          },
+          "24/1": {
+            "CN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.04180609372854726,
+              "median_pct": -0.048479295761111554,
+              "min_area_ceiling": 0.9995017657220358,
+              "min_pct": -0.04984826391020722
+            },
+            "NC": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.34771955730409276,
+              "median_pct": -0.42024954039497514,
+              "min_area_ceiling": 0.99569089255651,
+              "min_pct": -0.4327756209988079
+            },
+            "NN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.3820648254642141,
+              "median_pct": -0.46009301999266505,
+              "min_area_ceiling": 0.9952835377397727,
+              "min_pct": -0.47388126914446904
+            }
+          },
+          "24/4": {
+            "CN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.037777331216417194,
+              "median_pct": -0.04739269178353964,
+              "min_area_ceiling": 0.9995037410480715,
+              "min_pct": -0.04965053471517204
+            },
+            "NC": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.31421057829502064,
+              "median_pct": -0.4108305058082538,
+              "min_area_ceiling": 0.9957079117917735,
+              "min_pct": -0.4310589639187321
+            },
+            "NN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.34524606750925435,
+              "median_pct": -0.4497810141288211,
+              "min_area_ceiling": 0.9953021582711482,
+              "min_pct": -0.47200156151695827
+            }
+          },
+          "48/1": {
+            "CN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.023358315080609916,
+              "median_pct": -0.027092811874515395,
+              "min_area_ceiling": 0.9997209002257293,
+              "min_pct": -0.027917769270169646
+            },
+            "NC": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.22085387891841068,
+              "median_pct": -0.256368515219272,
+              "min_area_ceiling": 0.9973577989879311,
+              "min_pct": -0.2649200732926621
+            },
+            "NN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.24288660479096563,
+              "median_pct": -0.28192859884995247,
+              "min_area_ceiling": 0.9970955153604798,
+              "min_pct": -0.29129452442378656
+            }
+          },
+          "48/4": {
+            "CN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.021105423174195424,
+              "median_pct": -0.02648505150008465,
+              "min_area_ceiling": 0.9997220080572105,
+              "min_pct": -0.027806924379889075
+            },
+            "NC": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.19955268854579836,
+              "median_pct": -0.25061790919754967,
+              "min_area_ceiling": 0.9973682619912445,
+              "min_pct": -0.2638682329334604
+            },
+            "NN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.21946037459321055,
+              "median_pct": -0.27560463425841436,
+              "min_area_ceiling": 0.9971070139830631,
+              "min_pct": -0.29013796677454823
+            }
+          },
+          "8/1": {
+            "CN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.09718346441925681,
+              "median_pct": -0.12864097990401274,
+              "min_area_ceiling": 0.9986923372938953,
+              "min_pct": -0.13093749268649327
+            },
+            "NC": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": 3.8752931133003,
+              "median_pct": 2.74310591141324,
+              "min_area_ceiling": 1.0235515000720161,
+              "min_pct": 2.3009589718112955
+            },
+            "NN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": 3.795590590154358,
+              "median_pct": 2.6682781469369132,
+              "min_area_ceiling": 1.0228581299739397,
+              "min_pct": 2.234731220694518
+            }
+          },
+          "8/4": {
+            "CN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.10022180906008706,
+              "median_pct": -0.1258711862560105,
+              "min_area_ceiling": 0.9987017197514678,
+              "min_pct": -0.12999679712729934
+            },
+            "NC": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": 3.874614874066532,
+              "median_pct": 2.673882501769647,
+              "min_area_ceiling": 1.0213097580346222,
+              "min_pct": 2.086512722215639
+            },
+            "NN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": 3.7813297197219593,
+              "median_pct": 2.584113328666915,
+              "min_area_ceiling": 1.020557722834206,
+              "min_pct": 2.014361596041322
+            }
+          }
+        }
+      },
+      "last": {
+        "group_choices": {
+          "CC": {
+            "1": 0,
+            "16": 0,
+            "2": 0,
+            "4": 48,
+            "8": 0
+          },
+          "CN": {
+            "1": 0,
+            "16": 0,
+            "2": 0,
+            "4": 48,
+            "8": 0
+          },
+          "NC": {
+            "1": 0,
+            "16": 0,
+            "2": 12,
+            "4": 0,
+            "8": 36
+          },
+          "NN": {
+            "1": 0,
+            "16": 0,
+            "2": 48,
+            "4": 0,
+            "8": 0
+          }
+        },
+        "placement": {
+          "CN": {
+            "at_least_5": 0,
+            "cases": 48,
+            "latency_eligible": 48,
+            "max_pct": -0.022896597134314807,
+            "median_pct": -0.06623947602718722,
+            "min_area_ceiling": 0.9984835887365173,
+            "min_pct": -0.15187142588908345
+          },
+          "NC": {
+            "at_least_5": 0,
+            "cases": 48,
+            "latency_eligible": 48,
+            "max_pct": -0.1639717101592869,
+            "median_pct": -0.3246638866584814,
+            "min_area_ceiling": 0.9893860625092785,
+            "min_pct": -1.072780170745728
+          },
+          "NN": {
+            "at_least_5": 0,
+            "cases": 48,
+            "latency_eligible": 48,
+            "max_pct": -0.18556892067441763,
+            "median_pct": -0.38150423970778197,
+            "min_area_ceiling": 0.9878836823007703,
+            "min_pct": -1.226492340779533
+          }
+        },
+        "reuse": {
+          "CC": {
+            "at_least_5": 2,
+            "cases": 48,
+            "latency_eligible": 48,
+            "max_pct": 11.23393011776754,
+            "median_pct": 0.060319758941077765,
+            "min_area_ceiling": 1.0001843426238641,
+            "min_pct": 0.018430864792438852
+          },
+          "CN": {
+            "at_least_5": 0,
+            "cases": 48,
+            "latency_eligible": 48,
+            "max_pct": 0.019242947057335986,
+            "median_pct": 0.018703804765286873,
+            "min_area_ceiling": 1.0001446467744648,
+            "min_pct": 0.014462585480137182
+          },
+          "NC": {
+            "at_least_5": 2,
+            "cases": 48,
+            "latency_eligible": 48,
+            "max_pct": 11.150423618147782,
+            "median_pct": 0.050074770745230646,
+            "min_area_ceiling": 1.0001226938225707,
+            "min_pct": 0.012267877064333826
+          },
+          "NN": {
+            "at_least_5": 0,
+            "cases": 48,
+            "latency_eligible": 48,
+            "max_pct": 0.01275965064651046,
+            "median_pct": 0.012276666397375,
+            "min_area_ceiling": 1.000095698926758,
+            "min_pct": 0.009568976934969239
+          }
+        },
+        "strata": {
+          "12/1": {
+            "CN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.08310095338244693,
+              "median_pct": -0.10127419922365682,
+              "min_area_ceiling": 0.9989639124017752,
+              "min_pct": -0.10371621891062971
+            },
+            "NC": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.2828272734761475,
+              "median_pct": -0.548908250532004,
+              "min_area_ceiling": 0.993010123785751,
+              "min_pct": -0.703907850163781
+            },
+            "NN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.3861559448800379,
+              "median_pct": -0.6418438351115187,
+              "min_area_ceiling": 0.9920330846977136,
+              "min_pct": -0.8030896776707847
+            }
+          },
+          "12/4": {
+            "CN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.07709806852323897,
+              "median_pct": -0.09876521962982482,
+              "min_area_ceiling": 0.998968450340718,
+              "min_pct": -0.10326148527815415
+            },
+            "NC": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.2815872449176268,
+              "median_pct": -0.5170829795161169,
+              "min_area_ceiling": 0.9932371090952105,
+              "min_pct": -0.6808939016535726
+            },
+            "NN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.38446288185323557,
+              "median_pct": -0.6066202442565763,
+              "min_area_ceiling": 0.9922915515312722,
+              "min_pct": -0.7768330242086945
+            }
+          },
+          "24/1": {
+            "CN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.04575475580274721,
+              "median_pct": -0.053840773834746586,
+              "min_area_ceiling": 0.9994464976991532,
+              "min_pct": -0.05538088353113547
+            },
+            "NC": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.22709910962999583,
+              "median_pct": -0.2949288505170155,
+              "min_area_ceiling": 0.9966707312350637,
+              "min_pct": -0.33403898204281546
+            },
+            "NN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.27374743309228317,
+              "median_pct": -0.3396471567523826,
+              "min_area_ceiling": 0.9962288196615241,
+              "min_pct": -0.37854559756232836
+            }
+          },
+          "24/4": {
+            "CN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.040972532476428875,
+              "median_pct": -0.05250511170916644,
+              "min_area_ceiling": 0.99944893449691,
+              "min_pct": -0.05513693437148285
+            },
+            "NC": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.22609875294697274,
+              "median_pct": -0.28474826472423864,
+              "min_area_ceiling": 0.9967793689156468,
+              "min_pct": -0.3231037062752186
+            },
+            "NN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.27254159360396263,
+              "median_pct": -0.3279891535634191,
+              "min_area_ceiling": 0.9963518246173846,
+              "min_pct": -0.3661533298256748
+            }
+          },
+          "48/1": {
+            "CN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.025572352487401383,
+              "median_pct": -0.030107174295416265,
+              "min_area_ceiling": 0.9996893911104241,
+              "min_pct": -0.031070539743435568
+            },
+            "NC": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.18313386681687716,
+              "median_pct": -0.2156834615322591,
+              "min_area_ceiling": 0.9977780048983783,
+              "min_pct": -0.22269433588566448
+            },
+            "NN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.2072549830158351,
+              "median_pct": -0.2440873789128245,
+              "min_area_ceiling": 0.9974858641144101,
+              "min_pct": -0.25204726964446983
+            }
+          },
+          "48/4": {
+            "CN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.022896597134314807,
+              "median_pct": -0.029359268403055895,
+              "min_area_ceiling": 0.9996907625855107,
+              "min_pct": -0.030933307184863486
+            },
+            "NC": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.1639717101592869,
+              "median_pct": -0.21032563424370987,
+              "min_area_ceiling": 0.9977877973097209,
+              "min_pct": -0.2217107381192447
+            },
+            "NN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.18556892067441763,
+              "median_pct": -0.23802398015262216,
+              "min_area_ceiling": 0.9974969407707627,
+              "min_pct": -0.2509340256525715
+            }
+          },
+          "8/1": {
+            "CN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.1098739534242338,
+              "median_pct": -0.1485356796639024,
+              "min_area_ceiling": 0.9984835887365173,
+              "min_pct": -0.15187142588908345
+            },
+            "NC": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.3380100167703189,
+              "median_pct": -0.8071226360898489,
+              "min_area_ceiling": 0.9893860625092785,
+              "min_pct": -1.072780170745728
+            },
+            "NN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.4974889164606417,
+              "median_pct": -0.9448098405818735,
+              "min_area_ceiling": 0.9878836823007703,
+              "min_pct": -1.226492340779533
+            }
+          },
+          "8/4": {
+            "CN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.11194664729088788,
+              "median_pct": -0.14486086869288767,
+              "min_area_ceiling": 0.9984930995611169,
+              "min_pct": -0.15091746147724783
+            },
+            "NC": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.3365349191355438,
+              "median_pct": -0.7597475779847287,
+              "min_area_ceiling": 0.9897290766445913,
+              "min_pct": -1.0377509964877902
+            },
+            "NN": {
+              "at_least_5": 0,
+              "cases": 6,
+              "latency_eligible": 6,
+              "max_pct": -0.4953178425646376,
+              "median_pct": -0.8974925360590648,
+              "min_area_ceiling": 0.9882746739490338,
+              "min_pct": -1.1864440484054044
+            }
+          }
+        }
+      }
+    }
+  },
+  "training": {
+    "decode/12/1/CC": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        756860388,
+        1
+      ],
+      "training_cycles": [
+        636782820,
+        703141476,
+        930656868
+      ]
+    },
+    "decode/12/1/CN": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        742639812,
+        1
+      ],
+      "training_cycles": [
+        635826372,
+        694854852,
+        897238212
+      ]
+    },
+    "decode/12/1/NC": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        380787393,
+        1
+      ],
+      "training_cycles": [
+        260709825,
+        327068481,
+        554583873
+      ]
+    },
+    "decode/12/1/NN": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        366566817,
+        1
+      ],
+      "training_cycles": [
+        259753377,
+        318781857,
+        521165217
+      ]
+    },
+    "decode/12/4/CC": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        815213112,
+        1
+      ],
+      "training_cycles": [
+        641159736,
+        737347128,
+        1067132472
+      ]
+    },
+    "decode/12/4/CN": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        815271108,
+        1
+      ],
+      "training_cycles": [
+        641217732,
+        737405124,
+        1067190468
+      ]
+    },
+    "decode/12/4/NC": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        439140117,
+        1
+      ],
+      "training_cycles": [
+        265086741,
+        361274133,
+        691059477
+      ]
+    },
+    "decode/12/4/NN": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        439198113,
+        1
+      ],
+      "training_cycles": [
+        265144737,
+        361332129,
+        691117473
+      ]
+    },
+    "decode/24/1/CC": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        430981818,
+        1
+      ],
+      "training_cycles": [
+        324168378,
+        383196858,
+        585580218
+      ]
+    },
+    "decode/24/1/CN": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        431039706,
+        1
+      ],
+      "training_cycles": [
+        324226266,
+        383254746,
+        585638106
+      ]
+    },
+    "decode/24/1/NC": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        365116533,
+        1
+      ],
+      "training_cycles": [
+        258303093,
+        317331573,
+        519714933
+      ]
+    },
+    "decode/24/1/NN": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        365174421,
+        1
+      ],
+      "training_cycles": [
+        258360981,
+        317389461,
+        519772821
+      ]
+    },
+    "decode/24/4/CC": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        503613114,
+        1
+      ],
+      "training_cycles": [
+        329559738,
+        425747130,
+        755532474
+      ]
+    },
+    "decode/24/4/CN": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        503671002,
+        1
+      ],
+      "training_cycles": [
+        329617626,
+        425805018,
+        755590362
+      ]
+    },
+    "decode/24/4/NC": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        437747829,
+        1
+      ],
+      "training_cycles": [
+        263694453,
+        359881845,
+        689667189
+      ]
+    },
+    "decode/24/4/NN": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        437805717,
+        1
+      ],
+      "training_cycles": [
+        263752341,
+        359939733,
+        689725077
+      ]
+    },
+    "decode/48/1/CC": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        363965103,
+        1
+      ],
+      "training_cycles": [
+        257151663,
+        316180143,
+        518563503
+      ]
+    },
+    "decode/48/1/CN": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        364023099,
+        1
+      ],
+      "training_cycles": [
+        257209659,
+        316238139,
+        518621499
+      ]
+    },
+    "decode/48/1/NC": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        364420716,
+        1
+      ],
+      "training_cycles": [
+        257607276,
+        316635756,
+        519019116
+      ]
+    },
+    "decode/48/1/NN": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        364478712,
+        1
+      ],
+      "training_cycles": [
+        257665272,
+        316693752,
+        519077112
+      ]
+    },
+    "decode/48/4/CC": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        436596399,
+        1
+      ],
+      "training_cycles": [
+        262543023,
+        358730415,
+        688515759
+      ]
+    },
+    "decode/48/4/CN": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        436654395,
+        1
+      ],
+      "training_cycles": [
+        262601019,
+        358788411,
+        688573755
+      ]
+    },
+    "decode/48/4/NC": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        437052012,
+        1
+      ],
+      "training_cycles": [
+        262998636,
+        359186028,
+        688971372
+      ]
+    },
+    "decode/48/4/NN": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        437110008,
+        1
+      ],
+      "training_cycles": [
+        263056632,
+        359244024,
+        689029368
+      ]
+    },
+    "decode/9/1/CC": {
+      "design": {
+        "buffers": 2,
+        "link": 9,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        1007495601,
+        1
+      ],
+      "training_cycles": [
+        847581873,
+        935955249,
+        1238949681
+      ]
+    },
+    "decode/9/1/CN": {
+      "design": {
+        "buffers": 2,
+        "link": 9,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        950381277,
+        1
+      ],
+      "training_cycles": [
+        843567837,
+        902596317,
+        1104979677
+      ]
+    },
+    "decode/9/1/NC": {
+      "design": {
+        "buffers": 2,
+        "link": 9,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        424608792,
+        1
+      ],
+      "training_cycles": [
+        264695064,
+        353068440,
+        656062872
+      ]
+    },
+    "decode/9/1/NN": {
+      "design": {
+        "buffers": 2,
+        "link": 9,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        367494468,
+        1
+      ],
+      "training_cycles": [
+        260681028,
+        319709508,
+        522092868
+      ]
+    },
+    "decode/9/4/CC": {
+      "design": {
+        "buffers": 2,
+        "link": 9,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        1022954577,
+        1
+      ],
+      "training_cycles": [
+        848901201,
+        945088593,
+        1274873937
+      ]
+    },
+    "decode/9/4/CN": {
+      "design": {
+        "buffers": 2,
+        "link": 9,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        1023012573,
+        1
+      ],
+      "training_cycles": [
+        848959197,
+        945146589,
+        1274931933
+      ]
+    },
+    "decode/9/4/NC": {
+      "design": {
+        "buffers": 2,
+        "link": 9,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        440067768,
+        1
+      ],
+      "training_cycles": [
+        266014392,
+        362201784,
+        691987128
+      ]
+    },
+    "decode/9/4/NN": {
+      "design": {
+        "buffers": 2,
+        "link": 9,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "legal": 3,
+      "score": [
+        440125764,
+        1
+      ],
+      "training_cycles": [
+        266072388,
+        362259780,
+        692045124
+      ]
+    },
+    "prefill/12/1/0/CC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 64,
+      "rejected_capacity": 96,
+      "score": [
+        5043226308297799,
+        21148903
+      ],
+      "training_cycles": [
+        5506186663,
+        21759703735,
+        88252468277
+      ]
+    },
+    "prefill/12/1/0/CC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 26,
+      "rejected_capacity": 22,
+      "score": [
+        5086817011732747,
+        21148903
+      ],
+      "training_cycles": [
+        5517490987,
+        21883406683,
+        89763971297
+      ]
+    },
+    "prefill/12/1/0/CN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 64,
+      "rejected_capacity": 96,
+      "score": [
+        5048078352489247,
+        21148903
+      ],
+      "training_cycles": [
+        5511676951,
+        21780967495,
+        88333444877
+      ]
+    },
+    "prefill/12/1/0/CN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 26,
+      "rejected_capacity": 22,
+      "score": [
+        5049003222406543,
+        21148903
+      ],
+      "training_cycles": [
+        5512717207,
+        21785092807,
+        88348704125
+      ]
+    },
+    "prefill/12/1/0/NC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 8,
+      "legal": 56,
+      "rejected_capacity": 104,
+      "score": [
+        5074290243867607,
+        21148903
+      ],
+      "training_cycles": [
+        5531802043,
+        21910176939,
+        88852956429
+      ]
+    },
+    "prefill/12/1/0/NC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 24,
+      "rejected_capacity": 24,
+      "score": [
+        5117565755473682,
+        21148903
+      ],
+      "training_cycles": [
+        5542806480,
+        22032414680,
+        90358705274
+      ]
+    },
+    "prefill/12/1/0/NN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 56,
+      "rejected_capacity": 104,
+      "score": [
+        5079134765346062,
+        21148903
+      ],
+      "training_cycles": [
+        5537338332,
+        21931347236,
+        88933259534
+      ]
+    },
+    "prefill/12/1/0/NN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 24,
+      "rejected_capacity": 24,
+      "score": [
+        5079751966147478,
+        21148903
+      ],
+      "training_cycles": [
+        5538032700,
+        21934100804,
+        88943438102
+      ]
+    },
+    "prefill/12/1/1/CC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 36,
+      "rejected_capacity": 124,
+      "score": [
+        5630320846730061,
+        21148903
+      ],
+      "training_cycles": [
+        6240278273,
+        24300494993,
+        97183027023
+      ]
+    },
+    "prefill/12/1/1/CC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 18,
+      "rejected_capacity": 30,
+      "score": [
+        5673911550165009,
+        21148903
+      ],
+      "training_cycles": [
+        6251582597,
+        24424197941,
+        98694530043
+      ]
+    },
+    "prefill/12/1/1/CN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 36,
+      "rejected_capacity": 124,
+      "score": [
+        5635172890921509,
+        21148903
+      ],
+      "training_cycles": [
+        6245768561,
+        24321758753,
+        97264003623
+      ]
+    },
+    "prefill/12/1/1/CN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 18,
+      "rejected_capacity": 30,
+      "score": [
+        5636097760838805,
+        21148903
+      ],
+      "training_cycles": [
+        6246808817,
+        24325884065,
+        97279262871
+      ]
+    },
+    "prefill/12/1/1/NC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 18,
+      "rejected_capacity": 142,
+      "score": [
+        77061316578430,
+        289711
+      ],
+      "training_cycles": [
+        6161019763,
+        24357276699,
+        97857904620
+      ]
+    },
+    "prefill/12/1/1/NC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 12,
+      "rejected_capacity": 36,
+      "score": [
+        5667470669809318,
+        21148903
+      ],
+      "training_cycles": [
+        6170595763,
+        24474116427,
+        99341187348
+      ]
+    },
+    "prefill/12/1/1/NN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 18,
+      "rejected_capacity": 142,
+      "score": [
+        5629039679681698,
+        21148903
+      ],
+      "training_cycles": [
+        6165127615,
+        24373048983,
+        97915741608
+      ]
+    },
+    "prefill/12/1/1/NN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 12,
+      "rejected_capacity": 36,
+      "score": [
+        5629656880483114,
+        21148903
+      ],
+      "training_cycles": [
+        6165821983,
+        24375802551,
+        97925920176
+      ]
+    },
+    "prefill/12/4/0/CC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 64,
+      "rejected_capacity": 96,
+      "score": [
+        5246015468541295,
+        21148903
+      ],
+      "training_cycles": [
+        5543339851,
+        22306671787,
+        95606780981
+      ]
+    },
+    "prefill/12/4/0/CC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 26,
+      "rejected_capacity": 22,
+      "score": [
+        5250630016141627,
+        21148903
+      ],
+      "training_cycles": [
+        5548524787,
+        22327261411,
+        95682965729
+      ]
+    },
+    "prefill/12/4/0/CN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 64,
+      "rejected_capacity": 96,
+      "score": [
+        5250977882429215,
+        21148903
+      ],
+      "training_cycles": [
+        5549015575,
+        22328688199,
+        95687757581
+      ]
+    },
+    "prefill/12/4/0/CN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 26,
+      "rejected_capacity": 22,
+      "score": [
+        5251902752346511,
+        21148903
+      ],
+      "training_cycles": [
+        5550055831,
+        22332813511,
+        95703016829
+      ]
+    },
+    "prefill/12/4/0/NC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 8,
+      "legal": 56,
+      "rejected_capacity": 104,
+      "score": [
+        5277079404111103,
+        21148903
+      ],
+      "training_cycles": [
+        5568955231,
+        22457144991,
+        96207269133
+      ]
+    },
+    "prefill/12/4/0/NC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 24,
+      "rejected_capacity": 24,
+      "score": [
+        5281378759882562,
+        21148903
+      ],
+      "training_cycles": [
+        5573840280,
+        22476269408,
+        96277699706
+      ]
+    },
+    "prefill/12/4/0/NN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 56,
+      "rejected_capacity": 104,
+      "score": [
+        5282034295286030,
+        21148903
+      ],
+      "training_cycles": [
+        5574676956,
+        22479067940,
+        96287572238
+      ]
+    },
+    "prefill/12/4/0/NN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 24,
+      "rejected_capacity": 24,
+      "score": [
+        5282651496087446,
+        21148903
+      ],
+      "training_cycles": [
+        5575371324,
+        22481821508,
+        96297750806
+      ]
+    },
+    "prefill/12/4/1/CC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 36,
+      "rejected_capacity": 124,
+      "score": [
+        5833110006973557,
+        21148903
+      ],
+      "training_cycles": [
+        6277431461,
+        24847463045,
+        104537339727
+      ]
+    },
+    "prefill/12/4/1/CC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 18,
+      "rejected_capacity": 30,
+      "score": [
+        5837724554573889,
+        21148903
+      ],
+      "training_cycles": [
+        6282616397,
+        24868052669,
+        104613524475
+      ]
+    },
+    "prefill/12/4/1/CN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 36,
+      "rejected_capacity": 124,
+      "score": [
+        5838072420861477,
+        21148903
+      ],
+      "training_cycles": [
+        6283107185,
+        24869479457,
+        104618316327
+      ]
+    },
+    "prefill/12/4/1/CN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 18,
+      "rejected_capacity": 30,
+      "score": [
+        5838997290778773,
+        21148903
+      ],
+      "training_cycles": [
+        6284147441,
+        24873604769,
+        104633575575
+      ]
+    },
+    "prefill/12/4/1/NC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 18,
+      "rejected_capacity": 142,
+      "score": [
+        5828207988983062,
+        21148903
+      ],
+      "training_cycles": [
+        6198172951,
+        24904244751,
+        105209424876
+      ]
+    },
+    "prefill/12/4/1/NC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 12,
+      "rejected_capacity": 36,
+      "score": [
+        5831283674218198,
+        21148903
+      ],
+      "training_cycles": [
+        6201629563,
+        24917971155,
+        105260181780
+      ]
+    },
+    "prefill/12/4/1/NN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 18,
+      "rejected_capacity": 142,
+      "score": [
+        5831939209621666,
+        21148903
+      ],
+      "training_cycles": [
+        6202466239,
+        24920769687,
+        105270054312
+      ]
+    },
+    "prefill/12/4/1/NN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 12,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 12,
+      "rejected_capacity": 36,
+      "score": [
+        5832556410423082,
+        21148903
+      ],
+      "training_cycles": [
+        6203160607,
+        24923523255,
+        105280232880
+      ]
+    },
+    "prefill/24/1/0/CC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 64,
+      "rejected_capacity": 96,
+      "score": [
+        5033544849069187,
+        21148903
+      ],
+      "training_cycles": [
+        5487521953,
+        21726052417,
+        88167576341
+      ]
+    },
+    "prefill/24/1/0/CC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 26,
+      "rejected_capacity": 22,
+      "score": [
+        5035863178636303,
+        21148903
+      ],
+      "training_cycles": [
+        5490127021,
+        21736396333,
+        88205849561
+      ]
+    },
+    "prefill/24/1/0/CN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 64,
+      "rejected_capacity": 96,
+      "score": [
+        5036181489374827,
+        21148903
+      ],
+      "training_cycles": [
+        5490542785,
+        21737744353,
+        88210549181
+      ]
+    },
+    "prefill/24/1/0/CN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 26,
+      "rejected_capacity": 22,
+      "score": [
+        5037105223451659,
+        21148903
+      ],
+      "training_cycles": [
+        5491581745,
+        21741864625,
+        88225789853
+      ]
+    },
+    "prefill/24/1/0/NC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 8,
+      "legal": 56,
+      "rejected_capacity": 104,
+      "score": [
+        5049104303953965,
+        21148903
+      ],
+      "training_cycles": [
+        5502725939,
+        21798412411,
+        88445871211
+      ]
+    },
+    "prefill/24/1/0/NC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 24,
+      "rejected_capacity": 24,
+      "score": [
+        5050719836133868,
+        21148903
+      ],
+      "training_cycles": [
+        5504588860,
+        21805571220,
+        88472051196
+      ]
+    },
+    "prefill/24/1/0/NN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 56,
+      "rejected_capacity": 104,
+      "score": [
+        5051346950351800,
+        21148903
+      ],
+      "training_cycles": [
+        5505351808,
+        21808296024,
+        88481850000
+      ]
+    },
+    "prefill/24/1/0/NN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 24,
+      "rejected_capacity": 24,
+      "score": [
+        5051961880949224,
+        21148903
+      ],
+      "training_cycles": [
+        5506043584,
+        21811039512,
+        88491991488
+      ]
+    },
+    "prefill/24/1/1/CC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 36,
+      "rejected_capacity": 124,
+      "score": [
+        5582722497640856,
+        21148903
+      ],
+      "training_cycles": [
+        6124885458,
+        24154043202,
+        97029691084
+      ]
+    },
+    "prefill/24/1/1/CC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 18,
+      "rejected_capacity": 30,
+      "score": [
+        5585040827207972,
+        21148903
+      ],
+      "training_cycles": [
+        6127490526,
+        24164387118,
+        97067964304
+      ]
+    },
+    "prefill/24/1/1/CN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 36,
+      "rejected_capacity": 124,
+      "score": [
+        5585359137946496,
+        21148903
+      ],
+      "training_cycles": [
+        6127906290,
+        24165735138,
+        97072663924
+      ]
+    },
+    "prefill/24/1/1/CN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 18,
+      "rejected_capacity": 30,
+      "score": [
+        5586282872023328,
+        21148903
+      ],
+      "training_cycles": [
+        6128945250,
+        24169855410,
+        97087904596
+      ]
+    },
+    "prefill/24/1/1/NC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 18,
+      "rejected_capacity": 142,
+      "score": [
+        5597431117761584,
+        21148903
+      ],
+      "training_cycles": [
+        6128759351,
+        24233057823,
+        97402110198
+      ]
+    },
+    "prefill/24/1/1/NC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 12,
+      "rejected_capacity": 36,
+      "score": [
+        5598976331603360,
+        21148903
+      ],
+      "training_cycles": [
+        6130496063,
+        24239953767,
+        97427609142
+      ]
+    },
+    "prefill/24/1/1/NN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 18,
+      "rejected_capacity": 142,
+      "score": [
+        5599603445821292,
+        21148903
+      ],
+      "training_cycles": [
+        6131259011,
+        24242678571,
+        97437407946
+      ]
+    },
+    "prefill/24/1/1/NN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 12,
+      "rejected_capacity": 36,
+      "score": [
+        5600218376418716,
+        21148903
+      ],
+      "training_cycles": [
+        6131950787,
+        24245422059,
+        97447549434
+      ]
+    },
+    "prefill/24/4/0/CC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 64,
+      "rejected_capacity": 96,
+      "score": [
+        5236444379009155,
+        21148903
+      ],
+      "training_cycles": [
+        5524860577,
+        22273773121,
+        95521889045
+      ]
+    },
+    "prefill/24/4/0/CC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 26,
+      "rejected_capacity": 22,
+      "score": [
+        5238762708576271,
+        21148903
+      ],
+      "training_cycles": [
+        5527465645,
+        22284117037,
+        95560162265
+      ]
+    },
+    "prefill/24/4/0/CN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 64,
+      "rejected_capacity": 96,
+      "score": [
+        5239081019314795,
+        21148903
+      ],
+      "training_cycles": [
+        5527881409,
+        22285465057,
+        95564861885
+      ]
+    },
+    "prefill/24/4/0/CN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 26,
+      "rejected_capacity": 22,
+      "score": [
+        5240004753391627,
+        21148903
+      ],
+      "training_cycles": [
+        5528920369,
+        22289585329,
+        95580102557
+      ]
+    },
+    "prefill/24/4/0/NC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 8,
+      "legal": 56,
+      "rejected_capacity": 104,
+      "score": [
+        5252003833893933,
+        21148903
+      ],
+      "training_cycles": [
+        5540064563,
+        22346133115,
+        95800183915
+      ]
+    },
+    "prefill/24/4/0/NC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 24,
+      "rejected_capacity": 24,
+      "score": [
+        5253619366073836,
+        21148903
+      ],
+      "training_cycles": [
+        5541927484,
+        22353291924,
+        95826363900
+      ]
+    },
+    "prefill/24/4/0/NN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 56,
+      "rejected_capacity": 104,
+      "score": [
+        5254246480291768,
+        21148903
+      ],
+      "training_cycles": [
+        5542690432,
+        22356016728,
+        95836162704
+      ]
+    },
+    "prefill/24/4/0/NN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 24,
+      "rejected_capacity": 24,
+      "score": [
+        5254861410889192,
+        21148903
+      ],
+      "training_cycles": [
+        5543382208,
+        22358760216,
+        95846304192
+      ]
+    },
+    "prefill/24/4/1/CC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 36,
+      "rejected_capacity": 124,
+      "score": [
+        5785622027580824,
+        21148903
+      ],
+      "training_cycles": [
+        6162224082,
+        24701763906,
+        104384003788
+      ]
+    },
+    "prefill/24/4/1/CC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 18,
+      "rejected_capacity": 30,
+      "score": [
+        5787940357147940,
+        21148903
+      ],
+      "training_cycles": [
+        6164829150,
+        24712107822,
+        104422277008
+      ]
+    },
+    "prefill/24/4/1/CN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 36,
+      "rejected_capacity": 124,
+      "score": [
+        5788258667886464,
+        21148903
+      ],
+      "training_cycles": [
+        6165244914,
+        24713455842,
+        104426976628
+      ]
+    },
+    "prefill/24/4/1/CN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 18,
+      "rejected_capacity": 30,
+      "score": [
+        5789182401963296,
+        21148903
+      ],
+      "training_cycles": [
+        6166283874,
+        24717576114,
+        104442217300
+      ]
+    },
+    "prefill/24/4/1/NC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 18,
+      "rejected_capacity": 142,
+      "score": [
+        5800330647701552,
+        21148903
+      ],
+      "training_cycles": [
+        6166097975,
+        24780778527,
+        104756422902
+      ]
+    },
+    "prefill/24/4/1/NC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 12,
+      "rejected_capacity": 36,
+      "score": [
+        5801875861543328,
+        21148903
+      ],
+      "training_cycles": [
+        6167834687,
+        24787674471,
+        104781921846
+      ]
+    },
+    "prefill/24/4/1/NN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 18,
+      "rejected_capacity": 142,
+      "score": [
+        5802502975761260,
+        21148903
+      ],
+      "training_cycles": [
+        6168597635,
+        24790399275,
+        104791720650
+      ]
+    },
+    "prefill/24/4/1/NN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 24,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 12,
+      "rejected_capacity": 36,
+      "score": [
+        5803117906358684,
+        21148903
+      ],
+      "training_cycles": [
+        6169289411,
+        24793142763,
+        104801862138
+      ]
+    },
+    "prefill/48/1/0/CC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 64,
+      "rejected_capacity": 96,
+      "score": [
+        5025516035988249,
+        21148903
+      ],
+      "training_cycles": [
+        5475674583,
+        21693848295,
+        88061657127
+      ]
+    },
+    "prefill/48/1/0/CC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 26,
+      "rejected_capacity": 22,
+      "score": [
+        5026685425843941,
+        21148903
+      ],
+      "training_cycles": [
+        5476988799,
+        21699065631,
+        88080960723
+      ]
+    },
+    "prefill/48/1/0/CN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 64,
+      "rejected_capacity": 96,
+      "score": [
+        5026990660353225,
+        21148903
+      ],
+      "training_cycles": [
+        5477368995,
+        21700381827,
+        88085641983
+      ]
+    },
+    "prefill/48/1/0/CN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 26,
+      "rejected_capacity": 22,
+      "score": [
+        5027915530270521,
+        21148903
+      ],
+      "training_cycles": [
+        5478409251,
+        21704507139,
+        88100901231
+      ]
+    },
+    "prefill/48/1/0/NC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 56,
+      "rejected_capacity": 104,
+      "score": [
+        5036057349909827,
+        21148903
+      ],
+      "training_cycles": [
+        5487752569,
+        21740589169,
+        88233466717
+      ]
+    },
+    "prefill/48/1/0/NC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 24,
+      "rejected_capacity": 24,
+      "score": [
+        5036836767442691,
+        21148903
+      ],
+      "training_cycles": [
+        5488628701,
+        21744067381,
+        88246327429
+      ]
+    },
+    "prefill/48/1/0/NN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 56,
+      "rejected_capacity": 104,
+      "score": [
+        5037449671067855,
+        21148903
+      ],
+      "training_cycles": [
+        5489354785,
+        21746755321,
+        88256089369
+      ]
+    },
+    "prefill/48/1/0/NN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 24,
+      "rejected_capacity": 24,
+      "score": [
+        5038066871869271,
+        21148903
+      ],
+      "training_cycles": [
+        5490049153,
+        21749508889,
+        88266267937
+      ]
+    },
+    "prefill/48/1/1/CC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 36,
+      "rejected_capacity": 124,
+      "score": [
+        5569560230498235,
+        21148903
+      ],
+      "training_cycles": [
+        6096745227,
+        24109566027,
+        96948657249
+      ]
+    },
+    "prefill/48/1/1/CC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 18,
+      "rejected_capacity": 30,
+      "score": [
+        5570729620353927,
+        21148903
+      ],
+      "training_cycles": [
+        6098059443,
+        24114783363,
+        96967960845
+      ]
+    },
+    "prefill/48/1/1/CN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 36,
+      "rejected_capacity": 124,
+      "score": [
+        5571034854863211,
+        21148903
+      ],
+      "training_cycles": [
+        6098439639,
+        24116099559,
+        96972642105
+      ]
+    },
+    "prefill/48/1/1/CN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 18,
+      "rejected_capacity": 30,
+      "score": [
+        5571959724780507,
+        21148903
+      ],
+      "training_cycles": [
+        6099479895,
+        24120224871,
+        96987901353
+      ]
+    },
+    "prefill/48/1/1/NC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 18,
+      "rejected_capacity": 142,
+      "score": [
+        5583486228424855,
+        21148903
+      ],
+      "training_cycles": [
+        6112714844,
+        24171296996,
+        97175506871
+      ]
+    },
+    "prefill/48/1/1/NC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 12,
+      "rejected_capacity": 36,
+      "score": [
+        5584265645957719,
+        21148903
+      ],
+      "training_cycles": [
+        6113590976,
+        24174775208,
+        97188367583
+      ]
+    },
+    "prefill/48/1/1/NN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 18,
+      "rejected_capacity": 142,
+      "score": [
+        5584878549582883,
+        21148903
+      ],
+      "training_cycles": [
+        6114317060,
+        24177463148,
+        97198129523
+      ]
+    },
+    "prefill/48/1/1/NN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 12,
+      "rejected_capacity": 36,
+      "score": [
+        5585495750384299,
+        21148903
+      ],
+      "training_cycles": [
+        6115011428,
+        24180216716,
+        97208308091
+      ]
+    },
+    "prefill/48/4/0/CC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 64,
+      "rejected_capacity": 96,
+      "score": [
+        5228415565928217,
+        21148903
+      ],
+      "training_cycles": [
+        5513013207,
+        22241568999,
+        95415969831
+      ]
+    },
+    "prefill/48/4/0/CC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 26,
+      "rejected_capacity": 22,
+      "score": [
+        5229584955783909,
+        21148903
+      ],
+      "training_cycles": [
+        5514327423,
+        22246786335,
+        95435273427
+      ]
+    },
+    "prefill/48/4/0/CN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 64,
+      "rejected_capacity": 96,
+      "score": [
+        5229890190293193,
+        21148903
+      ],
+      "training_cycles": [
+        5514707619,
+        22248102531,
+        95439954687
+      ]
+    },
+    "prefill/48/4/0/CN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 26,
+      "rejected_capacity": 22,
+      "score": [
+        5230815060210489,
+        21148903
+      ],
+      "training_cycles": [
+        5515747875,
+        22252227843,
+        95455213935
+      ]
+    },
+    "prefill/48/4/0/NC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 56,
+      "rejected_capacity": 104,
+      "score": [
+        5238956879849795,
+        21148903
+      ],
+      "training_cycles": [
+        5525091193,
+        22288309873,
+        95587779421
+      ]
+    },
+    "prefill/48/4/0/NC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 24,
+      "rejected_capacity": 24,
+      "score": [
+        5239736297382659,
+        21148903
+      ],
+      "training_cycles": [
+        5525967325,
+        22291788085,
+        95600640133
+      ]
+    },
+    "prefill/48/4/0/NN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 56,
+      "rejected_capacity": 104,
+      "score": [
+        5240349201007823,
+        21148903
+      ],
+      "training_cycles": [
+        5526693409,
+        22294476025,
+        95610402073
+      ]
+    },
+    "prefill/48/4/0/NN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 24,
+      "rejected_capacity": 24,
+      "score": [
+        5240966401809239,
+        21148903
+      ],
+      "training_cycles": [
+        5527387777,
+        22297229593,
+        95620580641
+      ]
+    },
+    "prefill/48/4/1/CC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 36,
+      "rejected_capacity": 124,
+      "score": [
+        5772459760438203,
+        21148903
+      ],
+      "training_cycles": [
+        6134083851,
+        24657286731,
+        104302969953
+      ]
+    },
+    "prefill/48/4/1/CC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 18,
+      "rejected_capacity": 30,
+      "score": [
+        5773629150293895,
+        21148903
+      ],
+      "training_cycles": [
+        6135398067,
+        24662504067,
+        104322273549
+      ]
+    },
+    "prefill/48/4/1/CN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 36,
+      "rejected_capacity": 124,
+      "score": [
+        5773934384803179,
+        21148903
+      ],
+      "training_cycles": [
+        6135778263,
+        24663820263,
+        104326954809
+      ]
+    },
+    "prefill/48/4/1/CN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 18,
+      "rejected_capacity": 30,
+      "score": [
+        5774859254720475,
+        21148903
+      ],
+      "training_cycles": [
+        6136818519,
+        24667945575,
+        104342214057
+      ]
+    },
+    "prefill/48/4/1/NC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 18,
+      "rejected_capacity": 142,
+      "score": [
+        5786385758364823,
+        21148903
+      ],
+      "training_cycles": [
+        6150053468,
+        24719017700,
+        104529819575
+      ]
+    },
+    "prefill/48/4/1/NC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 12,
+      "rejected_capacity": 36,
+      "score": [
+        5787165175897687,
+        21148903
+      ],
+      "training_cycles": [
+        6150929600,
+        24722495912,
+        104542680287
+      ]
+    },
+    "prefill/48/4/1/NN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 18,
+      "rejected_capacity": 142,
+      "score": [
+        5787778079522851,
+        21148903
+      ],
+      "training_cycles": [
+        6151655684,
+        24725183852,
+        104552442227
+      ]
+    },
+    "prefill/48/4/1/NN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 12,
+      "rejected_capacity": 36,
+      "score": [
+        5788395280324267,
+        21148903
+      ],
+      "training_cycles": [
+        6152350052,
+        24727937420,
+        104562620795
+      ]
+    },
+    "prefill/8/1/0/CC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 64,
+      "rejected_capacity": 96,
+      "score": [
+        5053290102746873,
+        21148903
+      ],
+      "training_cycles": [
+        5525496133,
+        21795973109,
+        88337287011
+      ]
+    },
+    "prefill/8/1/0/CC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 26,
+      "rejected_capacity": 22,
+      "score": [
+        5275119466358585,
+        21148903
+      ],
+      "training_cycles": [
+        5567341957,
+        22396041845,
+        96358697571
+      ]
+    },
+    "prefill/8/1/0/CN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 64,
+      "rejected_capacity": 96,
+      "score": [
+        5059969549860185,
+        21148903
+      ],
+      "training_cycles": [
+        5532804565,
+        21824165573,
+        88456248867
+      ]
+    },
+    "prefill/8/1/0/CN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 26,
+      "rejected_capacity": 22,
+      "score": [
+        5060892148096553,
+        21148903
+      ],
+      "training_cycles": [
+        5533842229,
+        21828280805,
+        88471470963
+      ]
+    },
+    "prefill/8/1/0/NC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 8,
+      "legal": 56,
+      "rejected_capacity": 104,
+      "score": [
+        5099857515912941,
+        21148903
+      ],
+      "training_cycles": [
+        5561521537,
+        22024555345,
+        89259954223
+      ]
+    },
+    "prefill/8/1/0/NC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 24,
+      "rejected_capacity": 24,
+      "score": [
+        5321759293254120,
+        21148903
+      ],
+      "training_cycles": [
+        5603509734,
+        22624878774,
+        97281949668
+      ]
+    },
+    "prefill/8/1/0/NN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 56,
+      "rejected_capacity": 104,
+      "score": [
+        5106917044394664,
+        21148903
+      ],
+      "training_cycles": [
+        5569318230,
+        22054374246,
+        89384581572
+      ]
+    },
+    "prefill/8/1/0/NN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 24,
+      "rejected_capacity": 24,
+      "score": [
+        5107531974992088,
+        21148903
+      ],
+      "training_cycles": [
+        5570010006,
+        22057117734,
+        89394723060
+      ]
+    },
+    "prefill/8/1/1/CC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 36,
+      "rejected_capacity": 124,
+      "score": [
+        5879397595939531,
+        21148903
+      ],
+      "training_cycles": [
+        6584173823,
+        25337949487,
+        100662015369
+      ]
+    },
+    "prefill/8/1/1/CC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 18,
+      "rejected_capacity": 30,
+      "score": [
+        6101226959551243,
+        21148903
+      ],
+      "training_cycles": [
+        6626019647,
+        25938018223,
+        108683425929
+      ]
+    },
+    "prefill/8/1/1/CN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 36,
+      "rejected_capacity": 124,
+      "score": [
+        5886077043052843,
+        21148903
+      ],
+      "training_cycles": [
+        6591482255,
+        25366141951,
+        100780977225
+      ]
+    },
+    "prefill/8/1/1/CN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 18,
+      "rejected_capacity": 30,
+      "score": [
+        5886999641289211,
+        21148903
+      ],
+      "training_cycles": [
+        6592519919,
+        25370257183,
+        100796199321
+      ]
+    },
+    "prefill/8/1/1/NC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 18,
+      "rejected_capacity": 142,
+      "score": [
+        5654101046586578,
+        21148903
+      ],
+      "training_cycles": [
+        6193920541,
+        24484097797,
+        98323379332
+      ]
+    },
+    "prefill/8/1/1/NC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 12,
+      "rejected_capacity": 36,
+      "score": [
+        5873310007753634,
+        21148903
+      ],
+      "training_cycles": [
+        6233178109,
+        25073888101,
+        106291313044
+      ]
+    },
+    "prefill/8/1/1/NN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 18,
+      "rejected_capacity": 142,
+      "score": [
+        5658467758894178,
+        21148903
+      ],
+      "training_cycles": [
+        6198986605,
+        24503383573,
+        98393944948
+      ]
+    },
+    "prefill/8/1/1/NN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 12,
+      "rejected_capacity": 36,
+      "score": [
+        5659082689491602,
+        21148903
+      ],
+      "training_cycles": [
+        6199678381,
+        24506127061,
+        98404086436
+      ]
+    },
+    "prefill/8/4/0/CC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 64,
+      "rejected_capacity": 96,
+      "score": [
+        5255630134819577,
+        21148903
+      ],
+      "training_cycles": [
+        5561894725,
+        22339878389,
+        95691599715
+      ]
+    },
+    "prefill/8/4/0/CC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 26,
+      "rejected_capacity": 22,
+      "score": [
+        5279520598028297,
+        21148903
+      ],
+      "training_cycles": [
+        5572325365,
+        22415634341,
+        96430983123
+      ]
+    },
+    "prefill/8/4/0/CN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 64,
+      "rejected_capacity": 96,
+      "score": [
+        5262869079800153,
+        21148903
+      ],
+      "training_cycles": [
+        5570143189,
+        22371886277,
+        95810561571
+      ]
+    },
+    "prefill/8/4/0/CN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 16,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 26,
+      "rejected_capacity": 22,
+      "score": [
+        5263791678036521,
+        21148903
+      ],
+      "training_cycles": [
+        5571180853,
+        22376001509,
+        95825783667
+      ]
+    },
+    "prefill/8/4/0/NC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 8,
+      "legal": 56,
+      "rejected_capacity": 104,
+      "score": [
+        5302197547985645,
+        21148903
+      ],
+      "training_cycles": [
+        5597920129,
+        22568460625,
+        96614266927
+      ]
+    },
+    "prefill/8/4/0/NC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 24,
+      "rejected_capacity": 24,
+      "score": [
+        5326160424923832,
+        21148903
+      ],
+      "training_cycles": [
+        5608493142,
+        22644471270,
+        97354235220
+      ]
+    },
+    "prefill/8/4/0/NN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 56,
+      "rejected_capacity": 104,
+      "score": [
+        5309816574334632,
+        21148903
+      ],
+      "training_cycles": [
+        5606656854,
+        22602094950,
+        96738894276
+      ]
+    },
+    "prefill/8/4/0/NN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 32,
+        "switch": 0,
+        "tile": 8,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 24,
+      "rejected_capacity": 24,
+      "score": [
+        5310431504932056,
+        21148903
+      ],
+      "training_cycles": [
+        5607348630,
+        22604838438,
+        96749035764
+      ]
+    },
+    "prefill/8/4/1/CC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 36,
+      "rejected_capacity": 124,
+      "score": [
+        6081737628012235,
+        21148903
+      ],
+      "training_cycles": [
+        6620572415,
+        25881854767,
+        108016328073
+      ]
+    },
+    "prefill/8/4/1/CC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 18,
+      "rejected_capacity": 30,
+      "score": [
+        6105628091220955,
+        21148903
+      ],
+      "training_cycles": [
+        6631003055,
+        25957610719,
+        108755711481
+      ]
+    },
+    "prefill/8/4/1/CN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 4,
+      "legal": 36,
+      "rejected_capacity": 124,
+      "score": [
+        6088976572992811,
+        21148903
+      ],
+      "training_cycles": [
+        6628820879,
+        25913862655,
+        108135289929
+      ]
+    },
+    "prefill/8/4/1/CN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "CN",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 4,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 18,
+      "rejected_capacity": 30,
+      "score": [
+        6089899171229179,
+        21148903
+      ],
+      "training_cycles": [
+        6629858543,
+        25917977887,
+        108150512025
+      ]
+    },
+    "prefill/8/4/1/NC/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 18,
+      "rejected_capacity": 142,
+      "score": [
+        5856150225652802,
+        21148903
+      ],
+      "training_cycles": [
+        6230319133,
+        25028003077,
+        105663513076
+      ]
+    },
+    "prefill/8/4/1/NC/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "NC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 12,
+      "rejected_capacity": 36,
+      "score": [
+        5877711139423346,
+        21148903
+      ],
+      "training_cycles": [
+        6238161517,
+        25093480597,
+        106363598596
+      ]
+    },
+    "prefill/8/4/1/NN/grouped": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 2,
+      "legal": 18,
+      "rejected_capacity": 142,
+      "score": [
+        5861367288834146,
+        21148903
+      ],
+      "training_cycles": [
+        6236325229,
+        25051104277,
+        105748257652
+      ]
+    },
+    "prefill/8/4/1/NN/serial": {
+      "design": {
+        "buffers": 2,
+        "link": 8,
+        "mode": "packed",
+        "placement": "NN",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 2,
+        "workers": 32
+      },
+      "group": 1,
+      "legal": 12,
+      "rejected_capacity": 36,
+      "score": [
+        5861982219431570,
+        21148903
+      ],
+      "training_cycles": [
+        6237017005,
+        25053847765,
+        105758399140
+      ]
+    },
+    "wider/12/1": {
+      "cc": [
+        258219927,
+        317248407,
+        519631767
+      ],
+      "design": {
+        "buffers": 2,
+        "link": 37,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "nn": [
+        259753377,
+        318781857,
+        521165217
+      ],
+      "training_match": true
+    },
+    "wider/12/4": {
+      "cc": [
+        263611287,
+        359798679,
+        689584023
+      ],
+      "design": {
+        "buffers": 2,
+        "link": 37,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "nn": [
+        265144737,
+        361332129,
+        691117473
+      ],
+      "training_match": true
+    },
+    "wider/24/1": {
+      "cc": [
+        258219927,
+        317248407,
+        519631767
+      ],
+      "design": {
+        "buffers": 2,
+        "link": 37,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "nn": [
+        258360981,
+        317389461,
+        519772821
+      ],
+      "training_match": true
+    },
+    "wider/24/4": {
+      "cc": [
+        263611287,
+        359798679,
+        689584023
+      ],
+      "design": {
+        "buffers": 2,
+        "link": 37,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "nn": [
+        263752341,
+        359939733,
+        689725077
+      ],
+      "training_match": true
+    },
+    "wider/48/1": {
+      "cc": [
+        257151663,
+        316180143,
+        518563503
+      ],
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 8,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "nn": [
+        257665272,
+        316693752,
+        519077112
+      ],
+      "training_match": true
+    },
+    "wider/48/4": {
+      "cc": [
+        262543023,
+        358730415,
+        688515759
+      ],
+      "design": {
+        "buffers": 2,
+        "link": 48,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 8,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "nn": [
+        263056632,
+        359244024,
+        689029368
+      ],
+      "training_match": true
+    },
+    "wider/9/1": {
+      "cc": [
+        259867977,
+        318896457,
+        521279817
+      ],
+      "design": {
+        "buffers": 2,
+        "link": 36,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 1,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "nn": [
+        260681028,
+        319709508,
+        522092868
+      ],
+      "training_match": true
+    },
+    "wider/9/4": {
+      "cc": [
+        265259337,
+        361446729,
+        691232073
+      ],
+      "design": {
+        "buffers": 2,
+        "link": 36,
+        "mode": "packed",
+        "placement": "CC",
+        "recurrence": 4,
+        "rows": 16,
+        "switch": 0,
+        "tile": 1,
+        "workers": 32
+      },
+      "nn": [
+        266072388,
+        362259780,
+        692045124
+      ],
+      "training_match": true
+    }
+  }
+}
