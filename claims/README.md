@@ -57,3 +57,5 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0049](../claims/C-0049.md) | Positive matched-profile overlap occurred in both fast and slow CUDA pairs | observation | checked | unknown | not compared |
 | [C-0050](../claims/C-0050.md) | Compute-first and memory-first primers produced opposite subsequent overlap timing regimes | observation | checked | unknown | not compared |
 | [C-0051](../claims/C-0051.md) | A local D2D copy read while the source upload was still active and failed validation | observation | checked | unknown | found in part |
+| [C-0052](../claims/C-0052.md) | Explicit upload completion restored all observed local copy checks | observation | checked | unknown | not compared |
+| [C-0053](../claims/C-0053.md) | The corrected local copy control separated payload cost from an empty event envelope | observation | checked | unknown | not compared |

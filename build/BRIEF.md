@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 51: 10 assumed, 6 reported, 6 checked, 14 computed, 15 derived |
-| Questions | 7 open or proposed, of 23 |
+| Claims | 53: 10 assumed, 6 reported, 8 checked, 14 computed, 15 derived |
+| Questions | 5 open or proposed, of 23 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 39: 39 extract |
 | Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 17 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 18 neutral |
 
 ## What has been overturned
 
@@ -73,6 +73,8 @@ Nothing yet.
 - [C-0049](../claims/C-0049.md) · observation, checked · All 80 common-event measured pairs in eight matched full process profiles on 2026-12-15 had positive kernel envelope intersection. All 160 measured serial or dependency-separated pairs had zero intersection. The four order-1 process-by-submission-order overla…
 - [C-0050](../claims/C-0050.md) · observation, checked · In Q-0021 on 2026-12-15, compute-only and common-event compute-first primers made later common-event execution faster in both submission orders in all six processes per primer across the two scored block orders. Memory-only and common-event memory-first made…
 - [C-0051](../claims/C-0051.md) · observation, checked · On 2026-12-15 the local 64 MiB one-copy trace showed the complete 250963 ns D2D interval within the source upload interval, on a distinct stream. The linked application failed full destination validation. A different profiled 4 MiB copy overlapped the tail of…
+- [C-0052](../claims/C-0052.md) · observation, checked · For Q-0023 on 2026-12-15 eight fresh unprofiled processes each passed all 28 output checks, including both formerly failing first 64 MiB warmups at block order 1. Both profiles passed elementwise validation and showed zero overlap between source upload and de…
+- [C-0053](../claims/C-0053.md) · observation, checked · In the eight corrected process blocks on 2026-12-15 all paired median GPU event increments were positive and larger for 64 MiB than 4 MiB. Across processes the 4 MiB increments ranged from 15.424 to 17.440 microseconds and 64 MiB from 245.760 to 247.936 micro…
 
 ## Open questions
 
@@ -82,9 +84,7 @@ Nothing yet.
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0015](../questions/Q-0015.md) | Can the local CUDA reference separate realized overlap from scheduling and transfer cost? | proposed | actionable · data | Freeze matched solo, ordered, dependency-separated and concurrent kernel controls with identical inputs and checked outputs. Register a separate local copy control and an independent trace review. Draft method |
 | [Q-0022](../questions/Q-0022.md) | Does the first-kernel effect depend on stream role or CUDA module-loading mode? | proposed | actionable · data | Freeze a crossed control varying first kernel, primer stream and effective loading mode. Preserve the same scored work and independent process groups. |
-| [Q-0023](../questions/Q-0023.md) | Does an explicit upload-completion barrier restore correctness in the local D2D control? | proposed | actionable · data | Repeat the two payload sizes and matched empty controls after the barrier, retaining trace-confirmed copy kind, placement, byte count and upload completion. |
 
 ## Iterations under way
 

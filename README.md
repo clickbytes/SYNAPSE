@@ -66,7 +66,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 ## What is happening now
 
 - No iteration has been closed yet.
-- Recommended next: [Q-0015](questions/Q-0015.md) Can the local CUDA reference separate realized overlap from scheduling and transfer cost?
+- Recommended next: [Q-0022](questions/Q-0022.md) Does the first-kernel effect depend on stream role or CUDA module-loading mode?
   - Needs: data
   - To be worked on the branch `version/0.1`
 
@@ -76,7 +76,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-51 claims stand: 10 assumed, 6 reported, 6 checked, 14 computed, 15 derived.
+53 claims stand: 10 assumed, 6 reported, 8 checked, 14 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -129,12 +129,14 @@ Nothing has been refuted yet.
 - [C-0049](claims/C-0049.md) · observation, checked · All 80 common-event measured pairs in eight matched full process profiles on 2026-12-15 had positive kernel envelope intersection.
 - [C-0050](claims/C-0050.md) · observation, checked · In Q-0021 on 2026-12-15, compute-only and common-event compute-first primers made later common-event execution faster in both submission orders in all six processes per primer across the two scored block orders.
 - [C-0051](claims/C-0051.md) · observation, checked · On 2026-12-15 the local 64 MiB one-copy trace showed the complete 250963 ns D2D interval within the source upload interval, on a distinct stream.
+- [C-0052](claims/C-0052.md) · observation, checked · For Q-0023 on 2026-12-15 eight fresh unprofiled processes each passed all 28 output checks, including both formerly failing first 64 MiB warmups at block order 1.
+- [C-0053](claims/C-0053.md) · observation, checked · In the eight corrected process blocks on 2026-12-15 all paired median GPU event increments were positive and larger for 64 MiB than 4 MiB.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0015 Can the local CUDA reference separate realized overlap from scheduling and transfer cost?<br>Q-0022 Does the first-kernel effect depend on stream role or CUDA module-loading mode?<br>Q-0023 Does an explicit upload-completion barrier restore correctness in the local D2D control? |
+| data (the project can do these unaided) | Q-0022 Does the first-kernel effect depend on stream role or CUDA module-loading mode? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 | author, Q-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?<br>Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU? |
 

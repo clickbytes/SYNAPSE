@@ -36,23 +36,11 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio rule. Use matched unprofiled runs to evaluate the ratio. An eligible contrast at or below the predeclared factor counts against the prediction within these conditions. Failure to establish the actual work, boundary or comparable conditions leaves the contrast inconclusive. Keep profiler diagnostics separate and retain replay, cache and clock settings. A latency contrast alone leaves cache residency, translation effects and DRAM traffic unresolved.
 
-## Q-0015 · Can the local CUDA reference separate realized overlap from scheduling and transfer cost?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0015.md)
-
-**What would close it.** Freeze matched solo, ordered, dependency-separated and concurrent kernel controls with identical inputs and checked outputs. Register a separate local copy control and an independent trace review. Draft method
-
 ## Q-0022 · Does the first-kernel effect depend on stream role or CUDA module-loading mode?
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0022.md)
 
 **What would close it.** Freeze a crossed control varying first kernel, primer stream and effective loading mode. Preserve the same scored work and independent process groups.
-
-## Q-0023 · Does an explicit upload-completion barrier restore correctness in the local D2D control?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0023.md)
-
-**What would close it.** Repeat the two payload sizes and matched empty controls after the barrier, retaining trace-confirmed copy kind, placement, byte count and upload completion.
 
 ## Settled
 
@@ -66,9 +54,11 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0012](questions/Q-0012.md) · Does elastic shared phase execution capture the resource complementarity attributed to a static split? · answered by C-0026, C-0027
 - [Q-0013](questions/Q-0013.md) · When can contention justify static separation after accounting for transfer work? · answered by C-0029, C-0030
 - [Q-0014](questions/Q-0014.md) · Can local arbitration remove the modeled advantage of static isolation? · answered by C-0031, C-0032
+- [Q-0015](questions/Q-0015.md) · Can the local CUDA reference separate realized overlap from scheduling and transfer cost? · answered by C-0046, C-0047, C-0048, C-0049, C-0052, C-0053
 - [Q-0016](questions/Q-0016.md) · Can a split that loses makespan remain Pareto competitive on first-token timing? · answered by C-0033, C-0034
 - [Q-0017](questions/Q-0017.md) · Can the energy optimum disagree with the fastest phase policy at identical work? · answered by C-0038, C-0039
 - [Q-0018](questions/Q-0018.md) · Does mean resource demand preserve phase rankings for heterogeneous workloads? · answered by C-0041, C-0042
 - [Q-0019](questions/Q-0019.md) · Can cross-coupled rate probes reverse a scheduling decision without revealing a bad fit? · answered by C-0044, C-0045
 - [Q-0020](questions/Q-0020.md) · Does the local CUDA overlap outcome persist across orders and matched process profiles? · answered by C-0048, C-0049
 - [Q-0021](questions/Q-0021.md) · Does the first submitted CUDA schedule predict later common-event performance within one process? · answered by C-0050
+- [Q-0023](questions/Q-0023.md) · Does an explicit upload-completion barrier restore correctness in the local D2D control? · answered by C-0052, C-0053
