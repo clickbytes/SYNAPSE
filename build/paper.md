@@ -34,6 +34,10 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0006](../claims/C-0006.md) | Shared phase priority bounds nonpreemptive decode blocking by one operation | assumption | assumed | known | not compared |
 | [C-0007](../claims/C-0007.md) | One decode quantum bounds shared prefill delay and gives a sufficient condition for matching static-split first-token times | theorem | derived | unknown | not compared |
 | [C-0008](../claims/C-0008.md) | The phase-aware synthetic comparison separates first-token dominance from completion ordering | computation | computed | unknown | not compared |
+| [C-0009](../claims/C-0009.md) | Each shared decode fragment occupies the server for useful work plus a fixed overhead | assumption | assumed | known | not compared |
+| [C-0010](../claims/C-0010.md) | The decode quantum plus its overhead bounds shared prefill delay | theorem | derived | unknown | not compared |
+| [C-0011](../claims/C-0011.md) | Increasing decode overhead can advance one first token while delaying final completion | computation | computed | unknown | not compared |
+| [C-0012](../claims/C-0012.md) | Shared makespan for a simultaneous burst includes the cost of every decode fragment | theorem | derived | unknown | not compared |
 
 ## 3. What is open
 
@@ -45,4 +49,3 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0007](../questions/Q-0007.md) | How does decode fragment overhead change the shared-first guarantee and individual first-token times? | proposed | actionable · data | Derive the revised bound and the saturated-burst completion cost. Replay the frozen cases and verify the proposed boundary-shift witness independently. Protocol |

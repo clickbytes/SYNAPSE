@@ -14,3 +14,7 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0006](../claims/C-0006.md) | Shared phase priority bounds nonpreemptive decode blocking by one operation | assumption | assumed | known | not compared |
 | [C-0007](../claims/C-0007.md) | One decode quantum bounds shared prefill delay and gives a sufficient condition for matching static-split first-token times | theorem | derived | unknown | not compared |
 | [C-0008](../claims/C-0008.md) | The phase-aware synthetic comparison separates first-token dominance from completion ordering | computation | computed | unknown | not compared |
+| [C-0009](../claims/C-0009.md) | Each shared decode fragment occupies the server for useful work plus a fixed overhead | assumption | assumed | known | not compared |
+| [C-0010](../claims/C-0010.md) | The decode quantum plus its overhead bounds shared prefill delay | theorem | derived | unknown | not compared |
+| [C-0011](../claims/C-0011.md) | Increasing decode overhead can advance one first token while delaying final completion | computation | computed | unknown | not compared |
+| [C-0012](../claims/C-0012.md) | Shared makespan for a simultaneous burst includes the cost of every decode fragment | theorem | derived | unknown | not compared |

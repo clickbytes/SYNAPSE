@@ -36,13 +36,8 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio rule. Use matched unprofiled runs to evaluate the ratio. An eligible contrast at or below the predeclared factor counts against the prediction within these conditions. Failure to establish the actual work, boundary or comparable conditions leaves the contrast inconclusive. Keep profiler diagnostics separate and retain replay, cache and clock settings. A latency contrast alone leaves cache residency, translation effects and DRAM traffic unresolved.
 
-## Q-0007 · How does decode fragment overhead change the shared-first guarantee and individual first-token times?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0007.md)
-
-**What would close it.** Derive the revised bound and the saturated-burst completion cost. Replay the frozen cases and verify the proposed boundary-shift witness independently. Protocol
-
 ## Settled
 
 - [Q-0005](questions/Q-0005.md) · Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget? · answered by C-0004, C-0005
 - [Q-0006](questions/Q-0006.md) · Does bounded decode blocking erase the static split first-token advantage against a shared phase-aware scheduler? · answered by C-0007, C-0008
+- [Q-0007](questions/Q-0007.md) · How does decode fragment overhead change the shared-first guarantee and individual first-token times? · answered by C-0010, C-0011, C-0012

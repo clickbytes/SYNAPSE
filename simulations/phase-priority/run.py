@@ -18,7 +18,7 @@ FIELDS = ("workload", "spacing", "fraction", "quantum", "request", "ideal_first"
           "shared_first", "shared_end", "split_first", "split_end")
 
 
-def schedule(work, spacing, quantum):
+def schedule(work, spacing, quantum, overhead=0):
     remaining = [Fraction(decode) for _, decode in work]
     ready_index = decode_index = 0
     clock = Fraction(0)
@@ -33,7 +33,7 @@ def schedule(work, spacing, quantum):
             ready_index += 1
         elif decode_index < ready_index:
             done = min(quantum, remaining[decode_index])
-            clock += done
+            clock += overhead + done
             remaining[decode_index] -= done
             if remaining[decode_index] == 0:
                 end.append(clock)

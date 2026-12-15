@@ -66,9 +66,8 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 ## What is happening now
 
 - No iteration has been closed yet.
-- Recommended next: [Q-0007](questions/Q-0007.md) How does decode fragment overhead change the shared-first guarantee and individual first-token times?
-  - Needs: data
-  - To be worked on the branch `version/0.1`
+- No additional question is ready for the project to take up unaided.
+- Choose the first question for the branch `version/0.1` with the author.
 
 ## What has been overturned
 
@@ -76,7 +75,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-8 claims stand: 4 assumed, 2 computed, 2 derived.
+12 claims stand: 5 assumed, 3 computed, 4 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -86,12 +85,15 @@ Nothing has been refuted yet.
 - [C-0006](claims/C-0006.md) · assumption, assumed · The Q-0006 shared policy uses one unit-rate resource, nonpreemptive FIFO prefills, and FIFO decode sliced into operations of at most q full-resource work units.
 - [C-0007](claims/C-0007.md) · theorem, derived · Under C-0001, C-0003 and C-0006 with common FIFO arrivals, shared prefill completion is at most q time units later than a unit-rate prefill-only FIFO reference.
 - [C-0008](claims/C-0008.md) · computation, computed · In the preregistered Q-0006 grid on 2026-12-15, static separation advances no first token in the 948 paired requests satisfying the sufficient bound out of 1440 total.
+- [C-0009](claims/C-0009.md) · assumption, assumed · In the Q-0007 shared policy the server runs one operation at a time at unit useful-work rate.
+- [C-0010](claims/C-0010.md) · theorem, derived · Given the Q-0007 phase policies and common FIFO arrivals, shared prefill completion is at most q+h abstract time units behind the unit-rate prefill-only FIFO reference.
+- [C-0011](claims/C-0011.md) · computation, computed · In the preregistered two-request witness, arrivals are at times 0 and 7/2, each request needs prefill work 1 and decode work 4, and q is 2.
+- [C-0012](claims/C-0012.md) · theorem, derived · For an initially idle Q-0007 shared server and a simultaneous finite burst of positive-work requests, the makespan from the burst arrival is the sum of all phase work plus h times the sum over requests of ceil(D_i/q).
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0007 How does decode fragment overhead change the shared-first guarantee and individual first-token times? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 | author, Q-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?<br>Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU? |
 
