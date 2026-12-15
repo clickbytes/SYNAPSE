@@ -92,6 +92,7 @@ int main(int argc, char ** argv) {
         std::vector<std::uint32_t> input(64 * kMiB / sizeof(std::uint32_t)), output(input.size());
         for (std::size_t i = 0; i < input.size(); ++i) input[i] = static_cast<std::uint32_t>(i) * 31u + 7u;
         checked(cudaMemcpy(r.src, input.data(), 64 * kMiB, cudaMemcpyHostToDevice), "upload source");
+        checked(cudaStreamSynchronize(nullptr), "complete source upload before nonblocking copy");
         if (trace_size) {
             trial(r, {static_cast<unsigned>(trace_size), true}, block, 1, 1, false, true,
                   pci, prop, runtime, driver, input, output);
