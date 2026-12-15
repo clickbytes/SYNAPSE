@@ -73,6 +73,10 @@ The coordinator assigned larger independent implementation and audit tasks to Te
 
 The next dependency is the choice of a first question. The paired prefill/decode baseline directly addresses the inference reference. The CPU memory control would answer a narrower question about effective read rates across footprint sizes. Its completed engineering can be reused whichever experiment is selected first.
 
+If the author selects the inference reference, decide whether the first result should cover the full matrix or prioritize fresh-process repeatability. At ten internal samples per backend and cell, one full matrix is 12 paired cells, 24 measurement processes and 240 internal samples. Two full blocks are 48 processes and 480 samples. These counts exclude preflight and warm-up. A smaller proposed pilot selects one prefill and one decode cell at a fixed thread setting before registration and repeats both cells in two blocks with reversed backend order. That is eight measurement processes and 80 internal samples under the same per-process count. It provides two descriptive measurements per backend per selected cell, while leaving the other cells untested. The resource caps remain proposals until the author chooses the question, breadth and budget. [Repeatability proposal](SYNAPSE-M01-REPEATABILITY.md)
+
+Matched host-thread settings isolate a design choice within each pair. A conclusion about optimized CPU and GPU references requires a separate tuning protocol. Let each backend use its own eligible configuration under equal tuning budgets, keep the same workload and quality requirements, and evaluate the frozen selections on held-out executions. The initial paired comparison has a narrower feasibility target.
+
 ### Starting status
 
 - **GREEN:** project initialization, synthetic smoke check, ResearchGraph validation and benchmark-runner manifest checks passed in their tested conditions.
