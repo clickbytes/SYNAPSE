@@ -15,7 +15,7 @@
       ],
       "input_sha256": {
         "simulations/phase-split/run.py": "96fe57f0d99d19ed851a1d6228a6eb3780680d98382628dc23f2e02c7f554f01",
-        "simulations/phase-split/protocol.md": "c4a0029c8e74061cb8336242a03056373f5011fdfcc598303d461c43c5ed6f06"
+        "simulations/phase-split/protocol.md": "411c13f1311a3af4a39ab48c78bd0741246353ee15c7c800f5791f49eca8a584"
       },
       "outputs": [
         "simulations/phase-split/results.csv"
@@ -77,7 +77,7 @@
       ],
       "input_sha256": {
         "simulations/phase-priority/run.py": "2712b510004908d7fa92693f0e3274dbacf187ee2ae63c407d4dc64279f70bd0",
-        "simulations/phase-priority/protocol.md": "009f9213d134f23ae996ba0847337dfa45d5e4a2bfeeea074f31dba8dc0e0103",
+        "simulations/phase-priority/protocol.md": "4f5d54ff56a40b7ee08d02756d721116655a747070873fd5f293497e0723e9c2",
         "simulations/phase-split/results.csv": "9479ccb8799bf473a894105082af5fc5dac04e3a5bda2c8c59a22a43a0c1070f"
       },
       "outputs": [
@@ -142,7 +142,7 @@
       ],
       "input_sha256": {
         "simulations/phase-overhead/run.py": "cf8afa310d3355bb47bbf2fd3823bf7d18fc77843b5f8c1f3d1df150de7a878e",
-        "simulations/phase-overhead/protocol.md": "59ba091c0424bb033644e34fa0d86c586927873f92ca51b508102c66c9b22270",
+        "simulations/phase-overhead/protocol.md": "b20795575a803ad377766f94ce1f5b3eaa2ca8cd98bf821886f0aa2ce770471c",
         "simulations/phase-priority/run.py": "2712b510004908d7fa92693f0e3274dbacf187ee2ae63c407d4dc64279f70bd0"
       },
       "outputs": [
@@ -203,10 +203,12 @@
       ],
       "cwd": ".",
       "inputs": [
-        "simulations/phase-two-resource/run.py"
+        "simulations/phase-two-resource/run.py",
+        "simulations/phase-two-resource/protocol.md"
       ],
       "input_sha256": {
-        "simulations/phase-two-resource/run.py": "d918edc2a1fe99ff773673892e7892f0a285f142694572f67d28496a5e1f6cdf"
+        "simulations/phase-two-resource/run.py": "d918edc2a1fe99ff773673892e7892f0a285f142694572f67d28496a5e1f6cdf",
+        "simulations/phase-two-resource/protocol.md": "7c9a9e752a2206f1893d3062353e95553f6b34444df977a3f9d14c200be7f32a"
       },
       "outputs": [
         "simulations/phase-two-resource/results.csv"
@@ -262,10 +264,12 @@
       ],
       "cwd": ".",
       "inputs": [
-        "simulations/phase-coupling/run.py"
+        "simulations/phase-coupling/run.py",
+        "simulations/phase-coupling/protocol.md"
       ],
       "input_sha256": {
-        "simulations/phase-coupling/run.py": "c5433ee32661da1af81bbbd904ac3a4b724e7379fd868a9e4d5ad8bf47dd4026"
+        "simulations/phase-coupling/run.py": "c5433ee32661da1af81bbbd904ac3a4b724e7379fd868a9e4d5ad8bf47dd4026",
+        "simulations/phase-coupling/protocol.md": "9da63a171cabb6b7743e043d8f2fbed8cd6a896f58371cf9e3a3e12c9959b762"
       },
       "outputs": [
         "simulations/phase-coupling/results.csv"
@@ -321,10 +325,12 @@
       ],
       "cwd": ".",
       "inputs": [
-        "simulations/phase-identification/run.py"
+        "simulations/phase-identification/run.py",
+        "simulations/phase-identification/protocol.md"
       ],
       "input_sha256": {
-        "simulations/phase-identification/run.py": "d17f68caa83cef14c646f699417f0d78228918a354fc87d789a0851150a7fb29"
+        "simulations/phase-identification/run.py": "d17f68caa83cef14c646f699417f0d78228918a354fc87d789a0851150a7fb29",
+        "simulations/phase-identification/protocol.md": "ba1bc3ce8bd45a22fb7c36d73f9730c4c10554bb35aec19ae009bb5bcd15d6c5"
       },
       "outputs": [
         "simulations/phase-identification/results.csv"
@@ -382,12 +388,14 @@
       "inputs": [
         "simulations/phase-robustness/run.py",
         "simulations/phase-coupling/run.py",
-        "simulations/phase-identification/run.py"
+        "simulations/phase-identification/run.py",
+        "simulations/phase-robustness/protocol.md"
       ],
       "input_sha256": {
         "simulations/phase-robustness/run.py": "2667bbd1930fc246be732f7ec7fafafbe3c51d4f1c6f503cd9ccb86758990b06",
         "simulations/phase-coupling/run.py": "c5433ee32661da1af81bbbd904ac3a4b724e7379fd868a9e4d5ad8bf47dd4026",
-        "simulations/phase-identification/run.py": "d17f68caa83cef14c646f699417f0d78228918a354fc87d789a0851150a7fb29"
+        "simulations/phase-identification/run.py": "d17f68caa83cef14c646f699417f0d78228918a354fc87d789a0851150a7fb29",
+        "simulations/phase-robustness/protocol.md": "db8900679bb04695693e493c99bd0afa6987c997b2e84323965d8c1419f90c6c"
       },
       "outputs": [
         "simulations/phase-robustness/results.csv"
@@ -443,10 +451,12 @@
       ],
       "cwd": ".",
       "inputs": [
-        "simulations/phase-elastic/run.py"
+        "simulations/phase-elastic/run.py",
+        "simulations/phase-elastic/protocol.md"
       ],
       "input_sha256": {
-        "simulations/phase-elastic/run.py": "bea51bb0e717691471bff80ff17e8ac2a6b3c3681cc5aee6f0d01a0f43d1f19f"
+        "simulations/phase-elastic/run.py": "bea51bb0e717691471bff80ff17e8ac2a6b3c3681cc5aee6f0d01a0f43d1f19f",
+        "simulations/phase-elastic/protocol.md": "32d1f5a53a116cd07cbec25adb3700a3b171eb56d32095b77bc11232ec969506"
       },
       "outputs": [
         "simulations/phase-elastic/results.csv"
@@ -502,10 +512,12 @@
       ],
       "cwd": ".",
       "inputs": [
-        "simulations/phase-interference/run.py"
+        "simulations/phase-interference/run.py",
+        "simulations/phase-interference/protocol.md"
       ],
       "input_sha256": {
-        "simulations/phase-interference/run.py": "f89e583809fd391eb5b71a3e922cec565e16832727f3d499320acd23474693f5"
+        "simulations/phase-interference/run.py": "f89e583809fd391eb5b71a3e922cec565e16832727f3d499320acd23474693f5",
+        "simulations/phase-interference/protocol.md": "1fec8a239ab41ae082182a7d13c9f7873d63ef05a70d52e5c2143420d3d16732"
       },
       "outputs": [
         "simulations/phase-interference/results.csv"
@@ -562,11 +574,13 @@
       "cwd": ".",
       "inputs": [
         "simulations/phase-arbitration/run.py",
-        "simulations/phase-interference/run.py"
+        "simulations/phase-interference/run.py",
+        "simulations/phase-arbitration/protocol.md"
       ],
       "input_sha256": {
         "simulations/phase-arbitration/run.py": "698c7879eb3bec9193c6a7bdc0db00ef78b68d3526bfe4c33ce7e49714d121da",
-        "simulations/phase-interference/run.py": "f89e583809fd391eb5b71a3e922cec565e16832727f3d499320acd23474693f5"
+        "simulations/phase-interference/run.py": "f89e583809fd391eb5b71a3e922cec565e16832727f3d499320acd23474693f5",
+        "simulations/phase-arbitration/protocol.md": "5566950e2b15af98cebeb9d1c54efdaa55cdeb841c6af084bb28eb7b4264c9ed"
       },
       "outputs": [
         "simulations/phase-arbitration/results.csv"
@@ -622,10 +636,12 @@
       ],
       "cwd": ".",
       "inputs": [
-        "simulations/phase-pareto/run.py"
+        "simulations/phase-pareto/run.py",
+        "simulations/phase-pareto/protocol.md"
       ],
       "input_sha256": {
-        "simulations/phase-pareto/run.py": "8b14026c2da77f022ea5f7dcaa25fcdb5724599d77f58d68019beec59dc501fd"
+        "simulations/phase-pareto/run.py": "8b14026c2da77f022ea5f7dcaa25fcdb5724599d77f58d68019beec59dc501fd",
+        "simulations/phase-pareto/protocol.md": "236abc0436294179a3ff9b0a4603a32470a649da2fd139c567c92cfc44680d4d"
       },
       "outputs": [
         "simulations/phase-pareto/results.csv"
@@ -681,10 +697,12 @@
       ],
       "cwd": ".",
       "inputs": [
-        "simulations/phase-energy/run.py"
+        "simulations/phase-energy/run.py",
+        "simulations/phase-energy/protocol.md"
       ],
       "input_sha256": {
-        "simulations/phase-energy/run.py": "c9dad5ce12ee44e9ce1c1597ac5b81795449043fa5cadda98107db512d33dd05"
+        "simulations/phase-energy/run.py": "c9dad5ce12ee44e9ce1c1597ac5b81795449043fa5cadda98107db512d33dd05",
+        "simulations/phase-energy/protocol.md": "b1cccca9df2fa898b732ae3bdb31539f601b98b557574a9816cf0d81b0b46a88"
       },
       "outputs": [
         "simulations/phase-energy/results.csv"
@@ -742,10 +760,12 @@
       ],
       "cwd": ".",
       "inputs": [
-        "simulations/phase-heterogeneity/run.py"
+        "simulations/phase-heterogeneity/run.py",
+        "simulations/phase-heterogeneity/protocol.md"
       ],
       "input_sha256": {
-        "simulations/phase-heterogeneity/run.py": "e0dcc3edde3b9ad7df270134a586d9eff55260a41d53bb0d66a249a7d25b3051"
+        "simulations/phase-heterogeneity/run.py": "e0dcc3edde3b9ad7df270134a586d9eff55260a41d53bb0d66a249a7d25b3051",
+        "simulations/phase-heterogeneity/protocol.md": "647f48c5d1fa35f5328c207de3101f8060c7cd3c84709a0f6d01a741e8435438"
       },
       "outputs": [
         "simulations/phase-heterogeneity/results.csv"
@@ -802,11 +822,13 @@
       "cwd": ".",
       "inputs": [
         "simulations/phase-cross-probe/run.py",
-        "simulations/phase-coupling/run.py"
+        "simulations/phase-coupling/run.py",
+        "simulations/phase-cross-probe/protocol.md"
       ],
       "input_sha256": {
         "simulations/phase-cross-probe/run.py": "3bfc23ffcdcafacabca7b96c2c5a586d31bc895596dfa7bc7ed75043124316f2",
-        "simulations/phase-coupling/run.py": "c5433ee32661da1af81bbbd904ac3a4b724e7379fd868a9e4d5ad8bf47dd4026"
+        "simulations/phase-coupling/run.py": "c5433ee32661da1af81bbbd904ac3a4b724e7379fd868a9e4d5ad8bf47dd4026",
+        "simulations/phase-cross-probe/protocol.md": "03b63e1d3940113a1fdffcddd781b8270b1acfb06aad31ed7ace7b10af336c38"
       },
       "outputs": [
         "simulations/phase-cross-probe/results.csv"

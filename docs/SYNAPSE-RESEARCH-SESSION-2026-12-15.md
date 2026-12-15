@@ -40,6 +40,8 @@ flowchart TD
 
 For the full native graph, run `python research.py graph --format mermaid`. Use `python research.py trace Q-0019` to follow the final calibration branch into its claims and evidence. Use `python research.py reproduce` to rebuild saved deterministic outputs and rerun their independent checks.
 
+The history audit checked that each of the fourteen committed protocol blobs still matches its preregistration and is an ancestor of the first results commit. A clean-checkout review found three reproduction digests reflecting stray Windows line endings in the working copy. The manifest now pins the canonical Git bytes for every protocol. Numerical artifacts and registered predictions were unchanged.
+
 ## What changed in the comparisons
 
 | Question | Frozen prediction | Result that changed the next step |
