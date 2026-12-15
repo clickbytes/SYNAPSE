@@ -72,6 +72,20 @@ The [long probe](REJOIN-NUMERIC-PROTOCOL.md) at de5ef54 uses actual layer-zero e
 
 At counts 1, 4, 997, 998, 1152, 4097, 4098 and 4099 the two routes agree on every FP32 output word. Across 131,072 values counting both routes, there are zero misses at 2e-5 absolute plus 2e-5 relative. Peak absolute difference is 1.0033e-8. Both routes use the same online recurrence. The initial malformed NaN fixture was also short. Repeating with a full-length NaN input and distinct failure messages reproduced every numerical and traffic entry. The result cannot diagnose the CPU/GPU endpoint discrepancy in C-0080.
 
+## Four distributed KV owners | C-0153
+
+The [distributed follow-up](REJOIN-SHARDS.md) was frozen at 65a45a4. Each owner computes a partial maximum, denominator and unnormalized online head sum for its own contiguous range. The first owner rescales each partial to a common maximum and folds in owner order. Only the root divides. This is a separate isolated operator comparison against one nearby owner. The common append is excluded.
+
+| Provision | Speed ratio across 12 long cases | At least 5% fewer cycles |
+|---|---:|---:|
+| One owner, 32 workers | 1 | Baseline |
+| Four owners, 8 workers each | 0.99357–0.99710 | 0/12 |
+| Four owners, 32 workers each | 3.00571–3.33509 | 12/12 |
+
+Reject the matched-worker prediction. Holding aggregate backing and KV delivery widths at 64 and 128 B/cycle leaves each owner 16 and 32 B/cycle. Each four-owner execution pays 148,992 internal bytes and six transfer setups plus three merges. The root reuses both drained banks for a 33,280-byte state. The modeled reservation is 4,180,672 bytes, leaving 13,632 bytes. None of the replicated cases reaches the fourfold worker cost. Worker count is only one part of physical cost.
+
+The C++ implementation executes the owners serially and verifies the hashes of both original input arrays. Six position counts on each give 49,152 FP32 words. All pass the independent FP64 criterion. The unique sequence at count 4,099 has one differing output at zero-based index 974, one FP32 step or 2.84217e-14. A second run reproduced all previous entries and recorded the two word patterns. An independent calculation reproduced all 48 cycle totals.
+
 ## Energy and physical limits
 
 For a baseline minus an alternative, multiply saved bytes on each disjoint interface by its own energy per byte. Add saved decoded coefficients times energy per coefficient, saved control cycles times incremental control energy and saved total cycles times standing energy per cycle. The alternative saves energy only when this sum exceeds its other incremental energy, including extra logic and changed wire loads. Energy terms must exclude costs already assigned to another term. No measured coefficients are available. See [accounting](../experiments/rejoin/accounting.json).
@@ -94,7 +108,8 @@ Run from the root with a single BLAS thread. Use a temporary output directory fo
 | simulations.memory_check dist/new-online/trace.f32 | Verify the prior pinned C-0094 controls against experiments/phase2/memory-side.json |
 | simulations.rejoin_kv --check | Regenerate buffer and attention placement comparisons |
 | simulations.rejoin_long | Execute the long layer-zero controls with g++, NumPy and gguf |
+| simulations.rejoin_shards | Reexecute owner reductions. Add --check for archive-only validation of counts, routes, hashes and timing |
 | simulations.rejoin_analysis --check | Verify split summaries, energy bounds and numerical counters |
 | simulations.rejoin_view --check | Verify the generated standalone explorer |
 
-Run `python -m unittest simulations.test_rejoin simulations.test_rejoin_evidence simulations.test_rejoin_kv_check`. The lead implemented resumption, primary timing, training, numerical and cost checks. Audit independently reconstructed policy tables and checked final gates, hash and stream totals. View reviewed the scheduler, placement and numerical receipts. Gold independently implemented the explicit chunk scheduler. Reviewers shared the frozen protocol and did not rerun model inference. See [Q-0047](../questions/Q-0047.md) for the next test. Keep A1, P1, R4, R8 and all previous reference experiments intact.
+Run `python -m unittest simulations.test_rejoin simulations.test_rejoin_evidence simulations.test_rejoin_kv_check`. The lead implemented resumption, primary timing, training, numerical and cost checks. Audit independently reconstructed policy tables and checked final gates, hash and stream totals. View reviewed the scheduler, placement and numerical receipts. Gold independently implemented the explicit chunk scheduler. Reviewers shared the frozen protocol and did not rerun model inference. The bounded matched-worker control answers [Q-0047](../questions/Q-0047.md). Continue with [Q-0048](../questions/Q-0048.md) on shared physical resources. Keep A1, P1, R4, R8 and all previous reference experiments intact.

@@ -5,7 +5,11 @@ Independent AI Hardware Architecture Discovery Laboratory.
 
 This checkout is an initialized research project. Start with the [research brief](build/BRIEF.md), [claims and evidence](claims/README.md) and [open questions](OPEN_QUESTIONS.md). Run `python research.py handoff` for the live queue. The original ResearchGraph example is excluded from SYNAPSE evidence.
 
-## Current work | Private inference streams
+## Current work | Adaptive resumption and attention placement
+
+Read the [0.7 report](docs/REJOIN.md), inspect the [offline explorer](dashboard/processor/rejoin.html) and run `python -m simulations.rejoin_replay`. Check the placement, long input and distributed controls using the report. T-0008 remains binding. Q-0048 asks how much dedicated attention hardware can cost before losing its advantage.
+
+## Previous work | Private inference streams
 
 Read the [0.6 report](docs/SHARING.md), inspect [private service](dashboard/processor/sharing.html) and run `python -m simulations.sharing_replay`. T-0008 remains binding. Q-0046 asks whether an adaptive policy can avoid extra weight reads.
 

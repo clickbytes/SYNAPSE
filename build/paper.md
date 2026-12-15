@@ -185,6 +185,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0150](../claims/C-0150.md) | The bounded bandit does not beat full suspension on unseen service widths | computation | computed | unknown | not compared |
 | [C-0151](../claims/C-0151.md) | Moving online attention near KV fails the double-buffer throughput gate | computation | computed | unknown | not compared |
 | [C-0152](../claims/C-0152.md) | Long real-weight Qwen3 attention agrees across placements at selected positions | computation | computed | unknown | not compared |
+| [C-0153](../claims/C-0153.md) | Distributed KV improves isolated service only with replicated workers in the tested controls | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -194,5 +195,4 @@ The questions this work has not settled, each with what would close it and what 
 | --- | --- | --- | --- | --- |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
 | [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
-| [Q-0046](../questions/Q-0046.md) | Can an adaptive interruption policy avoid repeat weight reads without sacrificing interactive service? | proposed | active · I-0008 | Compare against C-0147 under identical traffic, control and private-history constraints. Include an explicit cost for the policy, fresh arrival patterns and a bounded offline reference. Report regressions independently… |
-| [Q-0047](../questions/Q-0047.md) | Can an alternative attention datapath recover service when arithmetic hides KV transfers? | proposed | actionable · data | Compare the same numerical inputs, head-worker counts, backing service and total memory across alternative organizations. Include partial reductions and their transport. Require numerical verification and report time an… |
+| [Q-0048](../questions/Q-0048.md) | Which shared execution resources justify their area and energy costs under matched latency constraints? | proposed | actionable · data | Freeze equal area or an explicit cost ratio, held-out service conditions and interval limits. Measure the minimum activity needed to pay for placement and replication, including the path between the store and arithmetic… |

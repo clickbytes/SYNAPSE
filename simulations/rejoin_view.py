@@ -65,6 +65,7 @@ def render():
         kv=samples,
         rows=test["rows"],
         report=read("accounting"),
+        shards=read("shards"),
         native=read("native"),
     )
     text = Path(__file__).with_name("rejoin.html").read_text(encoding="utf8")

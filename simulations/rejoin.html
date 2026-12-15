@@ -58,7 +58,13 @@ footer{padding:12px 0}
 <div class="scroll"><table><thead><tr><th>Placement<th>KV backing B<th>KV link B<th>Model B<th>Attention cycles<th>Group cycles</tr></thead><tbody id="routes"></tbody></table></div>
 <p id="gain" class="note"></p>
 <p>The 32-worker routes move the same arithmetic to different endpoints. The 16-worker route tests lower provisioning. Only three additional tokens per request are timed. History creation is excluded. Four histories of 8,192 positions exceed the 8 GiB allowance.</p></section>
-<section id="numerical"><small>04 / Functionally checked</small><h2>What ran on the host</h2>
+<section id="owners"><small>04 / Distributed KV · one attention operation</small>
+<h2>Four owners or one?</h2>
+<p>Each owner summarizes a contiguous range. The first owner combines all four states before division. Backing and local delivery widths are shared equally. The last row quadruples the arithmetic provision.</p>
+<div class="grid"><label>Position count<select id="length"></select></label><label>Internal B/cycle<select id="peer"></select></label><label>Recurrence<select id="adder"></select></label></div>
+<div class="scroll"><table><thead><tr><th>Plan<th>Workers<th>Cycles<th>Speed ratio<th>Peer bytes<th>5% faster</tr></thead><tbody id="shards"></tbody></table></div>
+<p id="diff"></p></section>
+<section id="numerical"><small>05 / Functionally checked</small><h2>What ran on the host</h2>
 <p id="proof"></p><p id="long"></p>
 <p>No physical timing, board power, manufacturing cost or GPU comparison is established. No A2 candidate is selected.</p></section>
 <footer><a href="sharing.html">Four private streams</a> · <a href="positions.html">Numerical probes</a> · <a href="discovery.html">Architecture explorer</a></footer>
@@ -101,7 +107,14 @@ function learn(){
  $('median').textContent='Qualified out of '+rep.cases+' cases. Five-seed medians · '+Object.entries(rep.learners).map(([k,x])=>k+' '+x.median).join(' / ')+'.';
  for(const x of d.history.filter(x=>x.seed===seed))for(const y of x.history)add('history',[x.method,y.queries,y.distinct,y.cache_hits,y.states,y.qualifications]);
 }
+menu('length',[997,998,1152,4097,4098,4099],4099);menu('peer',[32,128],128);menu('adder',[1,4],4);
 function placement(){
+ const parts=d.shards.timing.rows.filter(x=>x.n===v('length')&&x.link===v('peer')&&x.recurrence===v('adder'));
+ $('shards').replaceChildren();add('shards',['One owner',32,parts[0].baseline,'1.000×',0,'—']);
+ for(const x of parts)add('shards',['Four owners',4*x.workers_per_owner,x.cycles,(x.baseline/x.cycles).toFixed(4)+'×',x.internal,x.passes?'Yes':'No']);
+ const checks=d.shards.numeric.filter(r=>r.n===v('length'));
+ $('diff').textContent='Across the two ID sequences at this length · '+checks.reduce((s,x)=>s+x.unequal,0)+' FP32 bitwise differences and '+checks.reduce((s,x)=>s+x.errors[0][0],0)+' tolerance misses in 8,192 words.';
+
  const r=d.kv.find(x=>x.history===v('age')&&x.bus===v('link')&&x.buffers===v('buffers')&&x.recurrence===v('rec')&&x.store===v('kvstore')&&x.num===v('gap')),k=$('kvscript').value;
  $('routes').replaceChildren();
  for(const [key,name] of [['central','Central · 32'],['near','Near · 32'],['small','Near · 16']]){const x=r[key][k];add('routes',[name,x.kv_backing,x.kv_link,x.model,x.attention,x.end])}

@@ -67,15 +67,14 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.7.0**, in progress, draft: this is not a release. The last released version is 0.6.0, on 2026-12-15.
+**Version 0.7.0**, released 2026-12-15.
 
 ## What is happening now
 
-- Last closed iteration: [I-0007](iterations/I-0007.md) Can shared weight contexts improve service without harming interactive latency under bounded buffering?
-  - Question: [Q-0045](questions/Q-0045.md) Can shared weight contexts improve service without harming interactive latency under bounded buffering?
-  - Decision: Both primary predictions pass.
+- Last closed iteration: [I-0008](iterations/I-0008.md) Can an adaptive interruption policy avoid repeat weight reads without sacrificing interactive service?
+  - Question: [Q-0046](questions/Q-0046.md) Can an adaptive interruption policy avoid repeat weight reads without sacrificing interactive service?
+  - Decision: Keep full suspension for the strongest final fixed-script qualification count and shared suffixes as a traffic option.
   - Direction of its changes: neutral
-- Under way: [I-0008](iterations/I-0008.md) Can an adaptive interruption policy avoid repeat weight reads without sacrificing interactive service? · running · on the branch `version/0.7`
 - Recommended next: [Q-0038](questions/Q-0038.md) Does the CUDA route effect follow the primer operator or the scored operator?
   - Needs: data
   - To be worked on the branch `version/0.8`
@@ -86,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-152 claims stand: 12 assumed, 6 reported, 28 checked, 91 computed, 15 derived.
+153 claims stand: 12 assumed, 6 reported, 28 checked, 92 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -240,26 +239,26 @@ Nothing has been refuted yet.
 - [C-0150](claims/C-0150.md) · computation, computed · Under the registered final widths full suspension qualifies 74 of 96 cases versus 68 for a static per-provision policy and 60 for the supervised state table.
 - [C-0151](claims/C-0151.md) · computation, computed · At 4096 retained positions the nearby 32-worker route fails the registered five percent speed criterion on all eight double-buffered comparisons.
 - [C-0152](claims/C-0152.md) · computation, computed · On the two registered token arrays, online layer-zero attention gives identical FP32 output bits across placements at all eight positions per array, including count 4099.
+- [C-0153](claims/C-0153.md) · computation, computed · Four distributed KV owners fail the five percent reduction gate in all twelve long matched-worker cases.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>Q-0047 Can an alternative attention datapath recover service when arithmetic hides KV transfers?<br>T-0010 Compare computational organizations in Architecture Discovery II |
-| active I-0008 | Q-0046 Can an adaptive interruption policy avoid repeat weight reads without sacrificing interactive service? |
+| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>Q-0048 Which shared execution resources justify their area and energy costs under matched latency constraints?<br>T-0010 Compare computational organizations in Architecture Discovery II |
 | blocked | T-0008 Design a verifiably capped continuation for the interrupted control study |
 
 ## Recent versions
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.7.0 | 2026-12-15 | [I-0008](iterations/I-0008.md) | Q-0046 Can an adaptive interruption policy avoid repeat weight reads without sacrificing interactive service? | Keep full suspension for the strongest final fixed-script qualification count and shared suffixes as a traffic option. | no | neutral | [v0.7.0](https://github.com/clickbytes/SYNAPSE/tree/v0.7.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.7.0) |
 | 0.6.0 | 2026-12-15 | [I-0007](iterations/I-0007.md) | Q-0045 Can shared weight contexts improve service without harming interactive latency under bounded buffering? | Both primary predictions pass. | no | neutral | [v0.6.0](https://github.com/clickbytes/SYNAPSE/tree/v0.6.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.6.0) |
 | 0.5.0 | 2026-12-15 | [I-0006](iterations/I-0006.md) | Q-0044 Can a balanced FP32 accumulation pipeline improve all-position fidelity at a matched hardware budget? | Reject the joint prediction. | no | neutral | [v0.5.0](https://github.com/clickbytes/SYNAPSE/tree/v0.5.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.5.0) |
 | 0.4.0 | 2026-12-15 | [I-0005](iterations/I-0005.md) | Q-0043 Can fanout costs reverse the row bus ranking under matched projection resources? | Accept the bounded tree and order predictions and the equal-root and local suffix controls. | no | neutral | [v0.4.0](https://github.com/clickbytes/SYNAPSE/tree/v0.4.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.4.0) |
 | 0.3.0 | 2026-12-15 | [I-0004](iterations/I-0004.md) | Q-0042 Does the row design remain competitive under routed reductions and energy limits? | Accept the bounded cycle prediction. | no | neutral | [v0.3.0](https://github.com/clickbytes/SYNAPSE/tree/v0.3.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.3.0) |
-| 0.2.0 | 2026-12-15 | [I-0003](iterations/I-0003.md) | Q-0041 Does costed adaptive placement beat fixed ownership on complete Qwen layers? | Reject the prediction and answer Q-0041 within this screen. | no | against | [v0.2.0](https://github.com/clickbytes/SYNAPSE/tree/v0.2.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.2.0) |
 
-The 5 newest of 6. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 7. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 

@@ -158,3 +158,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0150](../claims/C-0150.md) | The bounded bandit does not beat full suspension on unseen service widths | computation | computed | unknown | not compared |
 | [C-0151](../claims/C-0151.md) | Moving online attention near KV fails the double-buffer throughput gate | computation | computed | unknown | not compared |
 | [C-0152](../claims/C-0152.md) | Long real-weight Qwen3 attention agrees across placements at selected positions | computation | computed | unknown | not compared |
+| [C-0153](../claims/C-0153.md) | Distributed KV improves isolated service only with replicated workers in the tested controls | computation | computed | unknown | not compared |

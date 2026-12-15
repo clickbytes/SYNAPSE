@@ -69,5 +69,17 @@ class Evidence(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "schedule"):
             audit_native(r)
 
+    def test_shards(self):
+        from simulations.rejoin_shards import audit, sizes
+
+        d = read("shards")
+        audit(d)
+        self.assertEqual(sizes(4099), [1025, 1025, 1025, 1024])
+        self.assertEqual(sum(r["unequal"] for r in d["numeric"]), 1)
+        self.assertFalse(any(r["errors"][0][0] for r in d["numeric"]))
+        d["numeric"][0]["route"][1] += 1
+        with self.assertRaisesRegex(ValueError, "owners"):
+            audit(d)
+
     def test_dashboard(self):
         self.assertEqual(render(), OUTPUT.read_text(encoding="utf8"))
