@@ -391,3 +391,9 @@ Cycles in vector-store.json alternate continuous and paused consumers for widths
 ### P1 joined control registration
 
 At c1c825a synthesize a flattened fixed-mode top coupling C-0114 vector storage, C-0105 packed addresses, one forwarding valid slot and C-0110 local ripple enables across twelve valid stages. Replay all three frontier designs at the three archived widths with both C-0113 patterns. Reset before each tile. Require ordered matching of tagged activation contents and packed addresses on every issue, no lost, repeated or premature retirement and exact C-0113 service cycles and request totals at all DMA rates. Predict no extra cycles. Reject a mutation consuming activation without an accepted weight. Report generic cell counts. Arithmetic, packed data array and input scheduling remain behavioral.
+
+### P1 joined control result (C-0115)
+
+Use the C-0097 environment. Run python -m simulations.joined and python -m unittest simulations.test_joined simulations.test_joint. Yosys flattens the packed address controller, activation store, forwarding slot and local stage enables. The evaluator ignores scope metadata, verifies payload wiring as in C-0114 and moves uniquely tagged chunks through the resulting write and read connections. An independent check derives enabled stages from the last empty reduction slot when retirement is blocked. The request replay uses these service durations with the existing DMA model.
+
+Service pairs list continuous then intermittent width maps. Totals list DMA 32, 64 and 128 in order. All predictions held for the isolated tile schedules. Next remove the free reset assumption and check safe back-to-back tile scheduling, including activation prefetch boundaries.

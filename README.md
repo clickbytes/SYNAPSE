@@ -85,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-114 claims stand: 12 assumed, 6 reported, 28 checked, 53 computed, 15 derived.
+115 claims stand: 12 assumed, 6 reported, 28 checked, 54 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -201,6 +201,7 @@ Nothing has been refuted yet.
 - [C-0112](claims/C-0112.md) · computation, computed · In the four-position serial P1 request replay with intermittent tile service, local arithmetic enables saved 0.035 percent of cycles at 32 B/cycle MATVEC DMA and 12.867 percent at 128 B/cycle relative to occupancy-aware global enables.
 - [C-0113](claims/C-0113.md) · computation, computed · For the intermittent P1 request with local enables and 128 B/cycle projection DMA, eight rows saved 22.17 percent of simulated cycles at 64 B/cycle activation delivery.
 - [C-0114](claims/C-0114.md) · computation, computed · All three registered P1 activation store designs synthesized to 8192 enabled payload registers and 4096 output multiplexers.
+- [C-0115](claims/C-0115.md) · computation, computed · The three fixed P1 frontier designs with joined synthesized controls reproduced all 18 registered tile service counts and the corresponding 18 modeled serial request totals without extra service cycles.
 
 ## What is open, and who has to move it
 
