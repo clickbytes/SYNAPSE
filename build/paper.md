@@ -136,6 +136,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0101](../claims/C-0101.md) | P1 row dependencies amplify reduction latency at high bandwidth | computation | computed | unknown | not compared |
 | [C-0102](../claims/C-0102.md) | Four P1 row contexts hide most ordered accumulation stalls with independent ports | computation | computed | unknown | not compared |
 | [C-0103](../claims/C-0103.md) | P1 activation reuse shifts the preferred context count with delivery width | computation | computed | unknown | not compared |
+| [C-0104](../claims/C-0104.md) | P1 rotated FP32 projections match serial tree outputs on four Qwen positions | computation | computed | unknown | not compared |
 
 ## 3. What is open
 

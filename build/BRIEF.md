@@ -8,7 +8,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 103: 12 assumed, 6 reported, 28 checked, 42 computed, 15 derived |
+| Claims | 104: 12 assumed, 6 reported, 28 checked, 43 computed, 15 derived |
 | Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 2: 2 closed |
@@ -125,6 +125,7 @@ Nothing yet.
 - [C-0101](../claims/C-0101.md) · computation, computed · P1 FP32 tree projections passed the registered four-position Qwen3-4B numerical checks. In the first-token row-major replay, increasing final add latency from one to four cycles increased simulated cycles by a factor of 3.7762 at 128 B/cycle DMA and 1.5624 at…
 - [C-0102](../claims/C-0102.md) · computation, computed · In P1 first-token replay with a four-cycle final add and independent packed ports, rotating four rows instead of one reduced simulated cycles by 73.14 percent at DMA 128 B/cycle and 36.00 percent at DMA 32. Sharing the packed port reduced four-row throughput…
 - [C-0103](../claims/C-0103.md) · computation, computed · With two alternating single-port packed banks and 128 B/cycle DMA, the fastest tested P1 rotation with activation reuse used four rows at 128 B/cycle activation delivery and eight rows at 64 B/cycle.
+- [C-0104](../claims/C-0104.md) · computation, computed · On fixed Qwen3-4B positions 1000, 1001, 1002 and 88, four-row and eight-row C++ P1 rotations each matched all 5031424 serial FP32 tree projection outputs bitwise and reproduced the C-0101 trace digest.
 
 ## Open questions
 

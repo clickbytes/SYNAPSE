@@ -1,0 +1,2 @@
+{"rotation": 4, "projections": 1012, "rows": 5031424, "mismatches": 0, "activation_bytes": 16089088000, "trace_sha256": "b6657b04f0dd7805fb64e85af99d6ba61ea563a1f672675375f6df9bcb11be23", "same_stream": true, "passed": true}
+{"rotation": 8, "projections": 1012, "rows": 5031424, "mismatches": 0, "activation_bytes": 8044544000, "trace_sha256": "b6657b04f0dd7805fb64e85af99d6ba61ea563a1f672675375f6df9bcb11be23", "same_stream": true, "passed": true}

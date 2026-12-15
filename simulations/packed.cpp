@@ -82,6 +82,51 @@ double projection_dot(const float *a, const float *b, int n) {
 #endif
 }
 
+#ifdef P1_TREE
+static vector<long long> token_bytes;
+static int rotation;
+static bool audit_rows;
+static long long projections, row_count, activation_bytes, mismatches;
+
+V rotate_rows(ifstream &f, Tensor t, const V &x, int stride) {
+  check(t.rows % rotation == 0);
+  V out(t.rows);
+  vector<unsigned char> data(rotation * stride);
+  V decoded(rotation * 256), reference(audit_rows ? t.width : 0);
+  ++projections;
+  for (int base = 0; base < t.rows; base += rotation) {
+    check(bool(f.read((char *)data.data(), data.size())));
+    weight_bytes += data.size();
+    for (int col = 0; col < t.width; col += 256) {
+      for (int r = 0; r < rotation; ++r) {
+        float *block = decoded.data() + 256 * r;
+        (t.bytes == 144 ? packed::q4 : packed::q6)(
+            data.data() + r * stride + col / 256 * t.bytes, block);
+
+      }
+      for (int half : {0, 128}) {
+        float activation[128];
+        copy_n(x.data() + col + half, 128, activation);
+        activation_bytes += sizeof(activation);
+        for (int r = 0; r < rotation; ++r)
+          out[base + r] += float(projection_dot(decoded.data() + 256 * r + half,
+                                              activation, 128));
+      }
+    }
+    row_count += rotation;
+    if (audit_rows)
+      for (int r = 0; r < rotation; ++r) {
+        const auto *src = data.data() + r * stride;
+        for (int j = 0; j < t.width; j += 256, src += t.bytes)
+          (t.bytes == 144 ? packed::q4 : packed::q6)(src, reference.data() + j);
+        float expected = projection_dot(reference.data(), x.data(), t.width);
+        mismatches += bit_cast<uint32_t>(out[base + r]) != bit_cast<uint32_t>(expected);
+      }
+  }
+  return out;
+}
+#endif
+
 V project(ifstream &f, Tensor t, const V &x, int token,
           const vector<const V *> &other = {}, vector<V> *results = nullptr) {
   bool embed = token >= 0;
@@ -96,6 +141,12 @@ V project(ifstream &f, Tensor t, const V &x, int token,
   }
   int stride = t.width / 256 * t.bytes;
   f.seekg(t.offset + (embed ? token * 1LL * stride : 0));
+#ifdef P1_TREE
+  if (!embed && rotation) {
+    check(other.empty());
+    return rotate_rows(f, t, x, stride);
+  }
+#endif
   V out(embed ? t.width : t.rows), w(t.width);
   vector<unsigned char> data(stride);
   for (int i = 0; i < (embed ? 1 : t.rows); i++) {
@@ -163,6 +214,15 @@ V attend(const V &q, const Cache &c, int pos) {
 #ifndef P1_KERNEL_TEST
 // P1 descriptor stream. Registers reset per token, cache persists per layer.
 int main(int argc, char **argv) try {
+#ifdef P1_TREE
+  if (argc >= 6 && string(argv[argc-2]) == "--rotate") {
+    string arg = argv[argc-1];
+    audit_rows = arg == "check4" || arg == "check8";
+    check(audit_rows || arg == "4" || arg == "8");
+    rotation = arg.back() - '0';
+    argc -= 2;
+  }
+#endif
   check(argc >= 4 && argc <= 9);
   bool streaming = argc == 9;
   bool half = streaming && string(argv[8]) == "fp16";
@@ -370,6 +430,12 @@ int main(int argc, char **argv) try {
       segment(0, batch, 0, -1);
     for (auto &row : probes)
       check(bool(trace.write((const char *)row.data(), 4 * row.size())));
+#ifdef P1_TREE
+    if (rotation) {
+      check(batch == 1);
+      token_bytes.push_back(activation_bytes);
+    }
+#endif
     base += batch;
   }
   if (argc >= 5) {
@@ -380,6 +446,20 @@ int main(int argc, char **argv) try {
     traffic.close();
     check(bool(traffic));
   }
+#ifdef P1_TREE
+  if (rotation) {
+    ofstream stats(string(argv[3]) + ".rows");
+    stats << projections << ' ' << row_count << ' ' << activation_bytes << ' '
+          << mismatches << ' ' << audit_rows;
+    long long previous = 0;
+    for (auto cumulative : token_bytes) {
+      stats << ' ' << cumulative - previous;
+      previous = cumulative;
+    }
+    stats.close();
+    check(bool(stats));
+  }
+#endif
   trace.close();
   check(bool(trace));
 } catch (const exception &e) {

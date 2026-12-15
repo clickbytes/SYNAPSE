@@ -91,7 +91,15 @@ def execute(
     half=False,
     placement=None,
     tree=False,
+    rotate=0,
+    audit_rows=False,
 ):
+    if (
+        rotate not in (0, 4, 8)
+        or (rotate and (not tree or group != 1))
+        or (audit_rows and not rotate)
+    ):
+        raise ValueError("rotation requires ungrouped tree mode")
     if contexts not in (1, group) or not 1 <= group <= 128 or len(tokens) % contexts:
         raise ValueError("invalid batch")
     if placement and (
@@ -143,6 +151,11 @@ def execute(
             if half
             else ["online"]
             if streaming
+            else []
+        )
+        + (
+            ["--rotate", ("check" if audit_rows else "") + str(rotate)]
+            if rotate
             else []
         ),
         input=("\n".join(lines + list(map(str, tokens))) + "\n").encode(),
