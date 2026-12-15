@@ -1,0 +1,19 @@
+# Q-0015 local CUDA scheduling pilot
+
+This side investigation tests a local operator control while the author retains selection of the first formal version iteration.
+
+## Prediction and decision
+
+For the fixed synthetic pair, the common-event two-stream variant will show positive kernel interval intersection in both submission orders, and the dependency-separated and serial variants will show zero intersection in both orders. The common-event variant is expected to shorten the paired device envelope by at least 5% against its same-order serial control. The threshold is for this pilot. It is not a GPU specification.
+
+Full-output correctness and matching work are required for every retained trial. An eligible concurrency trace needs exactly the two expected kernels on the same captured process, device and context, with the expected stream identities and launch order. Treat missing or ineligible traces as unresolved, retain extra rows for diagnosis, and treat zero intersection in a complete eligible common-event trace as an observed negative for that capture. One trace per variant establishes what occurred in those profiled executions, not what occurred in each unprofiled repetition. Treat a speed claim as unresolved if serial medians span more than 5% of their grand median within an order, if the two orders disagree on passing the speed threshold, or if timing is incomplete. Report results near the threshold with the raw spread.
+
+## Method
+
+The physical control is the Windows RTX 3070 Ti at PCI 0000:01:00.0, driver 595.71. The two kernels have fixed arithmetic, launch shapes and disjoint outputs. One uses a deterministic register recurrence. The other streams through two 64 MiB buffers. Use the same kernels, bytes and verified outputs in every paired comparison. The exact executable hash, host compiler, CUDA runtime, inputs, launch shapes, run arguments and order will be committed in a run manifest before scored execution. A successful build, tiny correctness smoke or tool import can precede that manifest and supplies no outcome for this prediction.
+
+Run four fresh unprofiled processes with alternating balanced mode order. Retain two warmups per mode and five scored rounds per process; compare within round and submission order, using the median of the five ratios per process and the median of the four process medians by submission order. Record host elapsed time separately from the joint CUDA event envelope. Initialization, output transfers and host validation are outside both envelopes. Solo kernels are diagnostic references, timed with their own matched envelopes. Retain the output, return status, and before/after environment observations. GPU clocks and thermals are observations. Do not change clocks or execution mode.
+
+In separately profiled one-pair processes capture serial, dependency-separated and common-event variants in both submission orders with Nsight Systems. Use the stored raw export and check actual schema and completeness. The CUDA kernel table provides integer nanosecond start and end plus device, context, stream, process and kernel name. See the [Nsight Systems SQLite schema](https://docs.nvidia.com/nsight-systems/AnalysisGuide/index.html). Compare the timestamp intersection and union without mixing device event and trace clocks. Allow at most 60 seconds per unprofiled process and 90 seconds per trace attempt. If tool failure prevents the required control, stop independent trace runs until it is diagnosed. Retry one acquisition with the same registered inputs for recoverable transient failures and retain both attempts. A persistent failure leaves overlap unresolved.
+
+The base pilot measures neither model performance nor per-resource occupancy. Any device-to-device copy control is a separate follow-up with its own freeze.
