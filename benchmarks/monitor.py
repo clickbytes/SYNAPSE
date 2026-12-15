@@ -1,9 +1,13 @@
-import psutil as p, subprocess as sp, time, pathlib, csv
+import csv
+import pathlib
+import subprocess as sp
+import time
+import sys
+
+import psutil as p
 
 path = pathlib.Path
 fields = "memory.used,temperature.gpu,clocks.sm,power.draw,utilization.gpu"
-import sys
-
 while len(sys.argv) > 2 and p.pid_exists(int(sys.argv[2])):
     time.sleep(2)
 with open(sys.argv[1], "x", newline="") as f:

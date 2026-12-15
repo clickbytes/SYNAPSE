@@ -17,7 +17,10 @@ def interval(x, rng):
 def main(root):
     rng = np.random.default_rng(42)
     out = {}
+    included={str(r["context"]) for r in json.loads((BASE/"summary.json").read_text())["rows"]}
     for d in sorted(root.glob("[0-9]*")):
+        if d.name not in included:
+            continue
         for b in ["cpu", "gpu"]:
             rows = list(map(json.loads, (d / (b + ".jsonl")).read_text().splitlines()))[
                 1:
