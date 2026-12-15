@@ -75,6 +75,8 @@ Separate the operator or backend phase boundary from time observed by a requesti
 
 Split measured workloads into calibration and frozen holdout by shape/context or family. Fit only calibration data. Record residuals and prediction intervals; compare with analytical lower/upper bounds. Establish an independent reference for novel memory/interconnect parameters. Do not claim validation of novel silicon from a GPU fit.
 
+Before fitting, list reproducible workload IDs for the calibration and held-out groups. Keep repeats of the same workload configuration together so run-to-run variation does not leak into both sets. Register the residual unit, denominator and handling of near-zero observations, plus the interval-coverage rule and the way measurement and input uncertainty enter it. Check hand-computable cases first. Include one out-of-domain example to verify that the report leaves it unvalidated. The two order-balanced CPU pilot blocks do not supply a calibration and independent validation set.
+
 ## Evidence classes
 
 measured: actual hardware observations, with raw provenance.
