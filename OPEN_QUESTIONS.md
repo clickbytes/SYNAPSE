@@ -36,12 +36,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio rule. Use matched unprofiled runs to evaluate the ratio. An eligible contrast at or below the predeclared factor counts against the prediction within these conditions. Failure to establish the actual work, boundary or comparable conditions leaves the contrast inconclusive. Keep profiler diagnostics separate and retain replay, cache and clock settings. A latency contrast alone leaves cache residency, translation effects and DRAM traffic unresolved.
 
-## Q-0037 · Can the CUDA stream priority hint recover operator readiness without slowing the pair?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0037.md)
-
-**What would close it.** Compare both directions of priority against equal priorities at verified settings and identical inputs. Score compute readiness and pair completion jointly.
-
 ## Q-0038 · Does the CUDA route effect follow the primer operator or the scored operator?
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0038.md)
@@ -82,3 +76,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0034](questions/Q-0034.md) · Does a faster measured pair also preserve both operator completion times? · answered by C-0065
 - [Q-0035](questions/Q-0035.md) · Is the warm timing class visible during the first cycle after stream roles change? · answered by C-0066
 - [Q-0036](questions/Q-0036.md) · Does the recurrence route effect survive inside the matched SGEMM benchmark runner? · answered by C-0067
+- [Q-0037](questions/Q-0037.md) · Can the CUDA stream priority hint recover operator readiness without slowing the pair? · answered by C-0068

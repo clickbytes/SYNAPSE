@@ -66,7 +66,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 ## What is happening now
 
 - No iteration has been closed yet.
-- Recommended next: [Q-0037](questions/Q-0037.md) Can the CUDA stream priority hint recover operator readiness without slowing the pair?
+- Recommended next: [Q-0038](questions/Q-0038.md) Does the CUDA route effect follow the primer operator or the scored operator?
   - Needs: data
   - To be worked on the branch `version/0.1`
 
@@ -76,7 +76,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-67 claims stand: 10 assumed, 6 reported, 22 checked, 14 computed, 15 derived.
+68 claims stand: 10 assumed, 6 reported, 23 checked, 14 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -145,12 +145,13 @@ Nothing has been refuted yet.
 - [C-0065](claims/C-0065.md) · observation, checked · In the retrospective Q-0034 analysis on 2026-12-15, at a symmetric 2 microsecond tolerance, the common schedule improved the paired CUDA event envelope in 61 of 162 recurrence comparisons and 31 of 64 SGEMM comparisons.
 - [C-0066](claims/C-0066.md) · observation, checked · In the retrospective Q-0035 analysis on 2026-12-15, the first warmup cycle after a role reversal showed the eventual two-order class in all eight fast-to-slow transitions and seven of eight slow-to-fast transitions.
 - [C-0067](claims/C-0067.md) · observation, checked · On 2026-12-15 in Q-0036, the shared CUDA runner reproduced the strong primer-route timing classes in the native recurrence but neither timing class in any of eight SGEMM processes.
+- [C-0068](claims/C-0068.md) · observation, checked · On 2026-12-15 in Q-0037, raising the adverse-route compute stream to the highest available priority improved its completion by less than 10 microseconds in all eight matched block-by-order comparisons.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0037 Can the CUDA stream priority hint recover operator readiness without slowing the pair?<br>Q-0038 Does the CUDA route effect follow the primer operator or the scored operator? |
+| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 | author, Q-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?<br>Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU? |
 

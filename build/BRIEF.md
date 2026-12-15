@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 67: 10 assumed, 6 reported, 22 checked, 14 computed, 15 derived |
-| Questions | 6 open or proposed, of 38 |
+| Claims | 68: 10 assumed, 6 reported, 23 checked, 14 computed, 15 derived |
+| Questions | 5 open or proposed, of 38 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 41: 41 extract |
 | Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 32 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 33 neutral |
 
 ## What has been overturned
 
@@ -89,6 +89,7 @@ Nothing yet.
 - [C-0065](../claims/C-0065.md) · observation, checked · In the retrospective Q-0034 analysis on 2026-12-15, at a symmetric 2 microsecond tolerance, the common schedule improved the paired CUDA event envelope in 61 of 162 recurrence comparisons and 31 of 64 SGEMM comparisons. It also delayed the operator submitted…
 - [C-0066](../claims/C-0066.md) · observation, checked · In the retrospective Q-0035 analysis on 2026-12-15, the first warmup cycle after a role reversal showed the eventual two-order class in all eight fast-to-slow transitions and seven of eight slow-to-fast transitions. All sixteen fixed-role epochs retained thei…
 - [C-0067](../claims/C-0067.md) · observation, checked · On 2026-12-15 in Q-0036, the shared CUDA runner reproduced the strong primer-route timing classes in the native recurrence but neither timing class in any of eight SGEMM processes. At requested eight connections, all four own-route recurrence processes were f…
+- [C-0068](../claims/C-0068.md) · observation, checked · On 2026-12-15 in Q-0037, raising the adverse-route compute stream to the highest available priority improved its completion by less than 10 microseconds in all eight matched block-by-order comparisons. Zero of four blocks in each order met the registered join…
 
 ## Open questions
 
@@ -98,7 +99,6 @@ Nothing yet.
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0037](../questions/Q-0037.md) | Can the CUDA stream priority hint recover operator readiness without slowing the pair? | proposed | actionable · data | Compare both directions of priority against equal priorities at verified settings and identical inputs. Score compute readiness and pair completion jointly. |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
 
 ## Iterations under way
