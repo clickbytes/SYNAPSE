@@ -6,4 +6,8 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 
 | Id | Claim | Type | Status | Novelty | Against its source |
 | --- | --- | --- | --- | --- | --- |
-| | No claim is recorded yet. | | | | |
+| [C-0001](../claims/C-0001.md) | The phase split worksheet conserves a linear service budget across its policies | assumption | assumed | known | not compared |
+| [C-0002](../claims/C-0002.md) | Both phase scheduling policies process identical requests in FIFO order without dropping work | assumption | assumed | known | not compared |
+| [C-0003](../claims/C-0003.md) | The phase split worksheet observes first token at prefill completion | assumption | assumed | known | not compared |
+| [C-0004](../claims/C-0004.md) | Static separation cannot advance completion relative to shared whole-request FIFO under the linear service model | theorem | derived | reformulation | not compared |
+| [C-0005](../claims/C-0005.md) | Static separation advances some first tokens while delaying completion in the preregistered synthetic burst | computation | computed | reformulation | not compared |

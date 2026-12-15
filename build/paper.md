@@ -26,7 +26,11 @@ Every claim of this paper is listed here with its type, its status, whether it w
 
 | Id | Claim | Type | Status | Novelty | Against its source |
 | --- | --- | --- | --- | --- | --- |
-| | No claim is recorded yet. | | | | |
+| [C-0001](../claims/C-0001.md) | The phase split worksheet conserves a linear service budget across its policies | assumption | assumed | known | not compared |
+| [C-0002](../claims/C-0002.md) | Both phase scheduling policies process identical requests in FIFO order without dropping work | assumption | assumed | known | not compared |
+| [C-0003](../claims/C-0003.md) | The phase split worksheet observes first token at prefill completion | assumption | assumed | known | not compared |
+| [C-0004](../claims/C-0004.md) | Static separation cannot advance completion relative to shared whole-request FIFO under the linear service model | theorem | derived | reformulation | not compared |
+| [C-0005](../claims/C-0005.md) | Static separation advances some first tokens while delaying completion in the preregistered synthetic burst | computation | computed | reformulation | not compared |
 
 ## 3. What is open
 
@@ -38,4 +42,3 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0005](../questions/Q-0005.md) | Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget? | proposed | actionable · data | Derive the completion ordering under the stated model, then evaluate the frozen synthetic grid and verify its event arithmetic independently. See the preregistered protocol. |

@@ -5,3 +5,5 @@ What changed in what a reader is given, by version. Every entry says which way i
 Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. Whether the formulation in HYPOTHESIS.md changed is not in the number: a decision record says so, and [VERSIONS.md](VERSIONS.md) shows it. `1.0.0` is reserved for the first formulation with explicit assumptions, its core claims derived, and at least one falsifiable prediction that was not put in by hand. Tooling and rules take no number. A version is in progress until this file has a section for it.
 
 ## Unreleased
+
+- [neutral] Q-0005 separates first-token timing from completion in a conserved linear FIFO model. C-0004 and C-0005 bound the comparison and motivate a shared phase-aware control. The synthetic result does not adjudicate the hardware hypothesis.

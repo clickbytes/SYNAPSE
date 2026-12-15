@@ -19,3 +19,5 @@ One table row per calculation, with these columns: the claim, the script, its in
 ## Simulations
 
 A simulation lives in `simulations/<model>/` with a README that states the question it answers, its parameters, the command and the check. Report what the model shows and how sensitive that is to its parameters separately from empirical support: a simulation changes the status of no observation.
+
+| C-0005 | `simulations/phase-split/run.py` | [Frozen deterministic grid](../simulations/phase-split/protocol.md) | `python simulations/phase-split/run.py` followed by `python simulations/phase-split/check_events.py` and `python simulations/phase-split/summarize.py` | Regenerates all paired event times, tests them against an independent tick replay and checks the registered predictions. |
