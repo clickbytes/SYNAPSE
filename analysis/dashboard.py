@@ -70,7 +70,7 @@ output{display:block;min-height:22px;font:13px/1.5 monospace;color:#007569}
 @media(max-width:600px){article{padding:12px}nav>div{gap:10px}td,th{padding:8px 6px}}
 </style>
 <header><div><small>SYNAPSE &nbsp; / &nbsp; Research notebook &nbsp; · &nbsp; 01</small>
-<h1>Where inference spends time</h1>
+<h1>Where inference spends time</h1><a style="color:white" href="processor/index.html">Open ISA 1 layer inspector</a>
 <p>Qwen3-4B · Q4_K_M weights · FP16 KV · One sequence · 32 teacher-forced decode steps</p>
 <p>Windows 10 &nbsp; / &nbsp; Core i5-12600K · 6P + 4E · 128 GiB &nbsp; / &nbsp; GeForce RTX 3070 Ti · 8 GiB · Driver 595.71 · CUDA 13.4</p></div></header>
 <nav><div><a href="#compare">Inference</a><a href="#validation">Prediction error</a><a href="#memory">Memory</a><a href="#search">Design space</a><a href="#record">Evidence</a></div></nav>

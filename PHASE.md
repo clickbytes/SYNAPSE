@@ -5,3 +5,42 @@ T owns simulations/events.py and simulations/test_events.py. Implement simulate(
 
 ## Frozen diagnostic before execution
 On 1bcd419 search.predict at 512, compare nominal A1 dimensions across A-J by phase, ignoring feasibility for this coefficient diagnostic. Replace matrix, vector or both with D values independently and perturb D alone by +/-20% (both rates). Predict at least one ordering reversal across these interventions, reject if no strict pair flips. No hardware inference. For engineering smoke tests compare three seeds 17/43/101, eight simulations per optimizer, same functional trace, minimize cycles and lanes jointly. Expect widening can tie under bandwidth pressure. No optimizer superiority test. Verify all synthetic layer intermediate values against float64 NumPy at absolute and relative tolerance 2e-5.
+
+Engineering extensions (design choices). Discovery owns simulations/discovery.py implementing run(rows) returning JSON dict using frozen diagnostic and events.py. Dashboard owns simulations/view.py implementing render(report) returning standalone HTML string. Report keys rows (additional values array), timing (events.py), discovery, physical, error. Only synthetic tests.
+
+## Offline handoff, 2026-12-15
+
+Track B takes priority independently of T-0008. Open [the inspector](dashboard/processor/index.html) locally. Use Python 3.10+, NumPy and g++ with C++20. Run within the shared six logical processors, single-thread BLAS. The following commands assume that inherited affinity and a fresh output directory for regeneration.
+
+    python -m analysis.replay
+    python -m analysis.periodicity
+    python -m unittest analysis.test_periodicity simulations.test_processor simulations.test_events
+    python -m simulations.processor out
+    python -m simulations.execute out/layer.asm out/memory.json
+    python -m simulations.execute out/layer.bin out/memory.json
+    python -m simulations.check_blocks
+
+Only the last command needs gguf==0.19.0. The execute command accepts --config with JSON such as {"lanes":16}. The report preserves host search seconds separately, so regenerated reports need semantic comparison. The stored trace is a seed 17 engineering fixture. Do not overwrite evidence when rerunning.
+
+### ISA 1
+
+One byte 01 followed by four-byte records (opcode, destination, first source, second source). Opcode is the zero-based index in simulations.processor.OPS. Unused bytes are zero. Uppercase mnemonic and decimal indices separated by spaces, one instruction per line. End with HALT. Memory and register indices select entire aligned 64-byte tiles, 256 slots each. JSON initializes successive memory tiles. LOAD reads memory, STORE targets memory, other operands name registers. Reads precede writes. Invalid encodings, undefined reads, invalid quantized codes and nonfinite outputs fail the run. FP32 uses default round-to-nearest with contraction disabled. Transcendentals use host math.
+
+Each tile is row-major 4 by 4. ADD and MUL are elementwise, MATMUL multiplies tiles, SCORE computes half the product with the right operand transposed. SOFTMAX masks above the diagonal. RMSNORM uses unit gain and epsilon 1e-5 per row. ROPE rotates adjacent pairs by row index times 1 and 0.01 radians. SILU is x times sigmoid. KV operations copy tiles without persistence across invocations. DEQUANT maps unpacked codes 0 through 15 to (code minus 8)/8. These occupy FP32 slots. Core --q4k separately decodes packed little-endian 144-byte blocks. It matched 16,384 FP32 bit patterns in 64 synthetic blocks against gguf, including subnormal scales. No packed bandwidth credit.
+
+### What the fixture checks
+
+Batch one, four embedded tokens, width four, one causal head, two residual paths, gated SiLU feed-forward, final norm and four logits per token. All 35 non-HALT outputs including STORE are tolerance checked against NumPy float64 for seeds 17, 43 and 101. Maximum absolute discrepancy on seed 17 was 2.594e-7. Windows text input initially truncated binary code at register 26. Binary stdin and the full layer regression cover this.
+
+Level T uses one eight-lane unit, one DMA, queue eight, issue one, four 16 B/cycle banks sharing 256 KiB and one 32 B/cycle bus with 32 B bursts and 12 cycles latency. The independent review reconciled 73 SRAM tile accesses, ten external transfers and 644 cycles including HALT. The 96 bank wait cycles include conservative advance reservations. WORK counts are explicit proxies, including special functions. No links, caches, spill policy, persistent contexts or validated hardware timing. Doubling lanes alone gave 527 cycles with identical stored output. The fastest of 48 smoke proposals took 362 cycles with two 32-lane units and two DMAs. This costs more resources. No training or optimizer ranking. C-0081 addresses the separate frozen A1 sensitivity diagnostic. These workloads cannot support an A1 or GPU speedup ratio.
+
+Level P illustrates dynamic energy at 1 pJ per work unit, 5 per SRAM byte and 100 per external byte, jointly scaled by 0.5 and 2. At assumed 1 GHz add 10 to 100 mW static component power. These arbitrary scenario bounds exclude board, thermal, PHY, area, packaging and manufacturing. No measured confidence interval.
+
+### Remaining gates
+
+A. Q-0040 controls include a fixed-last reversal, three offset prefixes and two chunk sizes. Offsets do not establish statistical independence. Freeze actual submitted hashes before collection. C-0077 through C-0080 stand. No new calibration or GPU work.
+B. T-0009 next checks packed transfers and real GGUF layer outputs. The expected ../q.gguf location was absent at the repository root. Add incremental decode with persistent KV and match each prefix against full prefill.
+C. Validate timing on disjoint traces before RL, compare legal placements and scheduling ablations. The search varies only six dimensions.
+D. Establish sourced cost ranges and reproduce a component case before estimating area, thermal limits or cost. No A2 nomination, FPGA or RTL promotion.
+
+The lead integrated and tested the components. The endpoint worker independently checked baseline timing totals and rank reversals. The timing worker also wrote search, and the dashboard worker checked script syntax. Browser rendering and full scientific validation remain open.
