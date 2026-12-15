@@ -1,5 +1,7 @@
 # Mission handoff • 15 December 2026
 
+**Current direction.** Read [Architecture Discovery II](DISCOVERY-II.md) and [the Phase II close](PHASE-II-CLOSE.md). P1 is frozen at d8638ba. T-0010 supersedes earlier optimization priorities. T-0008 still governs hardware work. Earlier instructions below retain historical context.
+
 **Owner resource update.** Maximum eight CPU cores at 75 percent aggregate and GPU utilization at most 75 percent. Keep children within one shared pool. The lead used six logical processors for the offline finish. The earlier benchmarks were collected before the update. A threshold check at launch cannot enforce GPU utilization during a kernel. No more local GPU launches until T-0008 is satisfied. Do not change global device settings or interfere with other jobs.
 
 D-0002 adopted the programme. I-0001 covers R01–R02. Q-0004 and Q-0003 contain R03 and R04. Q-0039 covers R05–R10, with the original registrations and revisions preserved in experiments/mission. No release to main. The lead owned integration, preregistration, raw collection, analysis and the final text. Two workers reviewed paths and placement, implemented separate collectors, search and dashboard, then cross-reviewed the device and inference probes. The search had independent review. The lead's review of their own model is supplemented by a separate check of split logic and held-out arithmetic. The local binary chain is not independent hardware replication.

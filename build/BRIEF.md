@@ -13,7 +13,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 2: 2 closed |
 | Sources | 41: 41 extract |
-| Open tasks | 2, of which 0 are blocked or need outside input |
+| Open tasks | 2, of which 1 are blocked or need outside input |
 | Changes, by the way each cut | 1 against, 0 for, 36 neutral |
 
 ## What has been overturned
@@ -165,7 +165,7 @@ None.
 
 ## Blocked tasks and tasks needing outside input
 
-Nothing.
+- [T-0008](../tasks/T-0008.md) · blocked · needs blocked · Design a verifiably capped continuation for the interrupted control study
 
 ## Latest released changes
 

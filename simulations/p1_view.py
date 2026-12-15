@@ -30,6 +30,17 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <section id="summary"></section>
 <main><table><thead><tr><th>PC<th>Instruction<th>Start<th>Cycles<th>Weights B<th>KV B<th>Local B</thead><tbody id="rows"></tbody></table></main>
 <p>Cycles restart at each position. The second buffer overlaps DMA and compute within a matrix. Traffic is logical payload. Probe copies, host I/O, cache lines, control wiring and silicon costs are excluded.</p>
+<section id="close">
+<small>P1 CLOSE &nbsp; / &nbsp; C-0128 &middot; C-0129 &nbsp; / &nbsp; <a href="../../docs/PHASE-II-CLOSE.md">Read the phase review</a></small>
+<h2>Does a registered input pay for its area?</h2>
+<p>Four matched variants &middot; Intermittent input and issue &middot; DMA 128 B/cycle &middot; Zero offsets</p>
+<label>Output load <select id="loadChoice"><option value="2">2 fF</option><option value="10">10 fF</option></select></label>
+<label>Compare with <select id="compareChoice"></select></label>
+<div id="closeTable" style="overflow:auto;margin-top:16px"></div>
+<p id="closeDelta" aria-live="polite"></p>
+<p><b>Area efficiency prediction failed.</b> Registered ingress shortened the modeled D arrival relative to R8 turnover. At equal clock it delivered only <strong id="efficiency"></strong> of R4 throughput per buffered subset area.</p>
+<small>Cycles are simulated. Area uses mapped library units. D is the maximum modeled arrival at a register input. These structural estimates omit arithmetic, placement, wiring, setup and skew. One service pattern cannot establish a physical clock or throughput.</small>
+</section>
 <section id="mix">
 <small>DERIVED FROM SIMULATED TILES &nbsp; / &nbsp; C-0110 &middot; C-0111</small>
 <h2>When does local control save time?</h2>
@@ -113,7 +124,7 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <label>Method and seed <select id="trial"></select></label>
 <section id="coverage"></section><main id="history"></main>
 <script>
-const [check,timing,events,names,ports,search,groups,pair,dispatch,composition,profiles,residency,precision,half,traffic,service,budget,mix,requestRun,joint]=DATA;
+const [check,timing,events,names,ports,search,groups,pair,dispatch,composition,profiles,residency,precision,half,traffic,service,budget,mix,requestRun,joint,matched]=DATA;
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
 check.tokens.forEach((id,i)=>$('pos').add(new Option(i+' / ID '+id,i)));
 names.forEach(n=>$('filter').add(new Option(n)));
@@ -127,6 +138,19 @@ function draw(){
 function grid(labels,rows){
  return '<table><thead><tr>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 }
+for(const [i,row] of matched.entries()) $('compareChoice').add(new Option(row.name,i));
+function closeView(){
+ const load=Number($('loadChoice').value),base=matched[Number($('compareChoice').value)];
+ const arrival=row=>row.times.find(t=>t.load_ff===load).d_ps;
+ const delta=(x,y)=>(x>y?'+':'')+(100*(x/y-1)).toFixed(2)+'%';
+ $('closeTable').innerHTML=grid(['Variant','Request cycles','Buffered subset area','D arrival (ps)','Cycles vs reference','Area vs reference','D vs reference'],
+   matched.map(row=>[row.name,row.cycles,row.area.toFixed(3),arrival(row).toFixed(2),
+     delta(row.cycles,base.cycles),delta(row.area,base.area),delta(arrival(row),arrival(base))]));
+ $('closeDelta').textContent='Reference for all three changes at '+load+' fF: '+base.name+'. Lower values are better in each column.';
+ $('efficiency').textContent=(100*matched[0].cycles*matched[0].area/(matched[3].cycles*matched[3].area)).toFixed(3)+'%';
+}
+$('loadChoice').onchange=$('compareChoice').onchange=closeView;
+closeView();
 $('controls').innerHTML=grid(['Ports','Release','One slot','Two slots','Cycles saved'],ports.filter((_,i)=>!(i%2)).map((r,i)=>{
  const b=ports[i*2+1];return [r.shared?'Shared':'Separate',r.early?'After read':'After writeback',r.total,b.total,r.total-b.total]
 }));
@@ -245,6 +269,24 @@ document.onchange=()=>{costsView();transportView();cacheView();draw();historyVie
 </script>"""
 
 
+def matched_variants(root):
+    cone = json.loads((root / "cone.json").read_text())
+    ingress = json.loads((root / "ingress.json").read_text())
+    if any(ingress[key][:3] != cone[key] for key in ("designs", "cycles")):
+        raise ValueError("unmatched P1 controls")
+    if ingress["designs"] != ["R4", "R8", "R8 without turnover", "R8 ingress"]:
+        raise ValueError("unexpected P1 variant order")
+    rows = []
+    for name, cycles, row in zip(
+        ingress["designs"], ingress["cycles"], [*cone["rows"], ingress["row"]], strict=True
+    ):
+        if sorted(t["load_ff"] for t in row["times"]) != [2, 10]:
+            raise ValueError("missing P1 output load")
+        rows.append(dict(name="R8 turnover" if name == "R8" else name,
+                         cycles=cycles, area=row["area"], times=row["times"]))
+    return rows
+
+
 def render(folder):
     check = json.loads((folder / "check.json").read_text())
     timing = json.loads((folder / "timing.json").read_text())
@@ -278,6 +320,7 @@ def render(folder):
             json.loads((folder.parent / "mix.json").read_text()),
             json.loads((folder.parent / "request-enable.json").read_text()),
             json.loads((folder.parent / "joint.json").read_text()),
+            matched_variants(folder.parent),
         ],
         separators=(",", ":"),
     ).replace("<", r"\u003c")

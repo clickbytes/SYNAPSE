@@ -1,5 +1,7 @@
 # Initial prompt for a local research agent
 
+**Current direction.** Read [Architecture Discovery II](DISCOVERY-II.md) and [the Phase II close](PHASE-II-CLOSE.md). P1 is frozen at d8638ba. T-0010 supersedes earlier optimization priorities. T-0008 still governs hardware work. Earlier instructions below retain historical context.
+
 Read AGENTS.md first. This repository is SYNAPSE, an independent research programme using ResearchGraph. Read START-HERE.md and docs/SYNAPSE-{RESEARCH,HYPOTHESIS,ROADMAP,BENCHMARKS,FRAMEWORK}.md. Do not load unrelated repositories or assume active memory or reinforcement learning must win.
 
 1. Inspect git status and origin. Run python synapse.py doctor and smoke. If this is the clean, unnamed template checkout, run python synapse.py init exactly once; otherwise run python init.py. Check the actual version branch and the framework output; never initialize twice. Run python research.py start and handoff, python build.py --check and python build.py --test. Report failures without masking exit codes. Install no optional software without a reason.

@@ -10,8 +10,7 @@ Nothing.
 
 ## Work the project can do unaided
 
-- [T-0008](tasks/T-0008.md) · Design a verifiably capped continuation for the interrupted control study · needs data · raised in 0.1.0
-- [T-0009](tasks/T-0009.md) · Validate the experimental neural processor beyond synthetic layers · needs data · raised in 0.1.0
+- [T-0010](tasks/T-0010.md) · Compare computational organizations in Architecture Discovery II · needs data · raised in 0.1.0
 
 ## Work that needs someone or something outside
 
@@ -19,8 +18,8 @@ Nothing.
 
 ## Blocked
 
-Nothing.
+- [T-0008](tasks/T-0008.md) · Design a verifiably capped continuation for the interrupted control study · needs blocked · raised in 0.1.0
 
 ## Closed
 
-7 done.
+8 done.
