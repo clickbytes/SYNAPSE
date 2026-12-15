@@ -9,7 +9,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | | |
 | --- | --- |
 | Claims | 53: 10 assumed, 6 reported, 8 checked, 14 computed, 15 derived |
-| Questions | 5 open or proposed, of 23 |
+| Questions | 6 open or proposed, of 24 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 39: 39 extract |
@@ -85,6 +85,7 @@ Nothing yet.
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
 | [Q-0022](../questions/Q-0022.md) | Does the first-kernel effect depend on stream role or CUDA module-loading mode? | proposed | actionable · data | Freeze a crossed control varying first kernel, primer stream and effective loading mode. Preserve the same scored work and independent process groups. |
+| [Q-0024](../questions/Q-0024.md) | Does the CUDA stop-event wait policy change the reliability of the host copy envelope? | proposed | actionable · data | Cross stop-event wait mode with the fixed corrected copy matrix. Apply the registered parity and reliability rules to host and device boundaries. |
 
 ## Iterations under way
 

@@ -42,6 +42,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Freeze a crossed control varying first kernel, primer stream and effective loading mode. Preserve the same scored work and independent process groups.
 
+## Q-0024 · Does the CUDA stop-event wait policy change the reliability of the host copy envelope?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0024.md)
+
+**What would close it.** Cross stop-event wait mode with the fixed corrected copy matrix. Apply the registered parity and reliability rules to host and device boundaries.
+
 ## Settled
 
 - [Q-0005](questions/Q-0005.md) · Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget? · answered by C-0004, C-0005
