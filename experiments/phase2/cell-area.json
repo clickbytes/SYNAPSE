@@ -1,0 +1,128 @@
+{
+  "sha": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "reference": {
+    "cells": {
+      "AND2_X1": 1
+    },
+    "area": 1.064,
+    "version": "Yosys 0.71"
+  },
+  "rows": [
+    {
+      "r": 4,
+      "b": 128,
+      "joined": {
+        "cells": {
+          "AND2_X1": 5,
+          "AND3_X1": 7,
+          "AND4_X1": 1,
+          "AOI211_X1": 6,
+          "AOI21_X1": 19,
+          "AOI221_X1": 1,
+          "DFF_X1": 8225,
+          "INV_X1": 30,
+          "MUX2_X1": 12292,
+          "NAND2_X1": 12,
+          "NAND3_X1": 2,
+          "NOR2_X1": 18,
+          "NOR3_X1": 10,
+          "NOR4_X1": 3,
+          "OAI211_X1": 1,
+          "OAI21_X1": 16,
+          "OR2_X1": 6,
+          "OR3_X1": 1,
+          "OR4_X1": 2,
+          "XNOR2_X1": 2,
+          "XOR2_X1": 1
+        },
+        "area": 60217.878,
+        "version": "Yosys 0.71"
+      },
+      "packed": {
+        "cells": {
+          "AND2_X1": 2,
+          "AND3_X1": 1,
+          "AND4_X1": 53,
+          "AOI222_X1": 2484,
+          "AOI22_X1": 2486,
+          "DFF_X1": 13440,
+          "INV_X1": 226,
+          "MUX2_X1": 13440,
+          "NAND2_X1": 392,
+          "NAND3_X1": 1238,
+          "NAND4_X1": 865,
+          "NOR2_X1": 3,
+          "NOR3_X1": 7,
+          "OAI21_X1": 73,
+          "OAI22_X1": 73,
+          "OR3_X1": 73
+        },
+        "area": 97663.762,
+        "version": "Yosys 0.71"
+      },
+      "total": 157881.64
+    },
+    {
+      "r": 8,
+      "b": 64,
+      "joined": {
+        "cells": {
+          "AND2_X1": 6,
+          "AND3_X1": 6,
+          "AND4_X1": 1,
+          "AOI211_X1": 7,
+          "AOI21_X1": 23,
+          "AOI221_X1": 1,
+          "DFF_X1": 8227,
+          "INV_X1": 28,
+          "MUX2_X1": 12289,
+          "NAND2_X1": 21,
+          "NAND3_X1": 1,
+          "NAND4_X1": 1,
+          "NOR2_X1": 12,
+          "NOR3_X1": 8,
+          "NOR4_X1": 12,
+          "OAI211_X1": 1,
+          "OAI21_X1": 19,
+          "OR2_X1": 6,
+          "OR4_X1": 3,
+          "XNOR2_X1": 4,
+          "XOR2_X1": 1
+        },
+        "area": 60244.744,
+        "version": "Yosys 0.71"
+      },
+      "packed": {
+        "cells": {
+          "AND2_X1": 1,
+          "AND3_X1": 2,
+          "AND4_X1": 896,
+          "AOI222_X1": 3482,
+          "AOI22_X1": 8098,
+          "DFF_X1": 26880,
+          "INV_X1": 8,
+          "MUX2_X1": 26880,
+          "NAND2_X1": 240,
+          "NAND3_X1": 751,
+          "NAND4_X1": 1745,
+          "NOR2_X1": 6,
+          "NOR3_X1": 10,
+          "NOR4_X1": 4,
+          "OR2_X1": 787
+        },
+        "area": 195389.502,
+        "version": "Yosys 0.71"
+      },
+      "total": 255634.246
+    }
+  ],
+  "area_growth": 0.6191511945277488,
+  "relative_efficiency": [
+    0.6256064943708374,
+    0.6256402574219984
+  ],
+  "common_area": [
+    7357982.359667297,
+    7389706.352645262
+  ]
+}

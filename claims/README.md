@@ -124,3 +124,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0116](../claims/C-0116.md) | Joint prefetch reduces isolated P1 tile handoff cycles | computation | computed | unknown | not compared |
 | [C-0117](../claims/C-0117.md) | P1 early tile delivery gains vanish at the narrowest tested DMA rate | computation | computed | unknown | not compared |
 | [C-0118](../claims/C-0118.md) | P1 R8 leads only under high DMA and intermittent input in the tested phase sweep | computation | computed | unknown | not compared |
+| [C-0119](../claims/C-0119.md) | P1 register-mapped weight banks outweigh the R8 cycle gain in the compared subset | computation | computed | unknown | not compared |
