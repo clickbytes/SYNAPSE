@@ -4,7 +4,7 @@
 
 clickbytes
 
-**Version 0.1.0** · a research programme, not peer reviewed
+**Version 0.2.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -164,6 +164,8 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0129](../claims/C-0129.md) | Registered R8 ingress improves the timing screen but loses area efficiency to R4 | computation | computed | unknown | not compared |
 | [C-0130](../claims/C-0130.md) | Layer-zero placement and context sharing change traffic and cycle rankings across seven proxies | computation | computed | unknown | not compared |
 | [C-0131](../claims/C-0131.md) | Held-out service reverses projection order and leaves A2 unselected | computation | computed | unknown | not compared |
+| [C-0132](../claims/C-0132.md) | Complete layer replay agrees across ownership modes but misses FP32 at depth 36 | computation | computed | unknown | not compared |
+| [C-0133](../claims/C-0133.md) | Fixed rows match the free layout oracle on the locked complete-layer screen | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -173,4 +175,3 @@ The questions this work has not settled, each with what would close it and what 
 | --- | --- | --- | --- | --- |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
 | [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
-| [Q-0041](../questions/Q-0041.md) | Does costed adaptive placement beat fixed ownership on complete Qwen layers? | proposed | actionable · data | Compare identical layer outputs, resource limits and phase-specific schedules. Bound recoverable cycles with a free oracle, then charge policy, storage, synchronization and redistribution. Reserve new workloads. Reject… |

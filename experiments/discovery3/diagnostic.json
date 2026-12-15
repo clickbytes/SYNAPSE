@@ -1,0 +1,90 @@
+{
+  "model": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "tokens": [
+    1000,
+    1001,
+    1002,
+    88
+  ],
+  "layer": 35,
+  "input": "FP32 reference output of layer 34",
+  "input_sha256": "29b927bc26fa5b08215a5c30736d07e7a6182bfb8640aba102475276914d17df",
+  "input_shape": [
+    4,
+    2560
+  ],
+  "atol": 2e-05,
+  "rtol": 2e-05,
+  "rows_vs_fp32": {
+    "residual": {
+      "values": 10240,
+      "max_abs": 0.00022708764299750328,
+      "misses": 0,
+      "misses_by_position": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "output": {
+      "values": 10240,
+      "max_abs": 0.001255364762073441,
+      "misses": 18,
+      "misses_by_position": [
+        18,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "columns_vs_fp32": {
+    "residual": {
+      "values": 10240,
+      "max_abs": 0.00022708764299750328,
+      "misses": 0,
+      "misses_by_position": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "output": {
+      "values": 10240,
+      "max_abs": 0.0012553647629829356,
+      "misses": 18,
+      "misses_by_position": [
+        18,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "rows_vs_columns": {
+    "residual": {
+      "values": 10240,
+      "max_abs": 5.684341886080802e-14,
+      "misses": 0,
+      "misses_by_position": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "output": {
+      "values": 10240,
+      "max_abs": 9.094947017729282e-13,
+      "misses": 0,
+      "misses_by_position": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

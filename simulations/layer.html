@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYNAPSE / Layer laboratory</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#81e7c6;--line:#294659;--muted:#bad0e0;--blue:#8ebeff;--warm:#ffbf78}
+body{margin:auto;max-width:1220px;padding:3vw;background:#0c1825;color:#eff7ff;font:16px/1.5 system-ui}
+nav,.flex,.fabric,.cards{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,.flex{justify-content:space-between}
+a,small,summary{color:var(--mint)}summary{cursor:pointer}
+h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.05em;line-height:1.1;margin:24px 0 12px}
+h2{margin:4px 0;font-size:clamp(21px,3vw,27px);line-height:1.25}
+p,label{color:var(--muted)}
+section{padding:clamp(14px,2.4vw,28px);margin:18px 0;border-radius:16px;background:#13293c;scroll-margin:20px}
+select,button{padding:8px 11px;background:#1a364c;color:white;border:1px solid #42627c;border-radius:6px;max-width:100%;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:var(--mint)}
+button,code,strong,table{font-family:ui-monospace,Consolas,monospace}
+input{accent-color:var(--mint);vertical-align:middle}
+.cards{margin:18px 0}
+.cards>div{flex:1;background:#0c1e2d;border-radius:10px;padding:12px 15px;color:var(--muted);font-size:14px}
+strong{display:block;color:white;font-size:clamp(17px,2vw,24px)}
+.split{display:grid;grid-template-columns:1fr 1.8fr;gap:24px}
+.split>*{min-width:0}
+#bits{display:grid;gap:6px}
+#bits label{background:#19344a;border-radius:6px;padding:6px;cursor:pointer}
+#bits label:has(:checked){color:var(--mint)}
+.fabric{justify-content:center;text-align:center;padding:12px;background:#0d2132;border-radius:10px}
+.fabric>div{flex:auto;border:1px solid #376175;border-radius:8px;padding:10px}
+#clusters{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:9px auto}
+#clusters span{background:#234e56;color:var(--mint);padding:4px;border-radius:4px;font:14px monospace}
+.scroll{overflow:auto;max-height:410px}
+table{width:100%;font-size:14px;border-spacing:0;text-align:right}
+th,td{white-space:nowrap;padding:9px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);position:sticky;top:0;background:#1b394f;z-index:2}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#1b394f}
+th:first-child{z-index:3}
+tr.active td,tr:hover td{background:#245056}
+.track{background:#0b1c2a;height:9px;min-width:120px;border-radius:4px}
+.bar{background:var(--mint);height:100%;border-radius:4px}
+#timeline .track{min-width:245px}
+#timeline td:nth-child(2){width:55%}
+#plot{display:block;width:100%;height:auto;background:#0c1e2d;margin:12px 0;border-radius:10px}
+.note{color:var(--warm)}
+@media(max-width:760px){.split{display:block}#bits{margin-bottom:16px;grid-template-columns:repeat(2,1fr);font-size:14px}td,th{padding:7px}.fabric{gap:6px}.cards>div{padding:9px}#plot text{font-size:19px}}
+</style></head>
+<body>
+<nav><small>SYNAPSE &nbsp; / &nbsp; DISCOVERY III</small><a href="discovery.html">Previous screen</a><a href="../../docs/DISCOVERY-III.md">Protocol and limits</a></nav>
+<h1>Where should the layer run?</h1>
+<p>Qwen3-4B &middot; 36 transformer layers &middot; Simulated cycles and traffic. No physical speed or power measurements.</p>
+<div class="cards" id="overview"></div>
+<nav><a href="#design">Change the machine</a><a href="#frontier">Pareto set</a><a href="#search">Search history</a><a href="#trace">Execution</a><a href="#policy">P8 policies</a></nav>
+
+<section id="design">
+<small>01 &nbsp; / &nbsp; CONFIGURATION</small>
+<div class="flex"><h2>Explore eight design choices</h2><button id="reset">Restore fastest selection</button></div>
+<p>Each switch controls one bit, from left to right. Sharing requires four contexts. All configurations have 1,024 arithmetic lanes, 32 MiB of scratch memory and 8 GiB of backing memory.</p>
+<div class="split">
+<div><h3>Genome &nbsp; <code id="key"></code></h3><div id="bits"></div></div>
+<div>
+<div class="fabric">
+<div>Backing memory<div id="near"></div></div>
+<span>&harr; Fabric &harr;</span>
+<div>Compute clusters<div id="clusters"></div><small id="layout"></small></div>
+</div>
+<p id="organization"></p>
+<p>Phase / prior positions / new tokens / requests / link bytes per cycle / KV bytes per scalar. The first four cases guided selection, the next two checked validation and the last two were reserved for final testing.</p>
+<label>Workload &nbsp; <select id="phase"></select></label>
+<div class="cards" id="work" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr><th>Interface<th>Bytes<th>Relative volume</tr></thead><tbody id="traffic"></tbody></table></div>
+<small>Bytes can cross multiple interfaces. The largest volume need not cause the longest delay.</small>
+</div></div>
+</section>
+
+<section id="frontier">
+<small>02 &nbsp; / &nbsp; FOUR SELECTION WORKLOADS</small>
+<div class="flex"><h2>Trade-offs across designs</h2><label><input id="all" type="checkbox"> Include dominated designs</label></div>
+<p>A design stays on the Pareto frontier if no other design matches or reduces all three totals while strictly reducing at least one. Select a key to load its configuration.</p>
+<p id="standing"></p>
+<div class="scroll"><table><thead><tr><th>Genome<th>Cycles<th>Backing bytes<th>Fabric bytes<th>Pareto</tr></thead><tbody id="ranking"></tbody></table></div>
+</section>
+
+<section id="search">
+<small>03 &nbsp; / &nbsp; MATCHED SEARCH BUDGETS</small>
+<h2>How quickly does search find good designs?</h2>
+<p>RL-A learns which bit to choose next. A proposal earns one point if no earlier proposal dominates it. Each method tries distinct legal designs. Exhaustive scoring runs afterward.</p>
+<div class="flex">
+<label>Seed <select id="seed"></select></label>
+<label>Curve <select id="metric"><option value="cycle_regret">Cycle regret</option><option value="recall">Pareto recall</option></select></label>
+<label>Evaluation <input id="step" type="range" min="1"><output id="stepNumber"></output></label>
+</div>
+<svg id="plot" viewBox="0 0 780 228" role="img" aria-label="Optimizer histories across evaluation count"></svg>
+<div class="scroll"><table><thead><tr><th>Method<th>Latest genome<th>Best cycles<th>Regret<th>Recall<th>Frontier found</tr></thead><tbody id="progress"></tbody></table></div>
+<p>Regret is the extra fraction of cycles above the exhaustive minimum. Recall is the fraction of all Pareto genomes found so far. The dashed line marks the exhaustive target.</p>
+<small>These short runs explore search behavior. Their outcomes do not establish optimizer superiority.</small>
+</section>
+
+<section id="trace">
+<small>04 &nbsp; / &nbsp; FIXED TRACE</small>
+<h2>Which operations occupy the most time?</h2>
+<p id="traceLabel"></p><p id="longest" class="note"></p>
+<div class="scroll"><table><thead><tr><th>Operation<th>Execution timeline<th>Start<th>Cycles<th>Backing B<th>Fabric B<th>Local B<th>Control B<th>MACs</tr></thead><tbody id="timeline"></tbody></table></div>
+<p>Bars show execution intervals. Long durations identify candidates for inspection. Separating arithmetic and transfer bottlenecks requires resource-level timing.</p>
+</section>
+
+<section id="policy">
+<small>05 &nbsp; / &nbsp; P8 &middot; FINAL PREFILL THEN DECODE</small>
+<h2>Does switching layouts pay off?</h2>
+<p>S0-0 holds rows and S0-1 holds columns. S1 chooses by phase, S2 by request, S3 by layer and S4 by observed traffic. RL-B learns from requests. Both oracles omit adaptation costs.</p>
+<p>One substrate can select rows or columns. Compare fixed placement with phase, request, layer and feedback decisions. Charged switching includes synchronization and movement of packed weights. Free bounds assume unavailable foreknowledge or free changes.</p>
+<div class="scroll"><table><thead><tr><th>Policy<th>Total cycles<th>Relative time<th>Switches<th>Overhead cycles</tr></thead><tbody id="adaptive"></tbody></table></div>
+<p>Final sequence &middot; 48 prompt tokens for one request, then three requests with 2,047 prior positions each. Histories are synthetic. Lower totals are better. Compare paid policies separately from ideal bounds.</p>
+</section>
+<section>
+<small>06 &nbsp; / &nbsp; NUMERICAL CHECKS</small>
+<h2>Where did the arithmetic disagree?</h2>
+<p>Counts outside absolute plus relative tolerance, each set to 0.00002, on four pinned positions. These checks cover intermediate tensors. They cannot establish accuracy on new prompts or final logits.</p>
+<div class="cards" id="numeric"></div>
+</section>
+<script>
+const data=@DATA@;
+const $=id=>document.getElementById(id);
+const fmt=x=>x==null?'—':x.toLocaleString('en-US');
+const pct=x=>(100*x).toFixed(2)+'%';
+const search=data.search,oracle=search.exhaustive;
+const keys=Object.keys(oracle.space).sort((a,b)=>oracle.space[a][0]-oracle.space[b][0]||a.localeCompare(b));
+const best=keys[0];
+const palette=['#81e7c6','#8ebeff','#ffbf78','#ddadff'];
+function add(parent,tag,text=''){
+ const node=document.createElement(tag);
+ node.textContent=text;
+ parent.append(node);
+ return node;
+}
+function cards(id,pairs){
+ $(id).replaceChildren();
+ for(const [name,value] of pairs) add(add($(id),'div',name),'strong',fmt(value));
+}
+function bar(cell,value,max,offset=0,color=palette[0]){
+ const track=add(cell,'div');track.className='track';
+ const line=add(track,'div');line.className='bar';
+ line.style.background=color;
+ line.style.width=pct(value/Math.max(1,max));
+ line.style.marginLeft=pct(offset/Math.max(1,max));
+ if(value>0) line.style.minWidth='2px';
+}
+cards('overview',[['Legal designs',keys.length],['Fastest selection',best],['Pareto designs',oracle.frontier.length],['Trials per method',search.trials.filter(t=>t.method==='RL-A').length]]);
+const labels=['KV near memory','Weights near memory','Column partition','Four contexts','Share weights','Eight clusters','Multicast','Double buffer'];
+const bits=labels.map(label=>{
+ const group=add($('bits'),'label'),input=add(group,'input');
+ input.type='checkbox';
+ group.append(' '+label);
+ input.onchange=()=>{
+   if(!bits[3].checked) bits[4].checked=false;
+   load(bits.map(b=>Number(b.checked)).join(''));
+ };
+ return input;
+});
+for(const name of Object.keys(data.phases)) $('phase').add(new Option(name,name));
+let current=best;
+function load(key){
+ current=key;
+ $('key').textContent=key;
+ bits.forEach((b,i)=>b.checked=key[i]==='1');
+ bits[4].disabled=!bits[3].checked;
+ const on=i=>key[i]==='1',count=on(5)?8:4;
+ $('clusters').replaceChildren();
+ for(let i=0;i<count;i++) add($('clusters'),'span','C'+i);
+ $('layout').textContent=(1024/count)+' lanes each · '+(on(2)?'columns':'rows');
+ const near=[on(0)?'KV':'',on(1)?'weights':''].filter(Boolean);
+ $('near').textContent=near.length?'Local work on '+near.join(' + '):'Storage only';
+ $('organization').textContent=[on(3)?'Four contexts':'One context',on(4)?'shared weights':'no weight sharing',
+   on(6)?'multicast':'individual transfers',on(7)?'two buffers':'one buffer'].join(' · ');
+ drawWork();
+ rank();
+}
+function drawWork(){
+ const r=data.phases[$('phase').value][current];
+ if(!r){
+  $('work').textContent='No workload receipt for this combination.';
+  $('traffic').replaceChildren();return;
+ }
+ cards('work',[['Cycles',r.cycles],['Useful MACs',r.macs],['Peak scratch B / cluster',r.scratch]]);
+ $('traffic').replaceChildren();
+ const volumes=[['Backing',r.backing],['Fabric',r.link],['Local',r.local],['Control',r.control]];
+ const max=Math.max(...volumes.map(v=>v[1]));
+ volumes.forEach(([label,bytes],i)=>{
+   const tr=add($('traffic'),'tr');
+   add(tr,'td',label);add(tr,'td',fmt(bytes));bar(add(tr,'td'),bytes,max,0,palette[i]);
+ });
+}
+function rank(){
+ $('ranking').replaceChildren();
+ $('standing').textContent=current+' · '+(oracle.frontier.includes(current)?'On the frontier':'Dominated')+' · '+pct(oracle.space[current][0]/oracle.best_cycles-1)+' extra cycles versus the fastest design.';
+ for(const key of keys){
+   const member=oracle.frontier.includes(key);
+   if(!$('all').checked&&!member)continue;
+   const tr=add($('ranking'),'tr');
+   if(key===current) tr.className='active';
+   add(add(tr,'td'),'button',key).onclick=()=>{load(key);$('design').scrollIntoView()};
+   for(const v of oracle.space[key]) add(tr,'td',fmt(v));
+   add(tr,'td',member?'Yes':'—');
+ }
+}
+$('phase').onchange=drawWork;
+$('all').onchange=rank;
+$('reset').onclick=()=>load(best);
+load(best);
+
+for(const seed of search.seeds) $('seed').add(new Option(seed,seed));
+$('step').max=$('step').value=search.budget;
+function svg(tag,attrs,text=''){
+ const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+ el.textContent=text;$('plot').append(el);
+}
+function progress(){
+ const trials=search.trials.filter(t=>t.seed===Number($('seed').value));
+ const metric=$('metric').value,step=Number($('step').value);
+ const target=metric==='recall'?1:0;
+ const max=target||Math.max(.01,...trials.flatMap(t=>t.history.map(h=>h[metric])));
+ const x=s=>96+648*(s-1)/Math.max(1,search.budget-1),y=v=>188-158*v/max;
+ $('stepNumber').textContent=step;
+ $('progress').replaceChildren();$('plot').replaceChildren();
+ for(const v of [0,max/2,max]){
+  svg('line',{x1:96,x2:744,y1:y(v),y2:y(v),stroke:v===target?'white':'#294659','stroke-dasharray':v===target?'5 5':'none'});
+  svg('text',{x:88,y:y(v)+5,fill:'#bad0e0','text-anchor':'end'},(v*100).toFixed(1)+'%');
+ }
+ for(const s of [1,Math.ceil(search.budget/2),search.budget]) svg('text',{x:x(s),y:214,fill:'#bad0e0','text-anchor':'middle'},s);
+ svg('line',{x1:x(step),x2:x(step),y1:18,y2:194,stroke:'#bad0e0'});
+ trials.forEach((t,i)=>{
+  const h=t.history[step-1],color=palette[i];
+  const points=t.history.map((p,j)=>x(j+1)+','+y(p[metric])).join(' ');
+  svg('polyline',{points,stroke:color,fill:'none','stroke-width':3});
+  svg('circle',{cx:x(step),cy:y(h[metric]),r:5,fill:color});
+  const tr=add($('progress'),'tr');
+  add(tr,'td',t.method).style.color=color;
+  for(const v of [h.key,fmt(h.best_cycles),pct(h.cycle_regret),pct(h.recall),h.covered+' / '+oracle.frontier.length]) add(tr,'td',v);
+ });
+}
+$('seed').onchange=$('metric').onchange=$('step').oninput=progress;
+progress();
+
+$('traceLabel').textContent='Layer 1 · 16-token prefill · Static selection '+best+'. This trace is independent of the switches above.';
+const end=Math.max(...data.trace.map(e=>e.end));
+const totals=new Map();
+for(const e of data.trace){
+ const duration=e.end-e.start,tr=add($('timeline'),'tr');
+ totals.set(e.op,(totals.get(e.op)||0)+duration);
+ add(tr,'td',e.op);
+ bar(add(tr,'td'),duration,end,e.start);
+ for(const n of [e.start,duration,e.backing,e.link,e.local,e.control,e.macs]) add(tr,'td',fmt(n));
+}
+const leader=[...totals].sort((a,b)=>b[1]-a[1])[0];
+if(leader) $('longest').textContent='Largest summed operation duration · '+leader[0]+' · '+fmt(leader[1])+' cycles';
+const peak=Math.max(...data.adaptive.map(p=>p.cycles));
+for(const p of data.adaptive){
+ const tr=add($('adaptive'),'tr');
+ add(tr,'td',p.name);add(tr,'td',fmt(p.cycles));
+ bar(add(tr,'td'),p.cycles,peak,0,palette[1]);
+ add(tr,'td',fmt(p.switches));add(tr,'td',fmt(p.overhead));
+}
+cards('numeric',[['Rows vs columns',data.numeric.rows_vs_columns],['Rows vs FP32',data.numeric.rows_vs_fp32],['Columns vs FP32',data.numeric.columns_vs_fp32]]);
+</script>
+</body></html>

@@ -1,8 +1,10 @@
 # Mission handoff • 15 December 2026
 
-**Current direction.** Read [Architecture Discovery II](DISCOVERY-II.md) and [the Phase II close](PHASE-II-CLOSE.md). P1 is frozen at d8638ba. T-0010 supersedes earlier optimization priorities. T-0008 still governs hardware work. Earlier instructions below retain historical context.
+**Current direction.** Read [Discovery III](DISCOVERY-III.md). I-0003 rejected paid adaptation. Isolate the last-layer FP32 misses before promotion. Preserve T-0008.
 
-**Latest decision.** [C-0131](../claims/C-0131.md) leaves A2 open. See the [evidence guide](DISCOVERY-EVIDENCE.md) for reproduction and the boundary between the native projection tests and the synthetic timing holdout.
+**Previous direction.** Read [Architecture Discovery II](DISCOVERY-II.md) and [the Phase II close](PHASE-II-CLOSE.md). P1 is frozen at d8638ba. T-0010 supersedes earlier optimization priorities. T-0008 still governs hardware work. Earlier instructions below retain historical context.
+
+**Previous decision.** [C-0131](../claims/C-0131.md) leaves A2 open. See the [evidence guide](DISCOVERY-EVIDENCE.md) for reproduction and the boundary between the native projection tests and the synthetic timing holdout.
 
 **Owner resource update.** Maximum eight CPU cores at 75 percent aggregate and GPU utilization at most 75 percent. Keep children within one shared pool. The lead used six logical processors for the offline finish. The earlier benchmarks were collected before the update. A threshold check at launch cannot enforce GPU utilization during a kernel. No more local GPU launches until T-0008 is satisfied. Do not change global device settings or interfere with other jobs.
 
