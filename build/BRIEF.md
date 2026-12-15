@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 47: 10 assumed, 6 reported, 2 checked, 14 computed, 15 derived |
-| Questions | 6 open or proposed, of 20 |
+| Claims | 49: 10 assumed, 6 reported, 4 checked, 14 computed, 15 derived |
+| Questions | 6 open or proposed, of 21 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 37: 37 extract |
 | Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 15 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 16 neutral |
 
 ## What has been overturned
 
@@ -69,6 +69,8 @@ Nothing yet.
 - [C-0045](../claims/C-0045.md) · computation, computed · Among 2025 exact Q-0019 cases computed on 2026-12-15, the orthogonal inverse certifies 27 false non-gains. With the known cross-effect caps instead, 326 cases are unresolved and no decisive label contradicts the generating work. None of these counts describes…
 - [C-0046](../claims/C-0046.md) · observation, checked · In the 2026-12-15 Q-0015 pilot on the local RTX 3070 Ti, the median common-event-to-serial device-envelope ratios across four unprofiled processes were 0.627 and 0.624 for the two submission orders. Each process contributed five measured paired rounds per ord…
 - [C-0047](../claims/C-0047.md) · observation, checked · In six successful one-pair Nsight Systems captures on the local RTX 3070 Ti on 2026-12-15, the recorded kernel interval intersection was 0 ns in both serial controls, both cross-stream dependency controls and both common-event variants. All captures passed fu…
+- [C-0048](../claims/C-0048.md) · observation, checked · In the eight fresh unprofiled Q-0020 processes on the local RTX 3070 Ti on 2026-12-15, both block-order-1 processes had median common-event-to-serial device time ratios above 2.24 in both submission orders. Each of the six other processes had both ratios belo…
+- [C-0049](../claims/C-0049.md) · observation, checked · All 80 common-event measured pairs in eight matched full process profiles on 2026-12-15 had positive kernel envelope intersection. All 160 measured serial or dependency-separated pairs had zero intersection. The four order-1 process-by-submission-order overla…
 
 ## Open questions
 
@@ -79,7 +81,7 @@ Nothing yet.
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
 | [Q-0015](../questions/Q-0015.md) | Can the local CUDA reference separate realized overlap from scheduling and transfer cost? | proposed | actionable · data | Freeze matched solo, ordered, dependency-separated and concurrent kernel controls with identical inputs and checked outputs. Register a separate local copy control and an independent trace review. Draft method |
-| [Q-0020](../questions/Q-0020.md) | Does the local CUDA overlap outcome persist across orders and matched process profiles? | proposed | actionable · data | Repeat the fixed order and profiling matrix in the protocol. Test repeatability of order 1 and whether the matched profile observes overlap while its dependency controls remain ordered. |
+| [Q-0021](../questions/Q-0021.md) | Does the first submitted CUDA schedule predict later common-event performance within one process? | proposed | actionable · data | Cross a single checked primer schedule with two fixed later block orders. Compare matched device envelopes and warmed traces under a frozen decision rule. |
 
 ## Iterations under way
 

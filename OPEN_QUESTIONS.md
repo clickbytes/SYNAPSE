@@ -42,11 +42,11 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Freeze matched solo, ordered, dependency-separated and concurrent kernel controls with identical inputs and checked outputs. Register a separate local copy control and an independent trace review. Draft method
 
-## Q-0020 · Does the local CUDA overlap outcome persist across orders and matched process profiles?
+## Q-0021 · Does the first submitted CUDA schedule predict later common-event performance within one process?
 
-**Status:** proposed · **Needs:** data · [record](questions/Q-0020.md)
+**Status:** proposed · **Needs:** data · [record](questions/Q-0021.md)
 
-**What would close it.** Repeat the fixed order and profiling matrix in the protocol. Test repeatability of order 1 and whether the matched profile observes overlap while its dependency controls remain ordered.
+**What would close it.** Cross a single checked primer schedule with two fixed later block orders. Compare matched device envelopes and warmed traces under a frozen decision rule.
 
 ## Settled
 
@@ -64,3 +64,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0017](questions/Q-0017.md) · Can the energy optimum disagree with the fastest phase policy at identical work? · answered by C-0038, C-0039
 - [Q-0018](questions/Q-0018.md) · Does mean resource demand preserve phase rankings for heterogeneous workloads? · answered by C-0041, C-0042
 - [Q-0019](questions/Q-0019.md) · Can cross-coupled rate probes reverse a scheduling decision without revealing a bad fit? · answered by C-0044, C-0045
+- [Q-0020](questions/Q-0020.md) · Does the local CUDA overlap outcome persist across orders and matched process profiles? · answered by C-0048, C-0049

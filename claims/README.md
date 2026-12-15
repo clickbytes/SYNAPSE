@@ -53,3 +53,5 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0045](../claims/C-0045.md) | Bounded cross-effect inversion preserves uncertainty in false rejections | computation | computed | unknown | not compared |
 | [C-0046](../claims/C-0046.md) | Unprofiled CUDA common-event envelopes improved in aggregate but reversed in one process | observation | checked | unknown | not compared |
 | [C-0047](../claims/C-0047.md) | Single-pair CUDA profile captures showed zero overlap in all six observed schedules | observation | checked | unknown | not compared |
+| [C-0048](../claims/C-0048.md) | The slow common-event block order replicated in two independent sweeps | observation | checked | unknown | not compared |
+| [C-0049](../claims/C-0049.md) | Positive matched-profile overlap occurred in both fast and slow CUDA pairs | observation | checked | unknown | not compared |
