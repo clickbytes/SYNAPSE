@@ -6,6 +6,8 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+- [neutral] Q-0030 finds that the frozen compute-duration penalty predicts six held-out adverse cells while the memory and pooled penalties fail the registered gate. C-0061 limits the result to this CUDA workload family.
+
 - [neutral] Q-0005 separates first-token timing from completion in a conserved linear FIFO model. C-0004 and C-0005 bound the comparison and motivate a shared phase-aware control. The synthetic result does not adjudicate the hardware hypothesis.
 - [neutral] Q-0006 replaces the shared whole-request FIFO control with prefill priority at decode-operation boundaries. C-0007 gives a sufficient first-token bound. C-0008 shows the new control can lose on request completion even while advancing first token.
 - [neutral] Q-0007 charges per-fragment decode overhead. C-0010 and C-0012 bound the modeled shared scheduler. C-0011 preserves a counterexample to assuming that each individual first-token time worsens monotonically with overhead.
