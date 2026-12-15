@@ -66,8 +66,9 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 ## What is happening now
 
 - No iteration has been closed yet.
-- No additional question is ready for the project to take up unaided.
-- Choose the first question for the branch `version/0.1` with the author.
+- Recommended next: [Q-0011](questions/Q-0011.md) When are resource-based scheduling decisions robust to bounded probe error?
+  - Needs: data
+  - To be worked on the branch `version/0.1`
 
 ## What has been overturned
 
@@ -105,6 +106,7 @@ Nothing has been refuted yet.
 
 | Needs | Open |
 | --- | --- |
+| data (the project can do these unaided) | Q-0011 When are resource-based scheduling decisions robust to bounded probe error? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration<br>T-0002 Choose M01 model, exact build and execution budget<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 | author, Q-0001 | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity?<br>Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU? |
 
