@@ -1,0 +1,345 @@
+{
+  "schema": "synapse-matched-operator/0.1",
+  "status": "complete",
+  "identity": [
+    "0000:01:00.0",
+    "8.6",
+    13020,
+    13020,
+    130700
+  ],
+  "stream_checksum": "25005873763975168",
+  "cells": {
+    "recurrence-own": {
+      "classes": {
+        "faster": 4,
+        "slower": 0,
+        "mixed": 0
+      },
+      "median_ratios": {
+        "cm": 0.6432343088102622,
+        "mc": 0.6349822550625102
+      },
+      "median_solo_ms": {
+        "gemm": 0.191487998,
+        "stream": 0.326143995
+      }
+    },
+    "recurrence-other": {
+      "classes": {
+        "faster": 0,
+        "slower": 4,
+        "mixed": 0
+      },
+      "median_ratios": {
+        "cm": 2.1922147888957344,
+        "mc": 2.213574827614693
+      },
+      "median_solo_ms": {
+        "gemm": 0.19300799800000001,
+        "stream": 0.327680007
+      }
+    },
+    "gemm-own": {
+      "classes": {
+        "faster": 0,
+        "slower": 0,
+        "mixed": 4
+      },
+      "median_ratios": {
+        "cm": 0.9652611637624247,
+        "mc": 0.9694136614256355
+      },
+      "median_solo_ms": {
+        "gemm": 0.1759039985,
+        "stream": 0.325504005
+      }
+    },
+    "gemm-other": {
+      "classes": {
+        "faster": 0,
+        "slower": 0,
+        "mixed": 4
+      },
+      "median_ratios": {
+        "cm": 0.9756859195611705,
+        "mc": 0.9760386344487971
+      },
+      "median_solo_ms": {
+        "gemm": 0.1828159985,
+        "stream": 0.33057600249999997
+      }
+    }
+  },
+  "median_paired_route_contrast": {
+    "recurrence": {
+      "cm": 1.5491128973059691,
+      "mc": 1.572373020825713
+    },
+    "gemm": {
+      "cm": 0.0057873919309557875,
+      "mc": 0.007489532915140151
+    }
+  },
+  "recurrence_positive_control": true,
+  "gemm_transfer_absent": true,
+  "operator_contrast_passes": true,
+  "processes": [
+    {
+      "kernel": "recurrence",
+      "route": "own",
+      "block": 0,
+      "position": 0,
+      "ratios": {
+        "cm": 0.6481422604323733,
+        "mc": 0.6503818756646172
+      },
+      "classification": "faster",
+      "solo_ms": {
+        "gemm": 0.184320003,
+        "stream": 0.322560012
+      },
+      "stdout_sha256": "f0fa8133c2a672c5eeccfc3491ddeb2e80a9915e4f24ac7390ccdb39d86bcbe5"
+    },
+    {
+      "kernel": "recurrence",
+      "route": "other",
+      "block": 0,
+      "position": 1,
+      "ratios": {
+        "cm": 2.1975731457561984,
+        "mc": 2.1912822343732183
+      },
+      "classification": "slower",
+      "solo_ms": {
+        "gemm": 0.186368003,
+        "stream": 0.326656014
+      },
+      "stdout_sha256": "5f4c28f669377251c47149c1da0817a523ff342f052188dbb84ca4c47a5c0e8b"
+    },
+    {
+      "kernel": "gemm",
+      "route": "own",
+      "block": 0,
+      "position": 2,
+      "ratios": {
+        "cm": 0.964865729346091,
+        "mc": 0.9498941050647883
+      },
+      "classification": "mixed",
+      "solo_ms": {
+        "gemm": 0.168960005,
+        "stream": 0.324351996
+      },
+      "stdout_sha256": "4209f0527feb7770dc347d9e934eb3970858e2a1983731e1019bf3732633c3e8"
+    },
+    {
+      "kernel": "gemm",
+      "route": "other",
+      "block": 0,
+      "position": 3,
+      "ratios": {
+        "cm": 0.9754199442998487,
+        "mc": 0.9613820579458737
+      },
+      "classification": "mixed",
+      "solo_ms": {
+        "gemm": 0.189439997,
+        "stream": 0.350208014
+      },
+      "stdout_sha256": "1fcc06207a770cbf770e059809b7bd3dd0ba639fbb40e2bafdf0f9c13ff38057"
+    },
+    {
+      "kernel": "gemm",
+      "route": "other",
+      "block": 1,
+      "position": 0,
+      "ratios": {
+        "cm": 0.9666771670869122,
+        "mc": 0.9696969747187789
+      },
+      "classification": "mixed",
+      "solo_ms": {
+        "gemm": 0.183359995,
+        "stream": 0.331775993
+      },
+      "stdout_sha256": "e65741295dd4c8af2fda3e98ac4f115c71f4f55b8707ff07d96f182d35729d5d"
+    },
+    {
+      "kernel": "gemm",
+      "route": "own",
+      "block": 1,
+      "position": 1,
+      "ratios": {
+        "cm": 0.9656565981787583,
+        "mc": 0.9679333319500115
+      },
+      "classification": "mixed",
+      "solo_ms": {
+        "gemm": 0.182272002,
+        "stream": 0.328704
+      },
+      "stdout_sha256": "92bd2af43baaf96b135a44de8a909395b65f8e28842718d62c24315957304778"
+    },
+    {
+      "kernel": "recurrence",
+      "route": "other",
+      "block": 1,
+      "position": 2,
+      "ratios": {
+        "cm": 2.232558341995121,
+        "mc": 2.235867420856168
+      },
+      "classification": "slower",
+      "solo_ms": {
+        "gemm": 0.199647993,
+        "stream": 0.328704
+      },
+      "stdout_sha256": "1ca032418e204fdedeb1b800cbd30005033585e83780478e725ec21af165901f"
+    },
+    {
+      "kernel": "recurrence",
+      "route": "own",
+      "block": 1,
+      "position": 3,
+      "ratios": {
+        "cm": 0.6383263571881511,
+        "mc": 0.6352339261021953
+      },
+      "classification": "faster",
+      "solo_ms": {
+        "gemm": 0.200895995,
+        "stream": 0.329791993
+      },
+      "stdout_sha256": "4f23dd208c27fe5e0d141efb1687456dc395397c618690d08788a0df70eba365"
+    },
+    {
+      "kernel": "gemm",
+      "route": "own",
+      "block": 2,
+      "position": 0,
+      "ratios": {
+        "cm": 0.9817877555882105,
+        "mc": 0.9829953562228401
+      },
+      "classification": "mixed",
+      "solo_ms": {
+        "gemm": 0.182080001,
+        "stream": 0.320511997
+      },
+      "stdout_sha256": "14585cc4ff38bcc844d3c9671b02fc17bb81a080deff4572fd807632875293e1"
+    },
+    {
+      "kernel": "gemm",
+      "route": "other",
+      "block": 2,
+      "position": 1,
+      "ratios": {
+        "cm": 0.9759518948224923,
+        "mc": 0.9864881187755645
+      },
+      "classification": "mixed",
+      "solo_ms": {
+        "gemm": 0.182272002,
+        "stream": 0.329376012
+      },
+      "stdout_sha256": "5d25d90b51ea1a6a07707041ee8ac8b5d67763191712b36cc0229268ec4ccc1c"
+    },
+    {
+      "kernel": "recurrence",
+      "route": "own",
+      "block": 2,
+      "position": 2,
+      "ratios": {
+        "cm": 0.6380615227471572,
+        "mc": 0.6337598802650868
+      },
+      "classification": "faster",
+      "solo_ms": {
+        "gemm": 0.198655993,
+        "stream": 0.327679992
+      },
+      "stdout_sha256": "1b05ecfaeb27a294c3e8f552e9051587e4198dd2f47a0c2937222e89e70a89fe"
+    },
+    {
+      "kernel": "recurrence",
+      "route": "other",
+      "block": 2,
+      "position": 3,
+      "ratios": {
+        "cm": 2.1868564320352704,
+        "mc": 2.1778724271625403
+      },
+      "classification": "slower",
+      "solo_ms": {
+        "gemm": 0.184,
+        "stream": 0.32457599
+      },
+      "stdout_sha256": "3feed43ffc1e62f70ad660407433822bcb549758f0e2c29ef5466ab6f78b08a7"
+    },
+    {
+      "kernel": "recurrence",
+      "route": "other",
+      "block": 3,
+      "position": 0,
+      "ratios": {
+        "cm": 2.1838383695501413,
+        "mc": 2.242662817550228
+      },
+      "classification": "slower",
+      "solo_ms": {
+        "gemm": 0.199680001,
+        "stream": 0.329728007
+      },
+      "stdout_sha256": "6de3b025d7b4cba8c5fc26381e9f71317d35f92d96f9c88a16dd4f3417bf84f3"
+    },
+    {
+      "kernel": "recurrence",
+      "route": "own",
+      "block": 3,
+      "position": 1,
+      "ratios": {
+        "cm": 0.6558044763133619,
+        "mc": 0.6347305840228249
+      },
+      "classification": "faster",
+      "solo_ms": {
+        "gemm": 0.184320003,
+        "stream": 0.324607998
+      },
+      "stdout_sha256": "d947403530e6508f3c0a058e9154f408b06cd97a27446a2346b7d47b15b45476"
+    },
+    {
+      "kernel": "gemm",
+      "route": "other",
+      "block": 3,
+      "position": 2,
+      "ratios": {
+        "cm": 0.9765957529433921,
+        "mc": 0.9823802941788153
+      },
+      "classification": "mixed",
+      "solo_ms": {
+        "gemm": 0.171808004,
+        "stream": 0.317375988
+      },
+      "stdout_sha256": "3ffbfc622f492adc220907ccf792c5596b1ab5c4524db3d57e34b601821e3902"
+    },
+    {
+      "kernel": "gemm",
+      "route": "own",
+      "block": 3,
+      "position": 3,
+      "ratios": {
+        "cm": 0.9563144286987422,
+        "mc": 0.9708939909012595
+      },
+      "classification": "mixed",
+      "solo_ms": {
+        "gemm": 0.169727996,
+        "stream": 0.326656014
+      },
+      "stdout_sha256": "5519ef86ff6826038273be330830118b82b772344856bcb1739bb0e4204b17b6"
+    }
+  ]
+}

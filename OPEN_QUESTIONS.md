@@ -36,12 +36,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio rule. Use matched unprofiled runs to evaluate the ratio. An eligible contrast at or below the predeclared factor counts against the prediction within these conditions. Failure to establish the actual work, boundary or comparable conditions leaves the contrast inconclusive. Keep profiler diagnostics separate and retain replay, cache and clock settings. A latency contrast alone leaves cache residency, translation effects and DRAM traffic unresolved.
 
-## Q-0036 · Does the recurrence route effect survive inside the matched SGEMM benchmark runner?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0036.md)
-
-**What would close it.** Test the existing recurrence as a positive control alongside the 1024 square SGEMM, with both primer routes at requested eight connections. Compare each operator only with its own same-work serial schedule.
-
 ## Settled
 
 - [Q-0005](questions/Q-0005.md) · Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget? · answered by C-0004, C-0005
@@ -75,3 +69,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0033](questions/Q-0033.md) · Does the local timing regime follow stream roles when they change inside a warm process? · answered by C-0064
 - [Q-0034](questions/Q-0034.md) · Does a faster measured pair also preserve both operator completion times? · answered by C-0065
 - [Q-0035](questions/Q-0035.md) · Is the warm timing class visible during the first cycle after stream roles change? · answered by C-0066
+- [Q-0036](questions/Q-0036.md) · Does the recurrence route effect survive inside the matched SGEMM benchmark runner? · answered by C-0067

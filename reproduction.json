@@ -934,7 +934,7 @@
         "benchmarks/summarize_completion_tradeoff.py": "9913d2b0bb40aa9191011a738c1b26f41c9d6707c573fc899aa74b37d32e1a4d",
         "benchmarks/summarize_nvml_no_worker.py": "230be93138c22412fa9d0c8081e57310a3bff1cc13322b24abbf0f366ddb3cad",
         "benchmarks/summarize_phase_energy.py": "e1960e6f23085078972e68d8c28bf32b75fe6e0b686ce0557cf13fe34365f58c",
-        "benchmarks/summarize_phase_gemm.py": "1b1e5034b788ac7c554da29189a45008acb5581c613d96d567c0f047ed0e1bd5",
+        "benchmarks/summarize_phase_gemm.py": "407396f5e2bf557c5f3650ffaffd5ae59c1296a95e06c047f7bc4bc9934a5d4e",
         "benchmarks/summarize_phase_penalty.py": "82afb465f7dce9af7fafa2e9471945e6e718210d551a237c453818a394225ace",
         "benchmarks/summarize_phase_primers.py": "53103c929bce72970513d25327b2352e75899f0b474bd910b43f6abd8d70bffb",
         "benchmarks/summarize_phase_shape.py": "b36eaceb5b882e528924d9b7f2f65fe6760258d26da523c5031282a0e9aa4b23",

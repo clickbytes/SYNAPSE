@@ -13,6 +13,65 @@ MODES = ("gemm", "stream", "serial_cm", "serial_mc", "common_cm", "common_mc")
 EXECUTABLE_SHA256 = "bfabc9c8f250d466bec735778d42b441df4d69bbdf411c0739c5bb562572f777"
 
 
+def score_capture(raw, stem, n, block, route, identity, stream_checksum, compute_kernel=None):
+    compute_checksum = "6593691321856" if compute_kernel == "recurrence" else str(n ** 3 * 25 // 4)
+    lines = raw.splitlines()
+    if len(lines) != 43 or any(not line.strip() for line in lines):
+        raise ValueError(f"{stem}: incomplete JSONL")
+    measured = {}
+    for i, line in enumerate(lines):
+        row = _decode_json(line, stem)
+        if not isinstance(row, dict):
+            raise ValueError(f"{stem}: invalid record")
+        j = i - 1
+        rotated = (j % 6 + (3 if block >= 2 else 0)) % 6
+        mode = "gemm" if i == 0 else MODES[rotated if block % 2 == 0 else 5 - rotated]
+        expected = {"schema": "synapse-phase-gemm-probe/0.1", "mode": mode, "n": n,
+                    "prime_route": route, "block": block, "iteration": 0 if i == 0 else j // 6 + 1,
+                    "order_index": 0 if i == 0 else j % 6 + 1,
+                    "warmup": True if i == 0 else j // 6 < 2, "device_ordinal": 0,
+                    "module_loading": "EAGER", "memory_words": 16777216, "correct": True}
+        if compute_kernel is not None:
+            expected["compute_kernel"] = compute_kernel
+        if any(type(row.get(k)) is not type(v) or row.get(k) != v for k, v in expected.items()):
+            raise ValueError(f"{stem}: invalid metadata or correctness at row {i + 1}")
+        ident = tuple(row.get(k) for k in ("pci", "sm", "runtime_version", "driver_version", "cublas_version"))
+        if (not all(isinstance(v, str) and v for v in ident[:2]) or
+                any(type(v) is not int or v <= 0 for v in ident[2:])):
+            raise ValueError(f"{stem}: invalid device or library identity")
+        if identity is not None and ident != identity:
+            raise ValueError(f"{stem}: identity differs")
+        identity = ident
+        envelope = row.get("device_envelope_ms")
+        if not finite_positive(envelope) or type(row.get("host_ns")) is not int or row["host_ns"] <= 0:
+            raise ValueError(f"{stem}: invalid timing")
+        for role in ("gemm", "stream"):
+            active = mode != ("stream" if role == "gemm" else "gemm")
+            duration, checksum = row.get(role + "_completion_ms"), row.get(role + "_checksum")
+            if active:
+                if (not finite_positive(duration) or duration > envelope + .001 or not isinstance(checksum, str)
+                        or not checksum.isascii() or not checksum.isdigit()):
+                    raise ValueError(f"{stem}: invalid {role} output")
+                if role == "gemm" and checksum != compute_checksum:
+                    raise ValueError(f"{stem}: incorrect compute checksum")
+                if role == "stream":
+                    if stream_checksum is not None and stream_checksum != checksum:
+                        raise ValueError(f"{stem}: stream checksum differs")
+                    stream_checksum = checksum
+            elif duration is not None or checksum is not None:
+                raise ValueError(f"{stem}: unexpected {role} output")
+        if i and not row["warmup"]:
+            measured[(row["iteration"], mode)] = envelope
+    ratios = {d: median(measured[(r, "common_" + d)] / measured[(r, "serial_" + d)] for r in range(3, 8))
+              for d in ("cm", "mc")}
+    if any(not finite_positive(v) for v in ratios.values()):
+        raise ValueError(f"{stem}: invalid ratio")
+    classification = "faster" if all(v < .95 for v in ratios.values()) else (
+        "slower" if all(v > 1.05 for v in ratios.values()) else "mixed")
+    solo = {mode: median(measured[(r, mode)] for r in range(3, 8)) for mode in ("gemm", "stream")}
+    return identity, stream_checksum, ratios, classification, solo
+
+
 def summarize(directory):
     directory = Path(directory)
     cells = [(n, connections, route) for n in (512, 1024) for connections in (1, 8) for route in ("other", "own")]
@@ -37,57 +96,8 @@ def summarize(directory):
                             "CUDA_ENABLE_FUNCTION_LAZY_FINALIZATION": None, "CUBLAS_WORKSPACE_CONFIG": None}
             if not isinstance(env, dict) or any(k not in env or env[k] != v for k, v in expected_env.items()):
                 raise ValueError(f"{stem}: environment mismatch")
-            lines = raw.splitlines()
-            if len(lines) != 43 or any(not line.strip() for line in lines):
-                raise ValueError(f"{stem}: incomplete JSONL")
-            measured = {}
-            for i, line in enumerate(lines):
-                row = _decode_json(line, stem)
-                if not isinstance(row, dict):
-                    raise ValueError(f"{stem}: invalid record")
-                j = i - 1
-                rotated = (j % 6 + (3 if block >= 2 else 0)) % 6
-                mode = "gemm" if i == 0 else MODES[rotated if block % 2 == 0 else 5 - rotated]
-                expected = {"schema": "synapse-phase-gemm-probe/0.1", "mode": mode, "n": n,
-                            "prime_route": route, "block": block, "iteration": 0 if i == 0 else j // 6 + 1,
-                            "order_index": 0 if i == 0 else j % 6 + 1,
-                            "warmup": True if i == 0 else j // 6 < 2, "device_ordinal": 0,
-                            "module_loading": "EAGER", "memory_words": 16777216, "correct": True}
-                if any(type(row.get(k)) is not type(v) or row.get(k) != v for k, v in expected.items()):
-                    raise ValueError(f"{stem}: invalid metadata or correctness at row {i + 1}")
-                ident = tuple(row.get(k) for k in ("pci", "sm", "runtime_version", "driver_version", "cublas_version"))
-                if (not all(isinstance(v, str) and v for v in ident[:2]) or
-                        any(type(v) is not int or v <= 0 for v in ident[2:])):
-                    raise ValueError(f"{stem}: invalid device or library identity")
-                if identity is not None and ident != identity:
-                    raise ValueError(f"{stem}: identity differs")
-                identity = ident
-                envelope = row.get("device_envelope_ms")
-                if not finite_positive(envelope) or type(row.get("host_ns")) is not int or row["host_ns"] <= 0:
-                    raise ValueError(f"{stem}: invalid timing")
-                for role in ("gemm", "stream"):
-                    active = mode != ("stream" if role == "gemm" else "gemm")
-                    duration, checksum = row.get(role + "_completion_ms"), row.get(role + "_checksum")
-                    if active:
-                        if (not finite_positive(duration) or duration > envelope + .001 or not isinstance(checksum, str)
-                                or not checksum.isascii() or not checksum.isdigit()):
-                            raise ValueError(f"{stem}: invalid {role} output")
-                        if role == "gemm" and checksum != str(n ** 3 * 25 // 4):
-                            raise ValueError(f"{stem}: incorrect independent GEMM checksum")
-                        if role == "stream":
-                            if stream_checksum is not None and stream_checksum != checksum:
-                                raise ValueError(f"{stem}: stream checksum differs")
-                            stream_checksum = checksum
-                    elif duration is not None or checksum is not None:
-                        raise ValueError(f"{stem}: unexpected {role} output")
-                if i and not row["warmup"]:
-                    measured[(row["iteration"], mode)] = envelope
-            ratios = {d: median(measured[(r, "common_" + d)] / measured[(r, "serial_" + d)] for r in range(3, 8))
-                      for d in ("cm", "mc")}
-            if any(not finite_positive(v) for v in ratios.values()):
-                raise ValueError(f"{stem}: invalid ratio")
-            classification = "faster" if all(v < .95 for v in ratios.values()) else (
-                "slower" if all(v > 1.05 for v in ratios.values()) else "mixed")
+            identity, stream_checksum, ratios, classification, _ = score_capture(
+                raw, stem, n, block, route, identity, stream_checksum)
             processes.append({"block": block, "position": position, "n": n, "connections": connections,
                               "route": route, "ratios": ratios, "classification": classification,
                               "stdout_sha256": hashlib.sha256(raw).hexdigest()})

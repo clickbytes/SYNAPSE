@@ -6,6 +6,8 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+- [neutral] Q-0036 reproduces the strong recurrence and weak SGEMM route contrasts within the same runner at similar solo envelope scales. C-0067 leaves the operator-specific intervention mechanism open.
+
 - [neutral] Q-0035 reaches the registered first-cycle threshold in both warm-role reversal directions. C-0066 preserves a counterexample to immediate class recovery and localizes most changes to the common envelope.
 
 - [neutral] Q-0034 finds that pair latency improvements can delay the operator that completed first in the serial control. C-0065 retains the completion vectors and tolerance sensitivity.
