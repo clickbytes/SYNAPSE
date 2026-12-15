@@ -6,6 +6,12 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.3.0 (2026-12-15)
+
+- [neutral] C-0134 narrows the final layer discrepancy to a sensitivity involving both feed-forward branches.
+- [neutral] C-0135 finds the same row multicast minimum on routed validation. Q-learning missed the training optimum in five trials.
+- [neutral] C-0136 bounds projection energy without establishing a physical advantage.
+
 ## 0.2.0 (2026-12-15)
 
 - [against] C-0133 rejects paid adaptive layout selection on the locked 36-layer sequence. Even the free oracle ties fixed rows.

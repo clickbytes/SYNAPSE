@@ -166,6 +166,9 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0131](../claims/C-0131.md) | Held-out service reverses projection order and leaves A2 unselected | computation | computed | unknown | not compared |
 | [C-0132](../claims/C-0132.md) | Complete layer replay agrees across ownership modes but misses FP32 at depth 36 | computation | computed | unknown | not compared |
 | [C-0133](../claims/C-0133.md) | Fixed rows match the free layout oracle on the locked complete-layer screen | computation | computed | unknown | not compared |
+| [C-0134](../claims/C-0134.md) | Common residuals leave final layer disagreement sensitive to both feed-forward branches | computation | computed | unknown | not compared |
+| [C-0135](../claims/C-0135.md) | Row multicast retains the cycle minimum across four routed service grids | computation | computed | unknown | not compared |
+| [C-0136](../claims/C-0136.md) | Energy bounds expose a bus versus tree break-even without establishing power | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -175,4 +178,3 @@ The questions this work has not settled, each with what would close it and what 
 | --- | --- | --- | --- | --- |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
 | [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
-| [Q-0042](../questions/Q-0042.md) | Does the row design remain competitive under routed reductions and energy limits? | proposed | active · I-0004 | Enumerate the locked space, test the selected design on new cases, isolate last-layer error and audit energy feasibility. |

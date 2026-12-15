@@ -1,0 +1,106 @@
+{
+  "11011011000": {
+    "delta": {
+      "cycles": 0,
+      "macs": 0,
+      "backing": 0,
+      "local": 0,
+      "control": 0,
+      "reduction_adds": 0,
+      "other_link": 0
+    },
+    "projection_hop_ratio": "1",
+    "nonprojection_no_smaller": true
+  },
+  "11011011010": {
+    "delta": {
+      "cycles": 18540072,
+      "macs": 0,
+      "backing": 0,
+      "local": 0,
+      "control": 0,
+      "reduction_adds": 0,
+      "other_link": 0
+    },
+    "projection_hop_ratio": "179/56",
+    "nonprojection_no_smaller": true
+  },
+  "11011011100": {
+    "delta": {
+      "cycles": 3921516,
+      "macs": 0,
+      "backing": 0,
+      "local": 0,
+      "control": 0,
+      "reduction_adds": 0,
+      "other_link": 0
+    },
+    "projection_hop_ratio": "149/56",
+    "nonprojection_no_smaller": true
+  },
+  "11011011110": {
+    "delta": {
+      "cycles": 3921516,
+      "macs": 0,
+      "backing": 0,
+      "local": 0,
+      "control": 0,
+      "reduction_adds": 0,
+      "other_link": 0
+    },
+    "projection_hop_ratio": "149/56",
+    "nonprojection_no_smaller": true
+  },
+  "11111011001": {
+    "delta": {
+      "cycles": 51891228,
+      "macs": 0,
+      "backing": 0,
+      "local": 2079129600,
+      "control": 5806080,
+      "reduction_adds": 165888000,
+      "other_link": 0
+    },
+    "projection_hop_ratio": "73/28",
+    "nonprojection_no_smaller": true
+  },
+  "11111011011": {
+    "delta": {
+      "cycles": 57331188,
+      "macs": 0,
+      "backing": 0,
+      "local": 2079129600,
+      "control": 5806080,
+      "reduction_adds": 165888000,
+      "other_link": 0
+    },
+    "projection_hop_ratio": "13/4",
+    "nonprojection_no_smaller": true
+  },
+  "11111011101": {
+    "delta": {
+      "cycles": 42637644,
+      "macs": 0,
+      "backing": 0,
+      "local": 2079129600,
+      "control": 5806080,
+      "reduction_adds": 165888000,
+      "other_link": 0
+    },
+    "projection_hop_ratio": "45/16",
+    "nonprojection_no_smaller": true
+  },
+  "11111011111": {
+    "delta": {
+      "cycles": 42637644,
+      "macs": 0,
+      "backing": 0,
+      "local": 2079129600,
+      "control": 5806080,
+      "reduction_adds": 165888000,
+      "other_link": 0
+    },
+    "projection_hop_ratio": "45/16",
+    "nonprojection_no_smaller": true
+  }
+}

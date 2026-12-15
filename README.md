@@ -67,15 +67,14 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.3.0**, in progress, draft: this is not a release. The last released version is 0.2.0, on 2026-12-15.
+**Version 0.3.0**, released 2026-12-15.
 
 ## What is happening now
 
-- Last closed iteration: [I-0003](iterations/I-0003.md) Does costed adaptive placement beat fixed ownership on complete Qwen layers?
-  - Question: [Q-0041](questions/Q-0041.md) Does costed adaptive placement beat fixed ownership on complete Qwen layers?
-  - Decision: Reject the prediction and answer Q-0041 within this screen.
-  - Direction of its changes: against
-- Under way: [I-0004](iterations/I-0004.md) Does the row design remain competitive under routed reductions and energy limits? · running · on the branch `version/0.3`
+- Last closed iteration: [I-0004](iterations/I-0004.md) Does the row design remain competitive under routed reductions and energy limits?
+  - Question: [Q-0042](questions/Q-0042.md) Does the row design remain competitive under routed reductions and energy limits?
+  - Decision: Accept the bounded cycle prediction.
+  - Direction of its changes: neutral
 - Recommended next: [Q-0038](questions/Q-0038.md) Does the CUDA route effect follow the primer operator or the scored operator?
   - Needs: data
   - To be worked on the branch `version/0.4`
@@ -86,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-133 claims stand: 12 assumed, 6 reported, 28 checked, 72 computed, 15 derived.
+136 claims stand: 12 assumed, 6 reported, 28 checked, 75 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -221,19 +220,22 @@ Nothing has been refuted yet.
 - [C-0131](claims/C-0131.md) · computation, computed · On the frozen two-request 1152-position service grid at least one shortlisted genome remained nondominated in every case.
 - [C-0132](claims/C-0132.md) · computation, computed · On four Qwen3-4B positions the two FP64 ownership decompositions agree within tolerance across all 36 layers.
 - [C-0133](claims/C-0133.md) · computation, computed · On the locked simulated 36-layer sequence fixed rows on 11011011 tie the free placement oracle.
+- [C-0134](claims/C-0134.md) · computation, computed · In the four-position layer 35 replay, forcing the same FP32 residual leaves 17 output misses per decomposition.
+- [C-0135](claims/C-0135.md) · computation, computed · 11011011000 minimizes summed simulated cycles in all four two-workload validation grids of 1152 designs.
+- [C-0136](claims/C-0136.md) · computation, computed · On the two validation cases, row tree projection traffic is 149/56 times the row bus traffic in byte-hops.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
 | data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>T-0010 Compare computational organizations in Architecture Discovery II |
-| active I-0004 | Q-0042 Does the row design remain competitive under routed reductions and energy limits? |
 | blocked | T-0008 Design a verifiably capped continuation for the interrupted control study |
 
 ## Recent versions
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.3.0 | 2026-12-15 | [I-0004](iterations/I-0004.md) | Q-0042 Does the row design remain competitive under routed reductions and energy limits? | Accept the bounded cycle prediction. | no | neutral | [v0.3.0](https://github.com/clickbytes/SYNAPSE/tree/v0.3.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.3.0) |
 | 0.2.0 | 2026-12-15 | [I-0003](iterations/I-0003.md) | Q-0041 Does costed adaptive placement beat fixed ownership on complete Qwen layers? | Reject the prediction and answer Q-0041 within this screen. | no | against | [v0.2.0](https://github.com/clickbytes/SYNAPSE/tree/v0.2.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.2.0) |
 | 0.1.0 | 2026-12-15 | [I-0001](iterations/I-0001.md) | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | Accept the local margin only. | yes | against | [v0.1.0](https://github.com/clickbytes/SYNAPSE/tree/v0.1.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.1.0) |
 
