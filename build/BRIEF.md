@@ -9,7 +9,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | | |
 | --- | --- |
 | Claims | 66: 10 assumed, 6 reported, 21 checked, 14 computed, 15 derived |
-| Questions | 4 open or proposed, of 35 |
+| Questions | 5 open or proposed, of 36 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 41: 41 extract |
@@ -97,6 +97,7 @@ Nothing yet.
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
+| [Q-0036](../questions/Q-0036.md) | Does the recurrence route effect survive inside the matched SGEMM benchmark runner? | proposed | actionable · data | Test the existing recurrence as a positive control alongside the 1024 square SGEMM, with both primer routes at requested eight connections. Compare each operator only with its own same-work serial schedule. |
 
 ## Iterations under way
 
