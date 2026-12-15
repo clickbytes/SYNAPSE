@@ -79,7 +79,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-71 claims stand: 12 assumed, 6 reported, 24 checked, 14 computed, 15 derived.
+72 claims stand: 12 assumed, 6 reported, 25 checked, 14 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -152,12 +152,13 @@ Nothing has been refuted yet.
 - [C-0069](claims/C-0069.md) · assumption, assumed · Fixed teacher-forced tokens can stand in for dense inference phase timing at a matched shape on this model.
 - [C-0070](claims/C-0070.md) · observation, checked · On 2026-12-15 logical CPU 2 gave DERIVED small/large useful read ratios 4.452 and 5.401 across two reversed blocks, nine MEASURED times per process.
 - [C-0071](claims/C-0071.md) · assumption, assumed · For screening only, assume dense proxy work and effective phase efficiencies transfer between nearby lengths, and the explicit cost coefficients in simulations/search.py bound a hypothetical design domain.
+- [C-0072](claims/C-0072.md) · observation, checked · On 2026-12-15 the RTX 3070 Ti gave a DERIVED 2.014 large/small ratio of median event time per dependent hop in one unprofiled process.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0004 Does a larger device-resident chain increase dependent-load latency on the reference GPU?<br>Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0039 Can a bounded design beat both matched references on unseen shapes?<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
+| data (the project can do these unaided) | Q-0003 Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?<br>Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0039 Can a bounded design beat both matched references on unseen shapes?<br>T-0005 Verify captured M01 output against manifest build and workload before accepting results |
 
 ## Recent versions
 

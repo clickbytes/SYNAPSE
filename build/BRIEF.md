@@ -8,8 +8,8 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 71: 12 assumed, 6 reported, 24 checked, 14 computed, 15 derived |
-| Questions | 4 open or proposed, of 39 |
+| Claims | 72: 12 assumed, 6 reported, 25 checked, 14 computed, 15 derived |
+| Questions | 3 open or proposed, of 39 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 1: 1 closed |
 | Sources | 41: 41 extract |
@@ -93,13 +93,13 @@ Nothing yet.
 - [C-0069](../claims/C-0069.md) · assumption, assumed · Fixed teacher-forced tokens can stand in for dense inference phase timing at a matched shape on this model.
 - [C-0070](../claims/C-0070.md) · observation, checked · On 2026-12-15 logical CPU 2 gave DERIVED small/large useful read ratios 4.452 and 5.401 across two reversed blocks, nine MEASURED times per process.
 - [C-0071](../claims/C-0071.md) · assumption, assumed · For screening only, assume dense proxy work and effective phase efficiencies transfer between nearby lengths, and the explicit cost coefficients in simulations/search.py bound a hypothetical design domain.
+- [C-0072](../claims/C-0072.md) · observation, checked · On 2026-12-15 the RTX 3070 Ti gave a DERIVED 2.014 large/small ratio of median event time per dependent hop in one unprofiled process.
 
 ## Open questions
 
 | Id | Question | Status | Needs or iteration | What would close it |
 | --- | --- | --- | --- | --- |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | actionable · data | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
-| [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | actionable · data | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
 | [Q-0039](../questions/Q-0039.md) | Can a bounded design beat both matched references on unseen shapes? | proposed | actionable · data | Freeze a design before test, compare both phases and evaluate physical and numerical uncertainty. Withhold a positive finding if feasibility or quality is speculative. |
 

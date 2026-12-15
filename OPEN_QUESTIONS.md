@@ -10,12 +10,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and backend. A reproducible protocol incompatibility or verified failure of a predeclared correctness, residency or resource constraint counts against feasibility for that configuration. Missing data, merely requested offload or unverified input equivalence leave the comparison inconclusive.
 
-## Q-0004 · Does a larger device-resident chain increase dependent-load latency on the reference GPU?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0004.md)
-
-**What would close it.** After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio rule. Use matched unprofiled runs to evaluate the ratio. An eligible contrast at or below the predeclared factor counts against the prediction within these conditions. Failure to establish the actual work, boundary or comparable conditions leaves the contrast inconclusive. Keep profiler diagnostics separate and retain replay, cache and clock settings. A latency contrast alone leaves cache residency, translation effects and DRAM traffic unresolved.
-
 ## Q-0038 · Does the CUDA route effect follow the primer operator or the scored operator?
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0038.md)
@@ -32,6 +26,7 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
 - [Q-0002](questions/Q-0002.md) · Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? · answered by C-0070
+- [Q-0004](questions/Q-0004.md) · Does a larger device-resident chain increase dependent-load latency on the reference GPU? · answered by C-0072
 - [Q-0005](questions/Q-0005.md) · Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget? · answered by C-0004, C-0005
 - [Q-0006](questions/Q-0006.md) · Does bounded decode blocking erase the static split first-token advantage against a shared phase-aware scheduler? · answered by C-0007, C-0008
 - [Q-0007](questions/Q-0007.md) · How does decode fragment overhead change the shared-first guarantee and individual first-token times? · answered by C-0010, C-0011, C-0012

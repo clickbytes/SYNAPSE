@@ -98,6 +98,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0069](../claims/C-0069.md) | Fixed token replay approximates the selected inference phases | assumption | assumed | unknown | not compared |
 | [C-0070](../claims/C-0070.md) | Both pilot blocks exceed the useful read-rate margin | observation | checked | unknown | not compared |
 | [C-0071](../claims/C-0071.md) | A phase roofline and proxy design costs can screen fixed-token inference | assumption | assumed | unknown | not compared |
+| [C-0072](../claims/C-0072.md) | Device dependent hop time more than doubles across the registered footprints | observation | checked | unknown | not compared |
 
 ## 3. What is open
 
@@ -106,6 +107,5 @@ The questions this work has not settled, each with what would close it and what 
 | Id | Question | Status | Needs or iteration | What would close it |
 | --- | --- | --- | --- | --- |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | actionable · data | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
-| [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | actionable · data | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
 | [Q-0039](../questions/Q-0039.md) | Can a bounded design beat both matched references on unseen shapes? | proposed | actionable · data | Freeze a design before test, compare both phases and evaluate physical and numerical uncertainty. Withhold a positive finding if feasibility or quality is speculative. |
