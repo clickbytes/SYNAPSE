@@ -8,11 +8,17 @@ clickbytes
 
 ## Abstract
 
-*Not yet written.* State the question, what the records support and what they do not. An abstract says the results that run against the hypothesis in the same paragraph as those that run for it.
+Can a searched transformer specialist outperform both physical references under comparable constraints? Fixed-token CPU and CUDA measurements show footprint sensitivity and a numerical failure at a longer prompt. The selected fused dataflow candidate loses under adverse service assumptions. The reference model also misses its prediction targets. The records support a negative result for this screen, with no silicon or energy claim (C-0070 through C-0078).
 
 ## 1. The hypothesis
 
-*Not yet written.* The formulation is kept in `HYPOTHESIS.md`; this section argues for it. Prose here explains and connects. It never adds a claim: a claim is a record, and the tables below are rendered from the records.
+D-0002 adopts H-SYNAPSE-001. A specialist might improve locality, scheduling or execution enough to outweigh its storage and communication costs. This version tests only one bounded search. A useful counterexample is a single held-out phase on which the selected design loses at the registered adverse service rate.
+
+### Reference and design evidence
+
+I-0001 found a consistent direction but variable magnitude for the read-rate contrast. The companion GPU chain also slowed at the larger footprint. Neither measurement identifies physical traffic. Matched inference therefore uses its own timed boundary, with numerical gates checked before comparison. The short-prompt result concerns teacher forcing and leaves free generation unresolved.
+
+C-0074 separates optimizer performance from candidate validity. C-0075 and C-0076 distinguish an ineligible pair from the shorter comparisons. The failure of reference transfer (C-0077) limits how much a nominal design result can establish. The adverse-case failure (C-0078) independently rules out robust dominance for the frozen selection. A better experiment must separate device effects from concurrent workstation activity and validate the proposed arithmetic.
 
 ### 1.1 Decisions in force
 
@@ -102,6 +108,10 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0073](../claims/C-0073.md) | Both affinity classes pass the local useful-read contrast despite unstable large-buffer rates | observation | checked | unknown | not compared |
 | [C-0074](../claims/C-0074.md) | Evolution narrowly lowers all three paired screening minima under assumed costs | computation | computed | unknown | not compared |
 | [C-0075](../claims/C-0075.md) | The paired numerical screen fails at 1152 despite matching top logits | observation | checked | unknown | not compared |
+| [C-0076](../claims/C-0076.md) | Ten short prompts pass endpoint tolerances but two change greedy token identity | observation | checked | unknown | not compared |
+| [C-0077](../claims/C-0077.md) | All four reference phase models miss the held-out tail target | computation | computed | unknown | not compared |
+| [C-0078](../claims/C-0078.md) | The frozen specialist fails to dominate under adverse service assumptions | computation | computed | unknown | not compared |
+| [C-0079](../claims/C-0079.md) | A current-rate correction has only two complete follow-up pairs | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -109,7 +119,5 @@ The questions this work has not settled, each with what would close it and what 
 
 | Id | Question | Status | Needs or iteration | What would close it |
 | --- | --- | --- | --- | --- |
-| [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | actionable · data | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
-| [Q-0039](../questions/Q-0039.md) | Can a bounded design beat both matched references on unseen shapes? | proposed | actionable · data | Freeze a design before test, compare both phases and evaluate physical and numerical uncertainty. Withhold a positive finding if feasibility or quality is speculative. |
 | [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |

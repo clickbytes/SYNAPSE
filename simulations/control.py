@@ -141,6 +141,11 @@ def collect(root):
 
 
 def audit(root):
+    current = json.loads((root / "identity.json").read_text())
+    reference = json.loads((BASE / "quality.json").read_text())["builds"]["corrected"]
+    for field in ("model", "files", "revision", "size"):
+        require(current[field] == reference[field], "S3 build changed")
+    missing = []
     fit = json.loads((BASE / "fit.json").read_text())
     rows = []
     excluded = []
@@ -149,6 +154,13 @@ def audit(root):
         d = root / str(n)
         c = d / "control"
         checks = []
+        if not all(
+            (path / (b + ".receipt")).exists()
+            for b in ("cpu", "gpu")
+            for path in (d, c)
+        ):
+            missing.append(n)
+            continue
         for folder, length, reps in ((c, 384, 3), (d, n, 5)):
             for b in ("cpu", "gpu"):
                 r = json.loads((folder / (b + ".receipt")).read_text())
@@ -163,13 +175,14 @@ def audit(root):
         quality[str(n)] = checks
         if not eligible(checks):
             excluded.append(n)
-            continue
         for b in ("cpu", "gpu"):
             pred = forecast(fit[b], n, c, b)
             require(
                 pred == json.loads((d / ("forecast-" + b + ".json")).read_text()),
                 "forecast drift",
             )
+            if n in excluded:
+                continue
             for k, t in observed(d, b).items():
                 a, v = pred[k]
                 rows.append(
@@ -200,7 +213,20 @@ def audit(root):
                             p90=float(np.percentile(e, 90)),
                         )
                     )
+    complete = len(rows) == 4 * len(TARGETS)
     return dict(
+        missing=missing,
+        passed=all(
+            e["median"] <= 20 and e["p90"] <= 35
+            for e in stats
+            if e["model"] == "corrected"
+        )
+        if complete
+        else None,
+        improved=median(r["corrected_error"] for r in rows)
+        < median(r["original_error"] for r in rows)
+        if complete
+        else None,
         rows=rows,
         excluded=excluded,
         quality=quality,

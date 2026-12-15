@@ -10,7 +10,7 @@ Nothing.
 
 ## Work the project can do unaided
 
-- [T-0005](tasks/T-0005.md) · Verify captured M01 output against manifest build and workload before accepting results · needs data · raised in 0.1.0
+- [T-0008](tasks/T-0008.md) · Design a verifiably capped continuation for the interrupted control study · needs data · raised in 0.1.0
 
 ## Work that needs someone or something outside
 
@@ -22,4 +22,4 @@ Nothing.
 
 ## Closed
 
-6 done.
+7 done.

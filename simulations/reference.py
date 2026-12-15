@@ -157,6 +157,16 @@ def design(g, n):
     return row
 
 
+def archived_registration(file):
+    from zipfile import ZipFile
+    with ZipFile(BASE/"as-run.zip") as archive:
+        raw=archive.read(file.name)
+    # Verify the original bytes and the reversible correction of
+    # Windows mojibake in the display copy. No substantive substitutions.
+    require(raw.decode("utf8").encode("cp1252").decode("utf8").replace("\r\n","\n")==file.read_text(encoding="utf8"),"registration differs")
+    return hashlib.sha256(raw).hexdigest()
+
+
 def evaluate(root, stage):
     require(stage in SPLIT, "unknown split")
     if stage != "train":
@@ -177,6 +187,8 @@ def evaluate(root, stage):
                 f.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
             ).hexdigest(),
         }
+        if f.name=="protocol.md":
+            variants.add(archived_registration(f))
         if f.name == "matched.cpp" and b"n % 64 " in f.read_bytes():
             fixed = f.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
             variants = {
@@ -210,7 +222,7 @@ def evaluate(root, stage):
         require(
             continued["registration"]
             in (
-                sha(reg),
+                sha(reg), archived_registration(reg),
                 hashlib.sha256(
                     reg.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
                 ).hexdigest(),

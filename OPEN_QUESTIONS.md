@@ -4,23 +4,11 @@
 
 Generated from the question records in `questions/`: where the thinking forks, what would close each fork, and what it needs.
 
-## Q-0003 · Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0003.md)
-
-**What would close it.** Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and backend. A reproducible protocol incompatibility or verified failure of a predeclared correctness, residency or resource constraint counts against feasibility for that configuration. Missing data, merely requested offload or unverified input equivalence leave the comparison inconclusive.
-
 ## Q-0038 · Does the CUDA route effect follow the primer operator or the scored operator?
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0038.md)
 
 **What would close it.** Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes.
-
-## Q-0039 · Can a bounded design beat both matched references on unseen shapes?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0039.md)
-
-**What would close it.** Freeze a design before test, compare both phases and evaluate physical and numerical uncertainty. Withhold a positive finding if feasibility or quality is speculative.
 
 ## Q-0040 · Does repeating the token sequence explain the 1152-token endpoint discrepancy?
 
@@ -32,6 +20,7 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
 - [Q-0002](questions/Q-0002.md) · Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? · answered by C-0070
+- [Q-0003](questions/Q-0003.md) · Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? · answered by C-0075, C-0076
 - [Q-0004](questions/Q-0004.md) · Does a larger device-resident chain increase dependent-load latency on the reference GPU? · answered by C-0072
 - [Q-0005](questions/Q-0005.md) · Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget? · answered by C-0004, C-0005
 - [Q-0006](questions/Q-0006.md) · Does bounded decode blocking erase the static split first-token advantage against a shared phase-aware scheduler? · answered by C-0007, C-0008
@@ -66,3 +55,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0035](questions/Q-0035.md) · Is the warm timing class visible during the first cycle after stream roles change? · answered by C-0066
 - [Q-0036](questions/Q-0036.md) · Does the recurrence route effect survive inside the matched SGEMM benchmark runner? · answered by C-0067
 - [Q-0037](questions/Q-0037.md) · Can the CUDA stream priority hint recover operator readiness without slowing the pair? · answered by C-0068
+- [Q-0039](questions/Q-0039.md) · Can a bounded design beat both matched references on unseen shapes? · answered by C-0077, C-0078

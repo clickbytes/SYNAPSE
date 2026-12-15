@@ -1,4 +1,4 @@
-# Q-0039 â€¢ S3 validation of current-service correction
+# Q-0039 • S3 validation of current-service correction
 
 15 December 2026. Preserve S2. All four validation groups miss the p90 target. CPU decode at 256 has a 45.89% absolute error. At 768, CUDA prefill has a 73.28% error while host and GPU activity varies. A fixed service rate may be inadequate under desktop contention. These are associations. No additional training or A1 selection is permitted.
 

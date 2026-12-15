@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 75: 12 assumed, 6 reported, 27 checked, 15 computed, 15 derived |
-| Questions | 4 open or proposed, of 40 |
+| Claims | 79: 12 assumed, 6 reported, 28 checked, 18 computed, 15 derived |
+| Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 1: 1 closed |
 | Sources | 41: 41 extract |
 | Open tasks | 1, of which 0 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 34 neutral |
+| Changes, by the way each cut | 1 against, 0 for, 35 neutral |
 
 ## What has been overturned
 
@@ -97,14 +97,16 @@ Nothing yet.
 - [C-0073](../claims/C-0073.md) · observation, checked · On 2026-12-15 logical CPUs 2 and 12 both exceeded the 1.20 small/large useful read margin for 256 KiB versus 64 MiB in the hierarchy sweep. DERIVED medians were 95.33 versus 11.84 and 42.89 versus 14.48 GB/s respectively.
 - [C-0074](../claims/C-0074.md) · computation, computed · On 2026-12-15, at 500 legal evaluations per run across three paired seeds, evolutionary search lowered the SPECULATIVE worst normalized time by less than 0.005 percent relative to random search in each pair.
 - [C-0075](../claims/C-0075.md) · observation, checked · On 2026-12-15 Qwen3-4B Q4_K_M at 1152 tokens failed Q-0003 endpoint agreement. DERIVED RMSE was 0.35704 after prefill and 0.19004 after continuation against a 0.15 limit. Top IDs agreed at both endpoints.
+- [C-0076](../claims/C-0076.md) · observation, checked · On 2026-12-15 ten of ten short prompts met both warm endpoint gates. Greedy IDs differed at two of twenty endpoints despite matched submitted IDs. At 128 tokens, DERIVED CPU rates were 78.19 and 9.93 tok/s versus CUDA 3258.18 and 115.03 for prefill and decode…
+- [C-0077](../claims/C-0077.md) · computation, computed · On 2026-12-15 the frozen reference model missed the 35 percent p90 absolute time error gate for all four phase and device groups in validation and again in test.
+- [C-0078](../claims/C-0078.md) · computation, computed · On 2026-12-15 the frozen A1 under 0.70 service lost three of six phase-rate comparisons with observed GPU medians on S2 test shapes. This rejects robust dominance for the selected design in this scenario.
+- [C-0079](../claims/C-0079.md) · computation, computed · On 2026-12-15 only two of the three S3 shapes completed. The DERIVED pooled median absolute time error over eight phase and backend observations changed from 13.37 to 12.86 percent. Neither registered decision is available.
 
 ## Open questions
 
 | Id | Question | Status | Needs or iteration | What would close it |
 | --- | --- | --- | --- | --- |
-| [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | actionable · data | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
-| [Q-0039](../questions/Q-0039.md) | Can a bounded design beat both matched references on unseen shapes? | proposed | actionable · data | Freeze a design before test, compare both phases and evaluate physical and numerical uncertainty. Withhold a positive finding if feasibility or quality is speculative. |
 | [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
 
 ## Iterations under way

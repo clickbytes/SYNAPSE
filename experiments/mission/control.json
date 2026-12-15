@@ -1,0 +1,206 @@
+{
+  "missing": [
+    704
+  ],
+  "passed": null,
+  "improved": null,
+  "rows": [
+    {
+      "context": 192,
+      "backend": "cpu",
+      "phase": "pp",
+      "observed": 2495.894,
+      "original": 2440.9091598430523,
+      "corrected": 2758.58069569705,
+      "original_error": 2.2030118329122717,
+      "corrected_error": 10.524753683331522
+    },
+    {
+      "context": 192,
+      "backend": "cpu",
+      "phase": "tg",
+      "observed": 3197.0026,
+      "original": 3357.314913527688,
+      "corrected": 4048.033202654847,
+      "original_error": 5.014456776722298,
+      "corrected_error": 26.61964061758497
+    },
+    {
+      "context": 192,
+      "backend": "gpu",
+      "phase": "pp",
+      "observed": 111.3819,
+      "original": 36.92106189464672,
+      "corrected": 65.66112527431353,
+      "original_error": 66.85182970065449,
+      "corrected_error": 41.048657569754575
+    },
+    {
+      "context": 192,
+      "backend": "gpu",
+      "phase": "tg",
+      "observed": 297.2102,
+      "original": 242.88389163787988,
+      "corrected": 270.2629448476592,
+      "original_error": 18.278749639857615,
+      "corrected_error": 9.066732956116851
+    },
+    {
+      "context": 448,
+      "backend": "cpu",
+      "phase": "pp",
+      "observed": 6634.764,
+      "original": 5752.853406106263,
+      "corrected": 5694.066393580568,
+      "original_error": 13.2922677263839,
+      "corrected_error": 14.17831299529919
+    },
+    {
+      "context": 448,
+      "backend": "cpu",
+      "phase": "tg",
+      "observed": 3824.6681,
+      "original": 3407.547051259437,
+      "corrected": 3383.243567368138,
+      "original_error": 10.906071790662386,
+      "corrected_error": 11.541512128382115
+    },
+    {
+      "context": 448,
+      "backend": "gpu",
+      "phase": "pp",
+      "observed": 117.1785,
+      "original": 87.01735409577294,
+      "corrected": 148.26703060136686,
+      "original_error": 25.73948796428275,
+      "corrected_error": 26.530917020926914
+    },
+    {
+      "context": 448,
+      "backend": "gpu",
+      "phase": "tg",
+      "observed": 284.8353,
+      "original": 246.51791984548626,
+      "corrected": 287.12244932290776,
+      "original_error": 13.452468902033477,
+      "corrected_error": 0.8029725679744582
+    }
+  ],
+  "excluded": [],
+  "quality": {
+    "192": [
+      {
+        "rmse": 0.10597611940044088,
+        "maximum": 0.3542799949645996,
+        "cosine": 0.9996724355133393,
+        "same_top": true
+      },
+      {
+        "rmse": 0.06306397668479782,
+        "maximum": 0.2769632339477539,
+        "cosine": 0.9999031212485306,
+        "same_top": true
+      },
+      {
+        "rmse": 0.05525617670024634,
+        "maximum": 0.27820563316345215,
+        "cosine": 0.9998929606226764,
+        "same_top": true
+      },
+      {
+        "rmse": 0.051326216909611797,
+        "maximum": 0.25638818740844727,
+        "cosine": 0.9999074340808255,
+        "same_top": true
+      }
+    ],
+    "448": [
+      {
+        "rmse": 0.10597611940044088,
+        "maximum": 0.3542799949645996,
+        "cosine": 0.9996724355133393,
+        "same_top": true
+      },
+      {
+        "rmse": 0.06306397668479782,
+        "maximum": 0.2769632339477539,
+        "cosine": 0.9999031212485306,
+        "same_top": true
+      },
+      {
+        "rmse": 0.05583474869102888,
+        "maximum": 0.25413334369659424,
+        "cosine": 0.9999028090080222,
+        "same_top": true
+      },
+      {
+        "rmse": 0.052873310358294366,
+        "maximum": 0.2499096393585205,
+        "cosine": 0.9998599344919575,
+        "same_top": true
+      }
+    ]
+  },
+  "stats": [
+    {
+      "backend": "cpu",
+      "phase": "pp",
+      "model": "original",
+      "median": 7.747639779648086,
+      "p90": 12.183342137036737
+    },
+    {
+      "backend": "cpu",
+      "phase": "pp",
+      "model": "corrected",
+      "median": 12.351533339315356,
+      "p90": 13.812957064102424
+    },
+    {
+      "backend": "cpu",
+      "phase": "tg",
+      "model": "original",
+      "median": 7.960264283692342,
+      "p90": 10.316910289268378
+    },
+    {
+      "backend": "cpu",
+      "phase": "tg",
+      "model": "corrected",
+      "median": 19.080576372983543,
+      "p90": 25.111827768664686
+    },
+    {
+      "backend": "gpu",
+      "phase": "pp",
+      "model": "original",
+      "median": 46.29565883246862,
+      "p90": 62.74059552701732
+    },
+    {
+      "backend": "gpu",
+      "phase": "pp",
+      "model": "corrected",
+      "median": 33.789787295340744,
+      "p90": 39.596883514871806
+    },
+    {
+      "backend": "gpu",
+      "phase": "tg",
+      "model": "original",
+      "median": 15.865609270945546,
+      "p90": 17.7961215660752
+    },
+    {
+      "backend": "gpu",
+      "phase": "tg",
+      "model": "corrected",
+      "median": 4.934852762045654,
+      "p90": 8.240356917302613
+    }
+  ],
+  "pooled": {
+    "original": 13.372368314208689,
+    "corrected": 12.859912561840652
+  }
+}

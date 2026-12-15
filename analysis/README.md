@@ -38,3 +38,18 @@ A simulation lives in `simulations/<model>/` with a README that states the quest
 ### Local CUDA measurement replay
 
 Run `python -m benchmarks.replay_cuda_evidence` from the repository root to verify the retained summaries for Q-0027 through Q-0034. The command recomputes all eight summaries from archives and, for Q-0032, from the Q-0020 and Q-0026 trace projections. It compares all fields with the committed summaries. The native `python research.py reproduce` manifest also checks the source, evidence and reference summary digests before running this replay. The code only reads archives and uses temporary storage. It launches no CUDA programs and requires no GPU.
+
+## First architecture comparison
+
+| Record | Script | Input | Command | Check |
+| --- | --- | --- | --- | --- |
+| C-0070, C-0072, C-0073 | analysis/replay.py | pilot and idle archives, hierarchy and device JSONL | python -m analysis.replay | Both journals and all primitive cells |
+| C-0074 | simulations/search.py | TRAIN, SPACE, POLICY, SEEDS | python simulations/search.py ../repeat-search | Compare designs and histories, excluding elapsed optimizer time |
+| C-0075, C-0076 | analysis/quality.py | initial.zip and paired.zip | python -m analysis.replay | Binary ledger, token traces, vectors, placement and repetitions |
+| C-0077 | simulations/reference.py | fit.json and paired phases | python -m analysis.replay | Shapes, service coefficients, residuals and errors |
+| C-0078 | simulations/stress.py and analysis/comparison.py | Frozen genome and summary | python -m simulations.stress then python -m analysis.comparison | Adverse gate, thresholds and tables |
+
+[Evidence and commands](../experiments/mission/README.md) include acquisition, hardware collection, replay and uncertainty. The diagnostic operations export never enters the fit.
+
+
+C-0079 uses simulations/control.py on controls.zip. The command python -m simulations.control ../controls replays saved forecasts and reports incomplete coverage.

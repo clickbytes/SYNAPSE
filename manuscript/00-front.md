@@ -6,4 +6,4 @@ clickbytes
 
 ## Abstract
 
-*Not yet written.* State the question, what the records support and what they do not. An abstract says the results that run against the hypothesis in the same paragraph as those that run for it.
+Can a searched transformer specialist outperform both physical references under comparable constraints? Fixed-token CPU and CUDA measurements show footprint sensitivity and a numerical failure at a longer prompt. The selected fused dataflow candidate loses under adverse service assumptions. The reference model also misses its prediction targets. The records support a negative result for this screen, with no silicon or energy claim (C-0070 through C-0078).

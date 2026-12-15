@@ -1,4 +1,4 @@
-# SYNAPSE-A1 â€¢ exploratory freeze, 15 December 2026
+# SYNAPSE-A1 • exploratory freeze, 15 December 2026
 
 Q-0039. The canonical design is [2c325a5f1672a16ff76c](search/best.json), selected by the registered rule at b538047 before any matched inference. All design outputs are SPECULATIVE. Independent review checked population, split, seeds and ranking. To keep test shapes untouched, selection uses proxy costs only. Reference validation cannot retroactively calibrate the design.
 
@@ -6,4 +6,4 @@ Twelve fused dataflow clusters on a mesh each hold 512 KiB, twelve engines of 12
 
 The registered 3000 evaluations yielded 2809 distinct legal proxy designs, 49 on the area/power/normalized-time frontier. Evolution narrowly won all three paired minima at Level 0. No practical general superiority follows. The selected design is dominated at Level 0. At Level 1, each serial block streams tiles through external memory, mesh and the slower of SRAM and arithmetic with two slots and dispatch barriers. The pessimistic worst time ratio to a nominal SIMD anchor was 1.05525 versus 1.06425 for the best random audit. Values above one mean slower. Uniform rate scaling offers limited discrimination. Neither this anchor nor its utilization coefficients are measured hardware.
 
-Do not infer physical viability from 198.78 mmÂ² or 109.47 W. They are scenario costs without a process library, synthesis, timing closure or energy validation. External dies excluded from area. Confirm actual unpack and reductions, fabric contention, thermal margin and numerical fidelity before hardware investment.
+Do not infer physical viability from 198.78 mm² or 109.47 W. They are scenario costs without a process library, synthesis, timing closure or energy validation. External dies excluded from area. Confirm actual unpack and reductions, fabric contention, thermal margin and numerical fidelity before hardware investment.

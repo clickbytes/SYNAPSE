@@ -81,3 +81,7 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0073](../claims/C-0073.md) | Both affinity classes pass the local useful-read contrast despite unstable large-buffer rates | observation | checked | unknown | not compared |
 | [C-0074](../claims/C-0074.md) | Evolution narrowly lowers all three paired screening minima under assumed costs | computation | computed | unknown | not compared |
 | [C-0075](../claims/C-0075.md) | The paired numerical screen fails at 1152 despite matching top logits | observation | checked | unknown | not compared |
+| [C-0076](../claims/C-0076.md) | Ten short prompts pass endpoint tolerances but two change greedy token identity | observation | checked | unknown | not compared |
+| [C-0077](../claims/C-0077.md) | All four reference phase models miss the held-out tail target | computation | computed | unknown | not compared |
+| [C-0078](../claims/C-0078.md) | The frozen specialist fails to dominate under adverse service assumptions | computation | computed | unknown | not compared |
+| [C-0079](../claims/C-0079.md) | A current-rate correction has only two complete follow-up pairs | computation | computed | unknown | not compared |

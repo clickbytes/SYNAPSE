@@ -1,5 +1,11 @@
 # SYNAPSE
 
+## First architecture comparison
+
+The frozen candidate failed the adverse performance test. Neither physical feasibility nor an energy advantage has been established. The measured CPU and CUDA references also exposed numerical and timing limits.
+
+[Research report](experiments/mission/report.md) | [Held-out results](experiments/mission/comparison.md) | [Offline dashboard](dashboard/index.html) | [Reproduction guide](experiments/mission/README.md)
+
 ## Ask your assistant
 
 - “Continue from the last handoff. Tell me what changed and which decision needs me.”
