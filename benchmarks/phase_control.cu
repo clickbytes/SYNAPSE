@@ -1,4 +1,5 @@
 // Candidate Q15 collector. No execution or performance claim follows from this source.
+#include <cuda.h>
 #include <cuda_runtime.h>
 #include <chrono>
 #include <cstdint>
@@ -84,7 +85,8 @@ void launch_memory(Resources & r, cudaStream_t stream) {
 
 void trial(Resources & r, const Mode & mode, unsigned iteration, unsigned order_index, int block, bool warmup, bool trace,
            const cudaDeviceProp & prop, const char * bus, int runtime, int driver,
-           const std::vector<std::uint32_t> & expected_input, std::vector<std::uint32_t> & host_memory) {
+           const std::vector<std::uint32_t> & expected_input, std::vector<std::uint32_t> & host_memory,
+           bool swap_workers = false) {
     const auto rounds = kRounds;
     checked(cudaMemsetAsync(r.compute_out, 0xa5, kComputeCount * sizeof(std::uint32_t), r.control), "reset compute");
     checked(cudaMemsetAsync(r.memory_out, 0xa5, kWords * sizeof(std::uint32_t), r.control), "reset memory");
@@ -93,7 +95,8 @@ void trial(Resources & r, const Mode & mode, unsigned iteration, unsigned order_
     checked(cudaEventRecord(r.start, r.control), "start marker");
     checked(cudaStreamWaitEvent(r.compute, r.start, 0), "compute start wait");
     checked(cudaStreamWaitEvent(r.memory, r.start, 0), "memory start wait");
-    cudaStream_t cs = r.compute, ms = mode.kind == 1 ? r.compute : r.memory;
+    cudaStream_t cs = swap_workers ? r.memory : r.compute;
+    cudaStream_t ms = mode.kind == 1 ? cs : swap_workers ? r.compute : r.memory;
     if (mode.compute_first) {
         if (mode.compute) launch_compute(r, cs, rounds);
         if (mode.kind == 2) checked(cudaStreamWaitEvent(ms, r.compute_done, 0), "memory dependency");
@@ -150,12 +153,14 @@ int main(int argc, char ** argv) {
     int block = -1;
     const char * selected_mode = nullptr;
     const char * primer_name = nullptr;
+    bool swap_primer_stream = false;
     for (int i = 1; i < argc; ++i) {
         if (std::strcmp(argv[i], "--trace-only") == 0) trace = true;
         else if (std::strcmp(argv[i], "--block") == 0 && i + 1 < argc &&
                  std::strlen(argv[i + 1]) == 1 && argv[i + 1][0] >= '0' && argv[i + 1][0] <= '3') block = argv[++i][0] - '0';
         else if (std::strcmp(argv[i], "--mode") == 0 && i + 1 < argc) selected_mode = argv[++i];
         else if (std::strcmp(argv[i], "--prime") == 0 && i + 1 < argc) primer_name = argv[++i];
+        else if (std::strcmp(argv[i], "--swap-prime-stream") == 0) swap_primer_stream = true;
         else { std::fprintf(stderr, "usage: phase_control --block 0|1|2|3 [--prime MODE | --trace-only --mode PAIRED_MODE]\n"); return 2; }
     }
     const Mode * selected = nullptr;
@@ -167,12 +172,18 @@ int main(int argc, char ** argv) {
         if (std::strcmp(primer_name, mode.name) == 0) primer = &mode;
     }
     if (block < 0 || (trace && (!selected || primer_name)) || (!trace && selected_mode) ||
-        (primer_name && !primer)) {
+        (primer_name && !primer) || (swap_primer_stream && (!primer || primer->kind != 0))) {
         std::fprintf(stderr, "invalid block, trace or primer options\n"); return 2;
     }
     try {
         Resources r;
         checked(cudaSetDevice(0), "select device");
+        CUmoduleLoadingMode loading{};
+        if (cuModuleGetLoadingMode(&loading) != CUDA_SUCCESS ||
+            (loading != CU_MODULE_LAZY_LOADING && loading != CU_MODULE_EAGER_LOADING)) {
+            throw std::runtime_error("could not identify CUDA module-loading policy");
+        }
+        std::fprintf(stderr, "module_loading=%s\n", loading == CU_MODULE_LAZY_LOADING ? "LAZY" : "EAGER");
         cudaDeviceProp prop{}; char bus[32]{}; int runtime = 0, driver = 0;
         checked(cudaGetDeviceProperties(&prop, 0), "device properties");
         checked(cudaDeviceGetPCIBusId(bus, sizeof(bus), 0), "PCI identity");
@@ -191,11 +202,14 @@ int main(int argc, char ** argv) {
         std::vector<std::uint32_t> input(kWords), output(kWords);
         for (std::size_t i = 0; i < kWords; ++i) input[i] = static_cast<std::uint32_t>(i) * 31u + 7u;
         checked(cudaMemcpy(r.input, input.data(), kWords * sizeof(std::uint32_t), cudaMemcpyHostToDevice), "upload input");
+        checked(cudaStreamSynchronize(nullptr), "complete input upload before worker submissions");
         if (trace) {
             trial(r, *selected, 1, 1, block, false, true, prop, bus, runtime, driver, input, output);
             return 0;
         }
-        if (primer) trial(r, *primer, 0, 0, block, true, false, prop, bus, runtime, driver, input, output);
+        if (primer) {
+            trial(r, *primer, 0, 0, block, true, false, prop, bus, runtime, driver, input, output, swap_primer_stream);
+        }
         const unsigned total = kWarmup + kSamples;
         for (unsigned iteration = 0; iteration < total; ++iteration) {
             for (unsigned j = 0; j < sizeof(modes) / sizeof(modes[0]); ++j) {
