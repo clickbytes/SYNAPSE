@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 136: 12 assumed, 6 reported, 28 checked, 75 computed, 15 derived |
-| Questions | 3 open or proposed, of 43 |
+| Claims | 140: 12 assumed, 6 reported, 28 checked, 79 computed, 15 derived |
+| Questions | 2 open or proposed, of 43 |
 | Decisions | 2 in force, 0 superseded |
-| Iterations | 5: 1 running, 4 closed |
+| Iterations | 5: 5 closed |
 | Sources | 41: 41 extract |
 | Open tasks | 2, of which 1 are blocked or need outside input |
-| Changes, by the way each cut | 2 against, 0 for, 45 neutral |
+| Changes, by the way each cut | 2 against, 0 for, 47 neutral |
 
 ## What has been overturned
 
@@ -158,6 +158,10 @@ Nothing yet.
 - [C-0134](../claims/C-0134.md) · computation, computed · In the four-position layer 35 replay, forcing the same FP32 residual leaves 17 output misses per decomposition. Forcing both activated gate and up after the common norm removes final misses.
 - [C-0135](../claims/C-0135.md) · computation, computed · 11011011000 minimizes summed simulated cycles in all four two-workload validation grids of 1152 designs.
 - [C-0136](../claims/C-0136.md) · computation, computed · On the two validation cases, row tree projection traffic is 149/56 times the row bus traffic in byte-hops. The bus can lose its communication energy advantage if transmission costs differ.
+- [C-0137](../claims/C-0137.md) · computation, computed · At four owners and two simultaneous bus destinations, the pipelined tree saves 3216996 simulated cycles at equal per-link bandwidth. At equal installed width the bus saves 10695132 cycles.
+- [C-0138](../claims/C-0138.md) · computation, computed · At 64 bytes per beat a full broadcast and the registered tree have equal modeled D-pin charging on the two Qwen3 streams, while repeated enabled groups cost more.
+- [C-0139](../claims/C-0139.md) · computation, computed · Balanced summation within and between quantization blocks reduces final FFN misses against the FP64 calculation from 18 to zero on the four reserved positions.
+- [C-0140](../claims/C-0140.md) · computation, computed · On the observed four positions the two 36-layer FFN schedules produce different final logit hashes but both pass all 151936 last-position comparisons against FP32 and FP64.
 
 ## Open questions
 
@@ -165,11 +169,10 @@ Nothing yet.
 | --- | --- | --- | --- | --- |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
 | [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
-| [Q-0043](../questions/Q-0043.md) | Can fanout costs reverse the row bus ranking under matched projection resources? | proposed | active · I-0005 | Report exact break-even intervals, matched capacity and per-link scenarios, independent packet checks and controlled feed-forward comparisons. Do not equate switched bits to energy. |
 
 ## Iterations under way
 
-- [I-0005](../iterations/I-0005.md) · running · Can fanout costs reverse the row bus ranking under matched projection resources? · on Q-0043
+None.
 
 ## Blocked tasks and tasks needing outside input
 
@@ -177,8 +180,7 @@ Nothing yet.
 
 ## Latest released changes
 
-**0.3.0 (2026-12-15)**
+**0.4.0 (2026-12-15)**
 
-- [neutral] C-0134 narrows the final layer discrepancy to a sensitivity involving both feed-forward branches.
-- [neutral] C-0135 finds the same row multicast minimum on routed validation. Q-learning missed the training optimum in five trials.
-- [neutral] C-0136 bounds projection energy without establishing a physical advantage.
+- [neutral] C-0137 shows a projection ranking reversal across bandwidth matches. C-0138 isolates conditional receiver charging.
+- [neutral] C-0139 finds a local improvement with balanced FP32 sums. C-0140 rejects a strict reduction in final logit misses on a tie.

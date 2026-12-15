@@ -142,3 +142,7 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0134](../claims/C-0134.md) | Common residuals leave final layer disagreement sensitive to both feed-forward branches | computation | computed | unknown | not compared |
 | [C-0135](../claims/C-0135.md) | Row multicast retains the cycle minimum across four routed service grids | computation | computed | unknown | not compared |
 | [C-0136](../claims/C-0136.md) | Energy bounds expose a bus versus tree break-even without establishing power | computation | computed | unknown | not compared |
+| [C-0137](../claims/C-0137.md) | Fanout width accounting reverses the bus and tree ranking | computation | computed | unknown | not compared |
+| [C-0138](../claims/C-0138.md) | Receiver pin charging depends on repeated grants at fixed physical connectivity | computation | computed | unknown | not compared |
+| [C-0139](../claims/C-0139.md) | Balanced FP32 block reduction passes the held-out local FP64 tolerance | computation | computed | unknown | not compared |
+| [C-0140](../claims/C-0140.md) | Propagating FFN reduction schedules through 36 layers changes final logits | computation | computed | unknown | not compared |
