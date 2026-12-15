@@ -4,6 +4,8 @@
 
 One row per released version, newest first. Computed from `CHANGELOG.md`, the iteration and decision records and the repository address in `CITATION.cff`; no tag is read. A version is `0.Y.Z`: `Y` is the iteration, `Z` an erratum to it. The truth about a version is its tag.
 
-No version has been released yet.
+| Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.1.0 | 2026-12-15 | [I-0001](iterations/I-0001.md) | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | Accept the local margin only. | yes | against | [v0.1.0](https://github.com/clickbytes/SYNAPSE/tree/v0.1.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.1.0) |
 
-In progress: version 0.1.0, on the branch `version/0.1`; not released.
+No version is in progress.

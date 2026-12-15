@@ -67,7 +67,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.1.0**, in progress, draft: this is not a release. No version has been released yet.
+**Version 0.1.0**, released 2026-12-15.
 
 ## What is happening now
 
@@ -228,7 +228,9 @@ Nothing has been refuted yet.
 
 ## Recent versions
 
-No version has been released yet.
+| Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.1.0 | 2026-12-15 | [I-0001](iterations/I-0001.md) | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | Accept the local margin only. | yes | against | [v0.1.0](https://github.com/clickbytes/SYNAPSE/tree/v0.1.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.1.0) |
 
 ## What to read
 

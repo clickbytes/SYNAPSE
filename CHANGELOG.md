@@ -6,6 +6,15 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.1.0 (2026-12-15)
+
+- [neutral] C-0131 rejects a single fastest shortlisted layout across the held-out service grid. Both native Q4_K projections passed the numerical gate. No A2 is selected.
+- [neutral] C-0130 compares seven attention and projection organizations and 36 structural configurations. Memory placement reduced communication without guaranteeing lower latency.
+- [neutral] C-0124 through C-0129 verify packed forwarding and expose timing and area tradeoffs. Correcting buffer costs reversed the area ordering. The registered input failed its efficiency gate.
+- [neutral] C-0094 separates memory-side attention link savings from backing reads. C-0104 checks projection rotation against the FP32 tree.
+- [neutral] The executable P1 reference runs 36 Qwen3-4B layers on four positions. C-0085 verifies prompt weight sharing. C-0093 rejects strict FP16 KV equivalence despite unchanged top predictions.
+
+
 - [neutral] I-0002 replaced the untested endpoint signature with a passing archive audit (C-0080). Its cause remains open.
 
 - [against] C-0078 rejects robust A1 dominance on the S2 test. C-0077 also rejects reference transfer.
