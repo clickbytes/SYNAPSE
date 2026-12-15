@@ -149,19 +149,26 @@ int main(int argc, char ** argv) {
     bool trace = false;
     int block = -1;
     const char * selected_mode = nullptr;
+    const char * primer_name = nullptr;
     for (int i = 1; i < argc; ++i) {
         if (std::strcmp(argv[i], "--trace-only") == 0) trace = true;
         else if (std::strcmp(argv[i], "--block") == 0 && i + 1 < argc &&
                  std::strlen(argv[i + 1]) == 1 && argv[i + 1][0] >= '0' && argv[i + 1][0] <= '3') block = argv[++i][0] - '0';
         else if (std::strcmp(argv[i], "--mode") == 0 && i + 1 < argc) selected_mode = argv[++i];
-        else { std::fprintf(stderr, "usage: phase_control --block 0|1|2|3 [--trace-only --mode PAIRED_MODE]\n"); return 2; }
+        else if (std::strcmp(argv[i], "--prime") == 0 && i + 1 < argc) primer_name = argv[++i];
+        else { std::fprintf(stderr, "usage: phase_control --block 0|1|2|3 [--prime MODE | --trace-only --mode PAIRED_MODE]\n"); return 2; }
     }
     const Mode * selected = nullptr;
     if (selected_mode) for (const auto & mode : modes) {
         if (std::strcmp(selected_mode, mode.name) == 0 && mode.compute && mode.memory) selected = &mode;
     }
-    if (block < 0 || (trace && !selected) || (!trace && selected_mode)) {
-        std::fprintf(stderr, "--block required; --mode is required only for a paired --trace-only trial\n"); return 2;
+    const Mode * primer = nullptr;
+    if (primer_name) for (const auto & mode : modes) {
+        if (std::strcmp(primer_name, mode.name) == 0) primer = &mode;
+    }
+    if (block < 0 || (trace && (!selected || primer_name)) || (!trace && selected_mode) ||
+        (primer_name && !primer)) {
+        std::fprintf(stderr, "invalid block, trace or primer options\n"); return 2;
     }
     try {
         Resources r;
@@ -188,6 +195,7 @@ int main(int argc, char ** argv) {
             trial(r, *selected, 1, 1, block, false, true, prop, bus, runtime, driver, input, output);
             return 0;
         }
+        if (primer) trial(r, *primer, 0, 0, block, true, false, prop, bus, runtime, driver, input, output);
         const unsigned total = kWarmup + kSamples;
         for (unsigned iteration = 0; iteration < total; ++iteration) {
             for (unsigned j = 0; j < sizeof(modes) / sizeof(modes[0]); ++j) {
