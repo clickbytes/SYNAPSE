@@ -111,12 +111,28 @@ def run(root, stage):
         if stage!="gate":
             require(eligible(check_pair(root/"gate",128,0)),"gate")
         d = root/("gate" if not reps else str(n))
-        d.mkdir()
+        d.mkdir(exist_ok=True)
         for b in (("cpu","gpu") if i%2 else ("gpu","cpu")):
+            existing=d/(b+".receipt")
+            if existing.exists():
+                receipt=json.loads(existing.read_text())
+                require(receipt["returncode"]==0 and all(sha(d/k)==v for k,v in receipt["hashes"].items()),"receipt")
+                check_cell(d,b,n,reps)
+                continue
             require(sum(p.stat().st_size for p in root.glob("*/*"))<1020*2**20,"output cap")
-            tele = sp.check_output(["nvidia-smi","--query-gpu="+FIELDS,
+            idle=time.monotonic()
+            ready=0
+            while ready<3:
+                tele = sp.check_output(["nvidia-smi","--query-gpu="+FIELDS,
                                     "--format=csv,noheader,nounits"],text=True).strip()
-            require(b=="cpu" or int(tele.split(",")[1])>=4608,"display headroom")
+                values=tele.split(",")
+                ready=ready+1 if int(values[1])>=4608 and int(values[-1])<40 else 0
+                if ready<3:
+                    if not ready:
+                        print("Waiting for display headroom",tele,flush=True)
+                    require(time.monotonic()-started<6*3600,"availability timeout")
+                    time.sleep(2 if ready else 15)
+            deadline+=time.monotonic()-idle
             cmd = [str(EXE),str(MODEL),b,str(n),str(reps),str(d/(b+".f32"))]
             begin = time.monotonic()
             require(begin<deadline,"campaign budget")
