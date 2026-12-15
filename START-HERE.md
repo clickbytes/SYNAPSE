@@ -5,7 +5,11 @@ Independent AI Hardware Architecture Discovery Laboratory.
 
 This checkout is an initialized research project. Start with the [research brief](build/BRIEF.md), [claims and evidence](claims/README.md) and [open questions](OPEN_QUESTIONS.md). Run `python research.py handoff` for the live queue. The original ResearchGraph example is excluded from SYNAPSE evidence.
 
-## Current work | Routed projections
+## Current work | Fanout and arithmetic
+
+Open [the offline fanout explorer](dashboard/processor/fanout.html) locally. See [the report and reproduction commands](docs/FANOUT.md) for the numerical gates, bandwidth controls and component energy limits.
+
+## Previous work | Routed projections
 
 Read [the four-stage report](docs/ROUTES.md) for controlled numerical substitutions, 1152 designs, five optimizers and energy thresholds. The interactive explorer below covers the earlier eight-bit space.
 

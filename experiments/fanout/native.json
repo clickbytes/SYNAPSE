@@ -1,0 +1,29 @@
+{
+  "model": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "tokens": [
+    1000,
+    1001,
+    1002,
+    88
+  ],
+  "trace": "52b04fc824e660bdbd19a4bcb02ff75844ab35de384771e1cf218c4f7fd00401",
+  "atol": 2e-05,
+  "rtol": 2e-05,
+  "fp32_logits_sha256": "32086b2cda3c4d46fd646ae04e543541bd47c019ad4ac4fd062ec3c366a5655d",
+  "fp32_state_sha256": "a3b604b3a5df47d60567ca367fa3ed2a92c9db114ce4b623dbba6eec0528b9a5",
+  "native_top5": [
+    11,
+    198,
+    271,
+    25,
+    374
+  ],
+  "native_vs_fp32": {
+    "values": 151936,
+    "max_abs": 9.059906005859375e-06,
+    "misses": 0,
+    "misses_by_position": [
+      0
+    ]
+  }
+}

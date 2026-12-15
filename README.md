@@ -67,17 +67,17 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.3.0**, released 2026-12-15.
+**Version 0.4.0**, released 2026-12-15.
 
 ## What is happening now
 
-- Last closed iteration: [I-0004](iterations/I-0004.md) Does the row design remain competitive under routed reductions and energy limits?
-  - Question: [Q-0042](questions/Q-0042.md) Does the row design remain competitive under routed reductions and energy limits?
-  - Decision: Accept the bounded cycle prediction.
+- Last closed iteration: [I-0005](iterations/I-0005.md) Can fanout costs reverse the row bus ranking under matched projection resources?
+  - Question: [Q-0043](questions/Q-0043.md) Can fanout costs reverse the row bus ranking under matched projection resources?
+  - Decision: Accept the bounded tree and order predictions and the equal-root and local suffix controls.
   - Direction of its changes: neutral
 - Recommended next: [Q-0038](questions/Q-0038.md) Does the CUDA route effect follow the primer operator or the scored operator?
   - Needs: data
-  - To be worked on the branch `version/0.4`
+  - To be worked on the branch `version/0.5`
 
 ## What has been overturned
 
@@ -85,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-136 claims stand: 12 assumed, 6 reported, 28 checked, 75 computed, 15 derived.
+140 claims stand: 12 assumed, 6 reported, 28 checked, 79 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -223,6 +223,10 @@ Nothing has been refuted yet.
 - [C-0134](claims/C-0134.md) · computation, computed · In the four-position layer 35 replay, forcing the same FP32 residual leaves 17 output misses per decomposition.
 - [C-0135](claims/C-0135.md) · computation, computed · 11011011000 minimizes summed simulated cycles in all four two-workload validation grids of 1152 designs.
 - [C-0136](claims/C-0136.md) · computation, computed · On the two validation cases, row tree projection traffic is 149/56 times the row bus traffic in byte-hops.
+- [C-0137](claims/C-0137.md) · computation, computed · At four owners and two simultaneous bus destinations, the pipelined tree saves 3216996 simulated cycles at equal per-link bandwidth.
+- [C-0138](claims/C-0138.md) · computation, computed · At 64 bytes per beat a full broadcast and the registered tree have equal modeled D-pin charging on the two Qwen3 streams, while repeated enabled groups cost more.
+- [C-0139](claims/C-0139.md) · computation, computed · Balanced summation within and between quantization blocks reduces final FFN misses against the FP64 calculation from 18 to zero on the four reserved positions.
+- [C-0140](claims/C-0140.md) · computation, computed · On the observed four positions the two 36-layer FFN schedules produce different final logit hashes but both pass all 151936 last-position comparisons against FP32 and FP64.
 
 ## What is open, and who has to move it
 
@@ -235,6 +239,7 @@ Nothing has been refuted yet.
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.4.0 | 2026-12-15 | [I-0005](iterations/I-0005.md) | Q-0043 Can fanout costs reverse the row bus ranking under matched projection resources? | Accept the bounded tree and order predictions and the equal-root and local suffix controls. | no | neutral | [v0.4.0](https://github.com/clickbytes/SYNAPSE/tree/v0.4.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.4.0) |
 | 0.3.0 | 2026-12-15 | [I-0004](iterations/I-0004.md) | Q-0042 Does the row design remain competitive under routed reductions and energy limits? | Accept the bounded cycle prediction. | no | neutral | [v0.3.0](https://github.com/clickbytes/SYNAPSE/tree/v0.3.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.3.0) |
 | 0.2.0 | 2026-12-15 | [I-0003](iterations/I-0003.md) | Q-0041 Does costed adaptive placement beat fixed ownership on complete Qwen layers? | Reject the prediction and answer Q-0041 within this screen. | no | against | [v0.2.0](https://github.com/clickbytes/SYNAPSE/tree/v0.2.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.2.0) |
 | 0.1.0 | 2026-12-15 | [I-0001](iterations/I-0001.md) | Q-0002 Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | Accept the local margin only. | yes | against | [v0.1.0](https://github.com/clickbytes/SYNAPSE/tree/v0.1.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.1.0) |

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYNAPSE / Projection fanout</title>
+<style>
+:root{color-scheme:dark;--card:#13293c;--mint:#81e7c6;--amber:#ffbf78;--blue:#8ebeff;--line:#305066}
+*{box-sizing:border-box}
+body{background:#0c1825;color:#eff7ff;max-width:1180px;margin:auto;font:16px/1.5 system-ui;padding:3vw}
+a,summary,small{color:var(--mint)}
+nav,.flex,.cards{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-.05em;margin:28px 0 12px}
+h2{font-size:clamp(20px,3vw,26px);margin:0}
+p,label{color:#bed1e1}
+section{padding:clamp(14px,2.4vw,26px);background:var(--card);border-radius:16px;margin:18px 0}
+button,select{background:#1b394f;color:white;font:inherit;border:1px solid #47708f;border-radius:7px;padding:8px;cursor:pointer}
+button:hover,select:hover{border-color:var(--mint)}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+select{display:block;width:100%;margin-top:5px}
+.cards{margin-top:18px;align-items:stretch}
+.cards div{background:#0d1e2d;border-radius:10px;padding:12px;flex:auto;color:#bed1e1}
+strong{display:block;color:white;font:600 clamp(17px,2vw,24px) monospace}
+.split{display:grid;grid-template-columns:1.65fr 1fr;gap:24px;align-items:center}
+.split>*{min-width:0}
+.scroll{overflow:auto}
+table{width:100%;border-spacing:0;text-align:right;font:14px monospace}
+th,td{padding:10px;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{color:#bed1e1}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#19364c}
+tr.active td,tr:hover td{background:#21505b}
+#verdict{font-size:1.15rem;color:var(--mint)}
+#plot{display:grid;gap:5px;margin:15px 0}
+.row{display:grid;grid-template-columns:66px 1fr 96px;align-items:center;gap:8px;padding:7px;text-align:right;
+font:14px monospace;border:1px solid transparent;border-radius:6px;background:#0d1e2d}
+.row[aria-pressed=true]{border-color:var(--mint)}
+.track{height:14px;display:flex;background:#28445a}
+.track i:first-child{background:var(--mint)}.track i:last-child{background:var(--blue)}
+.legend{font-size:14px;color:#bed1e1}
+.mint{color:var(--mint)}.blue{color:var(--blue)}.amber{color:var(--amber)}
+svg{width:100%;display:block;background:#0d1e2d;border-radius:10px}
+@media(max-width:800px){.split{display:block}.controls{grid-template-columns:1fr 1fr}.row{font-size:12px;grid-template-columns:54px 1fr 82px;gap:4px}td,th{padding:8px}.cards{gap:7px}.cards div{font-size:14px;padding:8px}}
+@media(max-width:460px){.controls{grid-template-columns:1fr;gap:8px}.controls label{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:14px}select{width:56%}}
+</style></head>
+<body>
+<nav><small>SYNAPSE / PROJECTION FANOUT</small><a href="layers.html">Layer search</a><a href="discovery.html">Architecture discovery</a></nav>
+<h1>How many receivers can share a transfer?</h1>
+<p>One bus can send the same input to several owners at once. A binary tree copies the input along separate links. Each owner returns its own result. Compare these costs on the same 36-layer Qwen3-4B schedule.</p>
+<section>
+<div class="controls">
+<label>Owners<select id="owners"><option>4</option><option>8</option></select></label>
+<label>Bandwidth match<select id="regime"><option value="link">Per link</option><option value="root">Root ports</option><option value="aggregate">Total width</option></select></label>
+<label>Workload<select id="phase"><option value="both">Both summed</option><option value="0">Prefill</option><option value="1">Decode</option></select></label>
+<label>Bus group size<select id="group"></select></label>
+<label>Tree schedule<select id="tree"><option value="pipeline">Pipelined</option><option value="rounds">Depth rounds</option></select></label>
+<label>Bus cycles per beat<select id="beat"><option>1</option><option>2</option><option>3</option><option>4</option><option>8</option></select></label>
+</div>
+<p id="work"></p>
+<div id="summary" class="cards"></div>
+<p id="verdict" aria-live="polite"></p>
+<small>SIMULATED &middot; Only projection input distribution and result collection change within an owner count. All other layer work stays fixed.</small>
+</section>
+<section>
+<div class="split">
+<div>
+<h2>When does the bus pull ahead?</h2>
+<p>Select a bus group below. Bars show projection communication cycles. Shorter is faster.</p>
+<div class="legend"><span class="mint">■ Input multicast</span> &nbsp; <span class="blue">■ Result collection</span></div>
+<div id="plot"></div>
+<p id="crossover"></p>
+<p class="amber" id="threshold"></p>
+</div>
+<div>
+<svg viewBox="0 0 320 268" id="diagram" role="img" aria-label="First bus group and binary tree connections"></svg>
+<p class="legend" id="grants"></p>
+<p class="legend" id="scheme"></p>
+</div></div>
+</section>
+<section>
+<h2>Where the cycles go</h2>
+<p>The full schedule includes the projection service shown above. A beat transfers one link's width. Byte-hops count each byte on every traversed link. Multiple receivers can consume one bus transmission.</p>
+<div class="scroll"><table><thead><tr><th>Quantity<th>Selected bus<th>Tree rounds<th>Tree pipeline</tr></thead><tbody id="counts"></tbody></table></div>
+<p id="widths"></p>
+<div class="scroll"><table><thead><tr><th>Phase / path<th>Link B/cycle<th>Total B/cycle<th>FIFO reserved B</tr></thead><tbody id="capacity"></tbody></table></div>
+<p class="legend">Widths are nominal. The beat control slows bus payload service only. FIFO reservations are modeled capacity. No wire lengths, routing, physical clock, power or energy measurements enter this comparison.</p>
+</section>
+<section>
+<small>SEPARATE NUMERICAL CHECK / LAYER 35</small>
+<h2>Does the addition order change the output?</h2>
+<p id="numericNote"></p>
+<div class="scroll"><table><thead><tr><th>Product / sum<th>Misses vs FP32<th>Misses vs FP64<th>Changed values<th>Changed bits</tr></thead><tbody id="numeric"></tbody></table></div>
+<p>Changed values and bits use the forward FP32 sum as the reference within each product group. Bit changes can stay within tolerance. The FP64 sum control adds FP32 partials in FP64 and rounds each projection back to FP32.</p>
+<p class="legend">Own product recomputes the gate and up branches from the same FP32 normalized input. Fixed product reuses the original FP32 product for every down projection, including its FP64 reference. Both retain the same FP32 residual. This check covers one feed-forward path on four positions. It does not evaluate network timing or final logits.</p>
+</section>
+<section>
+<small>DERIVED / INPUT PIN LOAD ONLY</small>
+<h2>How much charge reaches the receivers?</h2>
+<p>Energy drawn from the supply to charge receiver input capacitance. Each row uses real layer 35 bits, starting with idle zeros. All bus inputs remain attached during each group. Width is fixed for this experiment, independently of the timing controls above.</p>
+<label>Activation <select id="stream"><option value="norm">Normalized input</option><option value="product">Gate × up</option></select></label>
+<div class="scroll"><table><thead><tr><th>Path<th>Owners<th>Group<th>Bytes/beat<th>Rising link bits<th>Receiver pJ</tr></thead><tbody id="energy"></tbody></table></div>
+<p class="legend" id="pin"></p>
+</section>
+<section>
+<small>FUNCTIONAL / HELD-OUT PREFIX</small>
+<h2>Does wider arithmetic reduce misses?</h2>
+<p id="selection"></p>
+<div class="scroll"><table><thead><tr><th>Case<th>Method<th>Output misses vs FP64<th>Output misses vs FP32</tr></thead><tbody id="held"></tbody></table></div>
+<p class="legend">Only the four-position feed-forward suffix changes. Both references start at the same normalized input. Full64 rounds at the end and is an oracle control. No timing credit for wider arithmetic is included.</p>
+</section>
+<section>
+<small>FUNCTIONAL / ORIGINAL FOUR POSITIONS</small>
+<h2>Do local differences survive the full stack?</h2>
+<p>Inspect errors against the incremental FP64 trajectory. Layer checks include four positions. Only the last position feeds the final logit comparison.</p>
+<label>Layer <input id="depth" type="range" min="1" max="36" value="36"><output id="depthValue"></output></label>
+<div class="scroll"><table><thead><tr><th>Reduction<th>Layer misses<th>Final logit misses<th>Largest logit gap<th>Top token</tr></thead><tbody id="propagation"></tbody></table></div>
+<p class="legend">Both methods passed all 151,936 final logit checks. The prediction of strictly fewer misses was rejected on a tie. The archived C++ trace also passed against FP32.</p>
+</section>
+<script>
+const data=@DATA@;
+const $=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('en-US');
+function add(parent,tag,text=''){
+ const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;
+}
+function cells(body,values,active=false){
+ const row=add($(body),'tr');if(active)row.className='active';
+ values.forEach(v=>add(row,'td',typeof v==='number'?fmt(v):v));
+}
+function drawNetwork(n,g){
+ const svg=$('diagram');svg.replaceChildren();
+ function shape(type,attrs,text=''){
+  const el=document.createElementNS(svg.namespaceURI,type);
+  for(const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
+  el.textContent=text;svg.append(el);
+ }
+ const mint='#81e7c6',blue='#8ebeff',muted='#91a5b7';
+ function line(x1,y1,x2,y2,stroke){shape('line',{x1,y1,x2,y2,stroke,'stroke-width':2})}
+ function label(x,y,text,fill){shape('text',{x,y,fill,'font-size':13,'text-anchor':'middle'},text)}
+ function node(x,y,id,fill){
+  shape('circle',{cx:x,cy:y,r:11,fill});label(x,y+5,id,'#0c1825');
+ }
+ label(160,20,'Bus · first input group',mint);
+ line(20,46,300,46,mint);node(20,46,'C',mint);
+ for(let i=1;i<=n;i++){
+  const x=20+280*i/n,color=i<=g?mint:muted;
+  line(x,46,x,72,color);node(x,72,i,color);
+ }
+ label(160,110,'Binary tree · C is the controller',blue);
+ const pos=[];
+ for(let i=0;i<=n;i++){
+  const level=Math.floor(Math.log2(i+1));
+  const x=320*(i+1.5-2**level)/2**level,y=136+39*level;
+  if(i)line(...pos[Math.floor((i-1)/2)],x,y,blue);
+  pos.push([x,y]);
+ }
+ pos.forEach(([x,y],i)=>node(x,y,i||'C',blue));
+}
+function groups(){
+ const n=Number($('owners').value);
+ $('group').replaceChildren();
+ for(let i=1;i<=n;i++) $('group').add(new Option(i,i));
+ $('group').value=n;draw();
+}
+function draw(){
+ const n=Number($('owners').value),g=Number($('group').value),beat=Number($('beat').value);
+ const phase=$('phase').value,tree=$('tree').value,regime=$('regime').value;
+ const {designs}=data.comparisons.find(c=>c.owners===n&&c.regime===regime);
+ const indices=phase==='both'?[0,1]:[Number(phase)];
+ $('work').textContent=indices.map(i=>{
+  const [name,prior,tokens,batch,width]=data.cases[i];
+  return name+' · '+batch+' request'+(batch===1?'':'s')+' × '+tokens+' new token'+(tokens===1?'':'s')+' · '+fmt(prior)+' prior · '+width+' B/cycle';
+ }).join(' / ');
+ function read(name){
+  const r=phase==='both'?designs[name].total:designs[name].phases[Number(phase)];
+  const bus=name.startsWith('bus-');
+  // Both phases are beat aligned. Each bus grant has exactly two startup cycles.
+  const inputBeats=bus?indices.reduce((s,i)=>{
+   const p=designs[name].phases[i];
+   return s+p.source_bytes*Math.ceil(n/Number(name.slice(4)))/p.width;
+  },0):0;
+  const extra=bus?beat-1:0;
+  const multicast=r.multicast+extra*inputBeats,gather=r.gather+extra*(r.beats-inputBeats);
+  return {...r,multicast,gather,service:multicast+gather,cycles:r.cycles+extra*r.beats};
+ }
+ const buses=Array.from({length:n},(_,i)=>read('bus-'+(i+1)));
+ const b=buses[g-1],t=read(tree),delta=b.cycles-t.cycles;
+ $('summary').replaceChildren();
+ for(const [label,value] of [['Bus total cycles',b.cycles],['Tree total cycles',t.cycles],['Fixed cycles in both',b.fixed]]){
+  add(add($('summary'),'div',label),'strong',fmt(value));
+ }
+ $('verdict').textContent=delta===0?'The two schedules tie.':(delta<0?'Bus':'Tree')+' saves '+fmt(Math.abs(delta))+' cycles ('+(100*Math.abs(delta)/Math.max(t.cycles,b.cycles)).toFixed(3)+'% of the slower total).';
+ const max=Math.max(t.service,...buses.map(r=>r.service));
+ $('plot').replaceChildren();
+ for(const [i,r] of [...buses,t].entries()){
+  const row=add($('plot'),i<n?'button':'div');row.className='row';
+  if(i<n){
+   row.setAttribute('aria-pressed',i+1===g);
+   row.onclick=()=>{$('group').value=i+1;draw();$('plot').children[i].focus({preventScroll:true})};
+  }
+  add(row,'span',i<n?'Bus '+(i+1):'Tree');
+  const track=add(row,'div');track.className='track';
+  for(const val of [r.multicast,r.gather]) add(track,'i').style.width=100*val/max+'%';
+  add(row,'span',fmt(r.service));
+ }
+ const first=buses.findIndex(x=>x.cycles<t.cycles);
+ $('crossover').textContent=first<0?'No bus group strictly beats this tree at the current beat time.':'Smallest group strictly faster than this tree · '+(first+1)+' of '+n+' receivers.';
+ const tie=beat+(t.cycles-b.cycles)/b.beats;
+ $('threshold').textContent='For group '+g+', the schedules tie at '+tie.toFixed(4)+' bus cycles per beat with fixed startup.'+(tie<1?' This lies below the minimum setting.':'');
+ drawNetwork(n,g);
+ $('grants').textContent='Per projection, the bus needs '+Math.ceil(n/g)+' input grant(s) and '+n+' return grants, one per owner. Each grant adds two startup cycles.';
+ $('scheme').textContent=tree==='pipeline'?'Pipelined links forward individual beats. A link pays startup once and each incoming queue reserves three beats.':'Depth rounds wait for the slowest link at each level before moving on. Each level pays startup.';
+ const names=['bus-'+g,'rounds','pipeline'],rows=names.map(read);
+ $('counts').replaceChildren();
+ for(const [key,label] of Object.entries({cycles:'Full cycles',fixed:'Fixed cycles',service:'Projection cycles',multicast:'Input cycles',gather:'Return cycles',beats:'Link beats',hops:'Byte-hops',sink_bytes:'Sink bytes',backing:'Backing bytes',macs:'Useful MACs'})){
+  cells('counts',[label,...rows.map(r=>r[key])],key==='service');
+ }
+ $('widths').textContent=regime==='link'?'Equal width per link gives the tree '+n+' times the total installed width of the bus.':regime==='root'?'Equal root bandwidth gives each of the two controller links half the bus width. The tree has '+n/2+' times the total installed width.':'Equal total width divides the bus width across '+n+' tree links.';
+ $('capacity').replaceChildren();
+ for(const i of indices) names.forEach((name,j)=>{
+  const p=designs[name].phases[i];
+  cells('capacity',[data.cases[i][0]+' / '+name,p.width,p.installed,p.fifo_bytes],j>0&&name===tree);
+ });
+}
+for(const id of ['regime','group','phase','tree','beat']) $(id).onchange=draw;
+$('owners').onchange=groups;groups();
+const num=data.numeric;
+const count=num.orders.forward.own.vs_fp32.output.values;
+$('numericNote').textContent='Each row checks '+fmt(count)+' final layer-output values. A miss exceeds '+num.atol+' plus '+num.rtol+' times the absolute reference value. Each group contains '+num.block_columns+' columns.';
+for(const mode of ['own','common']) for(const [order,result] of Object.entries(num.orders)){
+ const r=result[mode],changes=r.vs_forward.output;
+ cells('numeric',[(mode==='own'?'Own':'Fixed')+' / '+order,r.vs_fp32.output.misses,r.vs_fp64.output.misses,changes.changed_elements,changes.changed_bits]);
+}
+function energy(){
+ const {library,streams}=data.receivers;
+ $('energy').replaceChildren();
+ for(const r of streams[$('stream').value].rows)
+  cells('energy',[r.top,r.owners,r.top==='bus'?r.group:'all',r.width,r.rising_links,r.receiver_pJ.toFixed(2)],r.owners===Number($('owners').value));
+ $('pin').textContent='Illustrative Nangate DFF_X1 D input at '+library.volts+' V and '+library.pin_ff+' fF. Excludes wiring, driver loss, control, clocks and leakage. Highlighted rows use the selected owner count.';
+}
+$('owners').addEventListener('change',energy);$('stream').onchange=energy;energy();
+$('selection').textContent='Selected '+data.selection.chosen+' on the first prefix using output misses against FP64, then maximum absolute error. The second prefix was reserved until selection.';
+for(const study of [data.selection,data.validation]){
+ for(const [name,r] of Object.entries(study.methods)){
+  cells('held',[study.stage,name,r.vs_fp64.output.misses,r.vs_fp32.output.misses],name===study.chosen);
+ }
+}
+function depth(){
+ const i=Number($('depth').value);
+ $('depthValue').textContent=i;
+ $('propagation').replaceChildren();
+ for(const k of ['forward','balanced_balanced']){
+  const y=data.stack.logits[k];
+  cells('propagation',[k,data.stack.records[i-1].outputs[k].vs_fp64.misses,y.vs_fp64.misses,y.vs_fp64.max_abs.toExponential(4),y.top1]);
+ }
+}
+$('depth').oninput=depth;depth();
+</script>
+</body></html>

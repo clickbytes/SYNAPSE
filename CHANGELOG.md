@@ -6,6 +6,11 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.4.0 (2026-12-15)
+
+- [neutral] C-0137 shows a projection ranking reversal across bandwidth matches. C-0138 isolates conditional receiver charging.
+- [neutral] C-0139 finds a local improvement with balanced FP32 sums. C-0140 rejects a strict reduction in final logit misses on a tie.
+
 ## 0.3.0 (2026-12-15)
 
 - [neutral] C-0134 narrows the final layer discrepancy to a sensitivity involving both feed-forward branches.

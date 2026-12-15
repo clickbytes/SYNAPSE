@@ -1,6 +1,8 @@
 # Initial prompt for a local research agent
 
-**Current direction.** Read [the routing and energy report](ROUTES.md). Audit multicast cost and precision before A2. T-0008 remains binding.
+**Current direction.** Read [fanout and arithmetic](FANOUT.md). Preserve T-0008. Compare routed fanout and physical accumulation cost before A2.
+
+**Previous direction.** Read [the routing and energy report](ROUTES.md). Audit multicast cost and precision before A2. T-0008 remains binding.
 
 **Earlier direction.** Read [Discovery III](DISCOVERY-III.md). I-0003 rejected paid adaptation. Isolate the last-layer FP32 misses before promotion. Preserve T-0008.
 
