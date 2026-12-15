@@ -9,6 +9,7 @@ from subprocess import CompletedProcess, TimeoutExpired
 from unittest.mock import patch
 
 from benchmarks import run_cpu_memory as launcher
+from benchmarks.plan_cpu_memory_pilot import plan_cpu_memory_pilot
 from benchmarks.review_cpu_memory_run import review_runs
 
 
@@ -34,6 +35,69 @@ def fixture(root):
 
 
 class TestRunCpuMemory(unittest.TestCase):
+    def test_chase_mocked_capture_and_offline_review(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            manifest, executable = fixture(root)
+            document = json.loads(manifest.read_bytes())
+            document["budget"] = {"max_payload_bytes": 128, "max_total_hops": 10,
+                                  "max_seconds": 1, "max_output_bytes": 2048}
+            entry = document["configurations"][0]
+            entry.update(operation="dependent-hop", nodes=4, hops=5, seed="42", start="0",
+                         cycle_algorithm="splitmix64-fisher-yates/1", max_payload_bytes=128, max_total_hops=10)
+            entry.pop("read_bytes")
+            entry.pop("write_bytes")
+            manifest.write_text(json.dumps(document))
+            with self.assertRaisesRegex(ValueError, "requires streaming"):
+                plan_cpu_memory_pilot(manifest)
+            raw = json.dumps({"schema": "synapse-memory-cpu-chase-raw/0.1", "process_status": "complete",
+                "scientific_acceptance": "unverified", "nodes": 4, "hops": 5, "requested_samples": 2,
+                "max_payload_bytes": 128, "max_total_hops": 10, "seed": "42", "start": "0",
+                "cycle_algorithm": "splitmix64-fisher-yates/1", "oracle_coverage": "validated-single-cycle-order",
+                "expected_terminal": "3", "samples": [{"index": i, "terminal": "3", "terminal_matches": True,
+                                                           "elapsed_seconds": 1e-6} for i in (1, 2)]}).encode()
+            responses = [CompletedProcess([], 0, "synthetic-head\n"), CompletedProcess([], 0, ""),
+                         CompletedProcess([], 0, raw, b"")]
+            with (patch.object(launcher, "ROOT", root), patch.object(launcher, "verify_manifest_committed"),
+                  patch.object(launcher.subprocess, "run", side_effect=responses) as process):
+                directory, summary = launcher.run_cpu_memory(manifest, executable, "small", "one", root / "dist/synapse")
+            self.assertEqual(process.call_args.args[0], [str(executable), "--nodes", "4", "--hops", "5", "--samples", "2",
+                "--seed", "42", "--start", "0", "--max-payload-bytes", "128", "--max-total-hops", "10"])
+            self.assertEqual(summary["status"], "complete")
+            report = review_runs([directory])
+            self.assertEqual(report["counts"]["complete"], 1)
+            analysis = report["runs"][0]["analysis"]
+            self.assertEqual(analysis["summary"]["units"], "ns/hop")
+            self.assertAlmostEqual(analysis["summary"]["median"], 200)
+            run = json.loads((directory / "run.json").read_bytes())
+            run["argv"][2] = "5"
+            (directory / "run.json").write_text(json.dumps(run))
+            self.assertEqual(review_runs([directory])["counts"]["invalid"], 1)
+
+    def test_chase_invalid_manifests_do_not_spawn(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            manifest, executable = fixture(root)
+            base = json.loads(manifest.read_bytes())
+            base["budget"] = {"max_payload_bytes": 128, "max_total_hops": 10, "max_seconds": 1, "max_output_bytes": 2048}
+            entry = base["configurations"][0]
+            entry.update(operation="dependent-hop", nodes=4, hops=5, seed="42", start="0",
+                         cycle_algorithm="splitmix64-fisher-yates/1", max_payload_bytes=128, max_total_hops=10)
+            entry.pop("read_bytes")
+            entry.pop("write_bytes")
+            for change, error in (
+                (lambda d: d["configurations"][0].update(seed="042"), "canonical uint64"),
+                (lambda d: d["configurations"][0].update(max_total_hops=11), "work caps differ"),
+                (lambda d: d["configurations"].append(dict(d["configurations"][0], operation="streaming")), "homogeneous operation"),
+            ):
+                document = json.loads(json.dumps(base))
+                change(document)
+                manifest.write_text(json.dumps(document))
+                with patch.object(launcher.subprocess, "run") as process:
+                    with self.assertRaisesRegex(ValueError, error):
+                        launcher.run_cpu_memory(manifest, executable, "small", "one", root / "dist/synapse")
+                    process.assert_not_called()
+
     def test_bad_position_policy_never_starts_collector(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

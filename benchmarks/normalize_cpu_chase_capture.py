@@ -20,6 +20,24 @@ def _uint64(value):
     return int(value)
 
 
+def validate_chase_configuration(entry):
+    """Return the declared work counts after checking the chase collector limits."""
+    if any(field in entry for field in ("read_bytes", "write_bytes", "position_checks")):
+        raise ValueError("dependent-hop configuration cannot declare streaming work or position checks")
+    counts = {key: entry.get(key) for key in ("nodes", "hops", "expected_samples", "max_payload_bytes", "max_total_hops")}
+    if any(type(value) is not int or value < 1 for value in counts.values()):
+        raise ValueError("chase work counts must be positive integers")
+    nodes, hops, expected = (counts[key] for key in ("nodes", "hops", "expected_samples"))
+    if (nodes < 2 or hops % nodes == 0 or expected > MAX_SAMPLES
+            or counts["max_total_hops"] > MAX_TOTAL_HOPS or hops * expected > counts["max_total_hops"]
+            or not max(16 * nodes, 8 * nodes + 16 * expected) <= counts["max_payload_bytes"] <= MAX_PAYLOAD_BYTES):
+        raise ValueError("invalid or over-budget workload")
+    _uint64(entry.get("seed"))
+    if _uint64(entry.get("start")) >= nodes or entry.get("cycle_algorithm") != CYCLE_ALGORITHM:
+        raise ValueError("invalid chase start or cycle algorithm")
+    return counts
+
+
 def normalize_cpu_chase_capture(manifest_path, raw_path, configuration_id, invocation_id, *, returncode):
     """Normalize declared results offline without evidence of execution or placement."""
     manifest_bytes = Path(manifest_path).read_bytes()
@@ -53,23 +71,16 @@ def normalize_cpu_chase_capture(manifest_path, raw_path, configuration_id, invoc
             or (returncode is not None and type(returncode) is not int)):
         raise ValueError("invalid process status, scientific acceptance or return code")
 
-    counts = {}
-    for field in ("nodes", "hops", "expected_samples", "max_payload_bytes", "max_total_hops"):
-        value = entry.get(field)
+    counts = validate_chase_configuration(entry)
+    for field, value in counts.items():
         observed = raw.get("requested_samples" if field == "expected_samples" else field)
-        if type(value) is not int or value < 1 or type(observed) is not int or observed != value:
+        if type(observed) is not int or observed != value:
             raise ValueError(f"collector {field} differs from manifest")
-        counts[field] = value
     nodes, hops, expected = (counts[key] for key in ("nodes", "hops", "expected_samples"))
-    if (nodes < 2 or hops % nodes == 0 or expected > MAX_SAMPLES
-            or counts["max_total_hops"] > MAX_TOTAL_HOPS or hops * expected > counts["max_total_hops"]
-            or not max(16 * nodes, 8 * nodes + 16 * expected) <= counts["max_payload_bytes"] <= MAX_PAYLOAD_BYTES):
-        raise ValueError("invalid or over-budget workload")
     for field in ("seed", "start"):
         if _uint64(entry.get(field)) != _uint64(raw.get(field)):
             raise ValueError(f"collector {field} differs from manifest")
-    if (entry.get("cycle_algorithm") != CYCLE_ALGORITHM or raw.get("cycle_algorithm") != CYCLE_ALGORITHM
-            or raw.get("oracle_coverage") != "validated-single-cycle-order"):
+    if raw.get("cycle_algorithm") != CYCLE_ALGORITHM or raw.get("oracle_coverage") != "validated-single-cycle-order":
         raise ValueError("unsupported cycle algorithm or collector oracle")
 
     affinity = declared_cpu_affinity(entry)

@@ -12,6 +12,7 @@ import sys
 import time
 from pathlib import Path, PureWindowsPath
 
+from benchmarks.normalize_cpu_chase_capture import normalize_cpu_chase_capture, validate_chase_configuration
 from benchmarks.normalize_cpu_memory_capture import declared_cpu_affinity, normalize_cpu_capture
 from benchmarks.run_frozen_matrix import ROOT, as_bytes, sha256_file, verify_manifest_committed, write_json
 from benchmarks.verify_captured_run import _decode_json
@@ -46,13 +47,30 @@ def windows_topology_receipt(raw, reference, affinity):
 def collector_argv(collector, entry, budget):
     """Construct the registered collector command without inspecting the host."""
     affinity = declared_cpu_affinity(entry)
-    argv = [str(collector), "--elements", str(entry["read_bytes"] // 8), "--samples", str(entry["expected_samples"]),
-            "--max-bytes", str(budget["max_allocation_bytes"]), "--max-read-bytes", str(budget["max_read_bytes"])]
+    if entry["operation"] == "streaming":
+        argv = [str(collector), "--elements", str(entry["read_bytes"] // 8), "--samples", str(entry["expected_samples"]),
+                "--max-bytes", str(budget["max_allocation_bytes"]), "--max-read-bytes", str(budget["max_read_bytes"])]
+    elif entry["operation"] == "dependent-hop":
+        argv = [str(collector), "--nodes", str(entry["nodes"]), "--hops", str(entry["hops"]),
+                "--samples", str(entry["expected_samples"]), "--seed", entry["seed"], "--start", entry["start"],
+                "--max-payload-bytes", str(budget["max_payload_bytes"]), "--max-total-hops", str(budget["max_total_hops"])]
+    else:
+        raise ValueError("unsupported CPU memory operation")
     if affinity is not None:
         argv.extend(["--affinity-cpu", str(affinity["cpu"])])
         if "group" in affinity:
             argv.extend(["--affinity-group", str(affinity["group"])])
     return argv
+
+
+def normalize_registered_cpu_capture(manifest_path, raw_path, configuration_id, invocation_id, *, returncode, operation):
+    if operation == "streaming":
+        normalizer = normalize_cpu_capture
+    elif operation == "dependent-hop":
+        normalizer = normalize_cpu_chase_capture
+    else:
+        raise ValueError("unsupported CPU memory operation")
+    return normalizer(manifest_path, raw_path, configuration_id, invocation_id, returncode=returncode)
 
 
 def validate_cpu_memory_manifest(manifest):
@@ -68,7 +86,13 @@ def validate_cpu_memory_manifest(manifest):
     expected_hash = reference.get("collector_sha256")
     if not isinstance(expected_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", expected_hash):
         raise ValueError("collector SHA-256 required")
-    for key in ("max_allocation_bytes", "max_read_bytes", "max_output_bytes"):
+    if not all(isinstance(entry, dict) for entry in entries):
+        raise ValueError("configuration must be an object")
+    operation = entries[0].get("operation")
+    if operation not in ("streaming", "dependent-hop") or any(entry.get("operation") != operation for entry in entries):
+        raise ValueError("one supported homogeneous operation is required")
+    budget_keys = ("max_allocation_bytes", "max_read_bytes") if operation == "streaming" else ("max_payload_bytes", "max_total_hops")
+    for key in (*budget_keys, "max_output_bytes"):
         if type(budget.get(key)) is not int or budget[key] < 1:
             raise ValueError("%s must be a positive integer" % key)
     seconds = budget.get("max_seconds")
@@ -80,8 +104,6 @@ def validate_cpu_memory_manifest(manifest):
         raise ValueError("max_seconds must be finite and positive")
     config_ids, invocation_ids = set(), set()
     for entry in entries:
-        if not isinstance(entry, dict):
-            raise ValueError("configuration must be an object")
         for key in ("configuration_id", "invocation_id", "boundary"):
             if not isinstance(entry.get(key), str) or not entry[key].strip():
                 raise ValueError("configuration identity and boundary required")
@@ -89,12 +111,17 @@ def validate_cpu_memory_manifest(manifest):
             raise ValueError("configuration and invocation IDs must be unique")
         config_ids.add(entry["configuration_id"])
         invocation_ids.add(entry["invocation_id"])
-        count, writes, samples = entry.get("read_bytes"), entry.get("write_bytes"), entry.get("expected_samples")
-        if (entry.get("operation") != "streaming" or type(count) is not int or count < 8 or count % 8
-                or type(writes) is not int or writes != 0 or type(samples) is not int or samples < 1
-                or count > budget["max_allocation_bytes"] or count * samples > budget["max_read_bytes"]
-                or budget["max_allocation_bytes"] > 1073741824 or samples > 10000):
-            raise ValueError("configuration exceeds collector work limits")
+        samples = entry.get("expected_samples")
+        if operation == "streaming":
+            count, writes = entry.get("read_bytes"), entry.get("write_bytes")
+            if (type(count) is not int or count < 8 or count % 8 or type(writes) is not int or writes != 0
+                    or type(samples) is not int or samples < 1 or count > budget["max_allocation_bytes"]
+                    or count * samples > budget["max_read_bytes"] or budget["max_allocation_bytes"] > 1073741824 or samples > 10000):
+                raise ValueError("configuration exceeds collector work limits")
+        else:
+            counts = validate_chase_configuration(entry)
+            if any(counts[key] != budget[key] for key in budget_keys):
+                raise ValueError("configuration and manifest dependent-hop work caps differ")
         provenance = entry.get("provenance")
         if not isinstance(provenance, dict) or any(not isinstance(provenance.get(k), str) or not provenance[k].strip()
                                                    for k in ("kernel", "device", "footprint", "placement")):
@@ -150,12 +177,15 @@ def run_cpu_memory(manifest_path, collector_path, configuration_id, invocation_i
     if topology is not None:
         (run_dir / topology["path"]).write_bytes(topology_raw)
     argv = collector_argv(collector, entry, budget)
+    work_limit = ("The allocation and read caps cover the data buffer and declared timed kernel reads."
+                  if entry["operation"] == "streaming" else
+                  "The payload and hop caps cover planned logical buffers and declared timed hops, not process RSS.")
     summary = {"schema": "synapse-cpu-memory-run/0.1", "status": "running", "scientific_acceptance": "unverified",
                "run_id": run_id,
                "manifest_sha256": digest, "collector_sha256": expected_hash, "project_git_commit": head.stdout.strip(),
                "configuration_id": configuration_id, "invocation_id": invocation_id, "argv": argv,
                "limitations": ["Output is buffered in process memory until exit; output cap does not bound peak memory.",
-                               "The allocation and read caps cover the data buffer and declared timed kernel reads.",
+                               work_limit,
                                "Capture does not prove placement or build provenance."]}
     if topology is not None:
         summary["windows_topology"] = topology
@@ -182,7 +212,8 @@ def run_cpu_memory(manifest_path, collector_path, configuration_id, invocation_i
         summary["normalization_error"] = "output budget exceeded; raw streams not retained"
     else:
         try:
-            trial = normalize_cpu_capture(run_dir / "manifest.json", run_dir / "stdout.txt", configuration_id, invocation_id, returncode=code)
+            trial = normalize_registered_cpu_capture(run_dir / "manifest.json", run_dir / "stdout.txt", configuration_id,
+                                                     invocation_id, returncode=code, operation=entry["operation"])
             write_json(run_dir / "trial.json", trial)
             review = verify_memory_trial(run_dir / "manifest.json", run_dir / "trial.json")
             write_json(run_dir / "verification.json", review)

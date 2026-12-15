@@ -14,6 +14,8 @@ def plan_cpu_memory_pilot(manifest_path):
     raw = Path(manifest_path).read_bytes()
     manifest = _decode_json(raw, "memory manifest")
     _, _, entries = validate_cpu_memory_manifest(manifest)
+    if any(entry["operation"] != "streaming" for entry in entries):
+        raise ValueError("CPU memory pilot requires streaming configurations")
     if len(entries) != 4:
         raise ValueError("exactly four ordered configurations required")
     rows = []

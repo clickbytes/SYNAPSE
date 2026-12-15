@@ -8,8 +8,10 @@ from collections import Counter
 from pathlib import Path
 
 from benchmarks.analyze_memory_trial import analyze_memory_trial
-from benchmarks.normalize_cpu_memory_capture import declared_cpu_affinity, normalize_cpu_capture
-from benchmarks.run_cpu_memory import collector_argv, windows_topology_receipt
+from benchmarks.normalize_cpu_memory_capture import declared_cpu_affinity
+from benchmarks.run_cpu_memory import (
+    collector_argv, normalize_registered_cpu_capture, validate_cpu_memory_manifest, windows_topology_receipt,
+)
 from benchmarks.verify_captured_run import _decode_json, _direct_file
 
 
@@ -51,6 +53,15 @@ def review_runs(directories):
                        and entry.get("configuration_id") == configuration and entry.get("invocation_id") == invocation]
             if len(matches) != 1:
                 raise ValueError("run identity does not match one manifest configuration")
+            operation = matches[0].get("operation")
+            if operation not in ("streaming", "dependent-hop") or any(
+                not isinstance(entry, dict) or entry.get("operation") != operation for entry in entries
+            ):
+                raise ValueError("unexpected or mixed CPU memory operation")
+            if "run_id" in run:
+                validate_cpu_memory_manifest(manifest)
+            elif operation == "dependent-hop":
+                raise ValueError("dependent-hop receipt requires a run ID and collector arguments")
             if run.get("manifest_sha256") != digest:
                 raise ValueError("manifest hash mismatch")
             collector_hash = run.get("collector_sha256")
@@ -113,6 +124,8 @@ def review_runs(directories):
                 raise ValueError("run status conflicts with process exit")
             streams = {}
             omitted = []
+            retained_bytes = 0
+            output_cap = manifest["budget"]["max_output_bytes"] if run_id is not None else None
             for name in ("stdout", "stderr"):
                 metadata = run.get(name)
                 if (not isinstance(metadata, dict) or type(metadata.get("stored")) is not bool
@@ -125,6 +138,11 @@ def review_runs(directories):
                 path = _direct_file(root, metadata.get("path"))
                 if path in streams.values() or path in (manifest_path, run_path):
                     raise ValueError("reused artifact path")
+                retained_bytes += metadata["bytes"]
+                if output_cap is not None and retained_bytes > output_cap:
+                    raise ValueError("retained streams exceed registered output limit")
+                if path.stat().st_size != metadata["bytes"]:
+                    raise ValueError("%s integrity mismatch" % name)
                 streams[name] = path
                 raw = path.read_bytes()
                 if len(raw) != metadata["bytes"] or hashlib.sha256(raw).hexdigest() != metadata["sha256"]:
@@ -138,7 +156,8 @@ def review_runs(directories):
                 item["reason"] = "reported output exceeds retention budget"
             else:
                 try:
-                    trial = normalize_cpu_capture(manifest_path, streams["stdout"], item["configuration_id"], item["invocation_id"], returncode=code)
+                    trial = normalize_registered_cpu_capture(manifest_path, streams["stdout"], configuration, invocation,
+                                                             returncode=code, operation=operation)
                     analysis = analyze_memory_trial(trial)
                 except ValueError as exc:
                     if status != "partial" or process_status == "complete":

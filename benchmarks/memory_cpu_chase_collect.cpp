@@ -7,6 +7,7 @@
 #include <exception>
 #include <iostream>
 #include <limits>
+#include <stdexcept>
 #include <vector>
 #include "memory_cpu_affinity.h"
 #include "memory_reference_kernels.h"
@@ -40,6 +41,7 @@ static std::uint64_t terminal(const std::vector<std::uint64_t>& next, std::uint6
 }
 
 struct sample { double seconds; std::uint64_t terminal; };
+static_assert(sizeof(sample) == 16, "sample layout must match the launch manifest budget");
 
 int main(int argc, char** argv) {
     if (argc == 2 && std::strcmp(argv[1], "--self-test") == 0) {

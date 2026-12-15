@@ -40,7 +40,8 @@ class TestReviewCpuMemoryRun(unittest.TestCase):
             first.mkdir()
             fixture(first)
             manifest = json.loads((first / "manifest.json").read_bytes())
-            manifest["budget"].update(max_allocation_bytes=24, max_read_bytes=24)
+            manifest.update(iteration_id="I-0001", question_id="Q-0001")
+            manifest["budget"].update(max_allocation_bytes=24, max_read_bytes=24, max_seconds=1)
             manifest["configurations"][0]["affinity"] = {"platform": "linux", "cpu": 2}
             raw = json.dumps(manifest).encode()
             (first / "manifest.json").write_bytes(raw)
@@ -69,6 +70,13 @@ class TestReviewCpuMemoryRun(unittest.TestCase):
                 changed["argv"][index] = "9999"
                 (copy / "run.json").write_text(json.dumps(changed))
                 self.assertEqual(review_runs([copy])["counts"]["invalid"], 1)
+            manifest["configurations"].append(dict(manifest["configurations"][0], configuration_id="sibling",
+                                                   invocation_id="two", read_bytes=32))
+            raw = json.dumps(manifest).encode()
+            (copy / "manifest.json").write_bytes(raw)
+            run["manifest_sha256"] = hashlib.sha256(raw).hexdigest()
+            (copy / "run.json").write_text(json.dumps(run))
+            self.assertIn("collector work limits", review_runs([copy])["runs"][0]["reason"])
 
     def test_legacy_identity_limit_is_explicit(self):
         with tempfile.TemporaryDirectory() as folder:
