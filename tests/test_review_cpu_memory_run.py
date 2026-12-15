@@ -83,6 +83,19 @@ class TestReviewCpuMemoryRun(unittest.TestCase):
             (root / "run.json").write_text(json.dumps(run))
             self.assertEqual(review_runs([root])["counts"]["invalid"], 1)
 
+    def test_receipt_without_exit_evidence_stays_partial(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            fixture(root)
+            run = json.loads((root / "run.json").read_bytes())
+            run["status"] = "running"
+            for field in ("process_status", "returncode", "stdout", "stderr"):
+                del run[field]
+            (root / "run.json").write_text(json.dumps(run))
+            report = review_runs([root])
+            self.assertEqual(report["counts"], {"complete": 0, "partial": 1, "invalid": 0})
+            self.assertIsNone(report["runs"][0]["analysis"])
+
     def test_duplicate_directory_and_manifest_tamper_are_invalid(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

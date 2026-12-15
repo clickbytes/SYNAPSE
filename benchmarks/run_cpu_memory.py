@@ -135,6 +135,7 @@ def run_cpu_memory(manifest_path, collector_path, configuration_id, invocation_i
         if "group" in affinity:
             argv.extend(["--affinity-group", str(affinity["group"])])
     summary = {"schema": "synapse-cpu-memory-run/0.1", "status": "running", "scientific_acceptance": "unverified",
+               "run_id": run_id,
                "manifest_sha256": digest, "collector_sha256": expected_hash, "project_git_commit": head.stdout.strip(),
                "configuration_id": configuration_id, "invocation_id": invocation_id, "argv": argv,
                "limitations": ["Output is buffered in process memory until exit; output cap does not bound peak memory.",

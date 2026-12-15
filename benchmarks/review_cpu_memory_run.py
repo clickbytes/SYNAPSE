@@ -67,7 +67,18 @@ def review_runs(directories):
                 item["windows_topology"] = topology
             elif "windows_topology" in run:
                 raise ValueError("Windows topology receipt is not registered")
+            attempt = hashlib.sha256(run_bytes).hexdigest()
+            if attempt in seen_attempts:
+                raise ValueError("duplicate run metadata")
             status, process_status, code = run.get("status"), run.get("process_status"), run.get("returncode")
+            if status == "running" and not any(field in run for field in ("process_status", "returncode", "stdout", "stderr")):
+                if manifest_path.read_bytes() != manifest_bytes or run_path.read_bytes() != run_bytes:
+                    raise ValueError("manifest or run changed during review")
+                if topology_path is not None and topology_path.read_bytes() != topology_bytes:
+                    raise ValueError("Windows topology snapshot changed during review")
+                seen_attempts.add(attempt)
+                item.update(classification="partial", reason="capture has no final process receipt", analysis=None)
+                continue
             if status not in ("complete", "partial") or process_status not in ("complete", "failed", "timed_out", "spawn_failed"):
                 raise ValueError("invalid run or process status")
             if ((process_status == "complete" and (type(code) is not int or code != 0))
@@ -117,9 +128,6 @@ def review_runs(directories):
                     raise ValueError("%s changed during review" % name)
             if status == "complete" and (analysis is None or analysis["status"] != "complete"):
                 raise ValueError("run claims completeness but raw output does not support it")
-            attempt = hashlib.sha256(run_bytes).hexdigest()
-            if attempt in seen_attempts:
-                raise ValueError("duplicate run metadata")
             seen_attempts.add(attempt)
             item["classification"] = status
             item["analysis"] = analysis
