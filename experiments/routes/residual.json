@@ -1,0 +1,1091 @@
+{
+  "model": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "tokens": [
+    1000,
+    1001,
+    1002,
+    88
+  ],
+  "layer": 35,
+  "input_sha256": "29b927bc26fa5b08215a5c30736d07e7a6182bfb8640aba102475276914d17df",
+  "residual_sha256": "0cac052a19cb68ee5bc676d6c27febef89854251de9a8918eb5fa92925b18d4b",
+  "atol": 2e-05,
+  "rtol": 2e-05,
+  "fp32_replay_exact": [
+    "gate",
+    "up",
+    "output"
+  ],
+  "reference": "FP32",
+  "suffix": "FP64",
+  "rows": {
+    "common_input": {
+      "residual": {
+        "values": 10240,
+        "max_abs": 0.00022708764299750328,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "norm": {
+        "values": 10240,
+        "max_abs": 1.9892955776867893e-05,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "gate_input": {
+        "values": 38912,
+        "max_abs": 9.071843203400931e-05,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "gate": {
+        "values": 38912,
+        "max_abs": 9.071843203400931e-05,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "up": {
+        "values": 38912,
+        "max_abs": 0.0003830174978247669,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "product": {
+        "values": 38912,
+        "max_abs": 0.0014544661166837614,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "down": {
+        "values": 10240,
+        "max_abs": 0.0010282771190759377,
+        "misses": 16,
+        "misses_by_position": [
+          16,
+          0,
+          0,
+          0
+        ]
+      },
+      "output": {
+        "values": 10240,
+        "max_abs": 0.001255364762073441,
+        "misses": 18,
+        "misses_by_position": [
+          18,
+          0,
+          0,
+          0
+        ],
+        "miss_indices": [
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            233
+          ],
+          [
+            0,
+            327
+          ],
+          [
+            0,
+            356
+          ],
+          [
+            0,
+            662
+          ],
+          [
+            0,
+            859
+          ],
+          [
+            0,
+            915
+          ],
+          [
+            0,
+            1001
+          ],
+          [
+            0,
+            1176
+          ],
+          [
+            0,
+            1364
+          ],
+          [
+            0,
+            1380
+          ],
+          [
+            0,
+            1526
+          ],
+          [
+            0,
+            1700
+          ],
+          [
+            0,
+            1845
+          ],
+          [
+            0,
+            1883
+          ],
+          [
+            0,
+            2071
+          ],
+          [
+            0,
+            2496
+          ]
+        ]
+      }
+    },
+    "common_residual": {
+      "residual": {
+        "values": 10240,
+        "max_abs": 0.0,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "norm": {
+        "values": 10240,
+        "max_abs": 1.7930759454998224e-06,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "gate_input": {
+        "values": 38912,
+        "max_abs": 8.396521010922697e-05,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "gate": {
+        "values": 38912,
+        "max_abs": 8.396521010922697e-05,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "up": {
+        "values": 38912,
+        "max_abs": 0.00040678586663034366,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "product": {
+        "values": 38912,
+        "max_abs": 0.0016160843529178237,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "down": {
+        "values": 10240,
+        "max_abs": 0.0007287605130841257,
+        "misses": 16,
+        "misses_by_position": [
+          16,
+          0,
+          0,
+          0
+        ]
+      },
+      "output": {
+        "values": 10240,
+        "max_abs": 0.0007287605130841257,
+        "misses": 17,
+        "misses_by_position": [
+          17,
+          0,
+          0,
+          0
+        ],
+        "miss_indices": [
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            233
+          ],
+          [
+            0,
+            327
+          ],
+          [
+            0,
+            356
+          ],
+          [
+            0,
+            662
+          ],
+          [
+            0,
+            859
+          ],
+          [
+            0,
+            915
+          ],
+          [
+            0,
+            1001
+          ],
+          [
+            0,
+            1176
+          ],
+          [
+            0,
+            1364
+          ],
+          [
+            0,
+            1380
+          ],
+          [
+            0,
+            1526
+          ],
+          [
+            0,
+            1700
+          ],
+          [
+            0,
+            1845
+          ],
+          [
+            0,
+            1883
+          ],
+          [
+            0,
+            2071
+          ],
+          [
+            0,
+            2496
+          ]
+        ]
+      }
+    },
+    "common_norm": {
+      "gate_input": {
+        "values": 38912,
+        "max_abs": 8.39611807066376e-05,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "gate": {
+        "values": 38912,
+        "max_abs": 8.39611807066376e-05,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "up": {
+        "values": 38912,
+        "max_abs": 0.00040675298714631936,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "product": {
+        "values": 38912,
+        "max_abs": 0.001624084431796291,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "down": {
+        "values": 10240,
+        "max_abs": 0.00071824338647275,
+        "misses": 16,
+        "misses_by_position": [
+          16,
+          0,
+          0,
+          0
+        ]
+      },
+      "output": {
+        "values": 10240,
+        "max_abs": 0.00071824338647275,
+        "misses": 16,
+        "misses_by_position": [
+          16,
+          0,
+          0,
+          0
+        ],
+        "miss_indices": [
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            233
+          ],
+          [
+            0,
+            356
+          ],
+          [
+            0,
+            662
+          ],
+          [
+            0,
+            859
+          ],
+          [
+            0,
+            915
+          ],
+          [
+            0,
+            1001
+          ],
+          [
+            0,
+            1176
+          ],
+          [
+            0,
+            1364
+          ],
+          [
+            0,
+            1380
+          ],
+          [
+            0,
+            1526
+          ],
+          [
+            0,
+            1700
+          ],
+          [
+            0,
+            1845
+          ],
+          [
+            0,
+            1883
+          ],
+          [
+            0,
+            2071
+          ],
+          [
+            0,
+            2496
+          ]
+        ]
+      }
+    },
+    "common_gate_up": {
+      "product": {
+        "values": 38912,
+        "max_abs": 6.0744001530110836e-05,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "down": {
+        "values": 10240,
+        "max_abs": 0.0006739461059623864,
+        "misses": 2,
+        "misses_by_position": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "output": {
+        "values": 10240,
+        "max_abs": 0.0006739461059623864,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "miss_indices": []
+      }
+    },
+    "common_product": {
+      "down": {
+        "values": 10240,
+        "max_abs": 0.0006505883538920898,
+        "misses": 2,
+        "misses_by_position": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "output": {
+        "values": 10240,
+        "max_abs": 0.0006505883538920898,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "miss_indices": []
+      }
+    },
+    "common_addends": {
+      "output": {
+        "values": 10240,
+        "max_abs": 3.0517578125e-05,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "miss_indices": []
+      }
+    }
+  },
+  "columns": {
+    "common_input": {
+      "residual": {
+        "values": 10240,
+        "max_abs": 0.00022708764299750328,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "norm": {
+        "values": 10240,
+        "max_abs": 1.9892955776867893e-05,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "gate_input": {
+        "values": 38912,
+        "max_abs": 9.071843211927444e-05,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "gate": {
+        "values": 38912,
+        "max_abs": 9.071843211927444e-05,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "up": {
+        "values": 38912,
+        "max_abs": 0.0003830174993026958,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "product": {
+        "values": 38912,
+        "max_abs": 0.0014544661200943665,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "down": {
+        "values": 10240,
+        "max_abs": 0.0010282771199854324,
+        "misses": 16,
+        "misses_by_position": [
+          16,
+          0,
+          0,
+          0
+        ]
+      },
+      "output": {
+        "values": 10240,
+        "max_abs": 0.0012553647629829356,
+        "misses": 18,
+        "misses_by_position": [
+          18,
+          0,
+          0,
+          0
+        ],
+        "miss_indices": [
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            233
+          ],
+          [
+            0,
+            327
+          ],
+          [
+            0,
+            356
+          ],
+          [
+            0,
+            662
+          ],
+          [
+            0,
+            859
+          ],
+          [
+            0,
+            915
+          ],
+          [
+            0,
+            1001
+          ],
+          [
+            0,
+            1176
+          ],
+          [
+            0,
+            1364
+          ],
+          [
+            0,
+            1380
+          ],
+          [
+            0,
+            1526
+          ],
+          [
+            0,
+            1700
+          ],
+          [
+            0,
+            1845
+          ],
+          [
+            0,
+            1883
+          ],
+          [
+            0,
+            2071
+          ],
+          [
+            0,
+            2496
+          ]
+        ]
+      }
+    },
+    "common_residual": {
+      "residual": {
+        "values": 10240,
+        "max_abs": 0.0,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "norm": {
+        "values": 10240,
+        "max_abs": 1.7930759454998224e-06,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "gate_input": {
+        "values": 38912,
+        "max_abs": 8.396521002396184e-05,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "gate": {
+        "values": 38912,
+        "max_abs": 8.396521002396184e-05,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "up": {
+        "values": 38912,
+        "max_abs": 0.0004067858661755963,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "product": {
+        "values": 38912,
+        "max_abs": 0.0016160843504167133,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "down": {
+        "values": 10240,
+        "max_abs": 0.0007287605103556416,
+        "misses": 16,
+        "misses_by_position": [
+          16,
+          0,
+          0,
+          0
+        ]
+      },
+      "output": {
+        "values": 10240,
+        "max_abs": 0.0007287605103556416,
+        "misses": 17,
+        "misses_by_position": [
+          17,
+          0,
+          0,
+          0
+        ],
+        "miss_indices": [
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            233
+          ],
+          [
+            0,
+            327
+          ],
+          [
+            0,
+            356
+          ],
+          [
+            0,
+            662
+          ],
+          [
+            0,
+            859
+          ],
+          [
+            0,
+            915
+          ],
+          [
+            0,
+            1001
+          ],
+          [
+            0,
+            1176
+          ],
+          [
+            0,
+            1364
+          ],
+          [
+            0,
+            1380
+          ],
+          [
+            0,
+            1526
+          ],
+          [
+            0,
+            1700
+          ],
+          [
+            0,
+            1845
+          ],
+          [
+            0,
+            1883
+          ],
+          [
+            0,
+            2071
+          ],
+          [
+            0,
+            2496
+          ]
+        ]
+      }
+    },
+    "common_norm": {
+      "gate_input": {
+        "values": 38912,
+        "max_abs": 8.396118087716786e-05,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "gate": {
+        "values": 38912,
+        "max_abs": 8.396118087716786e-05,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "up": {
+        "values": 38912,
+        "max_abs": 0.0004067529869189457,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "product": {
+        "values": 38912,
+        "max_abs": 0.0016240844308867963,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "down": {
+        "values": 10240,
+        "max_abs": 0.0007182433873822447,
+        "misses": 16,
+        "misses_by_position": [
+          16,
+          0,
+          0,
+          0
+        ]
+      },
+      "output": {
+        "values": 10240,
+        "max_abs": 0.0007182433873822447,
+        "misses": 16,
+        "misses_by_position": [
+          16,
+          0,
+          0,
+          0
+        ],
+        "miss_indices": [
+          [
+            0,
+            22
+          ],
+          [
+            0,
+            233
+          ],
+          [
+            0,
+            356
+          ],
+          [
+            0,
+            662
+          ],
+          [
+            0,
+            859
+          ],
+          [
+            0,
+            915
+          ],
+          [
+            0,
+            1001
+          ],
+          [
+            0,
+            1176
+          ],
+          [
+            0,
+            1364
+          ],
+          [
+            0,
+            1380
+          ],
+          [
+            0,
+            1526
+          ],
+          [
+            0,
+            1700
+          ],
+          [
+            0,
+            1845
+          ],
+          [
+            0,
+            1883
+          ],
+          [
+            0,
+            2071
+          ],
+          [
+            0,
+            2496
+          ]
+        ]
+      }
+    },
+    "common_gate_up": {
+      "product": {
+        "values": 38912,
+        "max_abs": 6.0744001530110836e-05,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "down": {
+        "values": 10240,
+        "max_abs": 0.0006739461050528917,
+        "misses": 2,
+        "misses_by_position": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "output": {
+        "values": 10240,
+        "max_abs": 0.0006739461050528917,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "miss_indices": []
+      }
+    },
+    "common_product": {
+      "down": {
+        "values": 10240,
+        "max_abs": 0.0006505883538920898,
+        "misses": 2,
+        "misses_by_position": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "output": {
+        "values": 10240,
+        "max_abs": 0.0006505883538920898,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "miss_indices": []
+      }
+    },
+    "common_addends": {
+      "output": {
+        "values": 10240,
+        "max_abs": 3.0517578125e-05,
+        "misses": 0,
+        "misses_by_position": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "miss_indices": []
+      }
+    }
+  }
+}
