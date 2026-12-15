@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 27: 7 assumed, 3 reported, 8 computed, 9 derived |
-| Questions | 5 open or proposed, of 13 |
+| Claims | 30: 8 assumed, 3 reported, 9 computed, 10 derived |
+| Questions | 4 open or proposed, of 13 |
 | Decisions | 1 in force, 0 superseded |
 | Iterations | 0: none |
 | Sources | 36: 36 extract |
 | Open tasks | 3, of which 3 are blocked or need outside input |
-| Changes, by the way each cut | 0 against, 0 for, 8 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 9 neutral |
 
 ## What has been overturned
 
@@ -49,6 +49,9 @@ Nothing yet.
 - [C-0025](../claims/C-0025.md) · computation, computed · In the 2026-12-15 Q-0011 grid of 81 synthetic workloads per cell, exact r=4 probes certify 6 gains and 75 non-gains. With width e=1, they certify 6 gains and 61 non-gains and leave 14 unresolved. With e=4 they certify zero gains and 57 non-gains, leaving 24 u…
 - [C-0026](../claims/C-0026.md) · theorem, derived · Under Q-0012, sharing idle reserved capacity while always guaranteeing both heads their own resource rates makes each FIFO phase finish no later than its static counterpart at the same shares. With proportional shares, the elastic policy attains the same asym…
 - [C-0027](../claims/C-0027.md) · computation, computed · In the 2026-12-15 Q-0012 grid, the elastic policy finishes the final request earlier than static splitting at matched shares in all 2430 cases. For the proportional complementary two-request witness, makespans are 13 elastic, 15 static and 16 serial abstract…
+- [C-0028](../claims/C-0028.md) · assumption, assumed · Under Q-0013, when both admitted phase heads have positive unfinished work on a resource, its total rate is 1-g even if one head is allocated zero service. Otherwise its rate is one. The scheduler chooses admissions and resource allocation over time and canno…
+- [C-0029](../claims/C-0029.md) · theorem, derived · For Q-0013, the optimal shared makespan is 13+min(g/(1-g),3g). At the chosen proportional shares including incremental work h, the isolated split makespan is 15+3h. The latter is strictly earlier exactly when g>2/3+h.
+- [C-0030](../claims/C-0030.md) · computation, computed · In the 48 Q-0013 grid cases evaluated on 2026-12-15, the tested static candidate wins 10 times, ties twice and loses 36 times against the optimal shared scheduler. At g=3/4 the shared makespan is 61/4 abstract time units. The candidate wins with h=0, ties wit…
 
 ## Open questions
 
@@ -58,7 +61,6 @@ Nothing yet.
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0013](../questions/Q-0013.md) | When can contention justify static separation after accounting for transfer work? | proposed | actionable · data | Find the exact optimum of the shared two-request witness and compare it with the proportional static candidate. Independently verify the frozen contention and handoff grid. |
 
 ## Iterations under way
 

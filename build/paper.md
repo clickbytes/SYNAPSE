@@ -53,6 +53,9 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0025](../claims/C-0025.md) | Wider timing bounds can erase every certified split win in the frozen grid | computation | computed | unknown | not compared |
 | [C-0026](../claims/C-0026.md) | Idle resource lending preserves or improves each phase completion | theorem | derived | unknown | not compared |
 | [C-0027](../claims/C-0027.md) | Elastic shared execution captures the finite-burst complementarity witness | computation | computed | unknown | not compared |
+| [C-0028](../claims/C-0028.md) | Admission overlap reduces capacity on each contended resource | assumption | assumed | known | not compared |
+| [C-0029](../claims/C-0029.md) | The two-request crossover depends on irreducible contention and handoff work | theorem | derived | unknown | not compared |
+| [C-0030](../claims/C-0030.md) | Handoff work reverses the static split ordering at fixed modeled loss | computation | computed | unknown | not compared |
 
 ## 3. What is open
 
@@ -64,4 +67,3 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0002](../questions/Q-0002.md) | Does a smaller footprint repeatably increase effective CPU read bandwidth at fixed affinity? | proposed | blocked · author, Q-0001 | After the author selects the question, register sizes, topology, executable, conditions, timing eligibility and the minimum small-to-large median ratio. Preserve four fresh processes in a small–large then large–small se… |
 | [Q-0003](../questions/Q-0003.md) | Can the selected CPU and CUDA builds produce matched prefill and decode reference measurements? | proposed | blocked · author, Q-0001 | Register model, builds, input bytes, phase boundaries, repetition and resource limits, numerical acceptance and placement evidence. A paired reference requires verified eligible captures for each registered cell and bac… |
 | [Q-0004](../questions/Q-0004.md) | Does a larger device-resident chain increase dependent-load latency on the reference GPU? | proposed | blocked · author, Q-0001 | After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio… |
-| [Q-0013](../questions/Q-0013.md) | When can contention justify static separation after accounting for transfer work? | proposed | actionable · data | Find the exact optimum of the shared two-request witness and compare it with the proportional static candidate. Independently verify the frozen contention and handoff grid. |

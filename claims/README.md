@@ -33,3 +33,6 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0025](../claims/C-0025.md) | Wider timing bounds can erase every certified split win in the frozen grid | computation | computed | unknown | not compared |
 | [C-0026](../claims/C-0026.md) | Idle resource lending preserves or improves each phase completion | theorem | derived | unknown | not compared |
 | [C-0027](../claims/C-0027.md) | Elastic shared execution captures the finite-burst complementarity witness | computation | computed | unknown | not compared |
+| [C-0028](../claims/C-0028.md) | Admission overlap reduces capacity on each contended resource | assumption | assumed | known | not compared |
+| [C-0029](../claims/C-0029.md) | The two-request crossover depends on irreducible contention and handoff work | theorem | derived | unknown | not compared |
+| [C-0030](../claims/C-0030.md) | Handoff work reverses the static split ordering at fixed modeled loss | computation | computed | unknown | not compared |
