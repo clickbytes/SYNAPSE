@@ -32,6 +32,8 @@ int main() {
             if (checked_chase(manual, order[start], hops) != order[(start + hops) % 4]) return 1;
         }
     }
+    // Shared vector for the offline shuffle oracle (seed 42, four nodes).
+    if (synapse_memory::make_cycle(4, 42) != std::vector<std::uint64_t>{3, 2, 0, 1}) return 1;
     // Reconstruct the generated cycle once; predict any hop by indexing its order.
     const auto generated = synapse_memory::make_cycle(9, 42);
     std::vector<std::uint64_t> cycle_order;
