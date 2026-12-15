@@ -96,3 +96,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0088](../claims/C-0088.md) | Fixed waiting helps close pairs but does not reduce summed response on three eight-request fixtures | computation | computed | unknown | not compared |
 | [C-0089](../claims/C-0089.md) | Layer rendezvous trades first completion for summed response at four registered gaps | computation | computed | unknown | not compared |
 | [C-0090](../claims/C-0090.md) | The fixed-policy P1 composition grid separates earliest completion from minimum pair service | computation | computed | unknown | not compared |
+| [C-0091](../claims/C-0091.md) | Two P1 provisions reach the three timing minima in separate operating profiles | computation | computed | unknown | not compared |

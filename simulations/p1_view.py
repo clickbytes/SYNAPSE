@@ -23,6 +23,11 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <section id="summary"></section>
 <main><table><thead><tr><th>PC<th>Instruction<th>Start<th>Cycles<th>Weights B<th>KV B<th>Local B</thead><tbody id="rows"></tbody></table></main>
 <p>Cycles restart at each position. The second buffer overlaps DMA and compute within a matrix. Traffic is logical payload. Probe copies, host I/O, cache lines, control wiring and silicon costs are excluded.</p>
+<h2>Installed resources and active schedules</h2>
+<p>Choose a legal allocation. Each row optimizes a separate invocation. The first and last finish targets use two simultaneous requests. The single request includes three prompt positions and one feedback step.</p>
+<label>Design <select id="design"></select></label>
+<label>Tile switch cost <select id="switch"><option value="0">0 cycles</option><option value="1">100,000 cycles</option></select></label>
+<section id="allocation"></section>
 <h2>Reuse across prompt positions</h2>
 <p>Same three input IDs, then one feedback step. Select where the key and value history is stored.</p>
 <label>KV <select id="kv"><option value="0">External</option><option value="1">Local</option></select></label>
@@ -45,7 +50,7 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <label>Method and seed <select id="trial"></select></label>
 <section id="coverage"></section><main id="history"></main>
 <script>
-const [check,timing,events,names,ports,search,groups,pair,dispatch]=DATA;
+const [check,timing,events,names,ports,search,groups,pair,dispatch,composition,profiles]=DATA;
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
 check.tokens.forEach((id,i)=>$('pos').add(new Option(i+' / ID '+id,i)));
 names.forEach(n=>$('filter').add(new Option(n)));
@@ -89,7 +94,23 @@ function queueView(){
  x.events.map(([ids,a,b])=>'<span title="Requests '+ids.join(', ')+' / '+a+' to '+b+'" style="position:absolute;text-align:center;color:#102332;background:'+(ids.length===2?'#7ee9cc':'#ffbf78')+';left:'+100*a/scale+'%;width:'+100*(b-a)/scale+'%;height:100%;border-right:1px solid #102332">'+ids.join('+')+'</span>').join('')+
  r.arrivals.map(t=>'<span title="Ready '+t+'" style="position:absolute;top:-6px;background:white;height:10px;width:2px;left:'+100*t/scale+'%"></span>').join('')+'</div>').join('');
 }
-document.onchange=()=>{draw();historyView();reuseView();queueView()};document.onchange()
+for(const r of profiles[0].records){
+ const g=composition.rows[r.index].genes;
+ $('design').add(new Option('#'+r.index+' / '+g.contexts+' ctx / '+g.rows+' rows / '+g.slots+' slots / '+(g.resident?'local':'external')+' KV',r.index));
+}
+$('design').value=profiles[0].common[0];
+function allocationView(){
+ const i=Number($('design').value),summary=profiles[Number($('switch').value)],p=summary.records.find(x=>x.index===i),d=composition.rows[i],g=d.genes;
+ const [a,b,c]=p.prompt_policy;
+ const view=(name,key,how)=>[name,d[key],p[key],summary.minima[key],how];
+ const pairPolicy=x=>x[2]+' rows / '+x[3]+' active';
+ $('allocation').innerHTML=fmt(d.allocated)+' B reserved / '+d.ports+' packed port(s) / '+(g.early?'early':'late')+' release'+
+ grid(['Target','Fixed','Programmable','Grid best','Selected schedule'],[
+ view('Request','request',a+' to '+b+' rows / '+c+' active'),
+ view('First','first',pairPolicy(p.first_policy)),view('Last','last',pairPolicy(p.last_policy))])+
+ '<p>All three minima in separate profiles: '+summary.common.map(x=>'#'+x).join(', ')+'. Fixed-policy Pareto membership for this design: '+(d.pareto?'yes':'no')+'.</p>';
+}
+document.onchange=()=>{draw();historyView();reuseView();queueView();allocationView()};document.onchange()
 </script>"""
 
 
@@ -115,6 +136,8 @@ def render(folder):
             json.loads((folder.parent / "reuse/timing.json").read_text()),
             json.loads((folder.parent / "contexts/summary.json").read_text()),
             json.loads((folder.parent / "contexts/dispatch.json").read_text()),
+            json.loads((folder.parent / "composition.json").read_text()),
+            json.loads((folder.parent / "profiles.json").read_text()),
         ],
         separators=(",", ":"),
     ).replace("<", r"\u003c")

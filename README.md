@@ -85,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-90 claims stand: 12 assumed, 6 reported, 28 checked, 29 computed, 15 derived.
+91 claims stand: 12 assumed, 6 reported, 28 checked, 30 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -177,6 +177,7 @@ Nothing has been refuted yet.
 - [C-0088](claims/C-0088.md) · computation, computed · On 15 December 2026 with zero modeled dispatch overhead, bounded waiting reduced summed response relative to immediate pairing on two of ten registered two-request gaps, tied on two and increased it on six.
 - [C-0089](claims/C-0089.md) · computation, computed · For two simulated decode requests on 15 December 2026, joining at the first available layer boundary reduced summed response relative to immediate dispatch on four of ten registered gaps and improved first completion on none.
 - [C-0090](claims/C-0090.md) · computation, computed · On 15 December 2026 no legal fixed-policy P1 configuration attained all three simulated timing minima.
+- [C-0091](claims/C-0091.md) · computation, computed · On 15 December 2026 two of the 224 legal C-0090 provisions attained each of three simulated timing minima in separate operating profiles.
 
 ## What is open, and who has to move it
 

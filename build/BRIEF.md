@@ -8,7 +8,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 90: 12 assumed, 6 reported, 28 checked, 29 computed, 15 derived |
+| Claims | 91: 12 assumed, 6 reported, 28 checked, 30 computed, 15 derived |
 | Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 2: 2 closed |
@@ -112,6 +112,7 @@ Nothing yet.
 - [C-0088](../claims/C-0088.md) · computation, computed · On 15 December 2026 with zero modeled dispatch overhead, bounded waiting reduced summed response relative to immediate pairing on two of ten registered two-request gaps, tied on two and increased it on six. On the three eight-request traces it tied once and i…
 - [C-0089](../claims/C-0089.md) · computation, computed · For two simulated decode requests on 15 December 2026, joining at the first available layer boundary reduced summed response relative to immediate dispatch on four of ten registered gaps and improved first completion on none. Both counts held at zero and 862,…
 - [C-0090](../claims/C-0090.md) · computation, computed · On 15 December 2026 no legal fixed-policy P1 configuration attained all three simulated timing minima. Of 240 configurations, 224 fit 4 MiB. The 33 distinct nondominated objective tuples included resident three-context designs.
+- [C-0091](../claims/C-0091.md) · computation, computed · On 15 December 2026 two of the 224 legal C-0090 provisions attained each of three simulated timing minima in separate operating profiles. Neither belonged to the fixed-policy Pareto frontier. At zero switch cost, selecting eight prompt rows then sixteen feedb…
 
 ## Open questions
 
