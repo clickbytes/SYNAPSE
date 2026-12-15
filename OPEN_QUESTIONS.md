@@ -20,6 +20,8 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0046.md)
 
+**Under way in:** I-0008
+
 **What would close it.** Compare against C-0147 under identical traffic, control and private-history constraints. Include an explicit cost for the policy, fresh arrival patterns and a bounded offline reference. Report regressions independently from first-response improvements.
 
 ## Settled

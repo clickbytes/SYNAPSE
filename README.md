@@ -67,7 +67,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.6.0**, released 2026-12-15.
+**Version 0.7.0**, in progress, draft: this is not a release. The last released version is 0.6.0, on 2026-12-15.
 
 ## What is happening now
 
@@ -75,9 +75,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0045](questions/Q-0045.md) Can shared weight contexts improve service without harming interactive latency under bounded buffering?
   - Decision: Both primary predictions pass.
   - Direction of its changes: neutral
+- Under way: [I-0008](iterations/I-0008.md) Can an adaptive interruption policy avoid repeat weight reads without sacrificing interactive service? · running · on the branch `version/0.7`
 - Recommended next: [Q-0038](questions/Q-0038.md) Does the CUDA route effect follow the primer operator or the scored operator?
   - Needs: data
-  - To be worked on the branch `version/0.7`
+  - To be worked on the branch `version/0.8`
 
 ## What has been overturned
 
@@ -240,7 +241,8 @@ Nothing has been refuted yet.
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>Q-0046 Can an adaptive interruption policy avoid repeat weight reads without sacrificing interactive service?<br>T-0010 Compare computational organizations in Architecture Discovery II |
+| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>T-0010 Compare computational organizations in Architecture Discovery II |
+| active I-0008 | Q-0046 Can an adaptive interruption policy avoid repeat weight reads without sacrificing interactive service? |
 | blocked | T-0008 Design a verifiably capped continuation for the interrupted control study |
 
 ## Recent versions
