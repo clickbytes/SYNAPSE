@@ -1,0 +1,407 @@
+{
+  "controls": 36,
+  "fixed": [
+    237300,
+    251160,
+    265020,
+    278880
+  ],
+  "rows": [
+    {
+      "r": 4,
+      "b": 64,
+      "bus": 32,
+      "stalled": false,
+      "storage": 1651356,
+      "pair": [
+        {
+          "prefill": 237806814,
+          "decode": 79296658,
+          "total": 317103472,
+          "early_beats": 0
+        },
+        {
+          "prefill": 237806814,
+          "decode": 79296658,
+          "total": 317103472,
+          "early_beats": 0
+        }
+      ],
+      "saving": 0.0
+    },
+    {
+      "r": 4,
+      "b": 64,
+      "bus": 32,
+      "stalled": true,
+      "storage": 1651356,
+      "pair": [
+        {
+          "prefill": 237811140,
+          "decode": 79298100,
+          "total": 317109240,
+          "early_beats": 0
+        },
+        {
+          "prefill": 237811140,
+          "decode": 79298100,
+          "total": 317109240,
+          "early_beats": 0
+        }
+      ],
+      "saving": 0.0
+    },
+    {
+      "r": 4,
+      "b": 64,
+      "bus": 64,
+      "stalled": false,
+      "storage": 1651356,
+      "pair": [
+        {
+          "prefill": 194780481,
+          "decode": 64954547,
+          "total": 259735028,
+          "early_beats": 0
+        },
+        {
+          "prefill": 189769923,
+          "decode": 63284361,
+          "total": 253054284,
+          "early_beats": 5608900
+        }
+      ],
+      "saving": 0.02572138248523026
+    },
+    {
+      "r": 4,
+      "b": 64,
+      "bus": 64,
+      "stalled": true,
+      "storage": 1651356,
+      "pair": [
+        {
+          "prefill": 195066807,
+          "decode": 65049989,
+          "total": 260116796,
+          "early_beats": 0
+        },
+        {
+          "prefill": 189774573,
+          "decode": 63285911,
+          "total": 253060484,
+          "early_beats": 5498316
+        }
+      ],
+      "saving": 0.027127475459139516
+    },
+    {
+      "r": 4,
+      "b": 64,
+      "bus": 128,
+      "stalled": false,
+      "storage": 1651356,
+      "pair": [
+        {
+          "prefill": 194556138,
+          "decode": 64879766,
+          "total": 259435904,
+          "early_beats": 0
+        },
+        {
+          "prefill": 189545634,
+          "decode": 63209598,
+          "total": 252755232,
+          "early_beats": 5609116
+        }
+      ],
+      "saving": 0.02575076115910313
+    },
+    {
+      "r": 4,
+      "b": 64,
+      "bus": 128,
+      "stalled": true,
+      "storage": 1651356,
+      "pair": [
+        {
+          "prefill": 194840610,
+          "decode": 64974590,
+          "total": 259815200,
+          "early_beats": 0
+        },
+        {
+          "prefill": 189549588,
+          "decode": 63210916,
+          "total": 252760504,
+          "early_beats": 5497736
+        }
+      ],
+      "saving": 0.027152745489871233
+    },
+    {
+      "r": 4,
+      "b": 128,
+      "bus": 32,
+      "stalled": false,
+      "storage": 1651356,
+      "pair": [
+        {
+          "prefill": 237629178,
+          "decode": 79237446,
+          "total": 316866624,
+          "early_beats": 0
+        },
+        {
+          "prefill": 237629178,
+          "decode": 79237446,
+          "total": 316866624,
+          "early_beats": 0
+        }
+      ],
+      "saving": 0.0
+    },
+    {
+      "r": 4,
+      "b": 128,
+      "bus": 32,
+      "stalled": true,
+      "storage": 1651356,
+      "pair": [
+        {
+          "prefill": 237640761,
+          "decode": 79241307,
+          "total": 316882068,
+          "early_beats": 0
+        },
+        {
+          "prefill": 237640761,
+          "decode": 79241307,
+          "total": 316882068,
+          "early_beats": 0
+        }
+      ],
+      "saving": 0.0
+    },
+    {
+      "r": 4,
+      "b": 128,
+      "bus": 64,
+      "stalled": false,
+      "storage": 1651356,
+      "pair": [
+        {
+          "prefill": 150669156,
+          "decode": 50250772,
+          "total": 200919928,
+          "early_beats": 0
+        },
+        {
+          "prefill": 146024562,
+          "decode": 48702574,
+          "total": 194727136,
+          "early_beats": 6227712
+        }
+      ],
+      "saving": 0.030822189026466273
+    },
+    {
+      "r": 4,
+      "b": 128,
+      "bus": 64,
+      "stalled": true,
+      "storage": 1651356,
+      "pair": [
+        {
+          "prefill": 152214006,
+          "decode": 50765722,
+          "total": 202979728,
+          "early_beats": 0
+        },
+        {
+          "prefill": 147481932,
+          "decode": 49188364,
+          "total": 196670296,
+          "early_beats": 5465016
+        }
+      ],
+      "saving": 0.031084049930345747
+    },
+    {
+      "r": 4,
+      "b": 128,
+      "bus": 128,
+      "stalled": false,
+      "storage": 1651356,
+      "pair": [
+        {
+          "prefill": 148001382,
+          "decode": 49361514,
+          "total": 197362896,
+          "early_beats": 0
+        },
+        {
+          "prefill": 142411365,
+          "decode": 47498175,
+          "total": 189909540,
+          "early_beats": 7515216
+        }
+      ],
+      "saving": 0.037764727570677725
+    },
+    {
+      "r": 4,
+      "b": 128,
+      "bus": 128,
+      "stalled": true,
+      "storage": 1651356,
+      "pair": [
+        {
+          "prefill": 149992311,
+          "decode": 50025157,
+          "total": 200017468,
+          "early_beats": 0
+        },
+        {
+          "prefill": 144275355,
+          "decode": 48119505,
+          "total": 192394860,
+          "early_beats": 6592540
+        }
+      ],
+      "saving": 0.03810971149779774
+    },
+    {
+      "r": 8,
+      "b": 64,
+      "bus": 32,
+      "stalled": false,
+      "storage": 1653036,
+      "pair": [
+        {
+          "prefill": 237635307,
+          "decode": 79239489,
+          "total": 316874796,
+          "early_beats": 0
+        },
+        {
+          "prefill": 237635307,
+          "decode": 79239489,
+          "total": 316874796,
+          "early_beats": 0
+        }
+      ],
+      "saving": 0.0
+    },
+    {
+      "r": 8,
+      "b": 64,
+      "bus": 32,
+      "stalled": true,
+      "storage": 1653036,
+      "pair": [
+        {
+          "prefill": 237643542,
+          "decode": 79242234,
+          "total": 316885776,
+          "early_beats": 0
+        },
+        {
+          "prefill": 237643542,
+          "decode": 79242234,
+          "total": 316885776,
+          "early_beats": 0
+        }
+      ],
+      "saving": 0.0
+    },
+    {
+      "r": 8,
+      "b": 64,
+      "bus": 64,
+      "stalled": false,
+      "storage": 1653036,
+      "pair": [
+        {
+          "prefill": 151869816,
+          "decode": 50650992,
+          "total": 202520808,
+          "early_beats": 0
+        },
+        {
+          "prefill": 146030688,
+          "decode": 48704616,
+          "total": 194735304,
+          "early_beats": 8303616
+        }
+      ],
+      "saving": 0.03844298310324734
+    },
+    {
+      "r": 8,
+      "b": 64,
+      "bus": 64,
+      "stalled": true,
+      "storage": 1653036,
+      "pair": [
+        {
+          "prefill": 153757734,
+          "decode": 51280298,
+          "total": 205038032,
+          "early_beats": 0
+        },
+        {
+          "prefill": 146038650,
+          "decode": 48707270,
+          "total": 194745920,
+          "early_beats": 7698960
+        }
+      ],
+      "saving": 0.05019611190961881
+    },
+    {
+      "r": 8,
+      "b": 64,
+      "bus": 128,
+      "stalled": false,
+      "storage": 1653036,
+      "pair": [
+        {
+          "prefill": 149470923,
+          "decode": 49851361,
+          "total": 199322284,
+          "early_beats": 0
+        },
+        {
+          "prefill": 142417491,
+          "decode": 47500217,
+          "total": 189917708,
+          "early_beats": 10030464
+        }
+      ],
+      "saving": 0.04718276256557441
+    },
+    {
+      "r": 8,
+      "b": 64,
+      "bus": 128,
+      "stalled": true,
+      "storage": 1653036,
+      "pair": [
+        {
+          "prefill": 151750713,
+          "decode": 50611291,
+          "total": 202362004,
+          "early_beats": 0
+        },
+        {
+          "prefill": 142424970,
+          "decode": 47502710,
+          "total": 189927680,
+          "early_beats": 9411020
+        }
+      ],
+      "saving": 0.06144594219377275
+    }
+  ]
+}

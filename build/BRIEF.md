@@ -8,7 +8,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 116: 12 assumed, 6 reported, 28 checked, 55 computed, 15 derived |
+| Claims | 117: 12 assumed, 6 reported, 28 checked, 56 computed, 15 derived |
 | Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 2: 2 closed |
@@ -138,6 +138,7 @@ Nothing yet.
 - [C-0114](../claims/C-0114.md) · computation, computed · All three registered P1 activation store designs synthesized to 8192 enabled payload registers and 4096 output multiplexers. Doubling input width from 64 to 128 bytes halved direct payload loads per input bit from 16 to 8 and doubled loads per chunk enable fr…
 - [C-0115](../claims/C-0115.md) · computation, computed · The three fixed P1 frontier designs with joined synthesized controls reproduced all 18 registered tile service counts and the corresponding 18 modeled serial request totals without extra service cycles.
 - [C-0116](../claims/C-0116.md) · computation, computed · For four consecutive resident 2560-wide P1 tiles with continuous input and issue and periodic retirement pauses, joint weight and activation prefetch saved 2.20 to 4.17 percent of service cycles versus waiting for each tile to retire.
+- [C-0117](../claims/C-0117.md) · computation, computed · All six P1 request comparisons at 32 B/cycle projection DMA tied under joint prefetch and drain. At 128 B/cycle under intermittent input, joint prefetch reduced R4/128 cycles by 3.811 percent and R8/64 cycles by 6.145 percent.
 
 ## Open questions
 
