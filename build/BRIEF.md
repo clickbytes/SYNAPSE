@@ -8,7 +8,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 107: 12 assumed, 6 reported, 28 checked, 46 computed, 15 derived |
+| Claims | 108: 12 assumed, 6 reported, 28 checked, 47 computed, 15 derived |
 | Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 2: 2 closed |
@@ -129,6 +129,7 @@ Nothing yet.
 - [C-0105](../claims/C-0105.md) · computation, computed · The P1 selectable packed bank address controller matched the FIFO monitor on all 11776 reachable post-reset binary transitions. Its 83 generic cells were fewer than the 158 combined cells of the fixed four-row and eight-row controllers.
 - [C-0106](../claims/C-0106.md) · computation, computed · In two Qwen3-4B layer-zero Q/V/Q tile sequences, the synthesized P1 controller switched four to eight to four rows at drained boundaries. All 96 behavioral FP32 row results matched direct tree replay bitwise.
 - [C-0107](../claims/C-0107.md) · computation, computed · P1 synthesized issue control matched the C-0106 reference across 2458 replay cycles with internal activation indices and a fixed 12-cycle retirement tracker. All six tile receipts were unchanged.
+- [C-0108](../claims/C-0108.md) · computation, computed · In 18 P1 Q/V/Q tile replays, global arithmetic holds preserved the behavioral FP32 outputs and packed byte counts. Blocking the final retirement for 17 cycles delayed each affected acknowledgement by exactly 17 cycles.
 
 ## Open questions
 

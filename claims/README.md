@@ -113,3 +113,4 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0105](../claims/C-0105.md) | Selectable P1 bank control preserves FIFO order across reachable stalls | computation | computed | unknown | not compared |
 | [C-0106](../claims/C-0106.md) | P1 drained switching preserves packed Q and V tile outputs under stalls | computation | computed | unknown | not compared |
 | [C-0107](../claims/C-0107.md) | P1 synthesized issue tags and completion reproduce drained tile timing | computation | computed | unknown | not compared |
+| [C-0108](../claims/C-0108.md) | P1 global arithmetic holds preserve final retirement across drained switches | computation | computed | unknown | not compared |

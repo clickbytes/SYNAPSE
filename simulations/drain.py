@@ -15,7 +15,7 @@ def tree(products):
     return products[..., 0]
 
 
-def replay(machine, state, tensor, x, r, next_r, stalled, shadow=None):
+def replay(machine, state, tensor, x, r, next_r, stalled, shadow=None, hold="none"):
     blocks = x.size // 256
     stride = tensor.data.shape[-1] // blocks
     raw = tensor.data[:16].reshape(16, blocks, stride)
@@ -41,17 +41,30 @@ def replay(machine, state, tensor, x, r, next_r, stalled, shadow=None):
     pending = {}
     beat = None
     valid = False
+    active = 0
+    remaining = 17
     for t in range(10000):
-        retiring = t in pending
+        freeze = hold == "periodic" and t % 9 in (2, 3, 4)
+        if (
+            hold == "final"
+            and issued == len(expected)
+            and len(pending) == 1
+            and active in pending
+            and remaining
+        ):
+            freeze = True
+            remaining -= 1
+        retiring = not freeze and active in pending
         if retiring:
-            row, total = pending.pop(t)
+            row, total = pending.pop(active)
             result[row] += total
         request = count == len(source)
         idle = beat is None and not pending
         valid = valid or (not request and (not stalled or t % 7 not in (2, 3)))
         take = (
             beat is not None
-            and t >= ready[beat[0]]
+            and not freeze
+            and active >= ready[beat[0]]
             and (not stalled or t % 11 not in (1, 2, 3))
         )
         accept = beat is None or take
@@ -67,6 +80,7 @@ def replay(machine, state, tensor, x, r, next_r, stalled, shadow=None):
                 int(not stalled or t % 11 not in (1, 2, 3)),
                 int(request),
                 last_column=x.size // 128 - 1,
+                advance=int(not freeze),
             )
             if (
                 checked[:9] != out
@@ -106,8 +120,8 @@ def replay(machine, state, tensor, x, r, next_r, stalled, shadow=None):
                 activation = x[k * 128 : (k + 1) * 128].copy()
             if activation_tag != k:
                 raise ArithmeticError("activation")
-            pending[t + 12] = (row, tree(weights * activation))
-            ready[row] = t + 4
+            pending[active + 12] = (row, tree(weights * activation))
+            ready[row] = active + 4
             issued += 1
             beat = None
         if valid and ir:
@@ -139,6 +153,7 @@ def replay(machine, state, tensor, x, r, next_r, stalled, shadow=None):
             if half:
                 del banks[rb, rl]
             received += 1
+        active += int(not freeze)
     raise TimeoutError("tile")
 
 

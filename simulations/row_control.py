@@ -12,12 +12,28 @@ SOURCE = Path(__file__).with_name("logic") / "row_control.v"
 
 
 def synthesize(
-    rows, mutation=False, *, drain=False, ignore_idle=False, issue=False, early=False
+    rows,
+    mutation=False,
+    *,
+    drain=False,
+    ignore_idle=False,
+    issue=False,
+    early=False,
+    hold=False,
+    drop=False,
 ):
     tool = shutil.which("yowasp-yosys") or shutil.which("yosys")
     if not tool:
         raise RuntimeError("missing Yosys")
     source = SOURCE.read_text()
+    if hold:
+        issue = True
+        source = "`define HOLD\n" + source
+        if drop:
+            source = source.replace(
+                "if (advance) flight <= {flight[10:0], issue};",
+                "if (advance) flight <= {flight[10:0], issue}; else flight[11] <= 0;",
+            )
     if issue:
         source = "`define ISSUE\n" + source
         if early:
@@ -52,7 +68,16 @@ class Machine:
                 self.gates[pins["Y"]] = (kind, pins)
 
     def step(
-        self, state, reset, eight, valid, ready, request=0, idle=0, last_column=19
+        self,
+        state,
+        reset,
+        eight,
+        valid,
+        ready,
+        request=0,
+        idle=0,
+        last_column=19,
+        advance=1,
     ):
         values = {"0": 0, "1": 1}
         for p, v in zip(self.regs, state, strict=True):
@@ -62,6 +87,8 @@ class Machine:
         ):
             values[self.ports[name][0]] = value
 
+        if "advance" in self.ports:
+            values[self.ports["advance"][0]] = advance
         if "ack" in self.ports:
             values[self.ports["request"][0]] = request
             if "issue" in self.ports:

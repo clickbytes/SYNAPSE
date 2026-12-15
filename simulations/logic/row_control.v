@@ -7,6 +7,9 @@ module row_control #(parameter ROWS=0)(
 `ifdef DRAIN
 `ifdef ISSUE
     input wire request,
+`ifdef HOLD
+    input wire advance,
+`endif
     input wire [6:0] last_column,
     output wire idle, issue, complete, slot_ready,
     output reg [6:0] column,
@@ -42,12 +45,15 @@ module row_control #(parameter ROWS=0)(
     // out_ready means arithmetic can accept the forwarded beat this cycle.
     reg occupied;
     reg [11:0] flight;
-    assign issue = occupied && out_ready && !reset;
+`ifndef HOLD
+    wire advance = 1'b1;
+`endif
+    assign issue = occupied && out_ready && !reset && advance;
     assign slot_ready = !occupied || issue;
     wire pop = out_valid && slot_ready;
-    assign complete = flight[11] && !reset;
+    assign complete = flight[11] && !reset && advance;
     // The final stage retires before the acknowledgement edge.
-    assign idle = !occupied && !(|flight[10:0]);
+    assign idle = !occupied && !(|flight[10:0]) && (advance || !flight[11]);
     wire [3:0] mask = wide ? 4'd7 : 4'd3;
     always @(posedge clk) begin
         if (initialize) begin
@@ -56,7 +62,7 @@ module row_control #(parameter ROWS=0)(
             column <= 0;
             row <= 0;
         end else begin
-            flight <= {flight[10:0], issue};
+            if (advance) flight <= {flight[10:0], issue};
             if (slot_ready)
                 occupied <= out_valid;
             row <= !issue ? row :
