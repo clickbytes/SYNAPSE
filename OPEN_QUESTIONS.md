@@ -36,6 +36,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** After the physical reference work is registered, freeze the operands, chain construction and seeds, completed hop count, verified terminal, observation boundary, placement, timing eligibility, resource budget and ratio rule. Use matched unprofiled runs to evaluate the ratio. An eligible contrast at or below the predeclared factor counts against the prediction within these conditions. Failure to establish the actual work, boundary or comparable conditions leaves the contrast inconclusive. Keep profiler diagnostics separate and retain replay, cache and clock settings. A latency contrast alone leaves cache residency, translation effects and DRAM traffic unresolved.
 
+## Q-0008 · When can complementary compute and memory demands improve phase-split throughput under equal resource budgets?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0008.md)
+
+**What would close it.** Derive the throughput bound and how a split attains it or falls short. Check the preregistered demand and allocation grid and verify its finite-burst predictions independently. Protocol
+
 ## Settled
 
 - [Q-0005](questions/Q-0005.md) · Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget? · answered by C-0004, C-0005
