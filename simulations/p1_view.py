@@ -34,6 +34,12 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <label>Remote lanes <select id="lanes"><option>32</option><option selected>64</option><option>96</option><option>128</option></select></label>
 <label>Service <select id="pipe"><option value="0">Blocking</option><option value="1">Two slots</option></select></label>
 <section id="transport"></section>
+<h2>Whole decode step under a lane budget</h2>
+<p>36 layers, one request. Link fixed at 32 B/cycle and backing at 128 B/cycle. Central lanes also execute projections. Only the attention path changes with sequence length.</p>
+<label>Positions <select id="context"></select></label>
+<label>Service <select id="overlap"><option value="0">Blocking</option><option value="1">Two slots</option></select></label>
+<section id="costs"></section>
+<p>Area margin is the maximum relative area change for equal throughput per area at the same clock. A negative margin requires a smaller design. Extra bytes count remote working storage only. These are break-even conditions, not silicon measurements.</p>
 <h2>Installed resources and active schedules</h2>
 <p>Choose a legal allocation. Each row optimizes a separate invocation. The first and last finish targets use two simultaneous requests. The single request includes three prompt positions and one feedback step.</p>
 <label>Design <select id="design"></select></label>
@@ -61,7 +67,7 @@ tr:hover{background:#253e4a}section{margin:18px 0;background:#132a3c;padding:18p
 <label>Method and seed <select id="trial"></select></label>
 <section id="coverage"></section><main id="history"></main>
 <script>
-const [check,timing,events,names,ports,search,groups,pair,dispatch,composition,profiles,residency,precision,half,traffic,service]=DATA;
+const [check,timing,events,names,ports,search,groups,pair,dispatch,composition,profiles,residency,precision,half,traffic,service,budget]=DATA;
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
 check.tokens.forEach((id,i)=>$('pos').add(new Option(i+' / ID '+id,i)));
 names.forEach(n=>$('filter').add(new Option(n)));
@@ -140,7 +146,16 @@ function transportView(){
  $('transport').innerHTML=grid(['Route','Link B','Backing read B','Simulated cycles'],traffic.filter(x=>!x.real&&x.positions===n).map(x=>[x.route,x.link,x.backing_read,costs[x.route]]))+
  '<p>Central engine: 128 lanes. Both engines assume eight exponentials per cycle. Staging and command overhead included. Weight reads, clock conversion, energy and board costs excluded.</p>';
 }
-document.onchange=()=>{transportView();cacheView();draw();historyView();reuseView();queueView();allocationView()};document.onchange()
+for(const n of new Set(budget.map(x=>x.n)))$('context').add(new Option(fmt(n),n));
+$('context').value=4096;
+function costsView(){
+ const rows=budget.filter(x=>x.n===+$('context').value&&Number(x.pipeline)===+$('overlap').value);
+ const base=rows[0].cycles;
+ $('costs').innerHTML=grid(['Central + remote','Cycles','Cycles saved','Area margin','Extra B'],rows.map(r=>[
+ r.central_lanes+' + '+r.remote_lanes,r.cycles,(100*r.saved/base).toFixed(2)+'%',(100*r.area_headroom_ratio).toFixed(2)+'%',r.storage.additional]))+
+ '<p>Net link payload saved per offloaded step: '+fmt(rows[1].energy_headroom_link_bytes)+' B. Extra non-link energy must stay below this saving times energy per link byte.</p>';
+}
+document.onchange=()=>{costsView();transportView();cacheView();draw();historyView();reuseView();queueView();allocationView()};document.onchange()
 </script>"""
 
 
@@ -173,6 +188,7 @@ def render(folder):
             json.loads((folder.parent / "half/check.json").read_text()),
             json.loads((folder.parent / "memory-side.json").read_text()),
             json.loads((folder.parent / "service.json").read_text()),
+            json.loads((folder.parent / "step-budget.json").read_text()),
         ],
         separators=(",", ":"),
     ).replace("<", r"\u003c")

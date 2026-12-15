@@ -128,6 +128,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0093](../claims/C-0093.md) | FP16 P1 cache passes four logit checks but fails five strict intermediate comparisons | computation | computed | unknown | not compared |
 | [C-0094](../claims/C-0094.md) | Near-memory attention reduces P1 link bytes above four external positions without reducing backing reads | computation | computed | unknown | not compared |
 | [C-0095](../claims/C-0095.md) | Memory-side service reverses with lane count but not pipelining at 4096 positions in the tested grid | computation | computed | unknown | not compared |
+| [C-0096](../claims/C-0096.md) | A fixed 64 plus 64 P1 split loses at 4096 positions where an added 64-lane engine wins | computation | computed | unknown | not compared |
 
 ## 3. What is open
 

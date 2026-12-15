@@ -8,7 +8,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 95: 12 assumed, 6 reported, 28 checked, 34 computed, 15 derived |
+| Claims | 96: 12 assumed, 6 reported, 28 checked, 35 computed, 15 derived |
 | Questions | 2 open or proposed, of 40 |
 | Decisions | 2 in force, 0 superseded |
 | Iterations | 2: 2 closed |
@@ -117,6 +117,7 @@ Nothing yet.
 - [C-0093](../claims/C-0093.md) · computation, computed · On 15 December 2026 FP16 backing storage for P1 keys and values preserved all four greedy IDs and passed all four registered Qwen3-4B logit gates. Five of eight first-layer comparisons against the FP32 reference failed the strict intermediate gate.
 - [C-0094](../claims/C-0094.md) · computation, computed · On 15 December 2026 the P1 memory-side FP32 kernel transferred 40,960 link payload bytes for a single layer's last step at each tested synthetic length. It improved on central external attention only above four positions and on central four-position pinning o…
 - [C-0095](../claims/C-0095.md) · computation, computed · At 4,096 positions on 15 December 2026, the registered blocking model with a 32 B/cycle link and 128 B/cycle backing required 2,286,200 central attention cycles versus 2,406,032, 1,619,600 and 1,226,384 memory-side cycles with 32, 64 and 128 lanes respectivel…
+- [C-0096](../claims/C-0096.md) · computation, computed · At 4,096 positions in the 15 December 2026 P1 step model, adding 64 memory-side lanes to 128 central lanes reduced simulated cycles in both service modes. Moving 64 of the original lanes instead increased cycles in both.
 
 ## Open questions
 
