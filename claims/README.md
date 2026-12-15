@@ -146,3 +146,7 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | [C-0138](../claims/C-0138.md) | Receiver pin charging depends on repeated grants at fixed physical connectivity | computation | computed | unknown | not compared |
 | [C-0139](../claims/C-0139.md) | Balanced FP32 block reduction passes the held-out local FP64 tolerance | computation | computed | unknown | not compared |
 | [C-0140](../claims/C-0140.md) | Propagating FFN reduction schedules through 36 layers changes final logits | computation | computed | unknown | not compared |
+| [C-0141](../claims/C-0141.md) | Finite stack and issue limits reverse isolated FFN order rankings | computation | computed | unknown | not compared |
+| [C-0142](../claims/C-0142.md) | Banked result writes change scheduling without changing matching arithmetic | computation | computed | unknown | not compared |
+| [C-0143](../claims/C-0143.md) | Banked stack wins the partial cycle-area comparison | computation | computed | unknown | not compared |
+| [C-0144](../claims/C-0144.md) | All-position FFN order comparison on the frozen Qwen3 prompts | computation | computed | unknown | not compared |

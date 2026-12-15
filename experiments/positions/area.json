@@ -1,0 +1,296 @@
+{
+  "library": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "source": "e71a138b9234a48b4554bd8f9cf3e61fd5c571d35571460adbf5a424534fd41c",
+  "reference": {
+    "cells": {
+      "AND2_X1": 1
+    },
+    "area": 1.064,
+    "version": "Yosys 0.71"
+  },
+  "proof": {
+    "words": 4,
+    "bits": 4,
+    "verified": [
+      "single",
+      "parity",
+      "dual"
+    ],
+    "inverted_shared_word_rejected": true
+  },
+  "rows": {
+    "single": {
+      "48": {
+        "words": 48,
+        "bits": 1536,
+        "cells": {
+          "AND2_X1": 70,
+          "AND4_X1": 1,
+          "AOI211_X1": 64,
+          "AOI222_X1": 64,
+          "AOI22_X1": 1408,
+          "DFF_X1": 1536,
+          "INV_X1": 15,
+          "MUX2_X1": 1573,
+          "NAND2_X1": 89,
+          "NAND3_X1": 66,
+          "NAND4_X1": 320,
+          "NOR2_X1": 66,
+          "NOR3_X1": 32,
+          "NOR4_X1": 85,
+          "OAI211_X1": 4,
+          "OAI21_X1": 2,
+          "OR2_X1": 11,
+          "OR3_X1": 2
+        },
+        "area": 12841.15
+      },
+      "224": {
+        "words": 224,
+        "bits": 7168,
+        "cells": {
+          "AND2_X1": 28,
+          "AND3_X1": 116,
+          "AND4_X1": 98,
+          "AOI211_X1": 55,
+          "AOI21_X1": 10,
+          "AOI221_X1": 26,
+          "AOI222_X1": 1693,
+          "AOI22_X1": 4357,
+          "DFF_X1": 7168,
+          "INV_X1": 71,
+          "MUX2_X1": 7208,
+          "NAND2_X1": 579,
+          "NAND3_X1": 363,
+          "NAND4_X1": 1292,
+          "NOR2_X1": 731,
+          "NOR3_X1": 59,
+          "NOR4_X1": 288,
+          "OAI21_X1": 3,
+          "OAI22_X1": 2,
+          "OAI33_X1": 15,
+          "OR2_X1": 13,
+          "OR3_X1": 23,
+          "OR4_X1": 61
+        },
+        "area": 59507.392
+      }
+    },
+    "parity": {
+      "48": {
+        "words": 48,
+        "bits": 1536,
+        "cells": {
+          "AND2_X1": 65,
+          "AND3_X1": 4,
+          "AND4_X1": 2,
+          "AOI211_X1": 58,
+          "AOI21_X1": 5,
+          "AOI221_X1": 5,
+          "AOI222_X1": 114,
+          "AOI22_X1": 1323,
+          "DFF_X1": 1536,
+          "INV_X1": 21,
+          "MUX2_X1": 1612,
+          "NAND2_X1": 111,
+          "NAND3_X1": 89,
+          "NAND4_X1": 302,
+          "NOR2_X1": 45,
+          "NOR3_X1": 40,
+          "NOR4_X1": 88,
+          "OAI211_X1": 2,
+          "OAI21_X1": 3,
+          "OAI221_X1": 1,
+          "OR2_X1": 19,
+          "OR3_X1": 6,
+          "OR4_X1": 4,
+          "XNOR2_X1": 1,
+          "XOR2_X1": 1
+        },
+        "area": 12954.466
+      },
+      "224": {
+        "words": 224,
+        "bits": 7168,
+        "cells": {
+          "AND2_X1": 24,
+          "AND3_X1": 94,
+          "AND4_X1": 82,
+          "AOI211_X1": 31,
+          "AOI21_X1": 27,
+          "AOI221_X1": 29,
+          "AOI222_X1": 1234,
+          "AOI22_X1": 5056,
+          "DFF_X1": 7168,
+          "INV_X1": 109,
+          "MUX2_X1": 7244,
+          "NAND2_X1": 545,
+          "NAND3_X1": 326,
+          "NAND4_X1": 1420,
+          "NOR2_X1": 663,
+          "NOR3_X1": 81,
+          "NOR4_X1": 336,
+          "OAI211_X1": 1,
+          "OAI21_X1": 1,
+          "OAI33_X1": 26,
+          "OR2_X1": 26,
+          "OR3_X1": 42,
+          "OR4_X1": 44,
+          "XOR2_X1": 1
+        },
+        "area": 59646.776
+      }
+    },
+    "dual": {
+      "48": {
+        "words": 48,
+        "bits": 1536,
+        "cells": {
+          "AND2_X1": 51,
+          "AND3_X1": 5,
+          "AND4_X1": 1,
+          "AOI211_X1": 100,
+          "AOI21_X1": 23,
+          "AOI222_X1": 65,
+          "AOI22_X1": 2074,
+          "DFF_X1": 1536,
+          "INV_X1": 1092,
+          "MUX2_X1": 996,
+          "NAND2_X1": 405,
+          "NAND3_X1": 102,
+          "NAND4_X1": 328,
+          "NOR2_X1": 187,
+          "NOR3_X1": 67,
+          "NOR4_X1": 73,
+          "OAI211_X1": 4,
+          "OAI21_X1": 672,
+          "OAI221_X1": 295,
+          "OAI22_X1": 44,
+          "OAI33_X1": 13,
+          "OR2_X1": 19,
+          "OR3_X1": 5,
+          "OR4_X1": 2,
+          "XNOR2_X1": 1,
+          "XOR2_X1": 2
+        },
+        "area": 14992.292
+      },
+      "224": {
+        "words": 224,
+        "bits": 7168,
+        "cells": {
+          "AND2_X1": 39,
+          "AND3_X1": 114,
+          "AND4_X1": 144,
+          "AOI211_X1": 197,
+          "AOI21_X1": 51,
+          "AOI221_X1": 218,
+          "AOI222_X1": 2696,
+          "AOI22_X1": 3115,
+          "DFF_X1": 7168,
+          "INV_X1": 812,
+          "MUX2_X1": 12482,
+          "NAND2_X1": 1014,
+          "NAND3_X1": 649,
+          "NAND4_X1": 917,
+          "NOR2_X1": 1411,
+          "NOR3_X1": 311,
+          "NOR4_X1": 272,
+          "OAI211_X1": 93,
+          "OAI21_X1": 378,
+          "OAI221_X1": 2,
+          "OAI222_X1": 1,
+          "OAI22_X1": 130,
+          "OAI33_X1": 52,
+          "OR2_X1": 38,
+          "OR3_X1": 74,
+          "OR4_X1": 67,
+          "XNOR2_X1": 2
+        },
+        "area": 72642.206
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "words": 48,
+      "order": "forward",
+      "cycles": {
+        "single": 149402816,
+        "parity": 74809280,
+        "dual": 74757824
+      },
+      "cycle_area": {
+        "single": 1918503970678.4,
+        "parity": 969114274244.48,
+        "dual": 1120791126692.608
+      },
+      "min_clock_ratio": {
+        "single": 1.0,
+        "parity": 0.5051406142786312,
+        "dual": 0.5842005770237141
+      },
+      "parity_strict": true
+    },
+    {
+      "words": 48,
+      "order": "balanced",
+      "cycles": {
+        "single": 168088832,
+        "parity": 126105344,
+        "dual": 116790784
+      },
+      "cycle_area": {
+        "single": 2158453905036.8,
+        "parity": 1633627391266.304,
+        "dual": 1750961536636.928
+      },
+      "min_clock_ratio": {
+        "single": 1.0,
+        "parity": 0.756850719607307,
+        "dual": 0.8112109934574097
+      },
+      "parity_strict": true
+    },
+    {
+      "words": 224,
+      "order": "forward",
+      "cycles": {
+        "single": 149402816,
+        "parity": 74809280,
+        "dual": 74757824
+      },
+      "cycle_area": {
+        "single": 8890571937615.871,
+        "parity": 4462132366881.28,
+        "dual": 5430573251119.744
+      },
+      "min_clock_ratio": {
+        "single": 1.0,
+        "parity": 0.5018948610046186,
+        "dual": 0.6108238355446035
+      },
+      "parity_strict": true
+    },
+    {
+      "words": 224,
+      "order": "balanced",
+      "cycles": {
+        "single": 149402816,
+        "parity": 76063008,
+        "dual": 76025728
+      },
+      "cycle_area": {
+        "single": 8890571937615.871,
+        "parity": 4536913200062.208,
+        "dual": 5522676594675.969
+      },
+      "min_clock_ratio": {
+        "single": 1.0,
+        "parity": 0.5103061121261051,
+        "dual": 0.6211835001648893
+      },
+      "parity_strict": true
+    }
+  ]
+}

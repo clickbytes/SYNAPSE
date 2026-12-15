@@ -67,17 +67,17 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.4.0**, released 2026-12-15.
+**Version 0.5.0**, released 2026-12-15.
 
 ## What is happening now
 
-- Last closed iteration: [I-0005](iterations/I-0005.md) Can fanout costs reverse the row bus ranking under matched projection resources?
-  - Question: [Q-0043](questions/Q-0043.md) Can fanout costs reverse the row bus ranking under matched projection resources?
-  - Decision: Accept the bounded tree and order predictions and the equal-root and local suffix controls.
+- Last closed iteration: [I-0006](iterations/I-0006.md) Can a balanced FP32 accumulation pipeline improve all-position fidelity at a matched hardware budget?
+  - Question: [Q-0044](questions/Q-0044.md) Can a balanced FP32 accumulation pipeline improve all-position fidelity at a matched hardware budget?
+  - Decision: Reject the joint prediction.
   - Direction of its changes: neutral
 - Recommended next: [Q-0038](questions/Q-0038.md) Does the CUDA route effect follow the primer operator or the scored operator?
   - Needs: data
-  - To be worked on the branch `version/0.5`
+  - To be worked on the branch `version/0.6`
 
 ## What has been overturned
 
@@ -85,7 +85,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-140 claims stand: 12 assumed, 6 reported, 28 checked, 79 computed, 15 derived.
+144 claims stand: 12 assumed, 6 reported, 28 checked, 83 computed, 15 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · Shared resource capacity is one full-resource service unit per time unit.
 - [C-0002](claims/C-0002.md) · assumption, assumed · Both policies receive the same finite sequence of nondecreasing arrivals, with fixed order for ties.
@@ -227,18 +227,23 @@ Nothing has been refuted yet.
 - [C-0138](claims/C-0138.md) · computation, computed · At 64 bytes per beat a full broadcast and the registered tree have equal modeled D-pin charging on the two Qwen3 streams, while repeated enabled groups cost more.
 - [C-0139](claims/C-0139.md) · computation, computed · Balanced summation within and between quantization blocks reduces final FFN misses against the FP64 calculation from 18 to zero on the four reserved positions.
 - [C-0140](claims/C-0140.md) · computation, computed · On the observed four positions the two 36-layer FFN schedules produce different final logit hashes but both pass all 151936 last-position comparisons against FP32 and FP64.
+- [C-0141](claims/C-0141.md) · computation, computed · Balanced accumulation wins two of eight matched isolated FFN cycle comparisons with one global stack write port.
+- [C-0142](claims/C-0142.md) · computation, computed · At 224 words, two issue slots and four-cycle addition, parity banking reduces both best cycle counts.
+- [C-0143](claims/C-0143.md) · computation, computed · At 224 words, issue two and four-cycle addition, the parity stack reduces cycles times mapped stack area vs a single write port for both arithmetic orders.
+- [C-0144](claims/C-0144.md) · computation, computed · Both FFN orders pass every fresh logit comparison against FP64 at the frozen tolerance and both preserve the top token.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>T-0010 Compare computational organizations in Architecture Discovery II |
+| data (the project can do these unaided) | Q-0038 Does the CUDA route effect follow the primer operator or the scored operator?<br>Q-0040 Does repeating the token sequence explain the 1152-token endpoint discrepancy?<br>Q-0045 Can shared weight contexts improve service without harming interactive latency under bounded buffering?<br>T-0010 Compare computational organizations in Architecture Discovery II |
 | blocked | T-0008 Design a verifiably capped continuation for the interrupted control study |
 
 ## Recent versions
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.5.0 | 2026-12-15 | [I-0006](iterations/I-0006.md) | Q-0044 Can a balanced FP32 accumulation pipeline improve all-position fidelity at a matched hardware budget? | Reject the joint prediction. | no | neutral | [v0.5.0](https://github.com/clickbytes/SYNAPSE/tree/v0.5.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.5.0) |
 | 0.4.0 | 2026-12-15 | [I-0005](iterations/I-0005.md) | Q-0043 Can fanout costs reverse the row bus ranking under matched projection resources? | Accept the bounded tree and order predictions and the equal-root and local suffix controls. | no | neutral | [v0.4.0](https://github.com/clickbytes/SYNAPSE/tree/v0.4.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.4.0) |
 | 0.3.0 | 2026-12-15 | [I-0004](iterations/I-0004.md) | Q-0042 Does the row design remain competitive under routed reductions and energy limits? | Accept the bounded cycle prediction. | no | neutral | [v0.3.0](https://github.com/clickbytes/SYNAPSE/tree/v0.3.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.3.0) |
 | 0.2.0 | 2026-12-15 | [I-0003](iterations/I-0003.md) | Q-0041 Does costed adaptive placement beat fixed ownership on complete Qwen layers? | Reject the prediction and answer Q-0041 within this screen. | no | against | [v0.2.0](https://github.com/clickbytes/SYNAPSE/tree/v0.2.0) | [notes](https://github.com/clickbytes/SYNAPSE/releases/tag/v0.2.0) |

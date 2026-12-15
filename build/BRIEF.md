@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.4.0** · a research programme, not peer reviewed
+**Version 0.5.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 140: 12 assumed, 6 reported, 28 checked, 79 computed, 15 derived |
-| Questions | 2 open or proposed, of 43 |
+| Claims | 144: 12 assumed, 6 reported, 28 checked, 83 computed, 15 derived |
+| Questions | 3 open or proposed, of 45 |
 | Decisions | 2 in force, 0 superseded |
-| Iterations | 5: 5 closed |
+| Iterations | 6: 6 closed |
 | Sources | 41: 41 extract |
 | Open tasks | 2, of which 1 are blocked or need outside input |
-| Changes, by the way each cut | 2 against, 0 for, 47 neutral |
+| Changes, by the way each cut | 2 against, 0 for, 49 neutral |
 
 ## What has been overturned
 
@@ -162,6 +162,10 @@ Nothing yet.
 - [C-0138](../claims/C-0138.md) · computation, computed · At 64 bytes per beat a full broadcast and the registered tree have equal modeled D-pin charging on the two Qwen3 streams, while repeated enabled groups cost more.
 - [C-0139](../claims/C-0139.md) · computation, computed · Balanced summation within and between quantization blocks reduces final FFN misses against the FP64 calculation from 18 to zero on the four reserved positions.
 - [C-0140](../claims/C-0140.md) · computation, computed · On the observed four positions the two 36-layer FFN schedules produce different final logit hashes but both pass all 151936 last-position comparisons against FP32 and FP64.
+- [C-0141](../claims/C-0141.md) · computation, computed · Balanced accumulation wins two of eight matched isolated FFN cycle comparisons with one global stack write port. Forward wins four and two tie.
+- [C-0142](../claims/C-0142.md) · computation, computed · At 224 words, two issue slots and four-cycle addition, parity banking reduces both best cycle counts. The real layer-zero mapping preserves all 1152 tested FP32 words relative to their matching orders.
+- [C-0143](../claims/C-0143.md) · computation, computed · At 224 words, issue two and four-cycle addition, the parity stack reduces cycles times mapped stack area vs a single write port for both arithmetic orders.
+- [C-0144](../claims/C-0144.md) · computation, computed · Both FFN orders pass every fresh logit comparison against FP64 at the frozen tolerance and both preserve the top token. The predicted strict improvement fails on a zero-zero tie.
 
 ## Open questions
 
@@ -169,6 +173,7 @@ Nothing yet.
 | --- | --- | --- | --- | --- |
 | [Q-0038](../questions/Q-0038.md) | Does the CUDA route effect follow the primer operator or the scored operator? | proposed | actionable · data | Cross primer and scored compute operator independently, record the effective work in every row, and compare the route signatures against same-work serial controls. Retain all diagonal controls and mixed outcomes. |
 | [Q-0040](../questions/Q-0040.md) | Does repeating the token sequence explain the 1152-token endpoint discrepancy? | proposed | actionable · data | Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position. |
+| [Q-0045](../questions/Q-0045.md) | Can shared weight contexts improve service without harming interactive latency under bounded buffering? | proposed | actionable · data | Compare identical private KV streams under serialized, lockstep and arrival-aware scheduling with fixed execution resources. Verify independent outputs first. Include waiting time, finite state, traffic, completion time… |
 
 ## Iterations under way
 
@@ -180,7 +185,7 @@ None.
 
 ## Latest released changes
 
-**0.4.0 (2026-12-15)**
+**0.5.0 (2026-12-15)**
 
-- [neutral] C-0137 shows a projection ranking reversal across bandwidth matches. C-0138 isolates conditional receiver charging.
-- [neutral] C-0139 finds a local improvement with balanced FP32 sums. C-0140 rejects a strict reduction in final logit misses on a tie.
+- [neutral] C-0141 through C-0143 show conditional arithmetic rankings and a banked write advantage in isolated service and mapped stack cost.
+- [neutral] C-0144 rejects strictly fewer fresh logit misses despite fewer last hidden misses. Both orders pass the logit tolerance.

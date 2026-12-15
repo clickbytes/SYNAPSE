@@ -16,6 +16,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Compare periodic and unique frozen IDs at equal length with the original quality gates. Cross chunk size separately and inspect the first divergent position.
 
+## Q-0045 · Can shared weight contexts improve service without harming interactive latency under bounded buffering?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0045.md)
+
+**What would close it.** Compare identical private KV streams under serialized, lockstep and arrival-aware scheduling with fixed execution resources. Verify independent outputs first. Include waiting time, finite state, traffic, completion time and per-request delay.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
@@ -59,3 +65,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0041](questions/Q-0041.md) · Does costed adaptive placement beat fixed ownership on complete Qwen layers? · answered by C-0132, C-0133
 - [Q-0042](questions/Q-0042.md) · Does the row design remain competitive under routed reductions and energy limits? · answered by C-0134, C-0135, C-0136
 - [Q-0043](questions/Q-0043.md) · Can fanout costs reverse the row bus ranking under matched projection resources? · answered by C-0137, C-0138, C-0139, C-0140
+- [Q-0044](questions/Q-0044.md) · Can a balanced FP32 accumulation pipeline improve all-position fidelity at a matched hardware budget? · answered by C-0141, C-0142, C-0143, C-0144
