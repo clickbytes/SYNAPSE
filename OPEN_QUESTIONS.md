@@ -42,6 +42,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Freeze matched solo, ordered, dependency-separated and concurrent kernel controls with identical inputs and checked outputs. Register a separate local copy control and an independent trace review. Draft method
 
+## Q-0017 · Can the energy optimum disagree with the fastest phase policy at identical work?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0017.md)
+
+**What would close it.** Derive exact modeled energy comparisons with common baseline power, per-work energy and explicit incremental costs. Independently audit the frozen sensitivity grid.
+
 ## Settled
 
 - [Q-0005](questions/Q-0005.md) · Can static prefill-decode separation advance first-token delivery without improving request completion under a conserved linear service budget? · answered by C-0004, C-0005
