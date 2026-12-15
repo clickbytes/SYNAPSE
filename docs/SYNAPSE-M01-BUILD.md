@@ -4,13 +4,19 @@
 
 ## Candidate and prerequisites
 
-The 2026-12-15 workstation inventory found CUDA 13.4, CMake and Ninja on PATH. The current shell did not resolve `cl.exe`. A read-only `vswhere` query requiring the x86/x64 C++ tools component returned complete installations of Visual Studio Enterprise 2026 and Community 2022. Compiler activation, Windows SDK selection and CUDA host compiler compatibility still require verification on the chosen toolchain.
+The 2026-12-15 workstation inventory found CUDA 13.4, CMake and Ninja on PATH. The ordinary shell did not resolve `cl.exe`. A read-only `vswhere` query requiring the x86/x64 C++ tools component returned complete installations of Visual Studio Enterprise 2026 and Community 2022. The Enterprise x64 Developer PowerShell subsequently provided `cl.exe` to `nvcc` for the metadata probe below. Repeat those checks for the selected llama.cpp toolchain.
 
-Invoking the installed x64 compilers directly with `/Bv` reported 19.44.35229 for Community 2022 and 19.51.36260 for Enterprise 2026. Both invocations ended with D8003 because no input file was supplied. The local CUDA 13.4 `include/crt/host_config.h` rejects MSVC values below 1920 or at least 1960. The reported compiler versions fall inside that nominal range. No compilation or SDK link check was performed.
+Invoking the installed x64 compilers directly with `/Bv` reported 19.44.35229 for Community 2022 and 19.51.36260 for Enterprise 2026. Both invocations ended with D8003 because no input file was supplied. The local CUDA 13.4 `include/crt/host_config.h` rejects MSVC values below 1920 or at least 1960. The reported compiler versions fall inside that nominal range.
 
 The candidate is `9fcc40d3d4c42d8187e567243f840899985929e0`. The [pinned build instructions](https://github.com/ggml-org/llama.cpp/blob/9fcc40d3d4c42d8187e567243f840899985929e0/docs/build.md) describe CMake and CUDA configuration; the [pinned CMake options](https://github.com/ggml-org/llama.cpp/blob/9fcc40d3d4c42d8187e567243f840899985929e0/CMakeLists.txt#L116-L125) expose the options below. This runbook is untested on this host.
 
-The [2026-12-14 toolchain inventory](../experiments/inventory/host-toolchain-2026-12-14.json) found CMake, Ninja, CUDA compiler, GCC and Clang, but not `cl` in that session's PATH. It did not establish that the CUDA compiler accepts any available host compiler. Before proceeding, record the actual CUDA toolkit, supported Windows host compiler and architecture, their versions and paths, and the compiler environment selected for CMake. Verify compatibility against the exact toolkit's own documentation. Stop if unavailable or uncertain; do not assume Clang or MinGW is a supported CUDA host or override compatibility checks. Acquisition and setup require the author's approved path and budget.
+The [2026-12-14 toolchain inventory](../experiments/inventory/host-toolchain-2026-12-14.json) records the ordinary PATH. Before proceeding, record the actual CUDA toolkit, supported Windows host compiler and architecture, their versions and paths, and the compiler environment selected for CMake. Verify compatibility against the exact toolkit's own documentation. Acquisition and setup require the author's approved path and budget.
+
+## CUDA metadata probe
+
+The [2026-12-15 capture](../experiments/inventory/host-cuda-2026-12-15.json) preserves the source and executable hashes, compiler arguments and raw output. `nvcc` 13.4.59 built the host-side metadata probe without an unsupported-compiler override in the Visual Studio 2026 x64 Developer PowerShell. The probe enumerated one RTX 3070 Ti at compute capability 8.6. Masking the GPU in the child process produced a structured `cudaGetDeviceCount` error and a nonzero exit.
+
+The driver-supported CUDA version and reported runtime both returned 13.2, while `CUDART_VERSION` identified headers from 13.4. The display driver package version reported separately was 595.71. NVIDIA documents that CUDA 13 on Windows can report the runtime bundled with the display driver. The captured call only establishes successful metadata enumeration. The selected llama.cpp binary, its loaded libraries and CUDA execution remain to be verified. [CUDA version management](https://docs.nvidia.com/cuda/cuda-runtime-api/cuda_runtime_api/group__CUDART____VERSION.html)
 
 ## Source and configuration checks
 
